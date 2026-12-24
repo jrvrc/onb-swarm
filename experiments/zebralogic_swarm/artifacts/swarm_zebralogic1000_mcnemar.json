@@ -1,0 +1,126 @@
+{
+  "schema": "onb.logic_swarm_mcnemar.v1",
+  "generated_utc": "2026-12-24T20:36:29.750527+00:00",
+  "source_cases": "examples/logic_copilot/eval/swarm_zebralogic1000_modal.cases.jsonl",
+  "n_puzzles": 1000,
+  "method": {
+    "test": "exact McNemar test on paired puzzle correctness (two-sided exact binomial on discordant pairs)",
+    "discordant_orientation": "fixed_by_A = Arm A correct & Arm B wrong; regressed_by_A = Arm B correct & Arm A wrong",
+    "continuity_corrected_chi2": "(|b-c|-1)^2/(b+c) with df=1",
+    "p_values": "exact two-sided binomial p-values computed in pure Python; cross-checked against scipy.stats.binomtest(b, b+c, 0.5, alternative=two-sided)",
+    "pairing_note": "Arm 1 correctness read from the saved v7.1 baseline field per puzzle; no certified score was modified"
+  },
+  "comparisons": {
+    "arm3_vs_arm1": {
+      "description": "Arm 3 four-role swarm vs Arm 1 saved single-cartridge v7.1",
+      "overall": {
+        "n_puzzles": 1000,
+        "arm_A_correct": 917,
+        "arm_B_correct": 886,
+        "arm_A_accuracy": 0.917,
+        "arm_B_accuracy": 0.886,
+        "both_correct": 881,
+        "both_wrong": 78,
+        "discordant_pairs": 41,
+        "fixed_by_A": 36,
+        "regressed_by_A": 5,
+        "net_gain_A_minus_B": 31,
+        "exact_two_sided_p": 7.84157236921601e-07,
+        "exact_one_sided_p_greater": 3.920786184608005e-07,
+        "chi2_continuity_corrected": 21.951219512195124,
+        "p_chi2_continuity_corrected": 2.796691307461463e-06
+      },
+      "X-Large": {
+        "n_puzzles": 200,
+        "arm_A_correct": 154,
+        "arm_B_correct": 138,
+        "arm_A_accuracy": 0.77,
+        "arm_B_accuracy": 0.69,
+        "both_correct": 137,
+        "both_wrong": 45,
+        "discordant_pairs": 18,
+        "fixed_by_A": 17,
+        "regressed_by_A": 1,
+        "net_gain_A_minus_B": 16,
+        "exact_two_sided_p": 0.00014495849609375,
+        "exact_one_sided_p_greater": 7.2479248046875e-05,
+        "chi2_continuity_corrected": 12.5,
+        "p_chi2_continuity_corrected": 0.0004069520174449589
+      }
+    },
+    "arm3_vs_arm2": {
+      "description": "Arm 3 four-role swarm vs Arm 2 matched best-of-N Parser A clones",
+      "overall": {
+        "n_puzzles": 1000,
+        "arm_A_correct": 917,
+        "arm_B_correct": 898,
+        "arm_A_accuracy": 0.917,
+        "arm_B_accuracy": 0.898,
+        "both_correct": 890,
+        "both_wrong": 75,
+        "discordant_pairs": 35,
+        "fixed_by_A": 27,
+        "regressed_by_A": 8,
+        "net_gain_A_minus_B": 19,
+        "exact_two_sided_p": 0.001878225477412343,
+        "exact_one_sided_p_greater": 0.0009391127387061715,
+        "chi2_continuity_corrected": 9.257142857142858,
+        "p_chi2_continuity_corrected": 0.0023457869795667934
+      },
+      "X-Large": {
+        "n_puzzles": 200,
+        "arm_A_correct": 154,
+        "arm_B_correct": 140,
+        "arm_A_accuracy": 0.77,
+        "arm_B_accuracy": 0.7,
+        "both_correct": 140,
+        "both_wrong": 46,
+        "discordant_pairs": 14,
+        "fixed_by_A": 14,
+        "regressed_by_A": 0,
+        "net_gain_A_minus_B": 14,
+        "exact_two_sided_p": 0.0001220703125,
+        "exact_one_sided_p_greater": 6.103515625e-05,
+        "chi2_continuity_corrected": 12.071428571428571,
+        "p_chi2_continuity_corrected": 0.0005120045221899043
+      }
+    },
+    "arm2_vs_arm1": {
+      "description": "Arm 2 matched best-of-N Parser A clones vs Arm 1 saved single-cartridge v7.1",
+      "overall": {
+        "n_puzzles": 1000,
+        "arm_A_correct": 898,
+        "arm_B_correct": 886,
+        "arm_A_accuracy": 0.898,
+        "arm_B_accuracy": 0.886,
+        "both_correct": 885,
+        "both_wrong": 101,
+        "discordant_pairs": 14,
+        "fixed_by_A": 13,
+        "regressed_by_A": 1,
+        "net_gain_A_minus_B": 12,
+        "exact_two_sided_p": 0.0018310546875,
+        "exact_one_sided_p_greater": 0.00091552734375,
+        "chi2_continuity_corrected": 8.642857142857142,
+        "p_chi2_continuity_corrected": 0.003283460986069042
+      },
+      "X-Large": {
+        "n_puzzles": 200,
+        "arm_A_correct": 140,
+        "arm_B_correct": 138,
+        "arm_A_accuracy": 0.7,
+        "arm_B_accuracy": 0.69,
+        "both_correct": 137,
+        "both_wrong": 59,
+        "discordant_pairs": 4,
+        "fixed_by_A": 3,
+        "regressed_by_A": 1,
+        "net_gain_A_minus_B": 2,
+        "exact_two_sided_p": 0.625,
+        "exact_one_sided_p_greater": 0.3125,
+        "chi2_continuity_corrected": 0.25,
+        "p_chi2_continuity_corrected": 0.6170750774519738
+      }
+    }
+  }
+}

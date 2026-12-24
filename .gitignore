@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Modal / cloud / checkpoints / outputs
+.modal/
+.modal_budget.json
+*.modal.toml
+out/
+outputs/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# Hugging Face / transformers cache
+.huggingface/
+hf_cache/
+.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local scratch
+*.log
+tmp/
