@@ -10,7 +10,7 @@ and actual Modal spend (including failed or rejected attempts).
 | ID | Benchmark | Arm / Model | Primary Metric | Control Delta / McNemar p | Wall Time | Actual Modal $ | Status | Commit |
 | :--- | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | EXP-001 | ZebraLogicBench `grid_mode` (1,000 puzzles) | 4-role swarm / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **91.7%** (917/1,000) vs single 88.6% / best-of-N 89.8% | +3.1 pts vs Arm 2 (`p = 0.001878`); +3.1 pts vs Arm 1 (`p = 7.84e-07`) | 525.1 s (Arm 3) vs 240.6 s (Arm 2) | $1.45121 | verified | `f5122d8` |
-| EXP-002 | FOLIO `validation` (203 rows, 73 stories, held-out) | 4-role verification loop / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **36.9%** (75/203) vs Direct 45.3% / Arm 1 35.5% / Arm 2 35.5% | +1.5 pts vs Arm 1 (`p = 0.5078`), +1.5 pts vs Arm 2 (`p = 0.5488`), −8.4 pts vs Direct (`p = 0.1898`) | 495.2 s (Arm 3) vs 374.4 s (Arm 2) | $0.67700 (train $0.15419 + eval $0.52281) | verified — negative | `__RUN_COMMIT__` |
+| EXP-002 | FOLIO `validation` (203 rows, 73 stories, held-out) | 4-role verification loop / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **36.9%** (75/203) vs Direct 45.3% / Arm 1 35.5% / Arm 2 35.5% | +1.5 pts vs Arm 1 (`p = 0.5078`), +1.5 pts vs Arm 2 (`p = 0.5488`), −8.4 pts vs Direct (`p = 0.1898`) | 495.2 s (Arm 3) vs 374.4 s (Arm 2) | $0.67700 (train $0.15419 + eval $0.52281) | verified — negative | `2e70379` |
 
 ---
 
@@ -68,7 +68,7 @@ and actual Modal spend (including failed or rejected attempts).
 ## EXP-002 — FOLIO 4-role verification loop (`experiments/folio_loop/`) — NEGATIVE / REJECTED
 
 **Date:** 2026-12-24
-**Branch:** `exp/folio-loop` **Commit:** `__RUN_COMMIT__`
+**Branch:** `exp/folio-loop` **Commit:** `2e70379`
 **Question:** does the same 4-role loop architecture (single cartridge `88.6%` → matched best-of-N `89.8%` → 4-role swarm `91.7%` on templated ZebraLogic) generalize to human-written, non-templated First-Order Logic (`tasksource/folio`, held-out `validation` split, 203 rows / 73 stories) on one frozen `Qwen/Qwen2.5-1.5B-Instruct` host?
 **Verdict:** **No — negative result.** On this frozen 1.5B host with tiny Layer-L LoRAs and a frozen-base Vocab Extractor, the 4-role loop reached **75/203 (36.9%)**, failing to beat the frozen Direct baseline (**92/203, 45.3%**) and showing no statistically reliable gain over single-cartridge Arm 1 (**72/203, 35.5%**, `+3` rows, exact McNemar `p = 0.5078`) or matched-token Arm 2 (**72/203, 35.5%**, `p = 0.5488`). Safety, split hygiene, `0.000000%` idle drift, and matched-token parity all held.
 
