@@ -1,0 +1,3670 @@
+{
+ "direct_predictions": {
+  "0": "False",
+  "1": "False",
+  "2": "True",
+  "4": "False",
+  "5": "Uncertain",
+  "6": "True",
+  "57": "True",
+  "58": "False",
+  "59": "False",
+  "74": "True",
+  "75": "False",
+  "76": "True",
+  "133": "True",
+  "134": "False",
+  "147": "False",
+  "148": "False",
+  "149": "True",
+  "171": "True",
+  "172": "True",
+  "173": "True",
+  "189": "False",
+  "190": "False",
+  "191": "False",
+  "240": "True",
+  "241": "False",
+  "242": "Uncertain",
+  "243": "True",
+  "244": "False",
+  "245": "False",
+  "253": "False",
+  "254": "False",
+  "289": "True",
+  "290": "False",
+  "291": "False",
+  "304": "False",
+  "305": "False",
+  "306": "False",
+  "307": "Uncertain",
+  "308": "True",
+  "323": "False",
+  "324": "True",
+  "325": "False",
+  "360": "True",
+  "361": "False",
+  "370": "True",
+  "371": "False",
+  "372": "False",
+  "388": "False",
+  "389": "False",
+  "411": "False",
+  "412": "True",
+  "439": "False",
+  "440": "True",
+  "441": "False",
+  "442": "False",
+  "443": "False",
+  "456": "False",
+  "457": "False",
+  "476": "True",
+  "477": "True",
+  "478": "True",
+  "527": "False",
+  "528": "False",
+  "529": "False",
+  "530": "False",
+  "531": "False",
+  "532": "False",
+  "546": "True",
+  "547": "False",
+  "548": "True",
+  "549": "False",
+  "560": "True",
+  "561": "True",
+  "562": "False",
+  "563": "True",
+  "564": "False",
+  "565": "False",
+  "578": "False",
+  "579": "False",
+  "580": "False",
+  "608": "False",
+  "609": "False",
+  "610": "True",
+  "618": "True",
+  "619": "False",
+  "621": "True",
+  "622": "True",
+  "623": "False",
+  "657": "False",
+  "658": "False",
+  "659": "False",
+  "663": "True",
+  "664": "False",
+  "665": "True",
+  "688": "True",
+  "700": "False",
+  "702": "True",
+  "703": "False",
+  "706": "True",
+  "724": "False",
+  "726": "True",
+  "736": "False",
+  "739": "True",
+  "754": "Uncertain",
+  "755": "True",
+  "756": "False",
+  "786": "False",
+  "787": "Uncertain",
+  "788": "False",
+  "802": "False",
+  "803": "False",
+  "804": "False",
+  "805": "Uncertain",
+  "806": "False",
+  "807": "Uncertain",
+  "808": "False",
+  "809": "False",
+  "819": "True",
+  "820": "False",
+  "821": "False",
+  "846": "False",
+  "847": "False",
+  "848": "False",
+  "849": "False",
+  "893": "False",
+  "894": "True",
+  "895": "False",
+  "904": "True",
+  "905": "False",
+  "906": "False",
+  "927": "False",
+  "928": "False",
+  "929": "True",
+  "933": "True",
+  "934": "False",
+  "935": "False",
+  "941": "Uncertain",
+  "942": "Uncertain",
+  "943": "False",
+  "958": "True",
+  "959": "True",
+  "960": "True",
+  "964": "True",
+  "965": "False",
+  "966": "False",
+  "979": "True",
+  "980": "True",
+  "981": "True",
+  "1011": "True",
+  "1012": "Uncertain",
+  "1013": "False",
+  "1014": "True",
+  "1015": "True",
+  "1016": "True",
+  "1029": "False",
+  "1030": "False",
+  "1031": "True",
+  "1032": "True",
+  "1033": "Uncertain",
+  "1034": "False",
+  "1208": "False",
+  "1209": "False",
+  "1210": "True",
+  "1244": "False",
+  "1245": "True",
+  "1246": "False",
+  "1247": "False",
+  "1268": "False",
+  "1269": "True",
+  "1270": "True",
+  "1271": "False",
+  "1272": "False",
+  "1273": "False",
+  "1301": "True",
+  "1302": "False",
+  "1303": "False",
+  "1313": "False",
+  "1314": "False",
+  "1315": "False",
+  "1316": "False",
+  "1317": "False",
+  "1324": "False",
+  "1325": "False",
+  "1326": "False",
+  "1327": "True",
+  "1328": "False",
+  "1329": "False",
+  "1348": "Uncertain",
+  "1349": "False",
+  "1350": "False",
+  "1361": "False",
+  "1362": "False",
+  "1363": "False",
+  "1364": "True",
+  "1365": "False",
+  "1366": "False",
+  "1367": "True",
+  "1368": "True",
+  "1410": "False",
+  "1411": "True",
+  "1412": "False",
+  "1413": "False",
+  "1414": "False"
+ },
+ "cot_predictions": {
+  "0": "False",
+  "1": "False",
+  "2": "True",
+  "4": "False",
+  "5": "False",
+  "6": "True",
+  "57": "True",
+  "58": "False",
+  "59": "False",
+  "74": "True",
+  "75": "False",
+  "76": "True",
+  "133": "True",
+  "134": "True",
+  "147": "False",
+  "148": "False",
+  "149": "True",
+  "171": "True",
+  "172": "True",
+  "173": "True",
+  "189": "False",
+  "190": "False",
+  "191": "False",
+  "240": "True",
+  "241": "False",
+  "242": "Uncertain",
+  "243": "True",
+  "244": "False",
+  "245": "True",
+  "253": "False",
+  "254": "False",
+  "289": "Uncertain",
+  "290": "False",
+  "291": "Uncertain",
+  "304": "False",
+  "305": "False",
+  "306": "False",
+  "307": "False",
+  "308": "True",
+  "323": "False",
+  "324": "True",
+  "325": "False",
+  "360": "True",
+  "361": "False",
+  "370": "True",
+  "371": "False",
+  "372": "False",
+  "388": "False",
+  "389": "False",
+  "411": "False",
+  "412": "True",
+  "439": "False",
+  "440": "Uncertain",
+  "441": "False",
+  "442": "False",
+  "443": "False",
+  "456": "False",
+  "457": "False",
+  "476": "True",
+  "477": "True",
+  "478": "True",
+  "527": "Uncertain",
+  "528": "Uncertain",
+  "529": "False",
+  "530": "False",
+  "531": "False",
+  "532": "False",
+  "546": "True",
+  "547": "False",
+  "548": "True",
+  "549": "False",
+  "560": "Uncertain",
+  "561": "True",
+  "562": "False",
+  "563": "True",
+  "564": "False",
+  "565": "False",
+  "578": "False",
+  "579": "False",
+  "580": "False",
+  "608": "False",
+  "609": "False",
+  "610": "True",
+  "618": "True",
+  "619": "False",
+  "621": "True",
+  "622": "True",
+  "623": "False",
+  "657": "False",
+  "658": "False",
+  "659": "False",
+  "663": "True",
+  "664": "False",
+  "665": "True",
+  "688": "True",
+  "700": "False",
+  "702": "True",
+  "703": "False",
+  "706": "True",
+  "724": "False",
+  "726": "True",
+  "736": "False",
+  "739": "True",
+  "754": "Uncertain",
+  "755": "Uncertain",
+  "756": "Uncertain",
+  "786": "False",
+  "787": "False",
+  "788": "Uncertain",
+  "802": "False",
+  "803": "False",
+  "804": "False",
+  "805": "False",
+  "806": "True",
+  "807": "False",
+  "808": "True",
+  "809": "False",
+  "819": "True",
+  "820": "True",
+  "821": "Uncertain",
+  "846": "True",
+  "847": "Uncertain",
+  "848": "True",
+  "849": "Uncertain",
+  "893": "Uncertain",
+  "894": "Uncertain",
+  "895": "Uncertain",
+  "904": "True",
+  "905": "False",
+  "906": "True",
+  "927": "False",
+  "928": "Uncertain",
+  "929": "Uncertain",
+  "933": "True",
+  "934": "False",
+  "935": "True",
+  "941": "Uncertain",
+  "942": "Uncertain",
+  "943": "Uncertain",
+  "958": "Uncertain",
+  "959": "Uncertain",
+  "960": "Uncertain",
+  "964": "True",
+  "965": "False",
+  "966": "True",
+  "979": "True",
+  "980": "True",
+  "981": "True",
+  "1011": "Uncertain",
+  "1012": "Uncertain",
+  "1013": "Uncertain",
+  "1014": "Uncertain",
+  "1015": "Uncertain",
+  "1016": "Uncertain",
+  "1029": "Uncertain",
+  "1030": "Uncertain",
+  "1031": "Uncertain",
+  "1032": "True",
+  "1033": "False",
+  "1034": "False",
+  "1208": "False",
+  "1209": "False",
+  "1210": "Uncertain",
+  "1244": "False",
+  "1245": "True",
+  "1246": "True",
+  "1247": "Uncertain",
+  "1268": "False",
+  "1269": "True",
+  "1270": "Uncertain",
+  "1271": "False",
+  "1272": "False",
+  "1273": "False",
+  "1301": "True",
+  "1302": "Uncertain",
+  "1303": "Uncertain",
+  "1313": "False",
+  "1314": "False",
+  "1315": "False",
+  "1316": "Uncertain",
+  "1317": "False",
+  "1324": "True",
+  "1325": "False",
+  "1326": "Uncertain",
+  "1327": "Uncertain",
+  "1328": "False",
+  "1329": "Uncertain",
+  "1348": "False",
+  "1349": "False",
+  "1350": "Uncertain",
+  "1361": "False",
+  "1362": "True",
+  "1363": "Uncertain",
+  "1364": "Uncertain",
+  "1365": "Uncertain",
+  "1366": "False",
+  "1367": "True",
+  "1368": "Uncertain",
+  "1410": "Uncertain",
+  "1411": "Uncertain",
+  "1412": "Uncertain",
+  "1413": "Uncertain",
+  "1414": "Uncertain"
+ },
+ "direct_cases": [
+  {
+   "example_id": 0,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 1,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 2,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 183
+  },
+  {
+   "example_id": 4,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 197
+  },
+  {
+   "example_id": 5,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 199
+  },
+  {
+   "example_id": 6,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 197
+  },
+  {
+   "example_id": 57,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 159
+  },
+  {
+   "example_id": 58,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 159
+  },
+  {
+   "example_id": 59,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 160
+  },
+  {
+   "example_id": 74,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 117
+  },
+  {
+   "example_id": 75,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 115
+  },
+  {
+   "example_id": 76,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 112
+  },
+  {
+   "example_id": 133,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 152
+  },
+  {
+   "example_id": 134,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 151
+  },
+  {
+   "example_id": 147,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 120
+  },
+  {
+   "example_id": 148,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 122
+  },
+  {
+   "example_id": 149,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 126
+  },
+  {
+   "example_id": 171,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 132
+  },
+  {
+   "example_id": 172,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 133
+  },
+  {
+   "example_id": 173,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 134
+  },
+  {
+   "example_id": 189,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 190,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 191,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 240,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 131
+  },
+  {
+   "example_id": 241,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 133
+  },
+  {
+   "example_id": 242,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 130
+  },
+  {
+   "example_id": 243,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 160
+  },
+  {
+   "example_id": 244,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 161
+  },
+  {
+   "example_id": 245,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 160
+  },
+  {
+   "example_id": 253,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 172
+  },
+  {
+   "example_id": 254,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 289,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 133
+  },
+  {
+   "example_id": 290,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 132
+  },
+  {
+   "example_id": 291,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 140
+  },
+  {
+   "example_id": 304,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 165
+  },
+  {
+   "example_id": 305,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 166
+  },
+  {
+   "example_id": 306,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 307,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 164
+  },
+  {
+   "example_id": 308,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 323,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 123
+  },
+  {
+   "example_id": 324,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 131
+  },
+  {
+   "example_id": 325,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 123
+  },
+  {
+   "example_id": 360,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 163
+  },
+  {
+   "example_id": 361,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 164
+  },
+  {
+   "example_id": 370,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 155
+  },
+  {
+   "example_id": 371,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 372,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 160
+  },
+  {
+   "example_id": 388,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 180
+  },
+  {
+   "example_id": 389,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 181
+  },
+  {
+   "example_id": 411,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 412,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 215
+  },
+  {
+   "example_id": 439,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 440,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 190
+  },
+  {
+   "example_id": 441,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 442,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 117
+  },
+  {
+   "example_id": 443,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 117
+  },
+  {
+   "example_id": 456,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 152
+  },
+  {
+   "example_id": 457,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 152
+  },
+  {
+   "example_id": 476,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 233
+  },
+  {
+   "example_id": 477,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 239
+  },
+  {
+   "example_id": 478,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 240
+  },
+  {
+   "example_id": 527,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 202
+  },
+  {
+   "example_id": 528,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 198
+  },
+  {
+   "example_id": 529,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 199
+  },
+  {
+   "example_id": 530,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 169
+  },
+  {
+   "example_id": 531,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 165
+  },
+  {
+   "example_id": 532,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 546,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 153
+  },
+  {
+   "example_id": 547,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 153
+  },
+  {
+   "example_id": 548,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 159
+  },
+  {
+   "example_id": 549,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 159
+  },
+  {
+   "example_id": 560,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 179
+  },
+  {
+   "example_id": 561,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 185
+  },
+  {
+   "example_id": 562,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 563,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 564,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 155
+  },
+  {
+   "example_id": 565,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 158
+  },
+  {
+   "example_id": 578,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 119
+  },
+  {
+   "example_id": 579,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 121
+  },
+  {
+   "example_id": 580,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 126
+  },
+  {
+   "example_id": 608,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 143
+  },
+  {
+   "example_id": 609,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 142
+  },
+  {
+   "example_id": 610,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 143
+  },
+  {
+   "example_id": 618,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 134
+  },
+  {
+   "example_id": 619,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 130
+  },
+  {
+   "example_id": 621,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 153
+  },
+  {
+   "example_id": 622,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 623,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 657,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 196
+  },
+  {
+   "example_id": 658,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 187
+  },
+  {
+   "example_id": 659,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 663,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 204
+  },
+  {
+   "example_id": 664,
+   "label": "False",
+   "parsed": true,
+   "text": "False.",
+   "generated_tokens": 2,
+   "prompt_tokens": 206
+  },
+  {
+   "example_id": 665,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 203
+  },
+  {
+   "example_id": 688,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 202
+  },
+  {
+   "example_id": 700,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 100
+  },
+  {
+   "example_id": 702,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 99
+  },
+  {
+   "example_id": 703,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 101
+  },
+  {
+   "example_id": 706,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 108
+  },
+  {
+   "example_id": 724,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 103
+  },
+  {
+   "example_id": 726,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 102
+  },
+  {
+   "example_id": 736,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 99
+  },
+  {
+   "example_id": 739,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 99
+  },
+  {
+   "example_id": 754,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 202
+  },
+  {
+   "example_id": 755,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 756,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 180
+  },
+  {
+   "example_id": 786,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 169
+  },
+  {
+   "example_id": 787,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 788,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 802,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 165
+  },
+  {
+   "example_id": 803,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 174
+  },
+  {
+   "example_id": 804,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 174
+  },
+  {
+   "example_id": 805,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 146
+  },
+  {
+   "example_id": 806,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 147
+  },
+  {
+   "example_id": 807,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 145
+  },
+  {
+   "example_id": 808,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 150
+  },
+  {
+   "example_id": 809,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 148
+  },
+  {
+   "example_id": 819,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 148
+  },
+  {
+   "example_id": 820,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 152
+  },
+  {
+   "example_id": 821,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 171
+  },
+  {
+   "example_id": 846,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 847,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 848,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 849,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 195
+  },
+  {
+   "example_id": 893,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 213
+  },
+  {
+   "example_id": 894,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 213
+  },
+  {
+   "example_id": 895,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 215
+  },
+  {
+   "example_id": 904,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 151
+  },
+  {
+   "example_id": 905,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 152
+  },
+  {
+   "example_id": 906,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 153
+  },
+  {
+   "example_id": 927,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 211
+  },
+  {
+   "example_id": 928,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 213
+  },
+  {
+   "example_id": 929,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 214
+  },
+  {
+   "example_id": 933,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 146
+  },
+  {
+   "example_id": 934,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 151
+  },
+  {
+   "example_id": 935,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 160
+  },
+  {
+   "example_id": 941,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 198
+  },
+  {
+   "example_id": 942,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 203
+  },
+  {
+   "example_id": 943,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 215
+  },
+  {
+   "example_id": 958,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 211
+  },
+  {
+   "example_id": 959,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 238
+  },
+  {
+   "example_id": 960,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 267
+  },
+  {
+   "example_id": 964,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 144
+  },
+  {
+   "example_id": 965,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 149
+  },
+  {
+   "example_id": 966,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 163
+  },
+  {
+   "example_id": 979,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 273
+  },
+  {
+   "example_id": 980,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 293
+  },
+  {
+   "example_id": 981,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 301
+  },
+  {
+   "example_id": 1011,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 226
+  },
+  {
+   "example_id": 1012,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 219
+  },
+  {
+   "example_id": 1013,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 227
+  },
+  {
+   "example_id": 1014,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 248
+  },
+  {
+   "example_id": 1015,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 308
+  },
+  {
+   "example_id": 1016,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 294
+  },
+  {
+   "example_id": 1029,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 264
+  },
+  {
+   "example_id": 1030,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 261
+  },
+  {
+   "example_id": 1031,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 287
+  },
+  {
+   "example_id": 1032,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 1033,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 197
+  },
+  {
+   "example_id": 1034,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 193
+  },
+  {
+   "example_id": 1208,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 1209,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 186
+  },
+  {
+   "example_id": 1210,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 239
+  },
+  {
+   "example_id": 1244,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 204
+  },
+  {
+   "example_id": 1245,
+   "label": "True",
+   "parsed": true,
+   "text": "True.",
+   "generated_tokens": 2,
+   "prompt_tokens": 206
+  },
+  {
+   "example_id": 1246,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 1247,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 199
+  },
+  {
+   "example_id": 1268,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 131
+  },
+  {
+   "example_id": 1269,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 137
+  },
+  {
+   "example_id": 1270,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 151
+  },
+  {
+   "example_id": 1271,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 125
+  },
+  {
+   "example_id": 1272,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 129
+  },
+  {
+   "example_id": 1273,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 135
+  },
+  {
+   "example_id": 1301,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 1302,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 171
+  },
+  {
+   "example_id": 1303,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 175
+  },
+  {
+   "example_id": 1313,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 144
+  },
+  {
+   "example_id": 1314,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 147
+  },
+  {
+   "example_id": 1315,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 146
+  },
+  {
+   "example_id": 1316,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 157
+  },
+  {
+   "example_id": 1317,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 156
+  },
+  {
+   "example_id": 1324,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 163
+  },
+  {
+   "example_id": 1325,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 164
+  },
+  {
+   "example_id": 1326,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 1327,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 218
+  },
+  {
+   "example_id": 1328,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 230
+  },
+  {
+   "example_id": 1329,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 251
+  },
+  {
+   "example_id": 1348,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Uncertain",
+   "generated_tokens": 2,
+   "prompt_tokens": 165
+  },
+  {
+   "example_id": 1349,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 164
+  },
+  {
+   "example_id": 1350,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 166
+  },
+  {
+   "example_id": 1361,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 170
+  },
+  {
+   "example_id": 1362,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 171
+  },
+  {
+   "example_id": 1363,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 172
+  },
+  {
+   "example_id": 1364,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 187
+  },
+  {
+   "example_id": 1365,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 182
+  },
+  {
+   "example_id": 1366,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 145
+  },
+  {
+   "example_id": 1367,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 150
+  },
+  {
+   "example_id": 1368,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 179
+  },
+  {
+   "example_id": 1410,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 189
+  },
+  {
+   "example_id": 1411,
+   "label": "True",
+   "parsed": true,
+   "text": "True",
+   "generated_tokens": 1,
+   "prompt_tokens": 190
+  },
+  {
+   "example_id": 1412,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 206
+  },
+  {
+   "example_id": 1413,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 207
+  },
+  {
+   "example_id": 1414,
+   "label": "False",
+   "parsed": true,
+   "text": "False",
+   "generated_tokens": 1,
+   "prompt_tokens": 214
+  }
+ ],
+ "cot_cases": [
+  {
+   "example_id": 0,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that Tom is not an Eastern wild turkey, not an Osceola wild turkey, not a Gould's wild turkey, not a Merriam's wild turkey, and not a Rio Grande wild turkey. However, the conclusion states that Tom is an Ocellated wild turkey. Since Tom is not an Eastern wild turkey, not an Osceola wild turkey, not a Gould's wild",
+   "generated_tokens": 88,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 1,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that Tom is not an Eastern wild turkey, not an Osceola wild turkey, not a Gould's wild turkey, and not a Merriam's wild turkey or a Rio Grande wild turkey. Since Tom is a wild turkey, and the only wild turkey mentioned in the premises is the Eastern wild turkey, Tom must be an Eastern wild turkey. However, the conclusion states that Tom is",
+   "generated_tokens": 88,
+   "prompt_tokens": 208
+  },
+  {
+   "example_id": 2,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\nThe premises provide information about the types of wild turkeys and Tom's classification. Since Tom is explicitly stated to be a wild turkey, and the conclusion claims that Joey is also a wild turkey, the premises entail the conclusion.",
+   "generated_tokens": 52,
+   "prompt_tokens": 207
+  },
+  {
+   "example_id": 4,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 221
+  },
+  {
+   "example_id": 5,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Billings is in Montana, and that Butte, Helena, and Missoula are also in Montana.\n2. The premises also state that White Sulphur Springs and Butte are in Montana.\n3. The premises indicate that St Pierre is not in Montana.\n4. The premises state that any city in Butte is not in St Pierre.\n5. The premises",
+   "generated_tokens": 88,
+   "prompt_tokens": 223
+  },
+  {
+   "example_id": 6,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Billings is in Montana, and Montana includes Butte, Helena, and Missoula.\n2. The premises also state that White Sulphur Springs and Butte are in the same state, which confirms that Butte is in Montana.\n3. The premises indicate that St Pierre is not in Montana, and any city in Butte is not in St Pierre.\n4",
+   "generated_tokens": 88,
+   "prompt_tokens": 221
+  },
+  {
+   "example_id": 57,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that the Legend of Zelda is a game created by a Japanese game company.\n2. The premises also state that all games on the Top 10 list are made by Japanese game companies.\n3. Since the Legend of Zelda is a game made by a Japanese company, it must be on the Top 10 list.\n\nTherefore, the conclusion logically follows from the premises.",
+   "generated_tokens": 87,
+   "prompt_tokens": 183
+  },
+  {
+   "example_id": 58,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that the Legend of Zelda is a game made by a Japanese company and that all Top 10 games are made by Japanese companies.\n2. The conclusion states that FIFA 22 is made by a Japanese video game company.\n3. While FIFA 22 is indeed a video game, the premises do not provide any information about its company or sales figures.\n4. Therefore",
+   "generated_tokens": 88,
+   "prompt_tokens": 183
+  },
+  {
+   "example_id": 59,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 74,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that some mammals have teeth and that platypuses are mammals.\n2. The conclusion states that platypuses are mammals with no teeth.\n3. Since the premises confirm that platypuses are mammals and the conclusion states that they have no teeth, the premises entail the conclusion.",
+   "generated_tokens": 68,
+   "prompt_tokens": 141
+  },
+  {
+   "example_id": 75,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 139
+  },
+  {
+   "example_id": 76,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that some mammals have teeth and that platypuses are mammals.\n2. The conclusion states that humans are mammals.\n3. Since humans are explicitly mentioned as mammals in the premises, and the conclusion directly states that humans are mammals, the premises entail the conclusion.",
+   "generated_tokens": 64,
+   "prompt_tokens": 136
+  },
+  {
+   "example_id": 133,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Heck cattle were bred back in the 1920s to resemble the aurochs, which are extinct animals.\n2. The conclusion states that some Heck cattle are artificially selected, which aligns with the premise that Heck cattle were bred back to resemble extinct animals, indicating artificial selection.\n\nTherefore, the premises entail the conclusion.",
+   "generated_tokens": 80,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 134,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Heck cattle were bred back to resemble the aurochs, which are extinct animals.\n2. The conclusion states that aurochs are extinct.\n3. Since the aurochs were bred back to resemble Heck cattle, and Heck cattle resemble the aurochs, it logically follows that the aurochs must have been extinct to be the model for the Heck cattle.",
+   "generated_tokens": 87,
+   "prompt_tokens": 175
+  },
+  {
+   "example_id": 147,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 144
+  },
+  {
+   "example_id": 148,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 146
+  },
+  {
+   "example_id": 149,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 150
+  },
+  {
+   "example_id": 171,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that books contain knowledge and that reading a book leads to gaining knowledge.\n2. The conclusion states that \"Walden\" by Henry Thoreau contains knowledge.\n3. Since Harry read \"Walden\" and gained knowledge from it, it logically follows that \"Walden\" contains knowledge.",
+   "generated_tokens": 73,
+   "prompt_tokens": 156
+  },
+  {
+   "example_id": 172,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that reading a book (which contains knowledge) leads to gaining knowledge, which in turn makes a person smarter.\n2. Harry read the book \"Walden\" by Henry Thoreau, which is a book containing knowledge.\n3. Therefore, Harry gained knowledge from reading this book.\n4. Since gaining knowledge makes a person smarter, Harry is smarter than before.",
+   "generated_tokens": 86,
+   "prompt_tokens": 157
+  },
+  {
+   "example_id": 173,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that reading a book (which contains tons of knowledge) leads to gaining knowledge.\n2. The conclusion states that a smarter person has gained knowledge, which aligns with the first premise since being smarter implies gaining knowledge.",
+   "generated_tokens": 55,
+   "prompt_tokens": 158
+  },
+  {
+   "example_id": 189,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that a podcast is not a novel, and that if a person is born in American City, the person is American.\n2. The premises also state that if a book is a novel and written by a person, then the person is a novel writer.\n3. Dani Shapiro is explicitly stated to be an American writer, which aligns with the second premise.\n4. However,",
+   "generated_tokens": 88,
+   "prompt_tokens": 201
+  },
+  {
+   "example_id": 190,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Family History is a novel written by Dani Shapiro, who is an American writer.\n2. The conclusion states that Family Secrets is a novel.\n3. Since Family History is a novel, and Family Secrets is a podcast, they cannot both be novels simultaneously. Therefore, the conclusion does not logically follow from the premises.",
+   "generated_tokens": 76,
+   "prompt_tokens": 200
+  },
+  {
+   "example_id": 191,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Dani Shapiro is an American writer, and that Family History is a novel written by her in 2003.\n2. The conclusion states that Dani Shapiro was born in Boston.\n3. The premises do not provide any information about Dani Shapiro's place of birth. They only tell us about her nationality and the publication of her book.\n4. Therefore, the conclusion cannot",
+   "generated_tokens": 88,
+   "prompt_tokens": 201
+  },
+  {
+   "example_id": 240,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Robert Lewandowski is a striker, which is a type of soccer player.\n2. The conclusion states that Robert Lewandowski is a soccer player, which is directly supported by the information given in the premises.",
+   "generated_tokens": 56,
+   "prompt_tokens": 155
+  },
+  {
+   "example_id": 241,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 157
+  },
+  {
+   "example_id": 242,
+   "label": "Uncertain",
+   "parsed": true,
+   "text": "Final answer: Uncertain\n\nExplanation:\nThe premises provided do not directly support or contradict the conclusion about Robert Lewandowski being a star. The premises establish his role as a striker and that strikers are soccer players, but they do not provide information about his status as a star. The conclusion about his status as a star is not logically entailed by the given premises.",
+   "generated_tokens": 75,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 243,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that New Vessel Press specializes in translating foreign literature into English and that all of their published books are in English.\n2. Neapolitan Chronicles is a book published by New Vessel Press.\n3. The premises confirm that Neapolitan Chronicles was translated from Italian.\n\nGiven these premises, it logically follows that Neapolitan Chronicles is an English book because it was translated from a",
+   "generated_tokens": 88,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 244,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that New Vessel Press specializes in translating foreign literature into English and that all of their published books are in English.\n2. The premises also mention that Neapolitan Chronicles and Palace of Flies are books published by New Vessel Press.\n3. The conclusion states that Harry Potter was published by New Vessel Press.\n4. However, the premises do not provide any information about",
+   "generated_tokens": 88,
+   "prompt_tokens": 185
+  },
+  {
+   "example_id": 245,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that New Vessel Press specializes in translating foreign literature into English and that all of their published books are in English.\n2. The premises also state that Neapolitan Chronicles is a book published by New Vessel Press and was translated from Italian.\n3. Since New Vessel Press translates all their books into English, and Neapolitan Chronicles was translated from Italian, it logically follows",
+   "generated_tokens": 88,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 253,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 196
+  },
+  {
+   "example_id": 254,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that all vehicle registration plates in Istanbul begin with the number 34.\n2. Joe's vehicle registration plate is from Istanbul, so it must begin with the number 34.\n3. Tom's license plate begins with the number 35, which contradicts the premise that all plates from Istanbul begin with 34.\n4. Therefore, Tom's license plate cannot",
+   "generated_tokens": 88,
+   "prompt_tokens": 192
+  },
+  {
+   "example_id": 289,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premise 1:** Diamond Mine is a professional wrestling stable formed in WWE.\n2. **Premise 2:** Roderick Strong leads Diamond Mine.\n3. **Premise 3:** Diamond Mine includes the Creed Brothers and Ivy Nile.\n4. **Premise 4:** Imperium has a feud with Diamond",
+   "generated_tokens": 88,
+   "prompt_tokens": 157
+  },
+  {
+   "example_id": 290,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that Roderick Strong leads Diamond Mine, which includes the Creed Brothers and Ivy Nile.\n2. The conclusion states that Roderick Strong leads the Creed Brothers specifically.\n3. The conclusion is a subset of the information provided in the premises, but it does not encompass the entire Diamond Mine, which includes Ivy Nile as well.\n4. Therefore, the premises do not entail the",
+   "generated_tokens": 88,
+   "prompt_tokens": 156
+  },
+  {
+   "example_id": 291,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - Diamond Mine is a professional wrestling stable formed in WWE.\n   - Roderick Strong leads Diamond Mine.\n   - Diamond Mine includes the Creed Brothers and Ivy Nile.\n   - Imperium has a feud with Diamond Mine.\n\n2. **Conclusion:**\n   - Imperium doesn't have a feud",
+   "generated_tokens": 88,
+   "prompt_tokens": 164
+  },
+  {
+   "example_id": 304,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Ailton Silva's identity, his football career, and his association with Náutico. However, the conclusion states that no one playing for Náutico is Brazilian. This conclusion directly contradicts the premise that Ailton Silva, who plays for Náutico, is Brazilian. Therefore, the premises do not entail the conclusion, and the answer is False.",
+   "generated_tokens": 87,
+   "prompt_tokens": 189
+  },
+  {
+   "example_id": 305,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Ailton Silva's birth year, his nickname, his loan to Braga, his association with Náutico, and the fact that Náutico is a football club along with Braga. However, the conclusion states that Ailton Silva does not play for a football club. This directly contradicts the information given in the premises, which clearly indicate that Ailton Silva",
+   "generated_tokens": 88,
+   "prompt_tokens": 190
+  },
+  {
+   "example_id": 306,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Ailton Silva's birth year, his common name, his football career, and his current club. However, they do not provide any information about whether he was loaned out to a football club or not. The conclusion states that Ailton was not loaned out to a football club, but this is not supported by the given premises. Therefore, the premises do not entail the",
+   "generated_tokens": 88,
+   "prompt_tokens": 191
+  },
+  {
+   "example_id": 307,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Ailton Silva's birth year, his nickname, his loan to Braga, his association with Náutico, and the fact that Náutico and Braga are football clubs. However, there is no information given about Ailton Silva's association with Fluminense. Therefore, the conclusion that Ailton Silva played for Fluminense cannot be logically derived from the",
+   "generated_tokens": 88,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 308,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Ailton Silva is a Brazilian footballer who was loaned out to Braga.\n2. The conclusion states that Ailton Silva was loaned out to a football club.\n3. Since Braga is a football club, and Ailton was loaned out to Braga, the conclusion logically follows from the premises.",
+   "generated_tokens": 77,
+   "prompt_tokens": 191
+  },
+  {
+   "example_id": 323,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that Heinrich Schmidt was a German politician and also a member of the Prussian State Parliament and the Nazi Reichstag. This information clearly indicates that Heinrich Schmidt was German. The conclusion, however, claims that he was German or Russian or both, which is not supported by the given premises. Therefore, the premises do not entail the conclusion.",
+   "generated_tokens": 79,
+   "prompt_tokens": 147
+  },
+  {
+   "example_id": 324,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 155
+  },
+  {
+   "example_id": 325,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 147
+  },
+  {
+   "example_id": 360,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 187
+  },
+  {
+   "example_id": 361,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about the series \"Badults,\" including its cast, premiere date, working title, and script editor. However, they do not provide any information about the cast of \"Badults\" or any other shows piloted on BBC Two or BBC Three. Therefore, we cannot determine whether the conclusion is true or false based on the given premises.",
+   "generated_tokens": 81,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 370,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that the Picuris Mountains are a mountain range in either New Mexico or Texas.\n2. Juan de Onate visited the Picuris Mountains, which are in the Picuris Mountains.\n3. The Harding Pegmatite Mine, located in the Picuris Mountains, was donated.\n4. There are no mountain ranges in Texas that have mines donated.\n\nSince the Harding",
+   "generated_tokens": 88,
+   "prompt_tokens": 179
+  },
+  {
+   "example_id": 371,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that the Picuris Mountains are in New Mexico or Texas.\n2. Juan de Onate visited the Picuris Mountains, which are in the Picuris Mountains.\n3. The Harding Pegmatite Mine, located in the Picuris Mountains, was donated.\n4. There are no mountain ranges in Texas that have mines donated.\n\nSince the conclusion states that Juan de",
+   "generated_tokens": 88,
+   "prompt_tokens": 178
+  },
+  {
+   "example_id": 372,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that the Picuris Mountains are a mountain range in New Mexico or Texas.\n2. Juan de Onate visited the Picuris Mountains, which implies he was in a mountain range.\n3. The Harding Pegmatite Mine is located in the Picuris Mountains, and it was donated.\n4. The conclusion states that the Harding Pegmatite Mine is not located in",
+   "generated_tokens": 88,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 388,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 204
+  },
+  {
+   "example_id": 389,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 205
+  },
+  {
+   "example_id": 411,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 234
+  },
+  {
+   "example_id": 412,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Steinhauer won the 1992 du Maurier Classic and participated in it.\n2. Descampe is from Belgium and is on the leaderboard of the 1992 du Maurier Classic.\n3. All people on the leaderboard participated in the 1992 du Maurier Classic.\n4. Since Descampe is on the leaderboard and",
+   "generated_tokens": 88,
+   "prompt_tokens": 239
+  },
+  {
+   "example_id": 439,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Barutin Cove is named after the Bulgarian settlement of Barutin, which is located on the southwest coast of Snow Island, which is in the South Shetland Islands, which are part of Antarctica.\n2. The conclusion states that Barutin Cove is named after all islands in Antarctica, which includes Snow Island, Greenwich Island, and Deception Island.\n3.",
+   "generated_tokens": 88,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 440,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine if the premises entail the conclusion, we need to follow these steps:\n\n1. Identify the cove named after a Bulgarian settlement.\n2. Determine if this cove is located in Antarctica.\n3. Check if the cove is named after a place in Bulgaria.\n\nFrom the premises:\n- Barutin Cove is named after the Bulgarian settlement of Barutin.\n- Barutin Cove is on the southwest coast of Snow Island",
+   "generated_tokens": 88,
+   "prompt_tokens": 214
+  },
+  {
+   "example_id": 441,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Barutin Cove is on the southwest coast of Snow Island, which is in the South Shetland Islands.\n2. The South Shetland Islands are part of Antarctica.\n3. Therefore, if Barutin Cove is on the southwest coast of Snow Island, which is in the South Shetland Islands, it must be located in Antarctica.\n4. The conclusion",
+   "generated_tokens": 88,
+   "prompt_tokens": 208
+  },
+  {
+   "example_id": 442,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 141
+  },
+  {
+   "example_id": 443,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 141
+  },
+  {
+   "example_id": 456,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that there are four seasons in a year: Spring, Summer, Fall, and Winter. All students who want to have a long vacation have summer as their favorite season. Emma's favorite season is summer, and Mia's favorite season is not the same as Emma's. James wants to have a long vacation.\n\nFrom these premises, we can deduce that James's favorite season is summer because",
+   "generated_tokens": 88,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 457,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 476,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that pets are allowed in managed buildings, which includes The Olive Garden.\n2. The premises also state that Tom will rent an apartment in a managed building if he is allowed to move in with Fluffy and the security deposit is no more than $1500.\n3. Since The Olive Garden is a managed building and allows pets, Tom is allowed to move in with Fl",
+   "generated_tokens": 88,
+   "prompt_tokens": 257
+  },
+  {
+   "example_id": 477,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 263
+  },
+  {
+   "example_id": 478,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 264
+  },
+  {
+   "example_id": 527,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - If a man is taller than another man, the taller one can block the other's shooting.\n   - Michael is a man who is taller than everyone else in his class.\n   - If person x is taller than person y, and person y is taller than person z, then x is taller",
+   "generated_tokens": 88,
+   "prompt_tokens": 226
+  },
+  {
+   "example_id": 528,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - If a man is taller than another man, the taller one can block the other's shooting.\n   - Michael is a man who is taller than everyone else in his class.\n   - If person x is taller than person y, and person y is taller than person z, then x is taller",
+   "generated_tokens": 88,
+   "prompt_tokens": 222
+  },
+  {
+   "example_id": 529,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Michael is taller than everyone else in his class and can block any shooting from a person as long as that person does not jump when shooting.\n2. The conclusion states that Peter can block Windy's shooting.\n3. However, the premises do not provide any information about Peter's height or whether he can block Windy's shooting. They only tell us about Michael's abilities",
+   "generated_tokens": 88,
+   "prompt_tokens": 223
+  },
+  {
+   "example_id": 530,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that \"Stranger Things\" is a popular Netflix show.\n2. The premises also state that if a Netflix show is popular, Karen will binge-watch it.\n3. The premises further indicate that if and only if Karen binge-watches a Netflix show, she will download it.\n4. The premises tell us that Karen does not download \"Black Mirror.\"\n5. The premises conclude",
+   "generated_tokens": 88,
+   "prompt_tokens": 193
+  },
+  {
+   "example_id": 531,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that \"Black Mirror\" is a Netflix show.\n2. The premises also state that if Karen binge-watches a Netflix show, she will download it.\n3. The conclusion claims that \"Black Mirror\" is popular.\n4. However, the premises do not provide any information about the popularity of \"Black Mirror\" or Karen's actions related to it.\n5. Therefore, the",
+   "generated_tokens": 88,
+   "prompt_tokens": 189
+  },
+  {
+   "example_id": 532,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that \"Black Mirror\" is a Netflix show.\n2. The premises also state that if Karen binge-watches a Netflix show, she will share it with Lisa.\n3. However, the conclusion states that Karen will share \"Black Mirror\" with Lisa.\n4. Since \"Black Mirror\" is a Netflix show, the first premise implies that if Karen binge-watches \"Black Mirror",
+   "generated_tokens": 88,
+   "prompt_tokens": 192
+  },
+  {
+   "example_id": 546,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that machine translation is a natural language processing task.\n2. The premises also state that if the output of a natural language processing task is a text sequence, then it is a language generation task.\n3. Since machine translation is a natural language processing task and its output is a text sequence, by the second premise, machine translation is a language generation task.\n\nTherefore, the conclusion \"",
+   "generated_tokens": 88,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 547,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 548,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that international students in the US have either an F1 visa or a J1 visa.\n2. The conclusion states that Mike has an F1 visa.\n3. Since Mike needs to apply for CPT if he wants to work in the US, and the premises indicate that an F1 visa is required for CPT, it logically follows that Mike must have an F1 visa",
+   "generated_tokens": 88,
+   "prompt_tokens": 183
+  },
+  {
+   "example_id": 549,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that international students in the US have either an F1 visa or a J1 visa. Mike is an international student, and he needs to apply for CPT if he wants to work in the US. Since Mike needs to apply for CPT, he must have an F1 visa, not a J1 visa. Therefore, the conclusion that Mike has a J1 visa is false.",
+   "generated_tokens": 88,
+   "prompt_tokens": 183
+  },
+  {
+   "example_id": 560,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - It costs $205 to take the GRE test, which is cheaper than $300.\n   - ETS provides financial aid to those GRE applicants who prove economic hardship.\n   - Those living in single-parent families or having few resources available to them can prove economic hardship.",
+   "generated_tokens": 88,
+   "prompt_tokens": 203
+  },
+  {
+   "example_id": 561,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that the GRE test costs $205, which is cheaper than $300.\n2. The conclusion states that it costs below US $300 to take the GRE test.\n3. Since $205 is indeed below $300, the premises entail the conclusion.",
+   "generated_tokens": 72,
+   "prompt_tokens": 209
+  },
+  {
+   "example_id": 562,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises indicate that financial aid is provided to GRE applicants who prove economic hardship. Tom, who lives in a single-parent family and has few resources, can prove economic hardship and thus is eligible for financial aid. Therefore, the conclusion that no one taking the GRE test has financial aid provided to them by something is false.",
+   "generated_tokens": 71,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 563,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that the Monkeypox virus can occur in certain animals.\n2. Since humans are mammals and mammals are animals, and the virus can occur in animals, it logically follows that there is an animal involved in the occurrence of the Monkeypox virus.",
+   "generated_tokens": 62,
+   "prompt_tokens": 178
+  },
+  {
+   "example_id": 564,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 179
+  },
+  {
+   "example_id": 565,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 182
+  },
+  {
+   "example_id": 578,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 143
+  },
+  {
+   "example_id": 579,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 145
+  },
+  {
+   "example_id": 580,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 150
+  },
+  {
+   "example_id": 608,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 609,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 166
+  },
+  {
+   "example_id": 610,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Romance languages are Indo-European languages (Premise 1).\n2. The premises also state that Romance languages are a language family (Premise 2).\n3. The premises further indicate that all languages within a language family are related to each other (Premise 3).\n4. The premises confirm that French and Spanish are both Romance languages (Premise 4).\n5",
+   "generated_tokens": 88,
+   "prompt_tokens": 167
+  },
+  {
+   "example_id": 618,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish a chain of logical implications:\n   - If George likes music, he wants to compose.\n   - If George has access to a program, he can compose.\n   - If George can compose and wants to compose, he will compose.\n\n2. The conclusion states: If George likes music and has access to a program, he will compose.\n\n3. By combining the premises, we",
+   "generated_tokens": 88,
+   "prompt_tokens": 158
+  },
+  {
+   "example_id": 619,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 154
+  },
+  {
+   "example_id": 621,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Beethoven wrote Symphony No. 9, which is a music piece.\n2. Since Beethoven wrote a music piece, it logically follows that Beethoven is a composer.",
+   "generated_tokens": 48,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 622,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Beethoven wrote Symphony No. 9, which is a music piece.\n2. The premises also state that Vienna Music Society premiered Symphony No. 9, which is a music piece.\n3. Since Vienna Music Society is an orchestra and orchestras are led by conductors, Beethoven, who leads the Vienna Music Society, must have led the orchestra that premiered Symphony No",
+   "generated_tokens": 88,
+   "prompt_tokens": 178
+  },
+  {
+   "example_id": 623,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Beethoven wrote Symphony No. 9, which is a music piece.\n2. The premises also state that Vienna Music Society is an orchestra led by Beethoven.\n3. Since orchestras are led by conductors, and Beethoven is the conductor of the Vienna Music Society, it follows that Beethoven is indeed a conductor.",
+   "generated_tokens": 79,
+   "prompt_tokens": 178
+  },
+  {
+   "example_id": 657,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Beijing's status as the capital of China, its location, hosting of major international events, and its ranking among the world's best universities. However, the conclusion states that Beijing hosted both the 2008 Summer Olympics and the Winter Olympics. While Beijing hosted the 2008 Summer Olympics, there is no information provided about whether it hosted the Winter Olympics. Therefore",
+   "generated_tokens": 88,
+   "prompt_tokens": 220
+  },
+  {
+   "example_id": 658,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Beijing's status as the capital of China, its location in Northern China, and its hosting of various international events. However, none of these premises directly state or imply that Beijing is located in southern China. The premises do not contradict this conclusion either, as they do not provide any information that would make the conclusion false. Therefore, the premises do not entail the conclusion, and the",
+   "generated_tokens": 88,
+   "prompt_tokens": 211
+  },
+  {
+   "example_id": 659,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises provide information about Beijing's status as the capital of China, its location in Northern China, its hosting of major international events, and its ranking among the world's best universities. However, none of these premises directly state or imply that Beijing is the second largest Chinese city. The information given does not provide a comparative size measurement for Beijing relative to other Chinese cities. Therefore, the conclusion cannot be logically",
+   "generated_tokens": 88,
+   "prompt_tokens": 212
+  },
+  {
+   "example_id": 663,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that Yale University is a private Ivy League research university.\n2. The premises also state that Yale University moved to New Haven in 1716.\n3. The conclusion directly aligns with the information provided in the premises, stating that a private Ivy League research university moved to New Haven.\n\nTherefore, the premises entail the conclusion.",
+   "generated_tokens": 79,
+   "prompt_tokens": 228
+  },
+  {
+   "example_id": 664,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises provide information about Yale University's history, endowment, and the list of its residential colleges.\n2. The conclusion states that Yale University has the largest university endowment of any educational institution.\n3. While Yale University's endowment is indeed the largest among educational institutions, the premises do not provide any information about the total endowment of all educational institutions. Therefore, we cannot definitively",
+   "generated_tokens": 88,
+   "prompt_tokens": 230
+  },
+  {
+   "example_id": 665,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises provide information about Yale University, including its type (private Ivy League research university), its founding year (1716), and its endowment value.\n2. The conclusion states that Pierson College is a residential college at Yale.\n3. The list of residential colleges at Yale provided in the premises includes Pierson College.\n4. Therefore, the conclusion logically follows from the premises,",
+   "generated_tokens": 88,
+   "prompt_tokens": 227
+  },
+  {
+   "example_id": 688,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that in superhero movies, the good guys always win.\n2. Sir Digby is named after a character in the movie, and the premises state that if a superhero movie is named after a character, that character is a good guy.\n3. Since Sir Digby is a good guy, and good guys always win in superhero movies, Sir Digby's nemesis must not win",
+   "generated_tokens": 88,
+   "prompt_tokens": 226
+  },
+  {
+   "example_id": 700,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that all cats are mammals, and some pets are not mammals.\n2. The conclusion states that no pets are cats.\n3. Since some pets are not mammals, and all cats are mammals, it logically follows that not all pets are cats. Therefore, the conclusion that no pets are cats is not necessarily true based on the given premises.",
+   "generated_tokens": 80,
+   "prompt_tokens": 124
+  },
+  {
+   "example_id": 702,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that all humans are mortal and that all Greeks are humans.\n2. Since all Greeks are humans, it follows that all Greeks are mortal (because all humans are mortal).\n3. Therefore, some Greeks are mortal, as they are a subset of the group of all humans, which are all mortal.",
+   "generated_tokens": 72,
+   "prompt_tokens": 123
+  },
+  {
+   "example_id": 703,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\nThe premises state that all horses have hooves and that no humans have hooves. The conclusion suggests that some humans are horses. However, the premises directly contradict each other regarding the relationship between humans and horses. Since no humans have hooves, it is impossible for some humans to be horses. Therefore, the conclusion does not logically follow from the premises.",
+   "generated_tokens": 78,
+   "prompt_tokens": 125
+  },
+  {
+   "example_id": 706,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises state that all fir trees are evergreens, which means every fir tree is an evergreen.\n2. The premises also state that some objects of worship are fir trees, which means there are fir trees among the objects of worship.\n3. From these premises, we can infer that some evergreens (specifically, the fir trees) are objects of worship.\n4. Therefore, it",
+   "generated_tokens": 88,
+   "prompt_tokens": 132
+  },
+  {
+   "example_id": 724,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 127
+  },
+  {
+   "example_id": 726,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 126
+  },
+  {
+   "example_id": 736,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises state that a hawk never swims, and that some birds are hawks.\n2. The conclusion states that all birds swim. However, the first premise tells us that hawks, which are a subset of birds, never swim. Therefore, it is logically impossible for all birds to swim, as hawks are a part of the bird species that do not swim.",
+   "generated_tokens": 84,
+   "prompt_tokens": 123
+  },
+  {
+   "example_id": 739,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\nThe premises state that \"Some affection is love\" and \"Some love is positive.\" Since affection is a subset of love, and love is a subset of positive love, it logically follows that some affection is positive.",
+   "generated_tokens": 50,
+   "prompt_tokens": 123
+  },
+  {
+   "example_id": 754,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.\n   - Premise 2: All restaurants with a rating greater than four are listed in Yelp’s recommendations.\n   - Premise 3: Some restaurants that",
+   "generated_tokens": 88,
+   "prompt_tokens": 226
+  },
+  {
+   "example_id": 755,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze each statement step by step:\n\n1. **Premise 1:** If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.\n   - This means that being listed in Yelp’s recommendations implies the absence of many negative reviews.\n\n2. **Premise 2:** All restaurants with a rating greater than four are listed in Yelp",
+   "generated_tokens": 88,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 756,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premise 1:** If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.\n2. **Premise 2:** All restaurants with a rating greater than four are listed in Yelp’s recommendations.\n3. **Premise 3:** Some restaurants that do not provide take-out service",
+   "generated_tokens": 88,
+   "prompt_tokens": 204
+  },
+  {
+   "example_id": 786,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish relationships between different types of vehicles based on their passenger capacity and classification.\n2. The conclusion states that John's car is a Tesla Model 3, which is a type of vehicle.\n3. However, the premises do not provide any information about John's car specifically. They only establish relationships between different types of vehicles.\n4. Therefore, the conclusion cannot be logically derived from the",
+   "generated_tokens": 88,
+   "prompt_tokens": 193
+  },
+  {
+   "example_id": 787,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish relationships between different types of vehicles based on their passenger capacity and classification.\n2. The conclusion states that John's car is a Solo EV, which is a single-seat electric car.\n3. However, the premises do not provide any information about John's car or its classification. They only relate to Tesla Model 3s, single-seat electric cars, and Solo EVs.\n4",
+   "generated_tokens": 88,
+   "prompt_tokens": 191
+  },
+  {
+   "example_id": 788,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premise 1**: If something can transport multiple passengers, then they are not one-seaters.\n2. **Premise 2**: All Tesla Model 3 can transport multiple passengers.\n3. **Premise 3**: All single-seat electric cars are one-seaters.\n4. **Premise 4**: All",
+   "generated_tokens": 88,
+   "prompt_tokens": 192
+  },
+  {
+   "example_id": 802,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Breaking Bad is a show that portrays the lives of real people, which makes it a reality TV show.\n2. The premises also state that all reality TV shows are not on Monday at 8 pm.\n3. Therefore, Breaking Bad cannot be on Monday at 8 pm, as it is a reality TV show and reality TV shows are not on that specific time slot.",
+   "generated_tokens": 88,
+   "prompt_tokens": 189
+  },
+  {
+   "example_id": 803,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Breaking Bad is a show that portrays the lives of real people, which is a reality TV show.\n2. The conclusion states that Breaking Bad is a TV show in which roses are given out on Monday at 8 pm.\n3. Since Breaking Bad is a reality TV show, it cannot be a TV show in which roses are given out on Monday at 8 pm,",
+   "generated_tokens": 88,
+   "prompt_tokens": 198
+  },
+  {
+   "example_id": 804,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that roses are given out on TV for some shows airing at 8 pm on Monday, which are episodes of The Bachelor.\n2. The Bachelor is described as portraying the lives of real people, and all such shows are reality TV shows.\n3. Breaking Bad is explicitly stated to be a show that portrays the lives of real people, but it is not a reality TV show.",
+   "generated_tokens": 88,
+   "prompt_tokens": 198
+  },
+  {
+   "example_id": 805,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that no baked sweets are spicy, all cupcakes are baked sweets, all mala hotpots are spicy, and all products from Baked by Melissa are cupcakes.\n2. The conclusion states that dried Thai chilies are products of Baked by Melissa.\n3. However, the premises do not provide any information about dried Thai chilies or their origin. Therefore, we cannot determine",
+   "generated_tokens": 88,
+   "prompt_tokens": 170
+  },
+  {
+   "example_id": 806,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that no baked sweets are spicy, all cupcakes are baked sweets, all mala hotpots are spicy, and all products from Baked by Melissa are cupcakes.\n2. The conclusion states that dried Thai chilies are not products of Baked by Melissa.\n3. Since all products from Baked by Melissa are cupcakes, and all cupcakes are baked sweets, it follows that all",
+   "generated_tokens": 88,
+   "prompt_tokens": 171
+  },
+  {
+   "example_id": 807,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 169
+  },
+  {
+   "example_id": 808,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 174
+  },
+  {
+   "example_id": 809,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 172
+  },
+  {
+   "example_id": 819,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that growth stocks are bought to earn profits from rapid price appreciation.\n2. The premises also state that if a stock is bought to earn profits from rapid price appreciation, it is not suitable for a retirement fund.\n3. The premises further specify that all mature stocks are suitable for a retirement fund.\n4. KO is explicitly mentioned as a mature stock.\n5. Since KO is a",
+   "generated_tokens": 88,
+   "prompt_tokens": 172
+  },
+  {
+   "example_id": 820,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that growth stocks are bought to earn profits from rapid price appreciation.\n2. The premises also state that stocks bought to earn profits from rapid price appreciation are not suitable for a retirement fund.\n3. The premises further specify that mature stocks are suitable for a retirement fund.\n4. KO is explicitly mentioned as a mature stock.\n5. Since KO is a mature stock, it is suitable",
+   "generated_tokens": 88,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 821,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All growth stocks are bought to earn profits from rapid price appreciation.\n   - If the stock price is bought to earn profits from rapid price appreciation, then it is not suitable for a retirement fund.\n   - Some stocks are growth stocks.\n   - All mature stocks are suitable for a retirement fund.",
+   "generated_tokens": 88,
+   "prompt_tokens": 195
+  },
+  {
+   "example_id": 846,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish a chain of logical relationships between John, his engagement status, invitations, wedding attendance, and family size.\n2. The premises show that if John is engaged, he does not invite friends to his ceremony and make wedding plans. This means John cannot be engaged.\n3. The premises also state that if John has a larger family, he either has a well-attended wedding or invites",
+   "generated_tokens": 88,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 847,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All people who make wedding plans are people who are engaged.\n   - All people who invite others to come to their ceremony make wedding plans.\n   - Anyone who has a well-attended wedding invites others to come to their ceremony.\n   - Some people that have well-attended weddings have larger families",
+   "generated_tokens": 88,
+   "prompt_tokens": 212
+  },
+  {
+   "example_id": 848,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish a chain of logical relationships between John, his engagement status, and his actions (making wedding plans and inviting others to his ceremony).\n2. The premises show that if John is engaged, he does not invite friends to his ceremony and make wedding plans. This directly implies that John is engaged.\n3. Therefore, the conclusion \"John is engaged\" is entailed by the premises.",
+   "generated_tokens": 88,
+   "prompt_tokens": 208
+  },
+  {
+   "example_id": 849,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All people who make wedding plans are people who are engaged.\n   - All people who invite others to come to their ceremony make wedding plans.\n   - Anyone who has a well-attended wedding invites others to come to their ceremony.\n   - Some people that have well-attended weddings have larger families",
+   "generated_tokens": 88,
+   "prompt_tokens": 219
+  },
+  {
+   "example_id": 893,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze the information step by step:\n\n1. **Premises:**\n   - Everyone at the mixer is either a Grand Slam champion or an Oscar-nominated actor.\n   - Every Grand Slam champion at the mixer is a professional tennis player.\n   - All Oscar-nominated actors at the mixer are celebrities.\n   - All professional tennis players at the mixer are athletes.",
+   "generated_tokens": 88,
+   "prompt_tokens": 237
+  },
+  {
+   "example_id": 894,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze the information step by step:\n\n1. **Premises:**\n   - Everyone at the mixer is either a Grand Slam champion or an Oscar-nominated actor.\n   - Every Grand Slam champion is a professional tennis player.\n   - All Oscar-nominated actors are celebrities.\n   - All professional tennis players are athletes.\n   - If a person is a celebrity, then",
+   "generated_tokens": 88,
+   "prompt_tokens": 237
+  },
+  {
+   "example_id": 895,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze the information step by step:\n\n1. **Premises:**\n   - Everyone at the mixer is either a Grand Slam champion or an Oscar-nominated actor.\n   - Every Grand Slam champion is a professional tennis player.\n   - All Oscar-nominated actors are celebrities.\n   - All professional tennis players are athletes.\n   - If a person is a celebrity, then",
+   "generated_tokens": 88,
+   "prompt_tokens": 239
+  },
+  {
+   "example_id": 904,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that no digital media are analog, and every printed text is analog. This means that printed text is a subset of digital media.\n2. The premises also state that all streaming services are digital media, and if an object is a hardcover book, then it is printed text. This means that if 1984 is a hardcover book, it is printed text.",
+   "generated_tokens": 88,
+   "prompt_tokens": 175
+  },
+  {
+   "example_id": 905,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 176
+  },
+  {
+   "example_id": 906,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that no digital media are analog, and every printed text is analog. This means that if something is a hardcover book, it is printed text, which is analog.\n2. The premises also state that all streaming services are digital media, and if an object is a hardcover book, it is printed text, which is analog.\n3. Given that 1984",
+   "generated_tokens": 88,
+   "prompt_tokens": 177
+  },
+  {
+   "example_id": 927,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Max adores Zaha Hadid's design styles, which have interesting geometries.\n2. Max also adores Kelly Wearstler's design styles, which are evocative and dreamy.\n3. The conclusion states that a design by Max is a brutalist building.\n4. However, the premises do not provide any information about Max's adoration for brutalist",
+   "generated_tokens": 88,
+   "prompt_tokens": 235
+  },
+  {
+   "example_id": 928,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All of Zaha Hadid's design styles that Max adores have interesting geometries.\n   - No brutalist buildings that Max adores have interesting geometries.\n   - Every style that Max adores is either Zaha Hadid's design style or Kelly Wearstler's design style.",
+   "generated_tokens": 88,
+   "prompt_tokens": 237
+  },
+  {
+   "example_id": 929,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All of Zaha Hadid's design styles that Max adores have interesting geometries.\n   - No brutalist buildings that Max adores have interesting geometries.\n   - Every style that Max adores is either Zaha Hadid's design style or Kelly Wearstler's design style.",
+   "generated_tokens": 88,
+   "prompt_tokens": 238
+  },
+  {
+   "example_id": 933,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish a chain of relationships between different types of organizations and their characteristics.\n2. The conclusion states that the Harvard Weekly Book Club has legal obligations.\n3. The premises show that all legal entities have legal obligations, and since the Harvard Weekly Book Club is a legal entity (as it is created under law), it must have legal obligations.",
+   "generated_tokens": 78,
+   "prompt_tokens": 170
+  },
+  {
+   "example_id": 934,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that the Harvard Weekly Book Club is a private company (Premise 5).\n2. Premise 1 states that all business organizations are legal entities.\n3. Premise 2 states that all companies are business organizations.\n4. Premise 3 states that all private companies are companies.\n5. Premise 4 states that all legal entities are created under law.\n6",
+   "generated_tokens": 88,
+   "prompt_tokens": 175
+  },
+  {
+   "example_id": 935,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 184
+  },
+  {
+   "example_id": 941,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All people who eat salads regularly are very conscious about their health and eating habits.\n   - All people who grew up in health-conscious childhood homes eat salads regularly.\n   - All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.\n   - All people who disregard their physical",
+   "generated_tokens": 88,
+   "prompt_tokens": 222
+  },
+  {
+   "example_id": 942,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All people who eat salads regularly are very conscious about their health and eating habits.\n   - All people who grew up in health-conscious childhood homes eat salads regularly.\n   - All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.\n   - All people who disregard their physical",
+   "generated_tokens": 88,
+   "prompt_tokens": 227
+  },
+  {
+   "example_id": 943,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All people who eat salads regularly are very conscious about their health and eating habits.\n   - All people who grew up in health-conscious childhood homes eat salads regularly.\n   - All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.\n   - All people who disregard their physical",
+   "generated_tokens": 88,
+   "prompt_tokens": 239
+  },
+  {
+   "example_id": 958,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - If people spill a lot of food on their clothing, then they are not notably tidy.\n   - All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.\n   - If people are cleanly, then they are notably",
+   "generated_tokens": 88,
+   "prompt_tokens": 235
+  },
+  {
+   "example_id": 959,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: If people spill a lot of food on their clothing, then they are not notably tidy.\n   - Premise 2: All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.",
+   "generated_tokens": 88,
+   "prompt_tokens": 262
+  },
+  {
+   "example_id": 960,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: If people spill a lot of food on their clothing, then they are not notably tidy.\n   - Premise 2: All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.",
+   "generated_tokens": 88,
+   "prompt_tokens": 291
+  },
+  {
+   "example_id": 964,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish a chain of logical relationships between hydrocarbons, alkanes, organic compounds, and chemical compounds.\n2. The conclusion states that the mixture contains carbon, which is a component of organic compounds.\n3. Since all organic compounds contain carbon, and the mixture is described as containing carbon, it logically follows that the mixture must contain carbon.",
+   "generated_tokens": 80,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 965,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish relationships between different types of compounds, but they do not provide specific information about the composition of the mixture.\n2. The conclusion states that the mixture is an alkane and contains carbon, which is not directly supported by the premises. The premises do not specify that the mixture is an alkane or that it contains carbon.\n3. Therefore, the premises do not entail the conclusion,",
+   "generated_tokens": 88,
+   "prompt_tokens": 173
+  },
+  {
+   "example_id": 966,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 187
+  },
+  {
+   "example_id": 979,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 297
+  },
+  {
+   "example_id": 980,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 317
+  },
+  {
+   "example_id": 981,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True",
+   "generated_tokens": 4,
+   "prompt_tokens": 325
+  },
+  {
+   "example_id": 1011,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.\n   - Premise 2: If people have siblings who were born together, then they were born in a multiple birth.\n   - Prem",
+   "generated_tokens": 88,
+   "prompt_tokens": 250
+  },
+  {
+   "example_id": 1012,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze each premise step by step:\n\n1. Premise 1: People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.\n2. Premise 2: If people have siblings who were born together, then they were born in a multiple birth.\n3. Premise 3: If people complain often",
+   "generated_tokens": 88,
+   "prompt_tokens": 243
+  },
+  {
+   "example_id": 1013,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze each premise step by step:\n\n1. **Premise 1:** People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.\n2. **Premise 2:** If people have siblings who were born together, then they were born in a multiple birth.\n3. **Premise 3:** If",
+   "generated_tokens": 88,
+   "prompt_tokens": 251
+  },
+  {
+   "example_id": 1014,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: People in this club who perform in school talent shows often attend and are very engaged with school events.\n   - Premise 2: People in this club either perform in school talent shows often or are inactive and disinterested community members.\n   - Premise 3",
+   "generated_tokens": 88,
+   "prompt_tokens": 272
+  },
+  {
+   "example_id": 1015,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: People in this club who perform in school talent shows often attend and are very engaged with school events.\n   - Premise 2: People in this club either perform in school talent shows often or are inactive and disinterested community members.\n   - Premise",
+   "generated_tokens": 88,
+   "prompt_tokens": 332
+  },
+  {
+   "example_id": 1016,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: People in this club who perform in school talent shows often attend and are very engaged with school events.\n   - Premise 2: People in this club either perform in school talent shows often or are inactive and disinterested community members.\n   - Premise",
+   "generated_tokens": 88,
+   "prompt_tokens": 318
+  },
+  {
+   "example_id": 1029,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine if Coco Gauff is among the most active Grand-Slam players, we need to analyze the premises step by step.\n\n1. **Premise 1**: If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.\n2. **Premise 2**: Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly",
+   "generated_tokens": 88,
+   "prompt_tokens": 288
+  },
+  {
+   "example_id": 1030,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.\n   - Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly by the Women's Tennis Association.\n   - All female",
+   "generated_tokens": 88,
+   "prompt_tokens": 285
+  },
+  {
+   "example_id": 1031,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.\n   - Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly by the Women's Tennis Association.\n   - All female",
+   "generated_tokens": 88,
+   "prompt_tokens": 311
+  },
+  {
+   "example_id": 1032,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that severe cancers are deadly diseases, and bile duct cancers are a type of severe cancer.\n2. The conclusion states that colorectal cancer is a kind of severe cancer, which aligns with the information that bile duct cancers are severe cancers, and therefore colorectal cancer is also a kind of severe cancer.",
+   "generated_tokens": 73,
+   "prompt_tokens": 192
+  },
+  {
+   "example_id": 1033,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 221
+  },
+  {
+   "example_id": 1034,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 217
+  },
+  {
+   "example_id": 1208,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that James will appear in the company if and only if he is a manager.\n2. The conclusion states that James has lunch in the company.\n3. Since James will appear in the company if he is a manager, and the premises do not provide any information about James' status as a manager, we cannot definitively conclude that James has lunch in the company. The premises do",
+   "generated_tokens": 88,
+   "prompt_tokens": 208
+  },
+  {
+   "example_id": 1209,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that James will appear in the company if he is a manager. Since James will appear in the company today, he must be a manager.\n2. Managers do not work remotely from home, which means James cannot be working remotely from home.\n3. Since James cannot be working remotely from home, he must be at home for lunch.\n4. Therefore, James does have lunch in",
+   "generated_tokens": 88,
+   "prompt_tokens": 210
+  },
+  {
+   "example_id": 1210,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze each part step by step.\n\n1. **Premises Analysis:**\n   - All employees who schedule a meeting with their customers will go to the company building today.\n   - Everyone who has lunch in the company building schedules meetings with their customers.\n   - Employees have lunch either in the company building or at home.\n   - If an employee has lunch at home,",
+   "generated_tokens": 88,
+   "prompt_tokens": 263
+  },
+  {
+   "example_id": 1244,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 228
+  },
+  {
+   "example_id": 1245,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that James is a student working in the lab.\n2. The premises also state that all students working in the lab are taking a class with Professor David.\n3. The conclusion directly states that James does not have a part-time job offered by the university.\n4. Since James is working in the lab, he is taking a class with Professor David, which implies he is not working",
+   "generated_tokens": 88,
+   "prompt_tokens": 230
+  },
+  {
+   "example_id": 1246,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish relationships between students, their jobs, and their classes.\n2. James is a student working in the lab, which means he is taking a class with Professor David.\n3. Since all students working in the lab are taking a class with Professor David, James must be taking the database course.\n4. Therefore, James either takes the database course or has a part-time job offered by",
+   "generated_tokens": 88,
+   "prompt_tokens": 234
+  },
+  {
+   "example_id": 1247,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - None of the students who currently work in the library are from the computer science department.\n   - All of the students with part-time jobs offered by the university currently work in the library.\n   - All of the students who are taking the database course are from the computer science department.\n   - All",
+   "generated_tokens": 88,
+   "prompt_tokens": 223
+  },
+  {
+   "example_id": 1268,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish relationships between different groups of people and their attitudes towards animals.\n2. The conclusion states that Tom is a grumpy person, which is a specific attribute.\n3. The premises do not provide any information about Tom's personality or attitude towards animals. They only relate to general characteristics of people and their treatment of animals.\n4. Therefore, the conclusion cannot be logically derived from the given",
+   "generated_tokens": 88,
+   "prompt_tokens": 155
+  },
+  {
+   "example_id": 1269,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish relationships between different groups of people and their actions towards animals.\n2. The conclusion states that Tom, who is a pet owner, is not both a grumpy person and mean to animals.\n3. Since all pet owners love animals (Premise 4), and Tom is a pet owner (Premise 5), it follows that Tom loves animals.\n4. The premises also",
+   "generated_tokens": 88,
+   "prompt_tokens": 161
+  },
+  {
+   "example_id": 1270,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation, let's break down the premises and the conclusion step by step.\n\n1. **Premises:**\n   - No one nice to animals is also mean to animals.\n   - Some grumpy people are mean to animals.\n   - All animal lovers are nice to animals.\n   - All pet owners love animals.\n   - Tom is a pet owner.\n\n2. **Conclusion:**\n   - If Tom is not",
+   "generated_tokens": 88,
+   "prompt_tokens": 175
+  },
+  {
+   "example_id": 1271,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that all Brown Swiss cattle are cows, and some pets are Brown Swiss cattle. This means that some pets are domesticated animals (since all cows are domesticated animals).\n2. The premises also state that alligators are not domesticated animals, which means that alligators are not pets.\n3. Since Ted is an alligator, and alligators are not pets, Ted cannot",
+   "generated_tokens": 88,
+   "prompt_tokens": 149
+  },
+  {
+   "example_id": 1272,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that all Brown Swiss cattle are cows, and some pets are Brown Swiss cattle.\n2. The conclusion states that Ted is a pet and a Brown Swiss cattle.\n3. However, the premises do not provide any information about Ted's species or whether he is a pet. The premises only relate to Brown Swiss cattle and domesticated animals.\n4. Therefore, the conclusion cannot be logically",
+   "generated_tokens": 88,
+   "prompt_tokens": 153
+  },
+  {
+   "example_id": 1273,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that all Brown Swiss cattle are cows, and all cows are domesticated animals. This means that Brown Swiss cattle are domesticated animals.\n2. The premises also state that some pets are Brown Swiss Cattle, and all Brown Swiss Cattle are domesticated animals. This means that some pets are domesticated animals.\n3. The conclusion states that if Ted is a Brown Swiss cattle",
+   "generated_tokens": 88,
+   "prompt_tokens": 159
+  },
+  {
+   "example_id": 1301,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that Marvin is either from Earth and from Mars, or from neither. This means Marvin could be an extraterrestrial.\n2. The premises also state that no extraterrestrials are human, and all highly intelligent beings from Earth are humans. Since Marvin is highly intelligent, he must be from Earth.\n3. Therefore, Marvin cannot be an extraterrestrial because no extr",
+   "generated_tokens": 88,
+   "prompt_tokens": 191
+  },
+  {
+   "example_id": 1302,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All aliens are extraterrestrials.\n   - If someone is from Mars, then they are an alien.\n   - No extraterrestrials are human.\n   - All highly intelligent beings from Earth are humans.\n   - Marvin is a highly intelligent being.\n   - Marvin is either",
+   "generated_tokens": 88,
+   "prompt_tokens": 195
+  },
+  {
+   "example_id": 1303,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All aliens are extraterrestrials.\n   - If someone is from Mars, then they are an alien.\n   - No extraterrestrials are human.\n   - All highly intelligent beings from Earth are humans.\n   - Marvin is a highly intelligent being.\n   - Marvin is either",
+   "generated_tokens": 88,
+   "prompt_tokens": 199
+  },
+  {
+   "example_id": 1313,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 168
+  },
+  {
+   "example_id": 1314,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 171
+  },
+  {
+   "example_id": 1315,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 170
+  },
+  {
+   "example_id": 1316,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - Some professional basketball players are not American nationals.\n   - All professional basketball players can do jump shots.\n   - If someone can jump shots, they leap straight into the air.\n   - If someone leaps straight into the air, they activate their leg muscles.\n   - Yuri does not activate his",
+   "generated_tokens": 88,
+   "prompt_tokens": 181
+  },
+  {
+   "example_id": 1317,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that some professional basketball players are not American nationals, and that all professional basketball players can do jump shots. It also states that if someone can jump shots, they leap straight into the air, and if someone leaps straight into the air, they activate their leg muscles. Yuri does not activate his leg muscles.\n2. The conclusion states that if Yuri is not an American professional basketball player",
+   "generated_tokens": 88,
+   "prompt_tokens": 180
+  },
+  {
+   "example_id": 1324,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. From the premises, we know that KiKi is an animal (KiKi is an animal).\n2. The conclusion states that if KiKi neither jumps nor has legs, then KiKi is terricolous or has legs.\n3. Since KiKi is an animal, the condition \"if an animal is terricolous, then it has legs\" is applicable.\n4. Therefore, if Ki",
+   "generated_tokens": 88,
+   "prompt_tokens": 187
+  },
+  {
+   "example_id": 1325,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that KiKi is an animal, which is true.\n2. The premises also state that if KiKi neither jumps nor has legs, then KiKi is terricolous or has legs. This means KiKi could be terricolous or have legs, but it does not specify that KiKi is a barking dog.\n3. The conclusion states that KiKi is a b",
+   "generated_tokens": 88,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 1326,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - Jane does not like any animals that bark.\n   - All dogs are animals that bark.\n   - Jane likes all animals that jump.\n   - If an animal has legs, then it jumps.\n   - If an animal is terricolous, then it has legs.\n   - KiKi is",
+   "generated_tokens": 88,
+   "prompt_tokens": 192
+  },
+  {
+   "example_id": 1327,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - If a film is appropriate for people of all ages, then children can watch it without guidance from parents.\n   - If a film contains excessive erotic and violent content, children cannot watch it without guidance from their parents.\n   - If a film is rated General Audience, then it is appropriate for",
+   "generated_tokens": 88,
+   "prompt_tokens": 242
+  },
+  {
+   "example_id": 1328,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that \"Hachi: A dog's Tale\" is either a family-friendly animated film or appropriate for people of all ages.\n2. The conclusion states that \"Hachi: A dog's Tale\" contains excessive erotic and violent content or is in the \"Frozen\" series or both.\n3. The premises do not provide any information about the content of \"Hachi: A dog",
+   "generated_tokens": 88,
+   "prompt_tokens": 254
+  },
+  {
+   "example_id": 1329,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises Analysis:**\n   - Premise 1: If a film is appropriate for people of all ages, then children can watch it without guidance from parents.\n   - Premise 2: If a film contains excessive erotic and violent content, children cannot watch it without guidance from their parents.\n   - Premise",
+   "generated_tokens": 88,
+   "prompt_tokens": 275
+  },
+  {
+   "example_id": 1348,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Peter's pets are mammals, which are animals. All of Peter's pets that are mammals are also animals.\n2. Peter's pets are either monkeys or birds. Since Rock can fly, it cannot be a bird (as birds cannot fly).\n3. Therefore, Rock must be a monkey, which is a mammal and an animal.\n4. The conclusion states that Rock",
+   "generated_tokens": 88,
+   "prompt_tokens": 189
+  },
+  {
+   "example_id": 1349,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that Peter's pets are mammals, which are animals. Monkeys are mammals, so all monkeys are Peter's pets.\n2. The premises also state that Peter's birds can fly and that all animals that are Peter's pets can breathe. Since Rock is a bird, it can fly and thus has wings.",
+   "generated_tokens": 74,
+   "prompt_tokens": 188
+  },
+  {
+   "example_id": 1350,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All of Peter's pets that are mammals are also animals.\n   - All monkeys are mammals.\n   - Peter's pets are all either monkeys or birds.\n   - Peter's birds can fly.\n   - All animals that are Peter's pets can breathe.\n   - If Peter's pet can fly",
+   "generated_tokens": 88,
+   "prompt_tokens": 190
+  },
+  {
+   "example_id": 1361,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False",
+   "generated_tokens": 4,
+   "prompt_tokens": 194
+  },
+  {
+   "example_id": 1362,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that all rabbits and squirrels spotted near the campus are cute and skittish, respectively.\n2. The conclusion states that Rockie is not a turtle, which is consistent with the information that turtles can be spotted near the campus but are not cute or skittish. Since Rockie is spotted and is described as calm, it cannot be a turtle.",
+   "generated_tokens": 84,
+   "prompt_tokens": 195
+  },
+  {
+   "example_id": 1363,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - All rabbits that can be spotted near the campus are cute.\n   - Some turtles can be spotted near the campus.\n   - The only animals that can be spotted near the campus are rabbits and squirrels.\n   - If something is skittish, then it is not calm.\n   - All",
+   "generated_tokens": 88,
+   "prompt_tokens": 196
+  },
+  {
+   "example_id": 1364,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - All rabbits that can be spotted near the campus are cute.\n   - Some turtles can be spotted near the campus.\n   - The only animals that can be spotted near the campus are rabbits and squirrels.\n   - If something is skittish, then it is not calm.\n   -",
+   "generated_tokens": 88,
+   "prompt_tokens": 211
+  },
+  {
+   "example_id": 1365,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - All rabbits that can be spotted near the campus are cute.\n   - Some turtles can be spotted near the campus.\n   - The only animals that can be spotted near the campus are rabbits and squirrels.\n   - If something is skittish, then it is not calm.\n   -",
+   "generated_tokens": 88,
+   "prompt_tokens": 206
+  },
+  {
+   "example_id": 1366,
+   "label": "False",
+   "parsed": true,
+   "text": "Final answer: False\n\nExplanation:\n1. The premises establish that animals are either invertebrates or vertebrates.\n2. All vertebrate animals have a backbone.\n3. All bees do not reproduce by male-and-female mating.\n4. All queen bees are bees.\n5. Harry is a bee.\n\nFrom these premises, we can deduce that Harry is a bee, but we cannot conclude that Harry is a queen bee. The",
+   "generated_tokens": 88,
+   "prompt_tokens": 169
+  },
+  {
+   "example_id": 1367,
+   "label": "True",
+   "parsed": true,
+   "text": "Final answer: True\n\nExplanation:\n1. The premises establish that animals are either invertebrates or vertebrates.\n2. All vertebrate animals have a backbone, and all bees do not reproduce by male-and-female mating.\n3. Since Harry is a bee, he does not reproduce by male-and-female mating, which means he is not a vertebrate.\n4. Therefore, Harry must be an invertebrate, as all",
+   "generated_tokens": 88,
+   "prompt_tokens": 174
+  },
+  {
+   "example_id": 1368,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - Animals are either invertebrates or vertebrates.\n   - All animals with backbones reproduce by male-and-female mating.\n   - All vertebrate animals have a backbone.\n   - All bees do not reproduce by male-and-female mating.\n   - All queen bees are bees.",
+   "generated_tokens": 88,
+   "prompt_tokens": 203
+  },
+  {
+   "example_id": 1410,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premise 1:** Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.\n2. **Premise 2:** If someone has United States citizenship, then they can register to vote in the United States.\n3. **Premise 3:** A person",
+   "generated_tokens": 88,
+   "prompt_tokens": 213
+  },
+  {
+   "example_id": 1411,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premise 1**: Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.\n2. **Premise 2**: If someone has United States citizenship, then they can register to vote in the United States.\n3. **Premise 3**: A person",
+   "generated_tokens": 88,
+   "prompt_tokens": 214
+  },
+  {
+   "example_id": 1412,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze them step by step:\n\n1. **Premises:**\n   - Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.\n   - If someone has United States citizenship, then they can register to vote in the United States.\n   - A person either has United States citizenship or Taiwanese citizenship.\n   -",
+   "generated_tokens": 88,
+   "prompt_tokens": 230
+  },
+  {
+   "example_id": 1413,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's analyze each statement step by step:\n\n1. **Premise 1:** Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.\n2. **Premise 2:** If someone has United States citizenship, then they can register to vote in the United States.\n3. **Premise 3:** A",
+   "generated_tokens": 88,
+   "prompt_tokens": 231
+  },
+  {
+   "example_id": 1414,
+   "label": "Uncertain",
+   "parsed": false,
+   "text": "To determine the logical relation between the premises and the conclusion, let's break it down step by step:\n\n1. **Premises:**\n   - Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.\n   - If someone has United States citizenship, then they can register to vote in the United States.\n   - A person either has United States citizenship or Taiwanese citizenship.",
+   "generated_tokens": 88,
+   "prompt_tokens": 238
+  }
+ ],
+ "direct_wall_sec": 3.93,
+ "cot_wall_sec": 49.33,
+ "direct_generated_tokens": 232,
+ "cot_generated_tokens": 13531,
+ "direct_unparsed": 0,
+ "cot_unparsed": 52
+}

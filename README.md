@@ -4,6 +4,8 @@
 
 Day-one verified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swarm** over `onb.blackboard.v1` on **one frozen `Qwen/Qwen2.5-1.5B-Instruct` host** across all **1,000 `ZebraLogicBench grid_mode` puzzles** — jumping from a single-cartridge baseline **88.6% → 89.8% matched best-of-N → 91.7% four-role swarm** while keeping baseline conformance and safety invariants intact.
 
+📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for the pre-registered protocol, verified metrics, failed/rejected attempts, honest compute parity, safety invariants, and exact Modal spend per experiment (EXP-001 ZebraLogic; EXP-002 FOLIO 4-role verification loop).
+
 ## Headline results (all 1,000 puzzles, one frozen host)
 
 | Arm | Correct | Acc | Small | Medium | Large | X-Large | Pair | Value | Per-clue final | Extra decode tokens | GPU wall |
@@ -54,12 +56,16 @@ src/onb_swarm/
   tool.py           solver adapter over onb.tool.v1
   grounding.py      clue grounding adapter over onb.grounding.v1
   sync.py           blackboard replication over onb.sync.v1
+  fol_compiler.py   safe FOL JSON-AST compiler + Z3 3-way entailment + gold parser
+  fol_loop.py       4-role FOLIO verification loop over onb.blackboard.v1
 scripts/analyze_mcnemar.py
 experiments/zebralogic_swarm/
   artifacts/        certified 1,000-puzzle report/cases/McNemar/adapters summary
   adapters/         swarm_verifier_lora/ (1.7 MB) + swarm_parser_b_lora/ (1.7 MB)
   scripts/          reproduce_metrics.py, eval_zebralogic1000_modal.py,
                     train_adapters_modal.py
+experiments/folio_loop/  EXP-002 FOLIO 4-role verification loop (negative result;
+                          see RESULTS.md + root EXPERIMENTS.md)
 tests/              standalone CPU pytest suite
 ```
 
@@ -109,7 +115,7 @@ The certified `917/1,000` run exposed one initially-solved regression (`lgp-test
 
 ## Next experiments
 
-1. **FOLIO multi-role swarm** — port the 4-role stigmergy (Verifier / Rewriter / Parser B / blackboard rounds) to first-order logic entailment benchmarks.
+1. **FOLIO multi-role swarm (EXP-002, completed — negative):** 4-role loop reached `36.9%` vs frozen Direct `45.3%`; next lever is fixing frozen-base Vocab Extractor repetition/truncation and formalizer variable binding before a re-run (see `EXPERIMENTS.md` EXP-002).
 2. **Byzantine contagion & immune swarm phase transitions** — inject adversarial/timeout/poisoned roles over signed replication packets (`onb.sync.v1`) and map consensus breakdown vs pheromone `rho` / quorum thresholds.
 3. **`.nmod` social emergence** — exchange cartridge-level "memes" (bounded LoRA/task deltas) between frozen hosts through the ONB cartridge bus (`onb.cartridge`/`onb.fork`) and measure emergent task specialization.
 

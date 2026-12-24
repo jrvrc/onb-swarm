@@ -1,0 +1,2530 @@
+[
+ {
+  "example_id": 1014,
+  "story_id": 380,
+  "premises_lines": [
+   "People in this club who perform in school talent shows often attend and are very engaged with school events.",
+   "People in this club either perform in school talent shows often or are inactive and disinterested community members.",
+   "People in this club who chaperone high school dances are not students who attend the school.",
+   "All people in this club who are inactive and disinterested members of their community chaperone high school dances.",
+   "All young children and teenagers in this club who wish to further their academic careers and educational opportunities are students who attend the school.",
+   "Bonnie is in this club and she either both attends and is very engaged with school events and is a student who attends the school or is not someone who both attends and is very engaged with school events and is not a student who attends the school."
+  ],
+  "conclusion": "Bonnie performs in school talent shows often."
+ },
+ {
+  "example_id": 1015,
+  "story_id": 380,
+  "premises_lines": [
+   "People in this club who perform in school talent shows often attend and are very engaged with school events.",
+   "People in this club either perform in school talent shows often or are inactive and disinterested community members.",
+   "People in this club who chaperone high school dances are not students who attend the school.",
+   "All people in this club who are inactive and disinterested members of their community chaperone high school dances.",
+   "All young children and teenagers in this club who wish to further their academic careers and educational opportunities are students who attend the school.",
+   "Bonnie is in this club and she either both attends and is very engaged with school events and is a student who attends the school or is not someone who both attends and is very engaged with school events and is not a student who attends the school."
+  ],
+  "conclusion": "If Bonnie is either both a young child or teenager who wishes to further her academic career and educational opportunities and chaperones high school dances or neither is a young child nor teenager who wishes to further her academic career and educational opportunities, then Bonnie is either a student who attends the school or is an inactive and disinterested member of the community."
+ },
+ {
+  "example_id": 1016,
+  "story_id": 380,
+  "premises_lines": [
+   "People in this club who perform in school talent shows often attend and are very engaged with school events.",
+   "People in this club either perform in school talent shows often or are inactive and disinterested community members.",
+   "People in this club who chaperone high school dances are not students who attend the school.",
+   "All people in this club who are inactive and disinterested members of their community chaperone high school dances.",
+   "All young children and teenagers in this club who wish to further their academic careers and educational opportunities are students who attend the school.",
+   "Bonnie is in this club and she either both attends and is very engaged with school events and is a student who attends the school or is not someone who both attends and is very engaged with school events and is not a student who attends the school."
+  ],
+  "conclusion": "If Bonnie either chaperones high school dances or, if she does not, she performs in school talent shows often, then Bonnie is both a young child or teenager who wishes to further her academic career and educational opportunities and an inactive and disinterested member of the community."
+ },
+ {
+  "example_id": 1208,
+  "story_id": 426,
+  "premises_lines": [
+   "All employees who schedule a meeting with their customers will go to the company building today.",
+   "Everyone who has lunch in the company building schedules meetings with their customers.",
+   "Employees have lunch either in the company building or at home.",
+   "If an employee has lunch at home, they are working remotely from home.",
+   "All employees who are in other countries work remotely from home.",
+   "No managers work remotely from home.",
+   "James will appear in the company today if and only if he is a manager."
+  ],
+  "conclusion": "James has lunch in the company."
+ },
+ {
+  "example_id": 1209,
+  "story_id": 426,
+  "premises_lines": [
+   "All employees who schedule a meeting with their customers will go to the company building today.",
+   "Everyone who has lunch in the company building schedules meetings with their customers.",
+   "Employees have lunch either in the company building or at home.",
+   "If an employee has lunch at home, they are working remotely from home.",
+   "All employees who are in other countries work remotely from home.",
+   "No managers work remotely from home.",
+   "James will appear in the company today if and only if he is a manager."
+  ],
+  "conclusion": "James does not have lunch in the company."
+ },
+ {
+  "example_id": 1210,
+  "story_id": 426,
+  "premises_lines": [
+   "All employees who schedule a meeting with their customers will go to the company building today.",
+   "Everyone who has lunch in the company building schedules meetings with their customers.",
+   "Employees have lunch either in the company building or at home.",
+   "If an employee has lunch at home, they are working remotely from home.",
+   "All employees who are in other countries work remotely from home.",
+   "No managers work remotely from home.",
+   "James will appear in the company today if and only if he is a manager."
+  ],
+  "conclusion": "If James is either a manager or in other countries,  then James does not either has lunch at home or work remotely from home. If James either has lunch at home or works remotely from home, then he is neither a manager nor does he work in other countries. [contrapositive is more natural]"
+ },
+ {
+  "example_id": 563,
+  "story_id": 198,
+  "premises_lines": [
+   "When the Monkeypox virus occurs in a being, it may get Monkeypox.",
+   "Monkeypox virus can occur in certain animals.",
+   "Humans are mammals.",
+   "Mammals are animals.",
+   "Symptoms of Monkeypox include fever, headache, muscle pains, and tiredness.",
+   "People feel tired when they get the flu."
+  ],
+  "conclusion": "There is an animal."
+ },
+ {
+  "example_id": 564,
+  "story_id": 198,
+  "premises_lines": [
+   "When the Monkeypox virus occurs in a being, it may get Monkeypox.",
+   "Monkeypox virus can occur in certain animals.",
+   "Humans are mammals.",
+   "Mammals are animals.",
+   "Symptoms of Monkeypox include fever, headache, muscle pains, and tiredness.",
+   "People feel tired when they get the flu."
+  ],
+  "conclusion": "No one gets the flu."
+ },
+ {
+  "example_id": 565,
+  "story_id": 198,
+  "premises_lines": [
+   "When the Monkeypox virus occurs in a being, it may get Monkeypox.",
+   "Monkeypox virus can occur in certain animals.",
+   "Humans are mammals.",
+   "Mammals are animals.",
+   "Symptoms of Monkeypox include fever, headache, muscle pains, and tiredness.",
+   "People feel tired when they get the flu."
+  ],
+  "conclusion": "Symptoms of Monkeypox include coughing."
+ },
+ {
+  "example_id": 0,
+  "story_id": 0,
+  "premises_lines": [
+   "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+   "Tom is not an Eastern wild turkey.",
+   "Tom is not an Osceola wild turkey.",
+   "Tom is not a Gould's wild turkey.",
+   "Tom is neither a Merriam's wild turkey nor a Rio Grande wild turkey.",
+   "Tom is a wild turkey."
+  ],
+  "conclusion": "Tom is an Ocellated wild turkey."
+ },
+ {
+  "example_id": 1,
+  "story_id": 0,
+  "premises_lines": [
+   "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+   "Tom is not an Eastern wild turkey.",
+   "Tom is not an Osceola wild turkey.",
+   "Tom is not a Gould's wild turkey.",
+   "Tom is neither a Merriam's wild turkey nor a Rio Grande wild turkey.",
+   "Tom is a wild turkey."
+  ],
+  "conclusion": "Tom is an Eastern wild turkey."
+ },
+ {
+  "example_id": 2,
+  "story_id": 0,
+  "premises_lines": [
+   "There are six types of wild turkeys: Eastern wild turkey, Osceola wild turkey, Gould’s wild turkey, Merriam’s wild turkey, Rio Grande wild turkey, and Ocellated wild turkey.",
+   "Tom is not an Eastern wild turkey.",
+   "Tom is not an Osceola wild turkey.",
+   "Tom is not a Gould's wild turkey.",
+   "Tom is neither a Merriam's wild turkey nor a Rio Grande wild turkey.",
+   "Tom is a wild turkey."
+  ],
+  "conclusion": "Joey is a wild turkey."
+ },
+ {
+  "example_id": 57,
+  "story_id": 20,
+  "premises_lines": [
+   "A Japanese game company created the game the Legend of Zelda.",
+   "All games on the Top 10 list are made by Japanese game companies.",
+   "If a game sells more than one million copies, then it will be included in the Top 10 list.",
+   "The Legend of Zelda sold more than one million copies."
+  ],
+  "conclusion": "The Legend of Zelda is on the Top 10 list."
+ },
+ {
+  "example_id": 58,
+  "story_id": 20,
+  "premises_lines": [
+   "A Japanese game company created the game the Legend of Zelda.",
+   "All games on the Top 10 list are made by Japanese game companies.",
+   "If a game sells more than one million copies, then it will be included in the Top 10 list.",
+   "The Legend of Zelda sold more than one million copies."
+  ],
+  "conclusion": "FIFA 22 is made by a Japanese video game company."
+ },
+ {
+  "example_id": 59,
+  "story_id": 20,
+  "premises_lines": [
+   "A Japanese game company created the game the Legend of Zelda.",
+   "All games on the Top 10 list are made by Japanese game companies.",
+   "If a game sells more than one million copies, then it will be included in the Top 10 list.",
+   "The Legend of Zelda sold more than one million copies."
+  ],
+  "conclusion": "The Legend of Zelda is not on the Top 10 list."
+ },
+ {
+  "example_id": 726,
+  "story_id": 282,
+  "premises_lines": [
+   "All squares are four-sided.",
+   "All four-sided things are shapes."
+  ],
+  "conclusion": "All squares are shapes."
+ },
+ {
+  "example_id": 1361,
+  "story_id": 471,
+  "premises_lines": [
+   "All rabbits that can be spotted near the campus are cute.",
+   "Some turtles can be spotted near the campus.",
+   "The only animals that can be spotted near the campus are rabbits and squirrels.",
+   "If something is skittish, then it is not calm.",
+   "All the squirrels that can be spotted near the campus are skittish.",
+   "Rockie can be spotted near the campus, and it is calm."
+  ],
+  "conclusion": "Rockie is a turtle."
+ },
+ {
+  "example_id": 1362,
+  "story_id": 471,
+  "premises_lines": [
+   "All rabbits that can be spotted near the campus are cute.",
+   "Some turtles can be spotted near the campus.",
+   "The only animals that can be spotted near the campus are rabbits and squirrels.",
+   "If something is skittish, then it is not calm.",
+   "All the squirrels that can be spotted near the campus are skittish.",
+   "Rockie can be spotted near the campus, and it is calm."
+  ],
+  "conclusion": "Rockie is not a turtle."
+ },
+ {
+  "example_id": 1363,
+  "story_id": 471,
+  "premises_lines": [
+   "All rabbits that can be spotted near the campus are cute.",
+   "Some turtles can be spotted near the campus.",
+   "The only animals that can be spotted near the campus are rabbits and squirrels.",
+   "If something is skittish, then it is not calm.",
+   "All the squirrels that can be spotted near the campus are skittish.",
+   "Rockie can be spotted near the campus, and it is calm."
+  ],
+  "conclusion": "Rockie is a turtle or cute."
+ },
+ {
+  "example_id": 1364,
+  "story_id": 471,
+  "premises_lines": [
+   "All rabbits that can be spotted near the campus are cute.",
+   "Some turtles can be spotted near the campus.",
+   "The only animals that can be spotted near the campus are rabbits and squirrels.",
+   "If something is skittish, then it is not calm.",
+   "All the squirrels that can be spotted near the campus are skittish.",
+   "Rockie can be spotted near the campus, and it is calm."
+  ],
+  "conclusion": "If Rockie is not both a turtle and a squirrel, then Rockie is either cute or skittish."
+ },
+ {
+  "example_id": 1365,
+  "story_id": 471,
+  "premises_lines": [
+   "All rabbits that can be spotted near the campus are cute.",
+   "Some turtles can be spotted near the campus.",
+   "The only animals that can be spotted near the campus are rabbits and squirrels.",
+   "If something is skittish, then it is not calm.",
+   "All the squirrels that can be spotted near the campus are skittish.",
+   "Rockie can be spotted near the campus, and it is calm."
+  ],
+  "conclusion": "If Rockie is cute and calm, then Rockie is a skittish turtle."
+ },
+ {
+  "example_id": 530,
+  "story_id": 184,
+  "premises_lines": [
+   "\"Stranger Things\" is a popular Netflix show.",
+   "If a Netflix show is popular, Karen will binge-watch it.",
+   "If and only if Karen binge-watches a Netflix show, she will download it.",
+   "Karen does not download \"Black Mirror.\"",
+   "\"Black Mirror\" is a Netflix show.",
+   "If Karen binge-watches a Netflix show, she will share it with Lisa."
+  ],
+  "conclusion": "Karen will share \"Stranger Things\" with Lisa."
+ },
+ {
+  "example_id": 531,
+  "story_id": 184,
+  "premises_lines": [
+   "\"Stranger Things\" is a popular Netflix show.",
+   "If a Netflix show is popular, Karen will binge-watch it.",
+   "If and only if Karen binge-watches a Netflix show, she will download it.",
+   "Karen does not download \"Black Mirror.\"",
+   "\"Black Mirror\" is a Netflix show.",
+   "If Karen binge-watches a Netflix show, she will share it with Lisa."
+  ],
+  "conclusion": "\"Black Mirror\" is popular."
+ },
+ {
+  "example_id": 532,
+  "story_id": 184,
+  "premises_lines": [
+   "\"Stranger Things\" is a popular Netflix show.",
+   "If a Netflix show is popular, Karen will binge-watch it.",
+   "If and only if Karen binge-watches a Netflix show, she will download it.",
+   "Karen does not download \"Black Mirror.\"",
+   "\"Black Mirror\" is a Netflix show.",
+   "If Karen binge-watches a Netflix show, she will share it with Lisa."
+  ],
+  "conclusion": "Karen will share \"Black Mirror\" with Lisa."
+ },
+ {
+  "example_id": 657,
+  "story_id": 232,
+  "premises_lines": [
+   "Beijing is the capital of the People's Republic of China.",
+   "Beijing is the capital city of the world's most populous nation.",
+   "Beijing is located in Northern China.",
+   "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+   "Beijing has hosted the Summer and Winter Olympics and the Summer and Winter Paralympics.",
+   "Many of Beijing's 91 universities consistently rank among the best universities in the world."
+  ],
+  "conclusion": "Beijing hosted both the 2008 Summer Olympics and the Winter Olympics."
+ },
+ {
+  "example_id": 658,
+  "story_id": 232,
+  "premises_lines": [
+   "Beijing is the capital of the People's Republic of China.",
+   "Beijing is the capital city of the world's most populous nation.",
+   "Beijing is located in Northern China.",
+   "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+   "Beijing has hosted the Summer and Winter Olympics and the Summer and Winter Paralympics.",
+   "Many of Beijing's 91 universities consistently rank among the best universities in the world."
+  ],
+  "conclusion": "Beijing is located in southern China."
+ },
+ {
+  "example_id": 659,
+  "story_id": 232,
+  "premises_lines": [
+   "Beijing is the capital of the People's Republic of China.",
+   "Beijing is the capital city of the world's most populous nation.",
+   "Beijing is located in Northern China.",
+   "Beijing hosted the 2008 Summer Olympics and 2008 Summer Paralympics Games.",
+   "Beijing has hosted the Summer and Winter Olympics and the Summer and Winter Paralympics.",
+   "Many of Beijing's 91 universities consistently rank among the best universities in the world."
+  ],
+  "conclusion": "Beijing is the second largest Chinese city."
+ },
+ {
+  "example_id": 1301,
+  "story_id": 452,
+  "premises_lines": [
+   "All aliens are extraterrestrials.",
+   "If someone is from Mars, then they are an alien.",
+   "No extraterrestrials are human.",
+   "All highly intelligent beings from Earth are humans.",
+   "Marvin is a highly intelligent being.",
+   "Marvin is either from Earth and from Mars, or he is from neither.",
+   "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+  ],
+  "conclusion": "Marvin is an alien."
+ },
+ {
+  "example_id": 1302,
+  "story_id": 452,
+  "premises_lines": [
+   "All aliens are extraterrestrials.",
+   "If someone is from Mars, then they are an alien.",
+   "No extraterrestrials are human.",
+   "All highly intelligent beings from Earth are humans.",
+   "Marvin is a highly intelligent being.",
+   "Marvin is either from Earth and from Mars, or he is from neither.",
+   "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+  ],
+  "conclusion": "Marvin is neither a human nor from Mars."
+ },
+ {
+  "example_id": 1303,
+  "story_id": 452,
+  "premises_lines": [
+   "All aliens are extraterrestrials.",
+   "If someone is from Mars, then they are an alien.",
+   "No extraterrestrials are human.",
+   "All highly intelligent beings from Earth are humans.",
+   "Marvin is a highly intelligent being.",
+   "Marvin is either from Earth and from Mars, or he is from neither.",
+   "If Marvin is not from Earth, then Marvin is an extraterrestrial."
+  ],
+  "conclusion": "If Marvin is not from Mars, then Marvin is a human."
+ },
+ {
+  "example_id": 893,
+  "story_id": 340,
+  "premises_lines": [
+   "Everyone at the mixer is a Grand Slam champion or an Oscar-nominated actor.",
+   "Every Grand Slam champion at the mixer is a professional tennis player.",
+   "All Oscar-nominated actors at the mixer are celebrities.",
+   "All professional tennis players at the mixer are athletes.",
+   "If a person at the mixer is a celebrity, then they are well paid.",
+   "If a person at the mixer is an athlete, then they are famous.",
+   "All well-paid people at the mixer live in tax havens.",
+   "Djokovic is at the mixer: if Djokovic is a famous athlete, then Djokovic is well-paid."
+  ],
+  "conclusion": "Djokovic is a Grand Slam champion."
+ },
+ {
+  "example_id": 894,
+  "story_id": 340,
+  "premises_lines": [
+   "Everyone at the mixer is a Grand Slam champion or an Oscar-nominated actor.",
+   "Every Grand Slam champion at the mixer is a professional tennis player.",
+   "All Oscar-nominated actors at the mixer are celebrities.",
+   "All professional tennis players at the mixer are athletes.",
+   "If a person at the mixer is a celebrity, then they are well paid.",
+   "If a person at the mixer is an athlete, then they are famous.",
+   "All well-paid people at the mixer live in tax havens.",
+   "Djokovic is at the mixer: if Djokovic is a famous athlete, then Djokovic is well-paid."
+  ],
+  "conclusion": "Djokovic lives in a tax haven."
+ },
+ {
+  "example_id": 895,
+  "story_id": 340,
+  "premises_lines": [
+   "Everyone at the mixer is a Grand Slam champion or an Oscar-nominated actor.",
+   "Every Grand Slam champion at the mixer is a professional tennis player.",
+   "All Oscar-nominated actors at the mixer are celebrities.",
+   "All professional tennis players at the mixer are athletes.",
+   "If a person at the mixer is a celebrity, then they are well paid.",
+   "If a person at the mixer is an athlete, then they are famous.",
+   "All well-paid people at the mixer live in tax havens.",
+   "Djokovic is at the mixer: if Djokovic is a famous athlete, then Djokovic is well-paid."
+  ],
+  "conclusion": "Djokovic does not live in a tax haven."
+ },
+ {
+  "example_id": 289,
+  "story_id": 96,
+  "premises_lines": [
+   "Diamond Mine is a professional wrestling stable formed in WWE.",
+   "Roderick Strong leads Diamond Mine.",
+   "Diamond Mine includes the Creed Brothers and Ivy Nile.",
+   "Imperium has a feud with Diamond Mine."
+  ],
+  "conclusion": "Roderick Strong leads a professional wrestling stable."
+ },
+ {
+  "example_id": 290,
+  "story_id": 96,
+  "premises_lines": [
+   "Diamond Mine is a professional wrestling stable formed in WWE.",
+   "Roderick Strong leads Diamond Mine.",
+   "Diamond Mine includes the Creed Brothers and Ivy Nile.",
+   "Imperium has a feud with Diamond Mine."
+  ],
+  "conclusion": "Roderick Strong leads the Creed Brothers."
+ },
+ {
+  "example_id": 291,
+  "story_id": 96,
+  "premises_lines": [
+   "Diamond Mine is a professional wrestling stable formed in WWE.",
+   "Roderick Strong leads Diamond Mine.",
+   "Diamond Mine includes the Creed Brothers and Ivy Nile.",
+   "Imperium has a feud with Diamond Mine."
+  ],
+  "conclusion": "Imperium doesn't have a feud with a professional wrestling stable that includes Ivy Nile."
+ },
+ {
+  "example_id": 621,
+  "story_id": 219,
+  "premises_lines": [
+   "Symphony No. 9 is a music piece.",
+   "Composers write music pieces.",
+   "Beethoven wrote Symphony No. 9.",
+   "Vienna Music Society premiered Symphony No. 9.",
+   "Vienna Music Society is an orchestra.",
+   "Beethoven leads the Vienna Music Society.",
+   "Orchestras are led by conductors."
+  ],
+  "conclusion": "Beethoven is a composer."
+ },
+ {
+  "example_id": 622,
+  "story_id": 219,
+  "premises_lines": [
+   "Symphony No. 9 is a music piece.",
+   "Composers write music pieces.",
+   "Beethoven wrote Symphony No. 9.",
+   "Vienna Music Society premiered Symphony No. 9.",
+   "Vienna Music Society is an orchestra.",
+   "Beethoven leads the Vienna Music Society.",
+   "Orchestras are led by conductors."
+  ],
+  "conclusion": "Some orchestras premiered music pieces."
+ },
+ {
+  "example_id": 623,
+  "story_id": 219,
+  "premises_lines": [
+   "Symphony No. 9 is a music piece.",
+   "Composers write music pieces.",
+   "Beethoven wrote Symphony No. 9.",
+   "Vienna Music Society premiered Symphony No. 9.",
+   "Vienna Music Society is an orchestra.",
+   "Beethoven leads the Vienna Music Society.",
+   "Orchestras are led by conductors."
+  ],
+  "conclusion": "Beethoven is not a conductor."
+ },
+ {
+  "example_id": 927,
+  "story_id": 350,
+  "premises_lines": [
+   "All of Zaha Hadid's design styles that Max adores have interesting geometries.",
+   "No brutalist buildings that Max adores have interesting geometries.",
+   "Every style that Max adores is either Zaha Hadid's design style or Kelly Wearstler's design style.",
+   "All of Kelly Wearstler's design styles that Max adores are evocative.",
+   "All of Kelly Wearstler's design styles that Max adores are dreamy.",
+   "If a design by Max that he adores has interesting geometries, then the design is a brutalist building and evocative."
+  ],
+  "conclusion": "A design by Max is a brutalist building."
+ },
+ {
+  "example_id": 928,
+  "story_id": 350,
+  "premises_lines": [
+   "All of Zaha Hadid's design styles that Max adores have interesting geometries.",
+   "No brutalist buildings that Max adores have interesting geometries.",
+   "Every style that Max adores is either Zaha Hadid's design style or Kelly Wearstler's design style.",
+   "All of Kelly Wearstler's design styles that Max adores are evocative.",
+   "All of Kelly Wearstler's design styles that Max adores are dreamy.",
+   "If a design by Max that he adores has interesting geometries, then the design is a brutalist building and evocative."
+  ],
+  "conclusion": "A design by Max is evocative and dreamy."
+ },
+ {
+  "example_id": 929,
+  "story_id": 350,
+  "premises_lines": [
+   "All of Zaha Hadid's design styles that Max adores have interesting geometries.",
+   "No brutalist buildings that Max adores have interesting geometries.",
+   "Every style that Max adores is either Zaha Hadid's design style or Kelly Wearstler's design style.",
+   "All of Kelly Wearstler's design styles that Max adores are evocative.",
+   "All of Kelly Wearstler's design styles that Max adores are dreamy.",
+   "If a design by Max that he adores has interesting geometries, then the design is a brutalist building and evocative."
+  ],
+  "conclusion": "A design by Max is either evocative or dreamy."
+ },
+ {
+  "example_id": 1029,
+  "story_id": 385,
+  "premises_lines": [
+   "If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.",
+   "Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly by the Women's Tennis Association.",
+   "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+   "All tennis players at Roland Garros 2022 are either female or male.",
+   "All male tennis players at Roland Garros in 2022 lost to Rafael Nadal.",
+   "If Coco Gauff is ranked highly by the Women's Tennis Association or lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022.",
+   "Coco Gauff is at Roland Garros 2022."
+  ],
+  "conclusion": "Coco Gauff is among the most active Grand-Slam players."
+ },
+ {
+  "example_id": 1030,
+  "story_id": 385,
+  "premises_lines": [
+   "If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.",
+   "Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly by the Women's Tennis Association.",
+   "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+   "All tennis players at Roland Garros 2022 are either female or male.",
+   "All male tennis players at Roland Garros in 2022 lost to Rafael Nadal.",
+   "If Coco Gauff is ranked highly by the Women's Tennis Association or lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022.",
+   "Coco Gauff is at Roland Garros 2022."
+  ],
+  "conclusion": "Coco Gauff has lost to Rafael Nadal."
+ },
+ {
+  "example_id": 1031,
+  "story_id": 385,
+  "premises_lines": [
+   "If someone is ranked highly by the Women's Tennis Association, then they are one of the most active players in major tennis.",
+   "Everyone who lost to Iga Świątek at Roland Garros 2022 is ranked highly by the Women's Tennis Association.",
+   "All female tennis players at Roland Garros 2022 lost to Iga Świątek.",
+   "All tennis players at Roland Garros 2022 are either female or male.",
+   "All male tennis players at Roland Garros in 2022 lost to Rafael Nadal.",
+   "If Coco Gauff is ranked highly by the Women's Tennis Association or lost to Rafael Nadal, then Coco Gauff is not a male tennis player at Roland Garros 2022.",
+   "Coco Gauff is at Roland Garros 2022."
+  ],
+  "conclusion": "Coco Gauff is not both a player who lost to Iga Świątek at Roland Garros 2022 and one of the most active players in major tennis."
+ },
+ {
+  "example_id": 700,
+  "story_id": 256,
+  "premises_lines": [
+   "All cats are mammals.",
+   "Some pets are not mammals."
+  ],
+  "conclusion": "No pets are cats."
+ },
+ {
+  "example_id": 456,
+  "story_id": 159,
+  "premises_lines": [
+   "There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+   "All students who want to have a long vacation have summer as their favorite season.",
+   "Emma's favorite season is summer.",
+   "Mia's favorite season is not the same as Emma's.",
+   "James wants to have a long vacation."
+  ],
+  "conclusion": "James's favorite season is summer."
+ },
+ {
+  "example_id": 457,
+  "story_id": 159,
+  "premises_lines": [
+   "There are four seasons in a year: Spring, Summer, Fall, and Winter.",
+   "All students who want to have a long vacation have summer as their favorite season.",
+   "Emma's favorite season is summer.",
+   "Mia's favorite season is not the same as Emma's.",
+   "James wants to have a long vacation."
+  ],
+  "conclusion": "Mia's favorite season is spring."
+ },
+ {
+  "example_id": 904,
+  "story_id": 343,
+  "premises_lines": [
+   "No digital media are analog.",
+   "Every printed text is analog media.",
+   "All streaming services are digital media.",
+   "If an object is a hardcover book, then it is printed text.",
+   "If 1984 is a streaming service, then 1984 is a hardcover book."
+  ],
+  "conclusion": "1984 is printed text."
+ },
+ {
+  "example_id": 905,
+  "story_id": 343,
+  "premises_lines": [
+   "No digital media are analog.",
+   "Every printed text is analog media.",
+   "All streaming services are digital media.",
+   "If an object is a hardcover book, then it is printed text.",
+   "If 1984 is a streaming service, then 1984 is a hardcover book."
+  ],
+  "conclusion": "1984 is a streaming service."
+ },
+ {
+  "example_id": 906,
+  "story_id": 343,
+  "premises_lines": [
+   "No digital media are analog.",
+   "Every printed text is analog media.",
+   "All streaming services are digital media.",
+   "If an object is a hardcover book, then it is printed text.",
+   "If 1984 is a streaming service, then 1984 is a hardcover book."
+  ],
+  "conclusion": "1984 is not a streaming service."
+ },
+ {
+  "example_id": 608,
+  "story_id": 213,
+  "premises_lines": [
+   "All Romance languages are Indo-European languages.",
+   "Romance languages are a language family.",
+   "All languages within a language family are related to each other.",
+   "French and Spanish are both Romance languages.",
+   "German is related to Spanish.",
+   "Basque is not related to any other language."
+  ],
+  "conclusion": "Basque is a Romance language."
+ },
+ {
+  "example_id": 609,
+  "story_id": 213,
+  "premises_lines": [
+   "All Romance languages are Indo-European languages.",
+   "Romance languages are a language family.",
+   "All languages within a language family are related to each other.",
+   "French and Spanish are both Romance languages.",
+   "German is related to Spanish.",
+   "Basque is not related to any other language."
+  ],
+  "conclusion": "German is a Romance language."
+ },
+ {
+  "example_id": 610,
+  "story_id": 213,
+  "premises_lines": [
+   "All Romance languages are Indo-European languages.",
+   "Romance languages are a language family.",
+   "All languages within a language family are related to each other.",
+   "French and Spanish are both Romance languages.",
+   "German is related to Spanish.",
+   "Basque is not related to any other language."
+  ],
+  "conclusion": "French is an Indo-European language."
+ },
+ {
+  "example_id": 240,
+  "story_id": 79,
+  "premises_lines": [
+   "Robert Lewandowski is a striker.",
+   "Strikers are soccer players.",
+   "Robert Lewandowski left Bayern Munchen.",
+   "If a player leaves a team they no longer play for that team."
+  ],
+  "conclusion": "Robert Lewandowski is a soccer player."
+ },
+ {
+  "example_id": 241,
+  "story_id": 79,
+  "premises_lines": [
+   "Robert Lewandowski is a striker.",
+   "Strikers are soccer players.",
+   "Robert Lewandowski left Bayern Munchen.",
+   "If a player leaves a team they no longer play for that team."
+  ],
+  "conclusion": "Robert Lewandowski plays for Bayern Munchen."
+ },
+ {
+  "example_id": 242,
+  "story_id": 79,
+  "premises_lines": [
+   "Robert Lewandowski is a striker.",
+   "Strikers are soccer players.",
+   "Robert Lewandowski left Bayern Munchen.",
+   "If a player leaves a team they no longer play for that team."
+  ],
+  "conclusion": "Robert Lewandowski is a star."
+ },
+ {
+  "example_id": 4,
+  "story_id": 2,
+  "premises_lines": [
+   "Billings is a city in the state of Montana in U.S.",
+   "The state of Montana includes the cities of Butte, Helena, and Missoula.",
+   "White Sulphur Springs and Butte are cities in the same state in U.S.",
+   "The city of St Pierre is not in the state of Montana.",
+   "Any city in Butte is not in St Pierre.",
+   "A city can only be in one state in U.S.  except for Bristol, Texarkana, Texhoma and Union City."
+  ],
+  "conclusion": "Butte and St Pierre are in the same state."
+ },
+ {
+  "example_id": 5,
+  "story_id": 2,
+  "premises_lines": [
+   "Billings is a city in the state of Montana in U.S.",
+   "The state of Montana includes the cities of Butte, Helena, and Missoula.",
+   "White Sulphur Springs and Butte are cities in the same state in U.S.",
+   "The city of St Pierre is not in the state of Montana.",
+   "Any city in Butte is not in St Pierre.",
+   "A city can only be in one state in U.S.  except for Bristol, Texarkana, Texhoma and Union City."
+  ],
+  "conclusion": "St Pierre and Bismarck are in the same state."
+ },
+ {
+  "example_id": 6,
+  "story_id": 2,
+  "premises_lines": [
+   "Billings is a city in the state of Montana in U.S.",
+   "The state of Montana includes the cities of Butte, Helena, and Missoula.",
+   "White Sulphur Springs and Butte are cities in the same state in U.S.",
+   "The city of St Pierre is not in the state of Montana.",
+   "Any city in Butte is not in St Pierre.",
+   "A city can only be in one state in U.S.  except for Bristol, Texarkana, Texhoma and Union City."
+  ],
+  "conclusion": "Montana is home to the city of Missoula."
+ },
+ {
+  "example_id": 548,
+  "story_id": 192,
+  "premises_lines": [
+   "International students in the US have either an F1 visa or a J1 visa.",
+   "An international student in the US with an F1 visa needs to apply for CPT or OPT if the student wants to work in the US.",
+   "Mike is an international student.",
+   "Mike needs to apply for CPT if he wants to work in the US."
+  ],
+  "conclusion": "Mike has an F1 visa."
+ },
+ {
+  "example_id": 549,
+  "story_id": 192,
+  "premises_lines": [
+   "International students in the US have either an F1 visa or a J1 visa.",
+   "An international student in the US with an F1 visa needs to apply for CPT or OPT if the student wants to work in the US.",
+   "Mike is an international student.",
+   "Mike needs to apply for CPT if he wants to work in the US."
+  ],
+  "conclusion": "Mike has a J1 visa."
+ },
+ {
+  "example_id": 1271,
+  "story_id": 442,
+  "premises_lines": [
+   "All Brown Swiss cattle are cows.",
+   "Some pets are Brown Swiss Cattle.",
+   "All cows are domesticated animals.",
+   "Alligators are not domesticated animals.",
+   "Ted is an alligator."
+  ],
+  "conclusion": "Ted is a pet."
+ },
+ {
+  "example_id": 1272,
+  "story_id": 442,
+  "premises_lines": [
+   "All Brown Swiss cattle are cows.",
+   "Some pets are Brown Swiss Cattle.",
+   "All cows are domesticated animals.",
+   "Alligators are not domesticated animals.",
+   "Ted is an alligator."
+  ],
+  "conclusion": "Ted is a pet and Brown Swiss cattle"
+ },
+ {
+  "example_id": 1273,
+  "story_id": 442,
+  "premises_lines": [
+   "All Brown Swiss cattle are cows.",
+   "Some pets are Brown Swiss Cattle.",
+   "All cows are domesticated animals.",
+   "Alligators are not domesticated animals.",
+   "Ted is an alligator."
+  ],
+  "conclusion": "If Ted is a Brown Swiss cattle, then Ted is not a pet."
+ },
+ {
+  "example_id": 663,
+  "story_id": 234,
+  "premises_lines": [
+   "Yale University is a private Ivy League research university.",
+   "Yale University moved to New Haven in 1716.",
+   "Yale university's endowment was valued at $42.3 billion.",
+   "A list of residential colleges at Yale: Benjamin Franklin College, Berkeley College, Branford College, Davenport College, Ezra Stiles College, Grace Hopper College, Jonathan Edwards College, Morse College, Pauli Murray College, Pierson College, Saybrook College, Silliman College, Timothy Dwight College, and Trumbull College."
+  ],
+  "conclusion": "A private Ivy League research university moved to New Haven."
+ },
+ {
+  "example_id": 664,
+  "story_id": 234,
+  "premises_lines": [
+   "Yale University is a private Ivy League research university.",
+   "Yale University moved to New Haven in 1716.",
+   "Yale university's endowment was valued at $42.3 billion.",
+   "A list of residential colleges at Yale: Benjamin Franklin College, Berkeley College, Branford College, Davenport College, Ezra Stiles College, Grace Hopper College, Jonathan Edwards College, Morse College, Pauli Murray College, Pierson College, Saybrook College, Silliman College, Timothy Dwight College, and Trumbull College."
+  ],
+  "conclusion": "Yale University has the largest university endowment of any educational institution."
+ },
+ {
+  "example_id": 665,
+  "story_id": 234,
+  "premises_lines": [
+   "Yale University is a private Ivy League research university.",
+   "Yale University moved to New Haven in 1716.",
+   "Yale university's endowment was valued at $42.3 billion.",
+   "A list of residential colleges at Yale: Benjamin Franklin College, Berkeley College, Branford College, Davenport College, Ezra Stiles College, Grace Hopper College, Jonathan Edwards College, Morse College, Pauli Murray College, Pierson College, Saybrook College, Silliman College, Timothy Dwight College, and Trumbull College."
+  ],
+  "conclusion": "Pierson College is a residential college at Yale."
+ },
+ {
+  "example_id": 360,
+  "story_id": 120,
+  "premises_lines": [
+   "Badults is a British Sitcom series starring members of Pappy's.",
+   "Badults was piloted in July 2013 on BBC Three.",
+   "The Working title \"The Secret Dude Society\" was used for Badults.",
+   "Andrew Collins was the script editor for Badults."
+  ],
+  "conclusion": "Andrew Collins was the script editor for a series with the working title \"The Secret Dude Society\"."
+ },
+ {
+  "example_id": 361,
+  "story_id": 120,
+  "premises_lines": [
+   "Badults is a British Sitcom series starring members of Pappy's.",
+   "Badults was piloted in July 2013 on BBC Three.",
+   "The Working title \"The Secret Dude Society\" was used for Badults.",
+   "Andrew Collins was the script editor for Badults."
+  ],
+  "conclusion": "No members of Pappy's have starred in a show piloting on BBC Two or BBC Three."
+ },
+ {
+  "example_id": 819,
+  "story_id": 322,
+  "premises_lines": [
+   "All growth stocks are bought to earn profits from rapid price appreciation.",
+   "If the stock price is bought to earn profits from rapid price appreciation, then it is not suitable for a retirement fund.",
+   "Some stocks are growth stocks.",
+   "All mature stocks are suitable for a retirement fund.",
+   "KO is a mature stock."
+  ],
+  "conclusion": "KO is a stock."
+ },
+ {
+  "example_id": 820,
+  "story_id": 322,
+  "premises_lines": [
+   "All growth stocks are bought to earn profits from rapid price appreciation.",
+   "If the stock price is bought to earn profits from rapid price appreciation, then it is not suitable for a retirement fund.",
+   "Some stocks are growth stocks.",
+   "All mature stocks are suitable for a retirement fund.",
+   "KO is a mature stock."
+  ],
+  "conclusion": "KO is a stock and a growth stock."
+ },
+ {
+  "example_id": 821,
+  "story_id": 322,
+  "premises_lines": [
+   "All growth stocks are bought to earn profits from rapid price appreciation.",
+   "If the stock price is bought to earn profits from rapid price appreciation, then it is not suitable for a retirement fund.",
+   "Some stocks are growth stocks.",
+   "All mature stocks are suitable for a retirement fund.",
+   "KO is a mature stock."
+  ],
+  "conclusion": "If KO is a growth stock or bought to earn profits from rapid price appreciation, then KO is neither a stock nor is its price volatile."
+ },
+ {
+  "example_id": 253,
+  "story_id": 83,
+  "premises_lines": [
+   "All vehicle registration plates in Istanbul begin with the number 34.",
+   "Plates that do not begin with the number 34 are not from Istanbul.",
+   "Joe's vehicle registration plate is from Istanbul.",
+   "Tom's license plate begins with the number 35.",
+   "If a license plate begins with the number 35, then it does not begin with the number 34."
+  ],
+  "conclusion": "Joe's license plate begins with the number 34."
+ },
+ {
+  "example_id": 254,
+  "story_id": 83,
+  "premises_lines": [
+   "All vehicle registration plates in Istanbul begin with the number 34.",
+   "Plates that do not begin with the number 34 are not from Istanbul.",
+   "Joe's vehicle registration plate is from Istanbul.",
+   "Tom's license plate begins with the number 35.",
+   "If a license plate begins with the number 35, then it does not begin with the number 34."
+  ],
+  "conclusion": "Tom's license plate is from Istanbul."
+ },
+ {
+  "example_id": 979,
+  "story_id": 368,
+  "premises_lines": [
+   "If people at Mary's school work in student jobs on campus, then they need to earn money to help pay for their college tuition.",
+   "If people at Mary's school order takeout frequently in college, then they work in student jobs on campus.",
+   "People at Mary's school order takeout frequently in college or enjoy the dining hall meals and recipes.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they are not picky eaters.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.",
+   "Hannah is at Mary's school.",
+   "Hannah works in student jobs on campus and if she needs to earn money to help pay for her college tuition, then she is neither picky nor needs to earn money to help pay for her college tuition."
+  ],
+  "conclusion": "Hannah needs to earn money to help pay for her college tuition."
+ },
+ {
+  "example_id": 980,
+  "story_id": 368,
+  "premises_lines": [
+   "If people at Mary's school work in student jobs on campus, then they need to earn money to help pay for their college tuition.",
+   "If people at Mary's school order takeout frequently in college, then they work in student jobs on campus.",
+   "People at Mary's school order takeout frequently in college or enjoy the dining hall meals and recipes.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they are not picky eaters.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.",
+   "Hannah is at Mary's school.",
+   "Hannah works in student jobs on campus and if she needs to earn money to help pay for her college tuition, then she is neither picky nor needs to earn money to help pay for her college tuition."
+  ],
+  "conclusion": "Hannah is at Mary's school and she is not a picky eater and spends a lot of her time eating and catching up with friends in the campus dining halls."
+ },
+ {
+  "example_id": 981,
+  "story_id": 368,
+  "premises_lines": [
+   "If people at Mary's school work in student jobs on campus, then they need to earn money to help pay for their college tuition.",
+   "If people at Mary's school order takeout frequently in college, then they work in student jobs on campus.",
+   "People at Mary's school order takeout frequently in college or enjoy the dining hall meals and recipes.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they are not picky eaters.",
+   "If people at Mary's school enjoy the dining hall meals and recipes, then they spend a lot of their time eating and catching up with friends in the campus dining halls.",
+   "Hannah is at Mary's school.",
+   "Hannah works in student jobs on campus and if she needs to earn money to help pay for her college tuition, then she is neither picky nor needs to earn money to help pay for her college tuition."
+  ],
+  "conclusion": "Hannah is at Mary's school and she either is not a picky eater or, if she is, then she spends a lot of her time eating and catching up with friends in the campus dining halls."
+ },
+ {
+  "example_id": 805,
+  "story_id": 319,
+  "premises_lines": [
+   "No baked sweets are spicy.",
+   "All cupcakes are baked sweets.",
+   "All mala hotpots are spicy.",
+   "All products from Baked by Melissa are cupcakes.",
+   "Dried Thai chilies are spicy or mala hotpots or not baked sweets."
+  ],
+  "conclusion": "Dried Thai chilies are products of Baked by Melissa."
+ },
+ {
+  "example_id": 806,
+  "story_id": 319,
+  "premises_lines": [
+   "No baked sweets are spicy.",
+   "All cupcakes are baked sweets.",
+   "All mala hotpots are spicy.",
+   "All products from Baked by Melissa are cupcakes.",
+   "Dried Thai chilies are spicy or mala hotpots or not baked sweets."
+  ],
+  "conclusion": "Dried Thai chilies are not products of Baked by Melissa."
+ },
+ {
+  "example_id": 807,
+  "story_id": 319,
+  "premises_lines": [
+   "No baked sweets are spicy.",
+   "All cupcakes are baked sweets.",
+   "All mala hotpots are spicy.",
+   "All products from Baked by Melissa are cupcakes.",
+   "Dried Thai chilies are spicy or mala hotpots or not baked sweets."
+  ],
+  "conclusion": "Dried Thai chilies are a mala hotpot."
+ },
+ {
+  "example_id": 808,
+  "story_id": 319,
+  "premises_lines": [
+   "No baked sweets are spicy.",
+   "All cupcakes are baked sweets.",
+   "All mala hotpots are spicy.",
+   "All products from Baked by Melissa are cupcakes.",
+   "Dried Thai chilies are spicy or mala hotpots or not baked sweets."
+  ],
+  "conclusion": "Dried Thai chilies are neither products of Baked by Melissa nor baked sweets."
+ },
+ {
+  "example_id": 809,
+  "story_id": 319,
+  "premises_lines": [
+   "No baked sweets are spicy.",
+   "All cupcakes are baked sweets.",
+   "All mala hotpots are spicy.",
+   "All products from Baked by Melissa are cupcakes.",
+   "Dried Thai chilies are spicy or mala hotpots or not baked sweets."
+  ],
+  "conclusion": "Dried Thai chilies are cupcakes and products of Baked by Melissa."
+ },
+ {
+  "example_id": 754,
+  "story_id": 306,
+  "premises_lines": [
+   "If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.",
+   "All restaurants with a rating greater than four are listed in Yelp’s recommendations.",
+   "Some restaurants that do not provide take-out service receive many negative reviews.",
+   "All restaurants that are popular among local residents have ratings greater than four.",
+   "The Hamden Plaza Subway store has a rating greater than four, or it is popular among local residents."
+  ],
+  "conclusion": "If the Hamden Plaza Subway store provides take-out service and receives many negative reviews, then its rating is greater than 4 and it does not provide take-out service."
+ },
+ {
+  "example_id": 755,
+  "story_id": 306,
+  "premises_lines": [
+   "If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.",
+   "All restaurants with a rating greater than four are listed in Yelp’s recommendations.",
+   "Some restaurants that do not provide take-out service receive many negative reviews.",
+   "All restaurants that are popular among local residents have ratings greater than four.",
+   "The Hamden Plaza Subway store has a rating greater than four, or it is popular among local residents."
+  ],
+  "conclusion": "The Hamden Plaza Subway store provides take-out service or does not receive many negative reviews."
+ },
+ {
+  "example_id": 756,
+  "story_id": 306,
+  "premises_lines": [
+   "If a restaurant is listed in Yelp’s recommendations, then the restaurant has not received many negative reviews.",
+   "All restaurants with a rating greater than four are listed in Yelp’s recommendations.",
+   "Some restaurants that do not provide take-out service receive many negative reviews.",
+   "All restaurants that are popular among local residents have ratings greater than four.",
+   "The Hamden Plaza Subway store has a rating greater than four, or it is popular among local residents."
+  ],
+  "conclusion": "The Hamden Plaza store does not provide take-out service."
+ },
+ {
+  "example_id": 688,
+  "story_id": 245,
+  "premises_lines": [
+   "In superhero movies, the good guys always win.",
+   "The Surprising Adventures of Sir Digby Chicken Caesar is a superhero movie.",
+   "Good guys fight bad guys and vice versa.",
+   "Sir Digby fights his nemesis.",
+   "If a superhero movie is named after a character, that character is a good guy.",
+   "The Surprising Adventures of Sir Digby Chicken Caesar is named after Sir Digby.",
+   "If somebody wins a fight, the person they are fighting does not win.",
+   "If a superhero movie is named after a character, that character is in the movie."
+  ],
+  "conclusion": "Sir Digby’s nemesis does not win."
+ },
+ {
+  "example_id": 171,
+  "story_id": 58,
+  "premises_lines": [
+   "Books contain tons of knowledge.",
+   "When a person reads a book, that person gains knowledge.",
+   "If a person gains knowledge, they become smarter.",
+   "Harry read the book “Walden” by Henry Thoreau."
+  ],
+  "conclusion": "Walden contains knowledge."
+ },
+ {
+  "example_id": 172,
+  "story_id": 58,
+  "premises_lines": [
+   "Books contain tons of knowledge.",
+   "When a person reads a book, that person gains knowledge.",
+   "If a person gains knowledge, they become smarter.",
+   "Harry read the book “Walden” by Henry Thoreau."
+  ],
+  "conclusion": "Harry is smarter than before."
+ },
+ {
+  "example_id": 173,
+  "story_id": 58,
+  "premises_lines": [
+   "Books contain tons of knowledge.",
+   "When a person reads a book, that person gains knowledge.",
+   "If a person gains knowledge, they become smarter.",
+   "Harry read the book “Walden” by Henry Thoreau."
+  ],
+  "conclusion": "A smarter person has gained knowledge."
+ },
+ {
+  "example_id": 546,
+  "story_id": 191,
+  "premises_lines": [
+   "A natural language processing task can be categorized as either a language generation task or a language understanding task.",
+   "If the output of a natural language processing task is a text sequence, then it is a language generation task.",
+   "Machine translation is a natural language processing task.",
+   "The output of machine translation is a text sequence."
+  ],
+  "conclusion": "Machine translation is a language generation task."
+ },
+ {
+  "example_id": 547,
+  "story_id": 191,
+  "premises_lines": [
+   "A natural language processing task can be categorized as either a language generation task or a language understanding task.",
+   "If the output of a natural language processing task is a text sequence, then it is a language generation task.",
+   "Machine translation is a natural language processing task.",
+   "The output of machine translation is a text sequence."
+  ],
+  "conclusion": "Machine translation is a language understanding task."
+ },
+ {
+  "example_id": 476,
+  "story_id": 166,
+  "premises_lines": [
+   "Pets are allowed in some managed buildings.",
+   "A deposit is required to rent an apartment in a managed building.",
+   "The security deposit can be either equal to the monthly rent at a managed building or more.",
+   "Fluffy is Tom's cat.",
+   "Cats are pets.",
+   "The Olive Garden is a managed building.",
+   "The monthly rent at the Olive Garden is $2000.",
+   "$2000 is more than $1500.",
+   "Tom will rent an apartment in a managed building if he is allowed to move in with Fluffy, and the security deposit is no more than $1500.",
+   "If a managed building allows pets, then people are allowed to move in with a pet."
+  ],
+  "conclusion": "Tom will rent an apartment in The Olive Garden."
+ },
+ {
+  "example_id": 477,
+  "story_id": 166,
+  "premises_lines": [
+   "Pets are allowed in some managed buildings.",
+   "A deposit is required to rent an apartment in a managed building.",
+   "The security deposit can be either equal to the monthly rent at a managed building or more.",
+   "Fluffy is Tom's cat.",
+   "Cats are pets.",
+   "The Olive Garden is a managed building.",
+   "The monthly rent at the Olive Garden is $2000.",
+   "$2000 is more than $1500.",
+   "Tom will rent an apartment in a managed building if he is allowed to move in with Fluffy, and the security deposit is no more than $1500.",
+   "If a managed building allows pets, then people are allowed to move in with a pet."
+  ],
+  "conclusion": "Tom is allowed to move into an apartment in The Olive Garden with Fluffy."
+ },
+ {
+  "example_id": 478,
+  "story_id": 166,
+  "premises_lines": [
+   "Pets are allowed in some managed buildings.",
+   "A deposit is required to rent an apartment in a managed building.",
+   "The security deposit can be either equal to the monthly rent at a managed building or more.",
+   "Fluffy is Tom's cat.",
+   "Cats are pets.",
+   "The Olive Garden is a managed building.",
+   "The monthly rent at the Olive Garden is $2000.",
+   "$2000 is more than $1500.",
+   "Tom will rent an apartment in a managed building if he is allowed to move in with Fluffy, and the security deposit is no more than $1500.",
+   "If a managed building allows pets, then people are allowed to move in with a pet."
+  ],
+  "conclusion": "The security deposit at the Olive Garden is either $2000 or more."
+ },
+ {
+  "example_id": 933,
+  "story_id": 352,
+  "premises_lines": [
+   "All business organizations are legal entities.",
+   "All companies are business organizations.",
+   "All private companies are companies.",
+   "All legal entities are created under law.",
+   "All legal entities have legal obligations.",
+   "If the Harvard Weekly Book Club is created under law, then it is not a private company."
+  ],
+  "conclusion": "The Harvard Weekly Book club has legal obligations."
+ },
+ {
+  "example_id": 934,
+  "story_id": 352,
+  "premises_lines": [
+   "All business organizations are legal entities.",
+   "All companies are business organizations.",
+   "All private companies are companies.",
+   "All legal entities are created under law.",
+   "All legal entities have legal obligations.",
+   "If the Harvard Weekly Book Club is created under law, then it is not a private company."
+  ],
+  "conclusion": "The Harvard Weekly Book club has legal obligations and is a private company."
+ },
+ {
+  "example_id": 935,
+  "story_id": 352,
+  "premises_lines": [
+   "All business organizations are legal entities.",
+   "All companies are business organizations.",
+   "All private companies are companies.",
+   "All legal entities are created under law.",
+   "All legal entities have legal obligations.",
+   "If the Harvard Weekly Book Club is created under law, then it is not a private company."
+  ],
+  "conclusion": "If the Harvard Weekly Book club is a private company, then it either has legal obligations or is created under law."
+ },
+ {
+  "example_id": 1366,
+  "story_id": 472,
+  "premises_lines": [
+   "Animals are either invertebrates or vertebrates.",
+   "All animals with backbones reproduce by male-and-female mating.",
+   "All vertebrate animals have a backbone.",
+   "All bees do not reproduce by male-and-female mating.",
+   "All queen bees are bees.",
+   "Harry is a bee."
+  ],
+  "conclusion": "Harry is a queen bee."
+ },
+ {
+  "example_id": 1367,
+  "story_id": 472,
+  "premises_lines": [
+   "Animals are either invertebrates or vertebrates.",
+   "All animals with backbones reproduce by male-and-female mating.",
+   "All vertebrate animals have a backbone.",
+   "All bees do not reproduce by male-and-female mating.",
+   "All queen bees are bees.",
+   "Harry is a bee."
+  ],
+  "conclusion": "Harry is an invertebrate or a queen bee."
+ },
+ {
+  "example_id": 1368,
+  "story_id": 472,
+  "premises_lines": [
+   "Animals are either invertebrates or vertebrates.",
+   "All animals with backbones reproduce by male-and-female mating.",
+   "All vertebrate animals have a backbone.",
+   "All bees do not reproduce by male-and-female mating.",
+   "All queen bees are bees.",
+   "Harry is a bee."
+  ],
+  "conclusion": "If Harry is either both a vertebrate and an animal with a backbone, or neither a vertebrate nor an animal with a backbone, then Harry is neither an invertebrate nor a queen bee."
+ },
+ {
+  "example_id": 1011,
+  "story_id": 379,
+  "premises_lines": [
+   "People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.",
+   "If people have siblings who were born together, then they were born in a multiple birth.",
+   "If people complain often about annoying siblings, then they have siblings who were born together.",
+   "If people live at home, then they do not live with strangers.",
+   "If people spend a lot of time hanging out with and playing with their siblings, then they often live at home.",
+   "Luke either is a baby born in a multiple birth and live with strangers, or is not a baby born in a multiple birth and does not live with strangers"
+  ],
+  "conclusion": "Luke spends a lot of time hanging out and playing with his siblings."
+ },
+ {
+  "example_id": 1012,
+  "story_id": 379,
+  "premises_lines": [
+   "People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.",
+   "If people have siblings who were born together, then they were born in a multiple birth.",
+   "If people complain often about annoying siblings, then they have siblings who were born together.",
+   "If people live at home, then they do not live with strangers.",
+   "If people spend a lot of time hanging out with and playing with their siblings, then they often live at home.",
+   "Luke either is a baby born in a multiple birth and live with strangers, or is not a baby born in a multiple birth and does not live with strangers"
+  ],
+  "conclusion": "Luke complains often about annoying siblings."
+ },
+ {
+  "example_id": 1013,
+  "story_id": 379,
+  "premises_lines": [
+   "People who are born in a multiple birth with siblings spend a lot of time hanging out with and playing with their siblings.",
+   "If people have siblings who were born together, then they were born in a multiple birth.",
+   "If people complain often about annoying siblings, then they have siblings who were born together.",
+   "If people live at home, then they do not live with strangers.",
+   "If people spend a lot of time hanging out with and playing with their siblings, then they often live at home.",
+   "Luke either is a baby born in a multiple birth and live with strangers, or is not a baby born in a multiple birth and does not live with strangers"
+  ],
+  "conclusion": "Luke is neither born in a multiple birth nor complains often about annoying siblings."
+ },
+ {
+  "example_id": 560,
+  "story_id": 197,
+  "premises_lines": [
+   "It costs $205 to take the GRE test, which is cheaper than $300.",
+   "ETS provides financial aid to those GRE applicants who prove economic hardship.",
+   "Those living in single-parent families or having few resources available to them can prove economic hardship.",
+   "Tom lives in a single-parent family.",
+   "Tom's dad has been out of work, and Tom has few resources available to them.",
+   "Tom is applying to take the GRE test."
+  ],
+  "conclusion": "ETS provides financial aid to Tom."
+ },
+ {
+  "example_id": 561,
+  "story_id": 197,
+  "premises_lines": [
+   "It costs $205 to take the GRE test, which is cheaper than $300.",
+   "ETS provides financial aid to those GRE applicants who prove economic hardship.",
+   "Those living in single-parent families or having few resources available to them can prove economic hardship.",
+   "Tom lives in a single-parent family.",
+   "Tom's dad has been out of work, and Tom has few resources available to them.",
+   "Tom is applying to take the GRE test."
+  ],
+  "conclusion": "It costs below US $300 to take the GRE test."
+ },
+ {
+  "example_id": 562,
+  "story_id": 197,
+  "premises_lines": [
+   "It costs $205 to take the GRE test, which is cheaper than $300.",
+   "ETS provides financial aid to those GRE applicants who prove economic hardship.",
+   "Those living in single-parent families or having few resources available to them can prove economic hardship.",
+   "Tom lives in a single-parent family.",
+   "Tom's dad has been out of work, and Tom has few resources available to them.",
+   "Tom is applying to take the GRE test."
+  ],
+  "conclusion": "No one taking the GRE test has financial aid provided to them by something."
+ },
+ {
+  "example_id": 958,
+  "story_id": 361,
+  "premises_lines": [
+   "If people spill a lot of food on their clothing, then they are not notably tidy.",
+   "All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.",
+   "If people are cleanly, then they are notably tidy.",
+   "If people value order and spotlessness, then they are cleanly.",
+   "All people whose families prioritize order and spotlessness themselves value order and spotlessness.",
+   "Peter is either a person who spills a lot of food on his clothing and is cleanly, or a person who does not spill a lot of food on his clothing and is not cleanly"
+  ],
+  "conclusion": "Peter is notably tidy."
+ },
+ {
+  "example_id": 959,
+  "story_id": 361,
+  "premises_lines": [
+   "If people spill a lot of food on their clothing, then they are not notably tidy.",
+   "All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.",
+   "If people are cleanly, then they are notably tidy.",
+   "If people value order and spotlessness, then they are cleanly.",
+   "All people whose families prioritize order and spotlessness themselves value order and spotlessness.",
+   "Peter is either a person who spills a lot of food on his clothing and is cleanly, or a person who does not spill a lot of food on his clothing and is not cleanly"
+  ],
+  "conclusion": "Peter is either a  clumsy foodie who goes out frequently to find new food restaurants to try or he is someone whose family prioritizes order and spotlessness."
+ },
+ {
+  "example_id": 960,
+  "story_id": 361,
+  "premises_lines": [
+   "If people spill a lot of food on their clothing, then they are not notably tidy.",
+   "All clumsy foodies who go out frequently to find new food restaurants to try are people who spill a lot of food on their clothing.",
+   "If people are cleanly, then they are notably tidy.",
+   "If people value order and spotlessness, then they are cleanly.",
+   "All people whose families prioritize order and spotlessness themselves value order and spotlessness.",
+   "Peter is either a person who spills a lot of food on his clothing and is cleanly, or a person who does not spill a lot of food on his clothing and is not cleanly"
+  ],
+  "conclusion": "Peter is either both a clumsy foodie who goes out frequently to find new food restaurants to try and issomeone whose family prioritizes order and spotlessness, or he neither is a clumsy foodie who goes out frequently to find new food restaurants to try nor does his family prioritize order and spotlessness."
+ },
+ {
+  "example_id": 706,
+  "story_id": 262,
+  "premises_lines": [
+   "All fir trees are evergreens.",
+   "Some objects of worship are fir trees."
+  ],
+  "conclusion": "Some evergreens are not objects of worship."
+ },
+ {
+  "example_id": 370,
+  "story_id": 124,
+  "premises_lines": [
+   "The Picuris Mountains are a mountain range in New Mexico or Texas.",
+   "Juan de Onate visited the Picuris Mountains.",
+   "The Harding Pegmatite Mine, located in the Picuris Mountains, was donated.",
+   "There are no mountain ranges in texas that have mines that have been donated."
+  ],
+  "conclusion": "Juan de Onate visited a mountain range in New Mexico."
+ },
+ {
+  "example_id": 371,
+  "story_id": 124,
+  "premises_lines": [
+   "The Picuris Mountains are a mountain range in New Mexico or Texas.",
+   "Juan de Onate visited the Picuris Mountains.",
+   "The Harding Pegmatite Mine, located in the Picuris Mountains, was donated.",
+   "There are no mountain ranges in texas that have mines that have been donated."
+  ],
+  "conclusion": "Juan de Onate visited a mountain range in Texas."
+ },
+ {
+  "example_id": 372,
+  "story_id": 124,
+  "premises_lines": [
+   "The Picuris Mountains are a mountain range in New Mexico or Texas.",
+   "Juan de Onate visited the Picuris Mountains.",
+   "The Harding Pegmatite Mine, located in the Picuris Mountains, was donated.",
+   "There are no mountain ranges in texas that have mines that have been donated."
+  ],
+  "conclusion": "The Harding Pegmatite Mine is not located in a mountain range in New Mexico."
+ },
+ {
+  "example_id": 527,
+  "story_id": 183,
+  "premises_lines": [
+   "If a man is taller than another man, the taller one can block the other's shooting.",
+   "Michael is a man who is taller than everyone else in his class.",
+   "If person x is taller than person y, and person y is taller than person z, then x is taller than z",
+   "Peter is a man who is taller than Michael.",
+   "Michael can block any shooting from a person as long as the person does not jump when shooting.",
+   "Michael cannot block Windy's shooting.",
+   "Every shooter who can jump when shooting is a great shooter."
+  ],
+  "conclusion": "Peter is shorter than a man in Michael's class."
+ },
+ {
+  "example_id": 528,
+  "story_id": 183,
+  "premises_lines": [
+   "If a man is taller than another man, the taller one can block the other's shooting.",
+   "Michael is a man who is taller than everyone else in his class.",
+   "If person x is taller than person y, and person y is taller than person z, then x is taller than z",
+   "Peter is a man who is taller than Michael.",
+   "Michael can block any shooting from a person as long as the person does not jump when shooting.",
+   "Michael cannot block Windy's shooting.",
+   "Every shooter who can jump when shooting is a great shooter."
+  ],
+  "conclusion": "Windy is a great shooter."
+ },
+ {
+  "example_id": 529,
+  "story_id": 183,
+  "premises_lines": [
+   "If a man is taller than another man, the taller one can block the other's shooting.",
+   "Michael is a man who is taller than everyone else in his class.",
+   "If person x is taller than person y, and person y is taller than person z, then x is taller than z",
+   "Peter is a man who is taller than Michael.",
+   "Michael can block any shooting from a person as long as the person does not jump when shooting.",
+   "Michael cannot block Windy's shooting.",
+   "Every shooter who can jump when shooting is a great shooter."
+  ],
+  "conclusion": "Peter can block Windy's shooting."
+ },
+ {
+  "example_id": 439,
+  "story_id": 151,
+  "premises_lines": [
+   "Barutin Cove is a cove named after the Bulgarian settlement of Barutin.",
+   "Barutin Cove is on the southwest coast of Snow Island.",
+   "Snow Island, Greenwich Island, and Deception Island are located in the South Shetland Islands.",
+   "Antarctica is located on the South Shetland Islands.",
+   "If place A is located in place B and place B is located in place C, then place A is located in place C."
+  ],
+  "conclusion": "Barutin Cove is named after all islands in Antarctica."
+ },
+ {
+  "example_id": 440,
+  "story_id": 151,
+  "premises_lines": [
+   "Barutin Cove is a cove named after the Bulgarian settlement of Barutin.",
+   "Barutin Cove is on the southwest coast of Snow Island.",
+   "Snow Island, Greenwich Island, and Deception Island are located in the South Shetland Islands.",
+   "Antarctica is located on the South Shetland Islands.",
+   "If place A is located in place B and place B is located in place C, then place A is located in place C."
+  ],
+  "conclusion": "There is at least one cove in Antarctica named after a place in Bulgaria."
+ },
+ {
+  "example_id": 441,
+  "story_id": 151,
+  "premises_lines": [
+   "Barutin Cove is a cove named after the Bulgarian settlement of Barutin.",
+   "Barutin Cove is on the southwest coast of Snow Island.",
+   "Snow Island, Greenwich Island, and Deception Island are located in the South Shetland Islands.",
+   "Antarctica is located on the South Shetland Islands.",
+   "If place A is located in place B and place B is located in place C, then place A is located in place C."
+  ],
+  "conclusion": "Barutin Cove is not located in Antarctica."
+ },
+ {
+  "example_id": 739,
+  "story_id": 295,
+  "premises_lines": [
+   "Some affection is love.",
+   "Some love is positive."
+  ],
+  "conclusion": "Some affection is positive."
+ },
+ {
+  "example_id": 786,
+  "story_id": 315,
+  "premises_lines": [
+   "If something can transport multiple passengers, then they are not one-seaters.",
+   "All Tesla Model 3 can transport multiple passengers.",
+   "All single-seat electric cars are one-seaters.",
+   "All Solo EV cars are single-seat electric cars.",
+   "If John's car is not a Tesla Model 3, then John's car is not a Tesla Model 3 or a single-seat electric car."
+  ],
+  "conclusion": "John's car is a Tesla Model 3."
+ },
+ {
+  "example_id": 787,
+  "story_id": 315,
+  "premises_lines": [
+   "If something can transport multiple passengers, then they are not one-seaters.",
+   "All Tesla Model 3 can transport multiple passengers.",
+   "All single-seat electric cars are one-seaters.",
+   "All Solo EV cars are single-seat electric cars.",
+   "If John's car is not a Tesla Model 3, then John's car is not a Tesla Model 3 or a single-seat electric car."
+  ],
+  "conclusion": "John's car is a Solo EV."
+ },
+ {
+  "example_id": 788,
+  "story_id": 315,
+  "premises_lines": [
+   "If something can transport multiple passengers, then they are not one-seaters.",
+   "All Tesla Model 3 can transport multiple passengers.",
+   "All single-seat electric cars are one-seaters.",
+   "All Solo EV cars are single-seat electric cars.",
+   "If John's car is not a Tesla Model 3, then John's car is not a Tesla Model 3 or a single-seat electric car."
+  ],
+  "conclusion": "John's car is not a Solo EV."
+ },
+ {
+  "example_id": 1348,
+  "story_id": 467,
+  "premises_lines": [
+   "All of Peter's pets that are mammals are also animals.",
+   "All monkeys are mammals.",
+   "Peter's pets are all either monkeys or birds.",
+   "Peter's birds can fly.",
+   "All animals that are Peter's pets can breathe.",
+   "If Peter's pet can fly, then it has wings.",
+   "Rock is Peter's pet.",
+   "Rock can fly, or Rock is a bird, or Rock cannot breathe."
+  ],
+  "conclusion": "Rock is a monkey."
+ },
+ {
+  "example_id": 1349,
+  "story_id": 467,
+  "premises_lines": [
+   "All of Peter's pets that are mammals are also animals.",
+   "All monkeys are mammals.",
+   "Peter's pets are all either monkeys or birds.",
+   "Peter's birds can fly.",
+   "All animals that are Peter's pets can breathe.",
+   "If Peter's pet can fly, then it has wings.",
+   "Rock is Peter's pet.",
+   "Rock can fly, or Rock is a bird, or Rock cannot breathe."
+  ],
+  "conclusion": "Rock has wings."
+ },
+ {
+  "example_id": 1350,
+  "story_id": 467,
+  "premises_lines": [
+   "All of Peter's pets that are mammals are also animals.",
+   "All monkeys are mammals.",
+   "Peter's pets are all either monkeys or birds.",
+   "Peter's birds can fly.",
+   "All animals that are Peter's pets can breathe.",
+   "If Peter's pet can fly, then it has wings.",
+   "Rock is Peter's pet.",
+   "Rock can fly, or Rock is a bird, or Rock cannot breathe."
+  ],
+  "conclusion": "Rock does not have wings."
+ },
+ {
+  "example_id": 846,
+  "story_id": 330,
+  "premises_lines": [
+   "All people who make wedding plans are people who are engaged.",
+   "All people who invite others to come to their ceremony make wedding plans.",
+   "Anyone who has a well-attended wedding invites others to come to their ceremony.",
+   "Some people that have well-attended weddings have larger families.",
+   "If John is engaged, then John does not invite friends to their ceremony and make wedding plans.",
+   "If John has a larger family, then either John has a well-attended wedding or invites friends to their ceremony."
+  ],
+  "conclusion": "John has a larger family."
+ },
+ {
+  "example_id": 847,
+  "story_id": 330,
+  "premises_lines": [
+   "All people who make wedding plans are people who are engaged.",
+   "All people who invite others to come to their ceremony make wedding plans.",
+   "Anyone who has a well-attended wedding invites others to come to their ceremony.",
+   "Some people that have well-attended weddings have larger families.",
+   "If John is engaged, then John does not invite friends to their ceremony and make wedding plans.",
+   "If John has a larger family, then either John has a well-attended wedding or invites friends to their ceremony."
+  ],
+  "conclusion": "John does not have a larger family."
+ },
+ {
+  "example_id": 848,
+  "story_id": 330,
+  "premises_lines": [
+   "All people who make wedding plans are people who are engaged.",
+   "All people who invite others to come to their ceremony make wedding plans.",
+   "Anyone who has a well-attended wedding invites others to come to their ceremony.",
+   "Some people that have well-attended weddings have larger families.",
+   "If John is engaged, then John does not invite friends to their ceremony and make wedding plans.",
+   "If John has a larger family, then either John has a well-attended wedding or invites friends to their ceremony."
+  ],
+  "conclusion": "John is engaged."
+ },
+ {
+  "example_id": 849,
+  "story_id": 330,
+  "premises_lines": [
+   "All people who make wedding plans are people who are engaged.",
+   "All people who invite others to come to their ceremony make wedding plans.",
+   "Anyone who has a well-attended wedding invites others to come to their ceremony.",
+   "Some people that have well-attended weddings have larger families.",
+   "If John is engaged, then John does not invite friends to their ceremony and make wedding plans.",
+   "If John has a larger family, then either John has a well-attended wedding or invites friends to their ceremony."
+  ],
+  "conclusion": "John neither has a larger family nor does he invite others to his wedding."
+ },
+ {
+  "example_id": 74,
+  "story_id": 26,
+  "premises_lines": [
+   "Some mammals have teeth.",
+   "Platypuses have no teeth.",
+   "Platypuses are mammals.",
+   "Humans have teeth."
+  ],
+  "conclusion": "Platypuses are mammals with no teeth."
+ },
+ {
+  "example_id": 75,
+  "story_id": 26,
+  "premises_lines": [
+   "Some mammals have teeth.",
+   "Platypuses have no teeth.",
+   "Platypuses are mammals.",
+   "Humans have teeth."
+  ],
+  "conclusion": "Platypuses are reptiles."
+ },
+ {
+  "example_id": 76,
+  "story_id": 26,
+  "premises_lines": [
+   "Some mammals have teeth.",
+   "Platypuses have no teeth.",
+   "Platypuses are mammals.",
+   "Humans have teeth."
+  ],
+  "conclusion": "Humans are mammals."
+ },
+ {
+  "example_id": 578,
+  "story_id": 203,
+  "premises_lines": [
+   "Plungers suck.",
+   "Vacuums suck.",
+   "Vampires suck.",
+   "Space is a vacuum.",
+   "A duster is a household appliance that doesn't suck."
+  ],
+  "conclusion": "Space sucks."
+ },
+ {
+  "example_id": 579,
+  "story_id": 203,
+  "premises_lines": [
+   "Plungers suck.",
+   "Vacuums suck.",
+   "Vampires suck.",
+   "Space is a vacuum.",
+   "A duster is a household appliance that doesn't suck."
+  ],
+  "conclusion": "Space is a vampire."
+ },
+ {
+  "example_id": 580,
+  "story_id": 203,
+  "premises_lines": [
+   "Plungers suck.",
+   "Vacuums suck.",
+   "Vampires suck.",
+   "Space is a vacuum.",
+   "A duster is a household appliance that doesn't suck."
+  ],
+  "conclusion": "If something is a household appliance, it sucks."
+ },
+ {
+  "example_id": 388,
+  "story_id": 131,
+  "premises_lines": [
+   "Machine Learning algorithms can be categorized as supervised learning, unsupervised learning, and reinforcement learning.",
+   "Unsupervised learning algorithms do not require labeled data.",
+   "The state-of-the-art text summarization model is trained with machine learning algorithms.",
+   "Reinforcement learning is not used to train the state-of-the-art text summarization model.",
+   "The Machine Learning algorithm for training text summarization models requires labeled data."
+  ],
+  "conclusion": "Supervised learning is used to train the state-of-the-art text summarization model."
+ },
+ {
+  "example_id": 389,
+  "story_id": 131,
+  "premises_lines": [
+   "Machine Learning algorithms can be categorized as supervised learning, unsupervised learning, and reinforcement learning.",
+   "Unsupervised learning algorithms do not require labeled data.",
+   "The state-of-the-art text summarization model is trained with machine learning algorithms.",
+   "Reinforcement learning is not used to train the state-of-the-art text summarization model.",
+   "The Machine Learning algorithm for training text summarization models requires labeled data."
+  ],
+  "conclusion": "Unsupervised learning is used to train the state-of-the-art text summarization model."
+ },
+ {
+  "example_id": 1327,
+  "story_id": 460,
+  "premises_lines": [
+   "If a film is appropriate for people of all ages, then children can watch it without guidance from parents.",
+   "If a film contains excessive erotic and violent content, children cannot watch it without guidance from their parents.",
+   "If a film is rated General Audience, then it is appropriate for people of all ages.",
+   "All family-friendly animated films are rated General Audience.",
+   "All movies in the Frozen series are family-friendly animated films.",
+   "“Hachi: A dog’s Tale” is a film.",
+   "“Hachi: A dog’s Tale”  is either a family-friendly animated film or is appropriate for people of all ages."
+  ],
+  "conclusion": "\"Hachi: A dog's Tale\" is rated General Audience."
+ },
+ {
+  "example_id": 1328,
+  "story_id": 460,
+  "premises_lines": [
+   "If a film is appropriate for people of all ages, then children can watch it without guidance from parents.",
+   "If a film contains excessive erotic and violent content, children cannot watch it without guidance from their parents.",
+   "If a film is rated General Audience, then it is appropriate for people of all ages.",
+   "All family-friendly animated films are rated General Audience.",
+   "All movies in the Frozen series are family-friendly animated films.",
+   "“Hachi: A dog’s Tale” is a film.",
+   "“Hachi: A dog’s Tale”  is either a family-friendly animated film or is appropriate for people of all ages."
+  ],
+  "conclusion": "\"Hachi: A dog's Tale\" contains excessive erotic and violent content or is in the \"Frozen\" series or both."
+ },
+ {
+  "example_id": 1329,
+  "story_id": 460,
+  "premises_lines": [
+   "If a film is appropriate for people of all ages, then children can watch it without guidance from parents.",
+   "If a film contains excessive erotic and violent content, children cannot watch it without guidance from their parents.",
+   "If a film is rated General Audience, then it is appropriate for people of all ages.",
+   "All family-friendly animated films are rated General Audience.",
+   "All movies in the Frozen series are family-friendly animated films.",
+   "“Hachi: A dog’s Tale” is a film.",
+   "“Hachi: A dog’s Tale”  is either a family-friendly animated film or is appropriate for people of all ages."
+  ],
+  "conclusion": "\"Hachi: A dog's Tale\" either contains excessive erotic and violent content and is a film in the \"Frozen\" series, or it neither contains excessive erotic and violent content nor is a film in the \"Frozen\" series."
+ },
+ {
+  "example_id": 133,
+  "story_id": 46,
+  "premises_lines": [
+   "Breeding back is a form of artificial selection by the deliberate selective breeding of domestic animals.",
+   "Heck cattle were bred back in the 1920s to resemble the aurochs.",
+   "Heck cattle are animals.",
+   "Aurochs are animals.",
+   "Some animals to be bred back resemble extinct animals."
+  ],
+  "conclusion": "Some Heck cattle are artificially selected."
+ },
+ {
+  "example_id": 134,
+  "story_id": 46,
+  "premises_lines": [
+   "Breeding back is a form of artificial selection by the deliberate selective breeding of domestic animals.",
+   "Heck cattle were bred back in the 1920s to resemble the aurochs.",
+   "Heck cattle are animals.",
+   "Aurochs are animals.",
+   "Some animals to be bred back resemble extinct animals."
+  ],
+  "conclusion": "Aurochs are extinct."
+ },
+ {
+  "example_id": 1410,
+  "story_id": 483,
+  "premises_lines": [
+   "Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.",
+   "If someone has United States citizenship, then they can register to vote in the United States.",
+   "A person either has United States citizenship or Taiwanese citizenship.",
+   "No Russian Federation officials hold Taiwanese citizenship.",
+   "Vladimir neither holds Taiwanese citizenship nor is he a manager at Gazprom.",
+   "Ekaterina she can register to vote in the United States, or she is a Russian federation official."
+  ],
+  "conclusion": "Vladimir is a Russian federation official"
+ },
+ {
+  "example_id": 1411,
+  "story_id": 483,
+  "premises_lines": [
+   "Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.",
+   "If someone has United States citizenship, then they can register to vote in the United States.",
+   "A person either has United States citizenship or Taiwanese citizenship.",
+   "No Russian Federation officials hold Taiwanese citizenship.",
+   "Vladimir neither holds Taiwanese citizenship nor is he a manager at Gazprom.",
+   "Ekaterina she can register to vote in the United States, or she is a Russian federation official."
+  ],
+  "conclusion": "Vladimir is not a Russian federation official"
+ },
+ {
+  "example_id": 1412,
+  "story_id": 483,
+  "premises_lines": [
+   "Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.",
+   "If someone has United States citizenship, then they can register to vote in the United States.",
+   "A person either has United States citizenship or Taiwanese citizenship.",
+   "No Russian Federation officials hold Taiwanese citizenship.",
+   "Vladimir neither holds Taiwanese citizenship nor is he a manager at Gazprom.",
+   "Ekaterina she can register to vote in the United States, or she is a Russian federation official."
+  ],
+  "conclusion": "Ekaterina can participate in the 2024 United States presidential election or is a manager at Gazprom."
+ },
+ {
+  "example_id": 1413,
+  "story_id": 483,
+  "premises_lines": [
+   "Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.",
+   "If someone has United States citizenship, then they can register to vote in the United States.",
+   "A person either has United States citizenship or Taiwanese citizenship.",
+   "No Russian Federation officials hold Taiwanese citizenship.",
+   "Vladimir neither holds Taiwanese citizenship nor is he a manager at Gazprom.",
+   "Ekaterina she can register to vote in the United States, or she is a Russian federation official."
+  ],
+  "conclusion": "Ekaterina can participate in the 2024 United States presidential election or Vladimir is a manager at Gazprom."
+ },
+ {
+  "example_id": 1414,
+  "story_id": 483,
+  "premises_lines": [
+   "Everyone who can register to vote in the United States can participate in the 2024 United States presidential election.",
+   "If someone has United States citizenship, then they can register to vote in the United States.",
+   "A person either has United States citizenship or Taiwanese citizenship.",
+   "No Russian Federation officials hold Taiwanese citizenship.",
+   "Vladimir neither holds Taiwanese citizenship nor is he a manager at Gazprom.",
+   "Ekaterina she can register to vote in the United States, or she is a Russian federation official."
+  ],
+  "conclusion": "It is not true that Ekaterina can register to vote in the United States and Vladimir can participate in the 2024 United States presidential election."
+ },
+ {
+  "example_id": 243,
+  "story_id": 80,
+  "premises_lines": [
+   "New Vessel Press is a publishing house specializing in translating foreign literature into English.",
+   "All of New Vessel Press's published books are in English.",
+   "Neapolitan Chronicles is a book published by New Vessel Press.",
+   "Neapolitan Chronicles was translated from Italian.",
+   "Palace of Flies is a book published by New Vessel Press."
+  ],
+  "conclusion": "Neapolitan Chronicles is an English book."
+ },
+ {
+  "example_id": 244,
+  "story_id": 80,
+  "premises_lines": [
+   "New Vessel Press is a publishing house specializing in translating foreign literature into English.",
+   "All of New Vessel Press's published books are in English.",
+   "Neapolitan Chronicles is a book published by New Vessel Press.",
+   "Neapolitan Chronicles was translated from Italian.",
+   "Palace of Flies is a book published by New Vessel Press."
+  ],
+  "conclusion": "Harry Potter was published by New Vessel Press."
+ },
+ {
+  "example_id": 245,
+  "story_id": 80,
+  "premises_lines": [
+   "New Vessel Press is a publishing house specializing in translating foreign literature into English.",
+   "All of New Vessel Press's published books are in English.",
+   "Neapolitan Chronicles is a book published by New Vessel Press.",
+   "Neapolitan Chronicles was translated from Italian.",
+   "Palace of Flies is a book published by New Vessel Press."
+  ],
+  "conclusion": "Palace of Flies was translated from Italian."
+ },
+ {
+  "example_id": 964,
+  "story_id": 363,
+  "premises_lines": [
+   "All hydrocarbons are organic compounds .",
+   "All alkanes are hydrocarbons",
+   "All organic compounds are chemical compounds.",
+   "All organic compounds contain carbon.",
+   "No chemical compounds contain only one element.",
+   "The mixture either both is a chemical compound and contains only one element, or neither."
+  ],
+  "conclusion": "The mixture contains carbon."
+ },
+ {
+  "example_id": 965,
+  "story_id": 363,
+  "premises_lines": [
+   "All hydrocarbons are organic compounds .",
+   "All alkanes are hydrocarbons",
+   "All organic compounds are chemical compounds.",
+   "All organic compounds contain carbon.",
+   "No chemical compounds contain only one element.",
+   "The mixture either both is a chemical compound and contains only one element, or neither."
+  ],
+  "conclusion": "The mixture is an alkane and contains carbon."
+ },
+ {
+  "example_id": 966,
+  "story_id": 363,
+  "premises_lines": [
+   "All hydrocarbons are organic compounds .",
+   "All alkanes are hydrocarbons",
+   "All organic compounds are chemical compounds.",
+   "All organic compounds contain carbon.",
+   "No chemical compounds contain only one element.",
+   "The mixture either both is a chemical compound and contains only one element, or neither."
+  ],
+  "conclusion": "If the mixture contains only one element or contains carbon, then the mixture is neither a chemical compound nor an alkane."
+ },
+ {
+  "example_id": 702,
+  "story_id": 258,
+  "premises_lines": [
+   "All humans are mortal.",
+   "All Greeks are humans."
+  ],
+  "conclusion": "Some Greeks are mortal."
+ },
+ {
+  "example_id": 1244,
+  "story_id": 435,
+  "premises_lines": [
+   "None of the students who currently work in the library are from the computer science department.",
+   "All of the students with part-time jobs offered by the university currently work in the library.",
+   "All of the students who are taking the database course are from the computer science department.",
+   "All of the students taking a class with Professor David are taking the database course.",
+   "All students working in the lab are taking a class with Professor David.",
+   "James is a student working in the lab.",
+   "James doesn't work in the lab or have a part-time job offered by the university."
+  ],
+  "conclusion": "James has a part-time job offered by the university."
+ },
+ {
+  "example_id": 1245,
+  "story_id": 435,
+  "premises_lines": [
+   "None of the students who currently work in the library are from the computer science department.",
+   "All of the students with part-time jobs offered by the university currently work in the library.",
+   "All of the students who are taking the database course are from the computer science department.",
+   "All of the students taking a class with Professor David are taking the database course.",
+   "All students working in the lab are taking a class with Professor David.",
+   "James is a student working in the lab.",
+   "James doesn't work in the lab or have a part-time job offered by the university."
+  ],
+  "conclusion": "James does not have a part-time job offered by the university."
+ },
+ {
+  "example_id": 1246,
+  "story_id": 435,
+  "premises_lines": [
+   "None of the students who currently work in the library are from the computer science department.",
+   "All of the students with part-time jobs offered by the university currently work in the library.",
+   "All of the students who are taking the database course are from the computer science department.",
+   "All of the students taking a class with Professor David are taking the database course.",
+   "All students working in the lab are taking a class with Professor David.",
+   "James is a student working in the lab.",
+   "James doesn't work in the lab or have a part-time job offered by the university."
+  ],
+  "conclusion": "James either takes the database course or has a part-time job offered by the university."
+ },
+ {
+  "example_id": 1247,
+  "story_id": 435,
+  "premises_lines": [
+   "None of the students who currently work in the library are from the computer science department.",
+   "All of the students with part-time jobs offered by the university currently work in the library.",
+   "All of the students who are taking the database course are from the computer science department.",
+   "All of the students taking a class with Professor David are taking the database course.",
+   "All students working in the lab are taking a class with Professor David.",
+   "James is a student working in the lab.",
+   "James doesn't work in the lab or have a part-time job offered by the university."
+  ],
+  "conclusion": "James takes the database course."
+ },
+ {
+  "example_id": 618,
+  "story_id": 217,
+  "premises_lines": [
+   "If George likes music, he wants to compose.",
+   "If George has access to a program, he can compose.",
+   "If George can compose and wants to compose, he will compose."
+  ],
+  "conclusion": "If George likes music and has access to a program, he will compose."
+ },
+ {
+  "example_id": 619,
+  "story_id": 217,
+  "premises_lines": [
+   "If George likes music, he wants to compose.",
+   "If George has access to a program, he can compose.",
+   "If George can compose and wants to compose, he will compose."
+  ],
+  "conclusion": "If George will not compose, George can not compose."
+ },
+ {
+  "example_id": 736,
+  "story_id": 292,
+  "premises_lines": [
+   "A hawk never swims.",
+   "Some birds are hawks."
+  ],
+  "conclusion": "All birds swim."
+ },
+ {
+  "example_id": 802,
+  "story_id": 318,
+  "premises_lines": [
+   "Some show airing at 8 pm on Monday gives out roses on TV.",
+   "If a show gives out roses on TV, then the show is an episode of The Bachelor.",
+   "The Bachelor portrays the lives of real people.",
+   "All shows portraying the lives of real people are reality TV shows.",
+   "Breaking Bad is a show.",
+   "Breaking Bad is not a reality TV show."
+  ],
+  "conclusion": "Breaking Bad is on Monday at 8 pm."
+ },
+ {
+  "example_id": 803,
+  "story_id": 318,
+  "premises_lines": [
+   "Some show airing at 8 pm on Monday gives out roses on TV.",
+   "If a show gives out roses on TV, then the show is an episode of The Bachelor.",
+   "The Bachelor portrays the lives of real people.",
+   "All shows portraying the lives of real people are reality TV shows.",
+   "Breaking Bad is a show.",
+   "Breaking Bad is not a reality TV show."
+  ],
+  "conclusion": "Breaking Bad is a TV show in which roses are given out on Monday at 8 pm."
+ },
+ {
+  "example_id": 804,
+  "story_id": 318,
+  "premises_lines": [
+   "Some show airing at 8 pm on Monday gives out roses on TV.",
+   "If a show gives out roses on TV, then the show is an episode of The Bachelor.",
+   "The Bachelor portrays the lives of real people.",
+   "All shows portraying the lives of real people are reality TV shows.",
+   "Breaking Bad is a show.",
+   "Breaking Bad is not a reality TV show."
+  ],
+  "conclusion": "If roses are given out during Breaking Bad, then it is on Monday at 8 pm."
+ },
+ {
+  "example_id": 323,
+  "story_id": 107,
+  "premises_lines": [
+   "Heinrich Schmidt was a German politician.",
+   "Heinrich Schmidt was also a member of the Prussian State Parliament and the Nazi Reichstag."
+  ],
+  "conclusion": "Heinrich Schmidt was German or Russian or both."
+ },
+ {
+  "example_id": 324,
+  "story_id": 107,
+  "premises_lines": [
+   "Heinrich Schmidt was a German politician.",
+   "Heinrich Schmidt was also a member of the Prussian State Parliament and the Nazi Reichstag."
+  ],
+  "conclusion": "Some German politician was part of both the Prussian State Parliament and the Nazi Reichstag."
+ },
+ {
+  "example_id": 325,
+  "story_id": 107,
+  "premises_lines": [
+   "Heinrich Schmidt was a German politician.",
+   "Heinrich Schmidt was also a member of the Prussian State Parliament and the Nazi Reichstag."
+  ],
+  "conclusion": "No politicians are part of the Nazi Reichstag."
+ },
+ {
+  "example_id": 1032,
+  "story_id": 386,
+  "premises_lines": [
+   "If something is a deadly disease, then it comes with a low survival rate.",
+   "Severe cancers are deadly diseases.",
+   "Bile duct cancer is a severe form cancer.",
+   "All Cholangiocarcinoma is bile duct cancer.",
+   "Mild flu comes with a low survival rate.",
+   "Colorectal cancer is not both a bile duct cancer and with a low survival rate."
+  ],
+  "conclusion": "Colorectal cancer is a kind of severe cancer"
+ },
+ {
+  "example_id": 1033,
+  "story_id": 386,
+  "premises_lines": [
+   "If something is a deadly disease, then it comes with a low survival rate.",
+   "Severe cancers are deadly diseases.",
+   "Bile duct cancer is a severe form cancer.",
+   "All Cholangiocarcinoma is bile duct cancer.",
+   "Mild flu comes with a low survival rate.",
+   "Colorectal cancer is not both a bile duct cancer and with a low survival rate."
+  ],
+  "conclusion": "If colorectal cancer is a kind of bile duct cancer or a form of Cholangiocarcinoma, then colorectal cancer is a kind of bile duct cancer and a kind of mild flu."
+ },
+ {
+  "example_id": 1034,
+  "story_id": 386,
+  "premises_lines": [
+   "If something is a deadly disease, then it comes with a low survival rate.",
+   "Severe cancers are deadly diseases.",
+   "Bile duct cancer is a severe form cancer.",
+   "All Cholangiocarcinoma is bile duct cancer.",
+   "Mild flu comes with a low survival rate.",
+   "Colorectal cancer is not both a bile duct cancer and with a low survival rate."
+  ],
+  "conclusion": "Colorectal cancer is a form of Cholangiocarcinoma and it is a kind of mild flu or a kind of bile duct cancer, or all of the above."
+ },
+ {
+  "example_id": 941,
+  "story_id": 355,
+  "premises_lines": [
+   "All people who eat salads regularly are very conscious about their health and eating habits.",
+   "All people who grew up in health-conscious childhood homes eat salads regularly.",
+   "All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.",
+   "All people who disregard their physical well-being are not very conscious about their health and eating habits.",
+   "If people visit the gym at least once a day, then they always fulfill their daily nutritional intakes.",
+   "Taylor either grew up in a health-conscious childhood home and disregard her physical well-being, or she did neither."
+  ],
+  "conclusion": "Taylor eats salads regularly."
+ },
+ {
+  "example_id": 942,
+  "story_id": 355,
+  "premises_lines": [
+   "All people who eat salads regularly are very conscious about their health and eating habits.",
+   "All people who grew up in health-conscious childhood homes eat salads regularly.",
+   "All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.",
+   "All people who disregard their physical well-being are not very conscious about their health and eating habits.",
+   "If people visit the gym at least once a day, then they always fulfill their daily nutritional intakes.",
+   "Taylor either grew up in a health-conscious childhood home and disregard her physical well-being, or she did neither."
+  ],
+  "conclusion": "Taylor visits the gym at least once a day."
+ },
+ {
+  "example_id": 943,
+  "story_id": 355,
+  "premises_lines": [
+   "All people who eat salads regularly are very conscious about their health and eating habits.",
+   "All people who grew up in health-conscious childhood homes eat salads regularly.",
+   "All people who fulfill their daily nutritional intakes grew up in health-conscious childhood homes.",
+   "All people who disregard their physical well-being are not very conscious about their health and eating habits.",
+   "If people visit the gym at least once a day, then they always fulfill their daily nutritional intakes.",
+   "Taylor either grew up in a health-conscious childhood home and disregard her physical well-being, or she did neither."
+  ],
+  "conclusion": "Taylor neither grew up in a health-conscious childhood home nor does she visit the gym at least once a day."
+ },
+ {
+  "example_id": 147,
+  "story_id": 51,
+  "premises_lines": [
+   "The summer Olympic games is a sporting event.",
+   "The last summer Olympic games was in Tokyo.",
+   "The United States won the most medals in Tokyo."
+  ],
+  "conclusion": "The world championships is a sporting event."
+ },
+ {
+  "example_id": 148,
+  "story_id": 51,
+  "premises_lines": [
+   "The summer Olympic games is a sporting event.",
+   "The last summer Olympic games was in Tokyo.",
+   "The United States won the most medals in Tokyo."
+  ],
+  "conclusion": "The last summer Olympic games were not in Tokyo."
+ },
+ {
+  "example_id": 149,
+  "story_id": 51,
+  "premises_lines": [
+   "The summer Olympic games is a sporting event.",
+   "The last summer Olympic games was in Tokyo.",
+   "The United States won the most medals in Tokyo."
+  ],
+  "conclusion": "The United States won the most medals in the last summer Olympic games."
+ },
+ {
+  "example_id": 703,
+  "story_id": 259,
+  "premises_lines": [
+   "All horses have hooves.",
+   "No humans have hooves."
+  ],
+  "conclusion": "Some humans are horses."
+ },
+ {
+  "example_id": 442,
+  "story_id": 152,
+  "premises_lines": [
+   "Susan flies to LGA airport.",
+   "The departure and arrival can not be at the same airport.",
+   "John flies from LGA airport."
+  ],
+  "conclusion": "Susan flies from LGA airport."
+ },
+ {
+  "example_id": 443,
+  "story_id": 152,
+  "premises_lines": [
+   "Susan flies to LGA airport.",
+   "The departure and arrival can not be at the same airport.",
+   "John flies from LGA airport."
+  ],
+  "conclusion": "John flies to LGA airport."
+ },
+ {
+  "example_id": 1268,
+  "story_id": 441,
+  "premises_lines": [
+   "No one nice to animals is also mean to animals.",
+   "Some grumpy people are mean to animals.",
+   "All animal lovers are nice to animals.",
+   "All pet owners love animals.",
+   "Tom is a pet owner."
+  ],
+  "conclusion": "Tom is a grumpy person."
+ },
+ {
+  "example_id": 1269,
+  "story_id": 441,
+  "premises_lines": [
+   "No one nice to animals is also mean to animals.",
+   "Some grumpy people are mean to animals.",
+   "All animal lovers are nice to animals.",
+   "All pet owners love animals.",
+   "Tom is a pet owner."
+  ],
+  "conclusion": "Tom is not both a grumpy person and mean to animals."
+ },
+ {
+  "example_id": 1270,
+  "story_id": 441,
+  "premises_lines": [
+   "No one nice to animals is also mean to animals.",
+   "Some grumpy people are mean to animals.",
+   "All animal lovers are nice to animals.",
+   "All pet owners love animals.",
+   "Tom is a pet owner."
+  ],
+  "conclusion": "If Tom is not both a grumpy person and mean to animals, then Tom is neither a grumpy person nor an animal lover."
+ },
+ {
+  "example_id": 189,
+  "story_id": 64,
+  "premises_lines": [
+   "A podcast is not a novel.",
+   "If a person is born in American City, the person is American.",
+   "If a book is a novel and it is written by a person, then the person is a novel writer.",
+   "Dani Shapiro is an American writer.",
+   "Family History is written by Dani Shapiro.",
+   "Family History is a novel written in 2003.",
+   "Dani Shapiro created a podcast called Family Secrets.",
+   "Boston is an American city."
+  ],
+  "conclusion": "Dani Shapiro is a novel writer."
+ },
+ {
+  "example_id": 190,
+  "story_id": 64,
+  "premises_lines": [
+   "A podcast is not a novel.",
+   "If a person is born in American City, the person is American.",
+   "If a book is a novel and it is written by a person, then the person is a novel writer.",
+   "Dani Shapiro is an American writer.",
+   "Family History is written by Dani Shapiro.",
+   "Family History is a novel written in 2003.",
+   "Dani Shapiro created a podcast called Family Secrets.",
+   "Boston is an American city."
+  ],
+  "conclusion": "Family Secrets is a novel."
+ },
+ {
+  "example_id": 191,
+  "story_id": 64,
+  "premises_lines": [
+   "A podcast is not a novel.",
+   "If a person is born in American City, the person is American.",
+   "If a book is a novel and it is written by a person, then the person is a novel writer.",
+   "Dani Shapiro is an American writer.",
+   "Family History is written by Dani Shapiro.",
+   "Family History is a novel written in 2003.",
+   "Dani Shapiro created a podcast called Family Secrets.",
+   "Boston is an American city."
+  ],
+  "conclusion": "Dani Shapiro was born in Boston."
+ },
+ {
+  "example_id": 1313,
+  "story_id": 456,
+  "premises_lines": [
+   "Some professional basketball players are not American nationals.",
+   "All professional basketball players can do jump shots.",
+   "If someone can jump shots, they leap straight into the air.",
+   "If someone leaps straight into the air, they activate their leg muscles.",
+   "Yuri does not activate his leg muscles."
+  ],
+  "conclusion": "Yuri is an American national."
+ },
+ {
+  "example_id": 1314,
+  "story_id": 456,
+  "premises_lines": [
+   "Some professional basketball players are not American nationals.",
+   "All professional basketball players can do jump shots.",
+   "If someone can jump shots, they leap straight into the air.",
+   "If someone leaps straight into the air, they activate their leg muscles.",
+   "Yuri does not activate his leg muscles."
+  ],
+  "conclusion": "Yuri is not an American professional basketball player."
+ },
+ {
+  "example_id": 1315,
+  "story_id": 456,
+  "premises_lines": [
+   "Some professional basketball players are not American nationals.",
+   "All professional basketball players can do jump shots.",
+   "If someone can jump shots, they leap straight into the air.",
+   "If someone leaps straight into the air, they activate their leg muscles.",
+   "Yuri does not activate his leg muscles."
+  ],
+  "conclusion": "Yuri is an American professional basketball player."
+ },
+ {
+  "example_id": 1316,
+  "story_id": 456,
+  "premises_lines": [
+   "Some professional basketball players are not American nationals.",
+   "All professional basketball players can do jump shots.",
+   "If someone can jump shots, they leap straight into the air.",
+   "If someone leaps straight into the air, they activate their leg muscles.",
+   "Yuri does not activate his leg muscles."
+  ],
+  "conclusion": "If Yuri does not leap straight into the air, then Yuri is an American professional basketball player."
+ },
+ {
+  "example_id": 1317,
+  "story_id": 456,
+  "premises_lines": [
+   "Some professional basketball players are not American nationals.",
+   "All professional basketball players can do jump shots.",
+   "If someone can jump shots, they leap straight into the air.",
+   "If someone leaps straight into the air, they activate their leg muscles.",
+   "Yuri does not activate his leg muscles."
+  ],
+  "conclusion": "If Yuri is not an American professional basketball player, then Yuri is a professional basketball player."
+ },
+ {
+  "example_id": 724,
+  "story_id": 280,
+  "premises_lines": [
+   "Events are either happy or sad.",
+   "At least one event is happy."
+  ],
+  "conclusion": "All events are sad."
+ },
+ {
+  "example_id": 411,
+  "story_id": 140,
+  "premises_lines": [
+   "The winner of the 1992 du Maurier Classic was Steinhauer.",
+   "Steinhauer participated in the 1992 du Maurier Classic.",
+   "One six-way tie was on the leaderboard, and one person in the six-way tie was from Belgium.",
+   "Descampe is from Belgium and is on the leaderboard of the 1992 du Maurier Classic.",
+   "All people on the leaderboard of the 1992 du Maurier Classic participated in the 1992 du Maurier Classic."
+  ],
+  "conclusion": "Steinhauer was not the winner of the 1992 du Maurier Classic."
+ },
+ {
+  "example_id": 412,
+  "story_id": 140,
+  "premises_lines": [
+   "The winner of the 1992 du Maurier Classic was Steinhauer.",
+   "Steinhauer participated in the 1992 du Maurier Classic.",
+   "One six-way tie was on the leaderboard, and one person in the six-way tie was from Belgium.",
+   "Descampe is from Belgium and is on the leaderboard of the 1992 du Maurier Classic.",
+   "All people on the leaderboard of the 1992 du Maurier Classic participated in the 1992 du Maurier Classic."
+  ],
+  "conclusion": "Descampe is in the six-way tie in the leaderboard of the 1992 du Maurier Classic."
+ },
+ {
+  "example_id": 1324,
+  "story_id": 459,
+  "premises_lines": [
+   "Jane does not like any animals that bark.",
+   "All dogs are animals that bark.",
+   "Jane likes all animals that jump.",
+   "If an animal has legs, then it jumps.",
+   "If an animal is terricolous, then it has legs.",
+   "KiKi is an animal.",
+   "If KiKi neither jumps nor has legs, then KiKi is terricolous or has legs."
+  ],
+  "conclusion": "KiKi is terricolous."
+ },
+ {
+  "example_id": 1325,
+  "story_id": 459,
+  "premises_lines": [
+   "Jane does not like any animals that bark.",
+   "All dogs are animals that bark.",
+   "Jane likes all animals that jump.",
+   "If an animal has legs, then it jumps.",
+   "If an animal is terricolous, then it has legs.",
+   "KiKi is an animal.",
+   "If KiKi neither jumps nor has legs, then KiKi is terricolous or has legs."
+  ],
+  "conclusion": "KiKi is a barking dog."
+ },
+ {
+  "example_id": 1326,
+  "story_id": 459,
+  "premises_lines": [
+   "Jane does not like any animals that bark.",
+   "All dogs are animals that bark.",
+   "Jane likes all animals that jump.",
+   "If an animal has legs, then it jumps.",
+   "If an animal is terricolous, then it has legs.",
+   "KiKi is an animal.",
+   "If KiKi neither jumps nor has legs, then KiKi is terricolous or has legs."
+  ],
+  "conclusion": "KiKi does not bark and he is not a dog."
+ },
+ {
+  "example_id": 304,
+  "story_id": 101,
+  "premises_lines": [
+   "Ailton Silva, born in 1995, is commonly known as Ailton.",
+   "Ailton is a football player who was loaned out to Braga.",
+   "Ailton Silva is a Brazilian footballer who plays for Náutico.",
+   "Náutico is a football club along with Braga.",
+   "Fluminense is a football club."
+  ],
+  "conclusion": "No one playing for Nautico is Brazilian."
+ },
+ {
+  "example_id": 305,
+  "story_id": 101,
+  "premises_lines": [
+   "Ailton Silva, born in 1995, is commonly known as Ailton.",
+   "Ailton is a football player who was loaned out to Braga.",
+   "Ailton Silva is a Brazilian footballer who plays for Náutico.",
+   "Náutico is a football club along with Braga.",
+   "Fluminense is a football club."
+  ],
+  "conclusion": "Ailton Silva does not play for a football club."
+ },
+ {
+  "example_id": 306,
+  "story_id": 101,
+  "premises_lines": [
+   "Ailton Silva, born in 1995, is commonly known as Ailton.",
+   "Ailton is a football player who was loaned out to Braga.",
+   "Ailton Silva is a Brazilian footballer who plays for Náutico.",
+   "Náutico is a football club along with Braga.",
+   "Fluminense is a football club."
+  ],
+  "conclusion": "Ailton was not loaned out to a football club."
+ },
+ {
+  "example_id": 307,
+  "story_id": 101,
+  "premises_lines": [
+   "Ailton Silva, born in 1995, is commonly known as Ailton.",
+   "Ailton is a football player who was loaned out to Braga.",
+   "Ailton Silva is a Brazilian footballer who plays for Náutico.",
+   "Náutico is a football club along with Braga.",
+   "Fluminense is a football club."
+  ],
+  "conclusion": "Ailton Silva played for Fluminense."
+ },
+ {
+  "example_id": 308,
+  "story_id": 101,
+  "premises_lines": [
+   "Ailton Silva, born in 1995, is commonly known as Ailton.",
+   "Ailton is a football player who was loaned out to Braga.",
+   "Ailton Silva is a Brazilian footballer who plays for Náutico.",
+   "Náutico is a football club along with Braga.",
+   "Fluminense is a football club."
+  ],
+  "conclusion": "Ailton Silva was loaned out to a football club."
+ }
+]

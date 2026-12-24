@@ -1,0 +1,2874 @@
+{
+ "rows": {
+  "0": {
+   "suspects": [
+    1,
+    4,
+    5
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "inconsistent_premises",
+   "candidate_label": null
+  },
+  "1": {
+   "suspects": [
+    1,
+    4,
+    5
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "inconsistent_premises",
+   "candidate_label": null
+  },
+  "2": {
+   "suspects": [
+    1,
+    4,
+    5
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "inconsistent_premises",
+   "candidate_label": null
+  },
+  "4": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "5": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "6": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "57": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "58": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "59": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "74": {
+   "suspects": [
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "75": {
+   "suspects": [
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "76": {
+   "suspects": [
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "133": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    1,
+    2,
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "134": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    1,
+    2,
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "147": {
+   "suspects": [
+    3
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "148": {
+   "suspects": [
+    3
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "149": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "171": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "172": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "173": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "189": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "190": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "191": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "240": {
+   "suspects": [
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "241": {
+   "suspects": [
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "242": {
+   "suspects": [
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "243": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "244": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "245": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "253": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "254": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "289": {
+   "suspects": [
+    1
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "candidate_status": "consistent",
+   "candidate_label": "Uncertain"
+  },
+  "290": {
+   "suspects": [
+    1,
+    5
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "candidate_status": "consistent",
+   "candidate_label": "Uncertain"
+  },
+  "291": {
+   "suspects": [
+    1
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "candidate_status": "consistent",
+   "candidate_label": "Uncertain"
+  },
+  "304": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "305": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "306": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "307": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "308": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "323": {
+   "suspects": [
+    1,
+    2,
+    3
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "324": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "325": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "360": {
+   "suspects": [
+    2,
+    3,
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "361": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "370": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "371": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "372": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "388": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    1,
+    4,
+    5
+   ],
+   "accepted": true,
+   "prediction": "True",
+   "status": "consistent",
+   "z3_label": "True",
+   "candidate_status": "consistent",
+   "candidate_label": "True"
+  },
+  "389": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "accepted": true,
+   "prediction": "True",
+   "status": "consistent",
+   "z3_label": "True",
+   "candidate_status": "consistent",
+   "candidate_label": "True"
+  },
+  "411": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "412": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "439": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "440": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "441": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "442": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "443": {
+   "suspects": [
+    1,
+    2,
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "456": {
+   "suspects": [
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "457": {
+   "suspects": [
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "476": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "changed_cids": [
+    10
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "477": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "changed_cids": [
+    10,
+    11
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "478": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "changed_cids": [
+    10
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "527": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "528": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "529": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "530": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "531": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "532": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "546": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "547": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "548": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "549": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "560": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "561": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "562": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "563": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "564": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "565": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "578": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "579": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "580": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "608": {
+   "suspects": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "609": {
+   "suspects": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "610": {
+   "suspects": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "618": {
+   "suspects": [
+    1,
+    3,
+    4
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "619": {
+   "suspects": [
+    1,
+    3,
+    4
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "621": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "622": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "623": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "657": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "658": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "659": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "663": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "664": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "665": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "changed_cids": [
+    4
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "688": {
+   "suspects": [
+    2,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "724": {
+   "suspects": [
+    1,
+    2,
+    3
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "candidate_status": "consistent",
+   "candidate_label": "False"
+  },
+  "736": {
+   "suspects": [
+    1,
+    2,
+    3
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "True",
+   "status": "consistent",
+   "z3_label": "True",
+   "candidate_status": "consistent",
+   "candidate_label": "True"
+  },
+  "754": {
+   "suspects": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "755": {
+   "suspects": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "756": {
+   "suspects": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "786": {
+   "suspects": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "787": {
+   "suspects": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "788": {
+   "suspects": [
+    1,
+    3,
+    4,
+    6
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "802": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "803": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    7
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "804": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "805": {
+   "suspects": [
+    5
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "candidate_status": "consistent",
+   "candidate_label": "Uncertain"
+  },
+  "806": {
+   "suspects": [
+    5,
+    6
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "807": {
+   "suspects": [
+    5
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "candidate_status": "consistent",
+   "candidate_label": "Uncertain"
+  },
+  "808": {
+   "suspects": [
+    5,
+    6
+   ],
+   "changed_cids": [
+    5,
+    6
+   ],
+   "accepted": true,
+   "prediction": "True",
+   "status": "consistent",
+   "z3_label": "True",
+   "candidate_status": "consistent",
+   "candidate_label": "True"
+  },
+  "809": {
+   "suspects": [
+    5,
+    6
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "846": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "847": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "848": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "849": {
+   "suspects": [
+    1,
+    2
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "893": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "894": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "895": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "904": {
+   "suspects": [
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "905": {
+   "suspects": [
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "906": {
+   "suspects": [
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "927": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    4,
+    5,
+    6
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "928": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    4,
+    5,
+    6
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "929": {
+   "suspects": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    4,
+    5,
+    6
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "933": {
+   "suspects": [
+    7
+   ],
+   "changed_cids": [
+    7
+   ],
+   "accepted": true,
+   "prediction": "True",
+   "status": "consistent",
+   "z3_label": "True",
+   "candidate_status": "consistent",
+   "candidate_label": "True"
+  },
+  "934": {
+   "suspects": [
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "935": {
+   "suspects": [
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "941": {
+   "suspects": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "942": {
+   "suspects": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "943": {
+   "suspects": [
+    1,
+    2,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "958": {
+   "suspects": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "959": {
+   "suspects": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "960": {
+   "suspects": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "964": {
+   "suspects": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "965": {
+   "suspects": [
+    1,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "966": {
+   "suspects": [
+    1,
+    4,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "979": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ],
+   "changed_cids": [
+    1,
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "980": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ],
+   "changed_cids": [
+    1,
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "981": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+   ],
+   "changed_cids": [
+    1,
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1011": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    7
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1012": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    7
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1013": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1014": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1015": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1016": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1029": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1030": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1031": {
+   "suspects": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1032": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1033": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1034": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    1,
+    2
+   ],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1208": {
+   "suspects": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1209": {
+   "suspects": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1210": {
+   "suspects": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1244": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1245": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1246": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1247": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    2
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1268": {
+   "suspects": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1269": {
+   "suspects": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1270": {
+   "suspects": [
+    1,
+    2,
+    5,
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1272": {
+   "suspects": [
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "False",
+   "status": "consistent"
+  },
+  "1273": {
+   "suspects": [
+    6
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "True",
+   "status": "consistent"
+  },
+  "1301": {
+   "suspects": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1302": {
+   "suspects": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1303": {
+   "suspects": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1313": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1314": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1315": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1316": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1317": {
+   "suspects": [
+    3,
+    4
+   ],
+   "changed_cids": [
+    3
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1324": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    3,
+    7
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1325": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    3,
+    7
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1326": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [
+    3,
+    7
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1327": {
+   "suspects": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1328": {
+   "suspects": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1329": {
+   "suspects": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1348": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1349": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1350": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1361": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1362": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1363": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1364": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1365": {
+   "suspects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [
+    5
+   ],
+   "accepted": true,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "candidate_status": "sanity_rejected",
+   "candidate_label": null
+  },
+  "1410": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1411": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1412": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1413": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  },
+  "1414": {
+   "suspects": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "changed_cids": [],
+   "accepted": false,
+   "prediction": "Uncertain",
+   "status": "sanity_rejected"
+  }
+ },
+ "formalizer_b_alone_tokens": 46745,
+ "formalizer_b_alone_wall_sec": 329.96,
+ "verifier_diag_prompts_scored": 110
+}

@@ -1,0 +1,149 @@
+{
+  "dataset": "tasksource/folio",
+  "split_seed": 20261224,
+  "label_balance": {
+    "train": {
+      "True": 388,
+      "False": 289,
+      "Uncertain": 324
+    },
+    "validation": {
+      "Uncertain": 69,
+      "True": 72,
+      "False": 62
+    }
+  },
+  "story_counts": {
+    "train_total": 340,
+    "validation_total": 73,
+    "story_overlap_train_val": 0,
+    "train_split_stories": 215,
+    "dev_val_stories": 42,
+    "train_split_rows": 600,
+    "dev_val_rows": 118,
+    "target_dev_val_rows": 120
+  },
+  "overlap_vs_validation": {
+    "exact_premises": 0,
+    "normalized_premises": 0,
+    "exact_conclusions": 0,
+    "normalized_conclusions": 0,
+    "train_story_ids": 0,
+    "dev_val_story_ids": 0,
+    "dev_val_conclusions": 0,
+    "dev_val_rows_any_sentence": 0,
+    "train_rows_any_sentence": 0,
+    "dropped_train_rows_due_val_sentence_overlap": 9,
+    "train_item_val_overlap": 0,
+    "dev_item_val_overlap": 0,
+    "verifier_train_val_overlap": 0,
+    "verifier_dev_val_overlap": 0,
+    "synth_a_val_overlap": 0,
+    "synth_b_val_overlap": 0
+  },
+  "parser_train_stats": {
+    "rows_total": 1001,
+    "rows_parsed_clean": 727,
+    "rows_skipped": 274,
+    "rows_dropped_val_sentence_overlap": 9,
+    "row_error_first_code": {
+      "trailing_tokens": 52,
+      "depth_exceeded": 27,
+      "syntax_error": 74,
+      "free_variable": 94,
+      "arity_conflict": 14,
+      "shadowed_binder": 5,
+      "too_many_binders": 8
+    },
+    "line_error_codes": {
+      "trailing_tokens": 67,
+      "depth_exceeded": 138,
+      "syntax_error": 103,
+      "free_variable": 118,
+      "arity_conflict": 14,
+      "shadowed_binder": 5,
+      "too_many_binders": 8
+    },
+    "z3_statuses": {
+      "consistent": 724,
+      "inconsistent_premises": 3
+    },
+    "z3_labels": {
+      "True": 174,
+      "Uncertain": 432,
+      "False": 118,
+      "None": 3
+    },
+    "roundtrip_consistent_rows": 724,
+    "roundtrip_label_agreement": 502,
+    "roundtrip_label_agreement_rate_on_consistent": 0.6933701657458563
+  },
+  "formalizer_train_items": 1619,
+  "formalizer_dev_items": 339,
+  "synth_a": {
+    "n": 1500,
+    "kinds": {
+      "synthetic": 1500
+    },
+    "max_depth": 7,
+    "max_quantifier_depth": 2
+  },
+  "synth_b": {
+    "n": 1800,
+    "kinds": {
+      "synthetic": 1800
+    },
+    "max_depth": 7,
+    "max_quantifier_depth": 2
+  },
+  "verifier_train": {
+    "n_pairs": 4000,
+    "n_positive": 2000,
+    "n_negative": 2000,
+    "mutation_counts": {
+      "wrong_predicate": 296,
+      "swapped_args": 80,
+      "atom_polarity": 375,
+      "added_not": 582,
+      "and_to_xor": 59,
+      "swapped_constant": 307,
+      "forall_exists": 50,
+      "or_to_xor": 14,
+      "flipped_implies": 50,
+      "and_to_or": 54,
+      "or_to_and": 17,
+      "dropped_not": 43,
+      "iff_to_implies": 8,
+      "implies_to_and": 41,
+      "xor_to_or": 10,
+      "xor_to_and": 14
+    },
+    "seed": 20261231
+  },
+  "verifier_dev": {
+    "n_pairs": 676,
+    "n_positive": 338,
+    "n_negative": 338,
+    "mutation_counts": {
+      "added_not": 97,
+      "swapped_constant": 37,
+      "forall_exists": 12,
+      "wrong_predicate": 61,
+      "implies_to_and": 7,
+      "dropped_not": 5,
+      "flipped_implies": 12,
+      "and_to_xor": 16,
+      "atom_polarity": 54,
+      "and_to_or": 14,
+      "swapped_args": 13,
+      "or_to_and": 3,
+      "xor_to_and": 2,
+      "or_to_xor": 3,
+      "xor_to_or": 2
+    },
+    "seed": 20261232
+  },
+  "unique_train_story_vocab_predicates": 1090,
+  "unique_dev_story_vocab_predicates": 269,
+  "elapsed_sec": 21.86
+}

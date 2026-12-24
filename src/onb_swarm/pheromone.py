@@ -169,10 +169,11 @@ class CluePheromoneBoard:
         *,
         initial_values: Optional[Mapping[int, float]] = None,
         payload: Optional[Mapping[str, Any]] = None,
+        kind: str = "zebra_swarm",
     ) -> None:
         self.governor.begin_job(
             str(job_id),
-            kind="zebra_swarm",
+            kind=str(kind),
             payload=dict(payload or {}),
             max_hops=int(self.governor.config.max_hops),
         )

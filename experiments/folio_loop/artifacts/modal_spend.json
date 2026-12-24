@@ -1,0 +1,22 @@
+{
+  "schema": "onb.folio_modal_spend.v1",
+  "train_usd": 0.15418718,
+  "train_apps": {
+    "ap-Qe50PEth4SXDnTWrgAsmOL_failed_startup_crashloop": 0.00520325,
+    "ap-oCVn27HiDfdUUOQfenfOr2_successful": 0.14898393
+  },
+  "eval_usd": 0.52281303,
+  "eval_apps": {
+    "ap-sdnNFMgrVmnNYMdsS0zYB3_full_run_deadline_truncated_arm2": 0.39813965,
+    "ap-sMDiSHLtLEncseaYYZ4R45_arm2_matched_resume": 0.12467338
+  },
+  "total_usd": 0.67700021,
+  "eval_allocation_usd": 0.5,
+  "eval_overage_usd": 0.02281303,
+  "task_cap_usd": 1.45,
+  "task_remaining_under_cap_usd": 0.77299979,
+  "available_balance_before_usd": 2.46,
+  "available_balance_untouched_after_usd": 1.78299979,
+  "all_apps_stopped": true,
+  "accounting_basis": "Modal billing report per-app buckets (actual billed cost) for 2026-12-24"
+}

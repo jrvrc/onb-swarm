@@ -1,0 +1,3029 @@
+{
+ "stories": {
+  "0": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is",
+      "arity": 2
+     },
+     {
+      "name": "not",
+      "arity": 2
+     },
+     {
+      "name": "wild_turkey",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Easternwildturkey",
+     "Joey",
+     "Ocellatedwildturkey",
+     "Osceolawildturkey",
+     "RioGrandewildturkey",
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"wild_turkey\",\"arity\":1},{\"name\":\"not\",\"arity\":2},{\"name\":\"is\",\"arity\":2}],\"constants\":[\"Tom\",\"Joey\",\"Eastern wild turkey\",\"Osceola wild turkey\",\"Gould's wild turkey\",\"Merriam's wild turkey\",\"Rio Grande wild turkey\",\"Ocellated wild turkey\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "wild_turkey",
+      "arity": 1
+     },
+     {
+      "name": "not",
+      "arity": 2
+     },
+     {
+      "name": "is",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Tom",
+     "Joey",
+     "Eastern wild turkey",
+     "Osceola wild turkey",
+     "Gould's wild turkey",
+     "Merriam's wild turkey",
+     "Rio Grande wild turkey",
+     "Ocellated wild turkey"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 77
+  },
+  "2": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"city\",\"arity\":1},{\"name\":\"state\",\"arity\":1},{\"name\":\"U.S.\",\"arity\":1},{\"name\":\"city\",\"arity\":2},{\"name\":\"city\",\"arity\":3},{\"name\":\"city\",\"arity\":4},{\"name\":\"city\",\"arity\":2},{\"name\":\"city\",\"arity\":3},{\"name\":\"city\",\"arity\":4},{\"name\":\"city\",\"arity\":2},{\"name\":\"city\",\"arity\":3},{\"name\":\"city\",\"arity\":4},{\"name\":\"city\",\"arity\":2},{\"name\":\"city\",\"arity\":3},{\"name\":\"city\",\"arity\":4},{\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "20": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"gameCompany\",\"arity\":1},{\"name\":\"game\",\"arity\":1},{\"name\":\"Top10\",\"arity\":1},{\"name\":\"gameCompanyJapan\",\"arity\":1},{\"name\":\"gameCompanyJapanGame\",\"arity\":2},{\"name\":\"gameCompanyJapanGameTop10\",\"arity\":3},{\"name\":\"gameCompanyJapanGameTop10Sold\",\"arity\":4},{\"name\":\"gameCompanyJapanGameTop10SoldMoreThanOneMillion\",\"arity\":4},{\"name\":\"gameCompanyJapanGameTop10SoldMoreThanOneMillionF\",\"arity\":4},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "26": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasTeeth",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     },
+     {
+      "name": "mammal",
+      "arity": 1
+     },
+     {
+      "name": "platypus",
+      "arity": 1
+     },
+     {
+      "name": "reptile",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "human",
+     "platypus",
+     "reptile"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"mammal\",\"arity\":1},{\"name\":\"hasTeeth\",\"arity\":1},{\"name\":\"platypus\",\"arity\":1},{\"name\":\"reptile\",\"arity\":1},{\"name\":\"human\",\"arity\":1}],\"constants\":[\"platypus\",\"human\",\"reptile\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "mammal",
+      "arity": 1
+     },
+     {
+      "name": "hasTeeth",
+      "arity": 1
+     },
+     {
+      "name": "platypus",
+      "arity": 1
+     },
+     {
+      "name": "reptile",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "platypus",
+     "human",
+     "reptile"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 68
+  },
+  "46": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"breeding_back\",\"arity\":1},{\"name\":\"artificial_selection\",\"arity\":1},{\"name\":\"breeding\",\"arity\":1},{\"name\":\"heck_cattle\",\"arity\":1},{\"name\":\"aurochs\",\"arity\":1},{\"name\":\"animals\",\"arity\":1},{\"name\":\"some\",\"arity\":1},{\"name\":\"resemble\",\"arity\":2},{\"name\":\"deliberate\",\"arity\":1},{\"name\":\"breed\",\"arity\":1},{\"name\":\"breeding_back\",\"arity\":1},{\"name\":\"heck_cattle\",\"arity\":1},{\"name\":\"aurochs\",\"arity\":",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "51": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Tokyo",
+      "arity": 1
+     },
+     {
+      "name": "UnitedStates",
+      "arity": 1
+     },
+     {
+      "name": "lastSummerOlympicGames",
+      "arity": 1
+     },
+     {
+      "name": "medals",
+      "arity": 1
+     },
+     {
+      "name": "sportingEvent",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Tokyo",
+     "UnitedStates",
+     "lastSummerOlympicGames",
+     "medals",
+     "summerOlympicGames"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"sportingEvent\",\"arity\":1},{\"name\":\"lastSummerOlympicGames\",\"arity\":1},{\"name\":\"medals\",\"arity\":1},{\"name\":\"UnitedStates\",\"arity\":1},{\"name\":\"Tokyo\",\"arity\":1}],\"constants\":[\"summerOlympicGames\",\"lastSummerOlympicGames\",\"medals\",\"UnitedStates\",\"Tokyo\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "sportingEvent",
+      "arity": 1
+     },
+     {
+      "name": "lastSummerOlympicGames",
+      "arity": 1
+     },
+     {
+      "name": "medals",
+      "arity": 1
+     },
+     {
+      "name": "UnitedStates",
+      "arity": 1
+     },
+     {
+      "name": "Tokyo",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "summerOlympicGames",
+     "lastSummerOlympicGames",
+     "medals",
+     "UnitedStates",
+     "Tokyo"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 83
+  },
+  "58": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Books\",\"arity\":1},{\"name\":\"tons\",\"arity\":1},{\"name\":\"knowledge\",\"arity\":1},{\"name\":\"reads\",\"arity\":2},{\"name\":\"gains\",\"arity\":1},{\"name\":\"smarter\",\"arity\":1},{\"name\":\"Harry\",\"arity\":1},{\"name\":\"Walden\",\"arity\":1},{\"name\":\"Henry Thoreau\",\"arity\":1},{\"name\":\"becomes\",\"arity\":1},{\"name\":\"smarter\",\"arity\":1},{\"name\":\"knowledge\",\"arity\":1},{\"name\":\"read\",\"arity\":1},{\"name\":\"book\",\"arity\":1},{\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "64": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"podcast\",\"arity\":1},{\"name\":\"novel\",\"arity\":1},{\"name\":\"person\",\"arity\":1},{\"name\":\"American\",\"arity\":1},{\"name\":\"novel_writer\",\"arity\":2},{\"name\":\"Family History\",\"arity\":1},{\"name\":\"2003\",\"arity\":1},{\"name\":\"novel\",\"arity\":1},{\"name\":\"American City\",\"arity\":1},{\"name\":\"novel\",\"arity\":1},{\"name\":\"created\",\"arity\":2},{\"name\":\"Boston\",\"arity\":1},{\"name\":\"American\",\"arity\":1},{\"name\":\"novel\",\"arity",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "79": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "PlayerLeavesTeam",
+      "arity": 2
+     },
+     {
+      "name": "PlayerNoLongerPlaysForTeam",
+      "arity": 2
+     },
+     {
+      "name": "SoccerPlayer",
+      "arity": 1
+     },
+     {
+      "name": "Striker",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BayernMunchen",
+     "RobertLewandowski"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Striker\",\"arity\":1},{\"name\":\"SoccerPlayer\",\"arity\":1},{\"name\":\"PlayerLeavesTeam\",\"arity\":2},{\"name\":\"PlayerNoLongerPlaysForTeam\",\"arity\":2}],\"constants\":[\"Robert Lewandowski\",\"Bayern Munchen\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Striker",
+      "arity": 1
+     },
+     {
+      "name": "SoccerPlayer",
+      "arity": 1
+     },
+     {
+      "name": "PlayerLeavesTeam",
+      "arity": 2
+     },
+     {
+      "name": "PlayerNoLongerPlaysForTeam",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Robert Lewandowski",
+     "Bayern Munchen"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 66
+  },
+  "80": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "book",
+      "arity": 1
+     },
+     {
+      "name": "inEnglish",
+      "arity": 1
+     },
+     {
+      "name": "isTranslatedFrom",
+      "arity": 2
+     },
+     {
+      "name": "publishedBooks",
+      "arity": 2
+     },
+     {
+      "name": "publishedBy",
+      "arity": 2
+     },
+     {
+      "name": "publishingHouse",
+      "arity": 1
+     },
+     {
+      "name": "specializesIn",
+      "arity": 2
+     },
+     {
+      "name": "translatedFrom",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"publishingHouse\",\"arity\":1},{\"name\":\"specializesIn\",\"arity\":2},{\"name\":\"publishedBooks\",\"arity\":2},{\"name\":\"inEnglish\",\"arity\":1},{\"name\":\"translatedFrom\",\"arity\":2},{\"name\":\"book\",\"arity\":1},{\"name\":\"publishedBy\",\"arity\":2},{\"name\":\"isTranslatedFrom\",\"arity\":2}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "publishingHouse",
+      "arity": 1
+     },
+     {
+      "name": "specializesIn",
+      "arity": 2
+     },
+     {
+      "name": "publishedBooks",
+      "arity": 2
+     },
+     {
+      "name": "inEnglish",
+      "arity": 1
+     },
+     {
+      "name": "translatedFrom",
+      "arity": 2
+     },
+     {
+      "name": "book",
+      "arity": 1
+     },
+     {
+      "name": "publishedBy",
+      "arity": 2
+     },
+     {
+      "name": "isTranslatedFrom",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 86
+  },
+  "83": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"vehicle_registration_plate\",\"arity\":1},{\"name\":\"plate_number\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istanbul\",\"arity\":1},{\"name\":\"is_from_istan",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "96": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "CreedBrothers",
+      "arity": 1
+     },
+     {
+      "name": "DiamondMine",
+      "arity": 1
+     },
+     {
+      "name": "Imperium",
+      "arity": 1
+     },
+     {
+      "name": "IvyNile",
+      "arity": 1
+     },
+     {
+      "name": "RoderickStrong",
+      "arity": 1
+     },
+     {
+      "name": "WWE",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "CreedBrothers",
+     "DiamondMine",
+     "Imperium",
+     "IvyNile",
+     "RoderickStrong"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Diamond Mine\",\"arity\":1},{\"name\":\"WWE\",\"arity\":1},{\"name\":\"Roderick Strong\",\"arity\":1},{\"name\":\"Creed Brothers\",\"arity\":1},{\"name\":\"Ivy Nile\",\"arity\":1},{\"name\":\"Imperium\",\"arity\":1}],\"constants\":[\"Diamond Mine\",\"Roderick Strong\",\"Creed Brothers\",\"Ivy Nile\",\"Imperium\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Diamond Mine",
+      "arity": 1
+     },
+     {
+      "name": "WWE",
+      "arity": 1
+     },
+     {
+      "name": "Roderick Strong",
+      "arity": 1
+     },
+     {
+      "name": "Creed Brothers",
+      "arity": 1
+     },
+     {
+      "name": "Ivy Nile",
+      "arity": 1
+     },
+     {
+      "name": "Imperium",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Diamond Mine",
+     "Roderick Strong",
+     "Creed Brothers",
+     "Ivy Nile",
+     "Imperium"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 90
+  },
+  "101": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "AiltonSilva",
+      "arity": 1
+     },
+     {
+      "name": "Braga",
+      "arity": 1
+     },
+     {
+      "name": "Brazilianfootballer",
+      "arity": 1
+     },
+     {
+      "name": "Fluminense",
+      "arity": 1
+     },
+     {
+      "name": "commonlyknownas",
+      "arity": 1
+     },
+     {
+      "name": "footballclub",
+      "arity": 1
+     },
+     {
+      "name": "footballplayer",
+      "arity": 1
+     },
+     {
+      "name": "loanedout",
+      "arity": 1
+     },
+     {
+      "name": "playsfor",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Ailton Silva\",\"arity\":1},{\"name\":\"Braga\",\"arity\":1},{\"name\":\"Brazilian footballer\",\"arity\":1},{\"name\":\"Náutico\",\"arity\":1},{\"name\":\"Fluminense\",\"arity\":1},{\"name\":\"football club\",\"arity\":1},{\"name\":\"loaned out\",\"arity\":1},{\"name\":\"commonly known as\",\"arity\":1},{\"name\":\"plays for\",\"arity\":1},{\"name\":\"football player\",\"arity\":1}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Ailton Silva",
+      "arity": 1
+     },
+     {
+      "name": "Braga",
+      "arity": 1
+     },
+     {
+      "name": "Brazilian footballer",
+      "arity": 1
+     },
+     {
+      "name": "Náutico",
+      "arity": 1
+     },
+     {
+      "name": "Fluminense",
+      "arity": 1
+     },
+     {
+      "name": "football club",
+      "arity": 1
+     },
+     {
+      "name": "loaned out",
+      "arity": 1
+     },
+     {
+      "name": "commonly known as",
+      "arity": 1
+     },
+     {
+      "name": "plays for",
+      "arity": 1
+     },
+     {
+      "name": "football player",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 111
+  },
+  "107": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "German",
+      "arity": 1
+     },
+     {
+      "name": "NaziReichstag",
+      "arity": 1
+     },
+     {
+      "name": "PrussianStateParliament",
+      "arity": 1
+     },
+     {
+      "name": "Russian",
+      "arity": 1
+     },
+     {
+      "name": "politician",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"German\",\"arity\":1},{\"name\":\"Russian\",\"arity\":1},{\"name\":\"Prussian State Parliament\",\"arity\":1},{\"name\":\"Nazi Reichstag\",\"arity\":1},{\"name\":\"politician\",\"arity\":1}],\"constants\":[\"/Heinrich Schmidt/\",\"/German/\",\"/Russian/\",\"/Prussian State Parliament/\",\"/Nazi Reichstag/\",\"/politician/\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "German",
+      "arity": 1
+     },
+     {
+      "name": "Russian",
+      "arity": 1
+     },
+     {
+      "name": "Prussian State Parliament",
+      "arity": 1
+     },
+     {
+      "name": "Nazi Reichstag",
+      "arity": 1
+     },
+     {
+      "name": "politician",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "/Heinrich Schmidt/",
+     "/German/",
+     "/Russian/",
+     "/Prussian State Parliament/",
+     "/Nazi Reichstag/",
+     "/politician/"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 91
+  },
+  "120": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "BBCThree",
+      "arity": 1
+     },
+     {
+      "name": "BBCTwo",
+      "arity": 1
+     },
+     {
+      "name": "Badults",
+      "arity": 1
+     },
+     {
+      "name": "British",
+      "arity": 1
+     },
+     {
+      "name": "July2013",
+      "arity": 1
+     },
+     {
+      "name": "Sitcom",
+      "arity": 1
+     },
+     {
+      "name": "TheSecretDudeSociety",
+      "arity": 1
+     },
+     {
+      "name": "scripteditor",
+      "arity": 1
+     },
+     {
+      "name": "series",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Badults\",\"arity\":1},{\"name\":\"Pappy's\",\"arity\":1},{\"name\":\"BBC Three\",\"arity\":1},{\"name\":\"BBC Two\",\"arity\":1},{\"name\":\"script editor\",\"arity\":1},{\"name\":\"series\",\"arity\":1},{\"name\":\"British\",\"arity\":1},{\"name\":\"Sitcom\",\"arity\":1},{\"name\":\"July 2013\",\"arity\":1},{\"name\":\"The Secret Dude Society\",\"arity\":1}],\"constants\":[\"],\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Badults",
+      "arity": 1
+     },
+     {
+      "name": "Pappy's",
+      "arity": 1
+     },
+     {
+      "name": "BBC Three",
+      "arity": 1
+     },
+     {
+      "name": "BBC Two",
+      "arity": 1
+     },
+     {
+      "name": "script editor",
+      "arity": 1
+     },
+     {
+      "name": "series",
+      "arity": 1
+     },
+     {
+      "name": "British",
+      "arity": 1
+     },
+     {
+      "name": "Sitcom",
+      "arity": 1
+     },
+     {
+      "name": "July 2013",
+      "arity": 1
+     },
+     {
+      "name": "The Secret Dude Society",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "],"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 109
+  },
+  "124": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"PicurisMountains\",\"arity\":1},{\"name\":\"JuanDeOnate\",\"arity\":1},{\"name\":\"HardingPegmatiteMine\",\"arity\":1},{\"name\":\"Texas\",\"arity\":1},{\"name\":\"donated\",\"arity\":1}],\"constants\":[\"JuanDeOnate\",\"HardingPegmatiteMine\",\"Texas\",\"PicurisMountains\",\"donated\",\"New Mexico\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mountain range\",\"mount",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "131": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Machine Learning\",\"arity\":1},{\"name\":\"supervised learning\",\"arity\":1},{\"name\":\"unsupervised learning\",\"arity\":1},{\"name\":\"reinforcement learning\",\"arity\":1},{\"name\":\"text summarization model\",\"arity\":1},{\"name\":\"labeled data\",\"arity\":1},{\"name\":\"state-of-the-art text summarization model\",\"arity\":1},{\"name\":\"Machine Learning algorithm\",\"arity\":1},{\"name\":\"training\",\"arity\":1}],\"constants\":[\"Machine Learning\",\"supervised learning\",\"unsupervised learning\",\"reinforcement learning\",\"text summarization model\",\"l",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "140": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"winner\",\"arity\":1},{\"name\":\"participated\",\"arity\":1},{\"name\":\"leaderboard\",\"arity\":1},{\"name\":\"from\",\"arity\":1},{\"name\":\"on\",\"arity\":1},{\"name\":\"is\",\"arity\":1},{\"name\":\"from\",\"arity\":1},{\"name\":\"on\",\"arity\":1},{\"name\":\"participated\",\"arity\":1},{\"name\":\"leaderboard\",\"arity\":1},{\"name\":\"from\",\"arity\":1},{\"name\":\"on\",\"arity\":1},{\"name\":\"participated\",\"arity\":1},{\"name\":\"leaderboard\",\"arity\":1},{\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "151": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isLocatedIn\",\"arity\":4},{\"name\":\"isCove\",\"arity\":1},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isOn\",\"arity\":2},{\"name\":\"isIn\",\"arity\":2},{\"name\":\"isBulgarianSettlement\",\"arity\":1},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isNamedAfter\",\"arity\":2},{\"name\":\"isNamedAfter\",\"arity\":2},{\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "152": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "LGA",
+      "arity": 1
+     },
+     {
+      "name": "arrival",
+      "arity": 1
+     },
+     {
+      "name": "departure",
+      "arity": 1
+     },
+     {
+      "name": "flies",
+      "arity": 1
+     },
+     {
+      "name": "flies_from",
+      "arity": 2
+     },
+     {
+      "name": "flies_to",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "John",
+     "LGA",
+     "LGAairport",
+     "Susan",
+     "arrival",
+     "departure"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"flies\",\"arity\":1},{\"name\":\"flies_from\",\"arity\":2},{\"name\":\"flies_to\",\"arity\":2},{\"name\":\"departure\",\"arity\":1},{\"name\":\"arrival\",\"arity\":1},{\"name\":\"LGA\",\"arity\":1}],\"constants\":[\"Susan\",\"John\",\"LGA\",\"LGA airport\",\"departure\",\"arrival\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "flies",
+      "arity": 1
+     },
+     {
+      "name": "flies_from",
+      "arity": 2
+     },
+     {
+      "name": "flies_to",
+      "arity": 2
+     },
+     {
+      "name": "departure",
+      "arity": 1
+     },
+     {
+      "name": "arrival",
+      "arity": 1
+     },
+     {
+      "name": "LGA",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Susan",
+     "John",
+     "LGA",
+     "LGA airport",
+     "departure",
+     "arrival"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 76
+  },
+  "159": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Emma",
+      "arity": 1
+     },
+     {
+      "name": "Fall",
+      "arity": 1
+     },
+     {
+      "name": "James",
+      "arity": 1
+     },
+     {
+      "name": "Mia",
+      "arity": 1
+     },
+     {
+      "name": "Spring",
+      "arity": 1
+     },
+     {
+      "name": "Summer",
+      "arity": 1
+     },
+     {
+      "name": "Winter",
+      "arity": 1
+     },
+     {
+      "name": "favoriteseason",
+      "arity": 1
+     },
+     {
+      "name": "longvacation",
+      "arity": 1
+     },
+     {
+      "name": "student",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Emma",
+     "Fall",
+     "James",
+     "Mia",
+     "Spring",
+     "Summer",
+     "Winter",
+     "favoriteseason",
+     "longvacation",
+     "student"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Spring\",\"arity\":1},{\"name\":\"Summer\",\"arity\":1},{\"name\":\"Fall\",\"arity\":1},{\"name\":\"Winter\",\"arity\":1},{\"name\":\"student\",\"arity\":1},{\"name\":\"long vacation\",\"arity\":1},{\"name\":\"favorite season\",\"arity\":1},{\"name\":\"Emma\",\"arity\":1},{\"name\":\"Mia\",\"arity\":1},{\"name\":\"James\",\"arity\":1}],\"constants\":[\"Spring\",\"Summer\",\"Fall\",\"Winter\",\"student\",\"long vacation\",\"favorite season\",\"Emma\",\"Mia\",\"James\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Spring",
+      "arity": 1
+     },
+     {
+      "name": "Summer",
+      "arity": 1
+     },
+     {
+      "name": "Fall",
+      "arity": 1
+     },
+     {
+      "name": "Winter",
+      "arity": 1
+     },
+     {
+      "name": "student",
+      "arity": 1
+     },
+     {
+      "name": "long vacation",
+      "arity": 1
+     },
+     {
+      "name": "favorite season",
+      "arity": 1
+     },
+     {
+      "name": "Emma",
+      "arity": 1
+     },
+     {
+      "name": "Mia",
+      "arity": 1
+     },
+     {
+      "name": "James",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Spring",
+     "Summer",
+     "Fall",
+     "Winter",
+     "student",
+     "long vacation",
+     "favorite season",
+     "Emma",
+     "Mia",
+     "James"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 117
+  },
+  "166": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Pets\",\"arity\":1},{\"name\":\"Deposit\",\"arity\":1},{\"name\":\"Rent\",\"arity\":1},{\"name\":\"SecurityDeposit\",\"arity\":1},{\"name\":\"ManagedBuilding\",\"arity\":1},{\"name\":\"Cat\",\"arity\":1},{\"name\":\"OliveGarden\",\"arity\":1},{\"name\":\"MonthlyRent\",\"arity\":1},{\"name\":\"More\",\"arity\":2},{\"name\":\"MoveIn\",\"arity\":2},{\"name\":\"Pet\",\"arity\":1},{\"name\":\"Allowed\",\"arity\":2},{\"name\":\"RentWithPet\",\"arity\":2},{\"name\":\"SecurityDepositEqualsMonthlyRent\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "183": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"taller\",\"arity\":2},{\"name\":\"can_block\",\"arity\":2},{\"name\":\"is_taller\",\"arity\":2},{\"name\":\"is_greater\",\"arity\":2},{\"name\":\"can_jump\",\"arity\":1},{\"name\":\"is_shooting\",\"arity\":1},{\"name\":\"is_great_shooter\",\"arity\":1},{\"name\":\"is_taller_than\",\"arity\":2},{\"name\":\"is_shorter_than\",\"arity\":2},{\"name\":\"is_shooting\",\"arity\":1},{\"name\":\"is_shooting\",\"arity\":1},{\"name\":\"is_shooting\",\"arity\":1},{\"name",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "184": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPopular\",\"arity\":1},{\"name\":\"bingeWatches\",\"arity\":2},{\"name\":\"downloads\",\"arity\":1},{\"name\":\"doesntDownload\",\"arity\":1},{\"name\":\"isNetflixShow\",\"arity\":1},{\"name\":\"ifAndOnlyIf\",\"arity\":2},{\"name\":\"shares\",\"arity\":2}],\"constants\":[\"Karen\",\"Lisa\",\"Black Mirror\",\"Stranger Things\",\"Netflix\",\"NetflixShow\",\"BlackMirror\",\"StrangerThings\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"NetflixShow\",\"Netflix",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "191": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "language_generation_task",
+      "arity": 1
+     },
+     {
+      "name": "language_understanding_task",
+      "arity": 1
+     },
+     {
+      "name": "machine_translation",
+      "arity": 1
+     },
+     {
+      "name": "natural_language_processing_task",
+      "arity": 1
+     },
+     {
+      "name": "text_sequence",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"language_generation_task\",\"arity\":1},{\"name\":\"language_understanding_task\",\"arity\":1},{\"name\":\"natural_language_processing_task\",\"arity\":1},{\"name\":\"text_sequence\",\"arity\":1},{\"name\":\"machine_translation\",\"arity\":1}],\"constants\":[\"],\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "language_generation_task",
+      "arity": 1
+     },
+     {
+      "name": "language_understanding_task",
+      "arity": 1
+     },
+     {
+      "name": "natural_language_processing_task",
+      "arity": 1
+     },
+     {
+      "name": "text_sequence",
+      "arity": 1
+     },
+     {
+      "name": "machine_translation",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "],"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 63
+  },
+  "192": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"international_student\",\"arity\":1},{\"name\":\"US\",\"arity\":1},{\"name\":\"F1_visa\",\"arity\":1},{\"name\":\"J1_visa\",\"arity\":1},{\"name\":\"work\",\"arity\":1},{\"name\":\"CPT\",\"arity\":1},{\"name\":\"OPT\",\"arity\":1},{\"name\":\"apply\",\"arity\":1},{\"name\":\"needs\",\"arity\":2},{\"name\":\"has\",\"arity\":1},{\"name\":\"is\",\"arity\":1},{\"name\":\"in\",\"arity\":2}],\"constants\":[\"Mike\",\"US\",\"F1_visa\",\"J1_visa\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "197": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"costs\",\"arity\":1},{\"name\":\"proves\",\"arity\":1},{\"name\":\"provides\",\"arity\":1},{\"name\":\"living\",\"arity\":1},{\"name\":\"out_of_work\",\"arity\":1},{\"name\":\"few_resources\",\"arity\":1},{\"name\":\"proves\",\"arity\":1},{\"name\":\"applying\",\"arity\":1},{\"name\":\"financial_aid\",\"arity\":1},{\"name\":\"GRE_test\",\"arity\":1},{\"name\":\"ETS\",\"arity\":1},{\"name\":\"single-parent_family\",\"arity\":1},{\"name\":\"resources\",\"arity\":1},{\"name\":\"Tom\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "198": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Monkeypox\",\"arity\":1},{\"name\":\"animal\",\"arity\":1},{\"name\":\"mammal\",\"arity\":1},{\"name\":\"fever\",\"arity\":1},{\"name\":\"headache\",\"arity\":1},{\"name\":\"muscle_pains\",\"arity\":1},{\"name\":\"tiredness\",\"arity\":1},{\"name\":\"flu\",\"arity\":1},{\"name\":\"coughing\",\"arity\":1}],\"constants\":[\"Monkeypox virus\",\"being\",\"human\",\"animal\",\"mammal\",\"fever\",\"headache\",\"muscle_pains\",\"tiredness\",\"flu\",\"c",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "203": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "duster",
+      "arity": 1
+     },
+     {
+      "name": "household_appliance",
+      "arity": 1
+     },
+     {
+      "name": "plungers",
+      "arity": 1
+     },
+     {
+      "name": "space",
+      "arity": 1
+     },
+     {
+      "name": "vacuums",
+      "arity": 1
+     },
+     {
+      "name": "vampires",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"plungers\",\"arity\":1},{\"name\":\"vacuums\",\"arity\":1},{\"name\":\"vampires\",\"arity\":1},{\"name\":\"space\",\"arity\":1},{\"name\":\"duster\",\"arity\":1},{\"name\":\"household_appliance\",\"arity\":1}],\"constants\":[\"/space\",\"/vampires\",\"/plungers\",\"/vacuums\",\"/duster\",\"/household_appliance\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "plungers",
+      "arity": 1
+     },
+     {
+      "name": "vacuums",
+      "arity": 1
+     },
+     {
+      "name": "vampires",
+      "arity": 1
+     },
+     {
+      "name": "space",
+      "arity": 1
+     },
+     {
+      "name": "duster",
+      "arity": 1
+     },
+     {
+      "name": "household_appliance",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "/space",
+     "/vampires",
+     "/plungers",
+     "/vacuums",
+     "/duster",
+     "/household_appliance"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 97
+  },
+  "213": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"RomanceLanguage\",\"arity\":1},{\"name\":\"IndoEuropeanLanguage\",\"arity\":1},{\"name\":\"LanguageFamily\",\"arity\":1},{\"name\":\"Related\",\"arity\":2},{\"name\":\"French\",\"arity\":1},{\"name\":\"Spanish\",\"arity\":1},{\"name\":\"German\",\"arity\":1},{\"name\":\"Basque\",\"arity\":1}],\"constants\":[\"/n/0\",\"/n/1\",\"/n/2\",\"/n/3\",\"/n/4\",\"/n/5\",\"/n/6\",\"/n/7\",\"/n/8\",\"/n",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "217": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "access",
+      "arity": 1
+     },
+     {
+      "name": "can",
+      "arity": 2
+     },
+     {
+      "name": "compose",
+      "arity": 1
+     },
+     {
+      "name": "likes",
+      "arity": 1
+     },
+     {
+      "name": "wants",
+      "arity": 1
+     },
+     {
+      "name": "will",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"likes\",\"arity\":1},{\"name\":\"wants\",\"arity\":1},{\"name\":\"can\",\"arity\":2},{\"name\":\"compose\",\"arity\":1},{\"name\":\"access\",\"arity\":1},{\"name\":\"will\",\"arity\":2}],\"constants\":[\"],\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "likes",
+      "arity": 1
+     },
+     {
+      "name": "wants",
+      "arity": 1
+     },
+     {
+      "name": "can",
+      "arity": 2
+     },
+     {
+      "name": "compose",
+      "arity": 1
+     },
+     {
+      "name": "access",
+      "arity": 1
+     },
+     {
+      "name": "will",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "],"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 62
+  },
+  "219": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"musicPiece\",\"arity\":1},{\"name\":\"composer\",\"arity\":1},{\"name\":\"write\",\"arity\":2},{\"name\":\"beethoven\",\"arity\":1},{\"name\":\"premiered\",\"arity\":2},{\"name\":\"orchestra\",\"arity\":1},{\"name\":\"lead\",\"arity\":2},{\"name\":\"orchestra\",\"arity\":1},{\"name\":\"lead\",\"arity\":2},{\"name\":\"orchestra\",\"arity\":1},{\"name\":\"premiered\",\"arity\":2},{\"name\":\"beethoven\",\"arity\":1},{\"name\":\"premiered\",\"arity\":2",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "232": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"capital\",\"arity\":1},{\"name\":\"capital_city\",\"arity\":2},{\"name\":\"located_in\",\"arity\":2},{\"name\":\"hosted\",\"arity\":2},{\"name\":\"hosted\",\"arity\":3},{\"name\":\"ranked\",\"arity\":2},{\"name\":\"located_in\",\"arity\":2},{\"name\":\"capital\",\"arity\":1},{\"name\":\"capital_city\",\"arity\":2},{\"name\":\"hosted\",\"arity\":2},{\"name\":\"hosted\",\"arity\":3},{\"name\":\"ranked\",\"arity\":2},{\"name\":\"located_in\",\"arity\":2},{\"name\":\"capital\",\"arity\":",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "234": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Yale University\",\"arity\":1},{\"name\":\"private\",\"arity\":1},{\"name\":\"Ivy League\",\"arity\":1},{\"name\":\"research university\",\"arity\":1},{\"name\":\"moved\",\"arity\":2},{\"name\":\"New Haven\",\"arity\":1},{\"name\":\"endowment\",\"arity\":1},{\"name\":\"valued\",\"arity\":2},{\"name\":\"residential colleges\",\"arity\":1},{\"name\":\"Benjamin Franklin College\",\"arity\":1},{\"name\":\"Berkeley College\",\"arity\":1},{\"name\":\"Branford College\",\"arity\":1},{\"name\":\"Davenport College\",\"arity",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "245": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "bad_guy",
+      "arity": 1
+     },
+     {
+      "name": "fight",
+      "arity": 2
+     },
+     {
+      "name": "fighting",
+      "arity": 2
+     },
+     {
+      "name": "good_guy",
+      "arity": 1
+     },
+     {
+      "name": "in_movie",
+      "arity": 1
+     },
+     {
+      "name": "named_after",
+      "arity": 2
+     },
+     {
+      "name": "named_after_character",
+      "arity": 1
+     },
+     {
+      "name": "superhero_movie",
+      "arity": 1
+     },
+     {
+      "name": "wins",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "ChickenCaesar",
+     "SirDigby",
+     "SirDigbyChickenCaesar",
+     "fighting",
+     "in_movie",
+     "named_after",
+     "named_after_character",
+     "nemesis",
+     "wins"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"good_guy\",\"arity\":1},{\"name\":\"bad_guy\",\"arity\":1},{\"name\":\"superhero_movie\",\"arity\":1},{\"name\":\"fight\",\"arity\":2},{\"name\":\"named_after\",\"arity\":2},{\"name\":\"wins\",\"arity\":2},{\"name\":\"fighting\",\"arity\":2},{\"name\":\"named_after_character\",\"arity\":1},{\"name\":\"in_movie\",\"arity\":1}],\"constants\":[\"Sir Digby\",\"Chicken Caesar\",\"Sir Digby Chicken Caesar\",\"nemesis\",\"fighting\",\"wins\",\"named_after\",\"named_after_character\",\"in_movie\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "good_guy",
+      "arity": 1
+     },
+     {
+      "name": "bad_guy",
+      "arity": 1
+     },
+     {
+      "name": "superhero_movie",
+      "arity": 1
+     },
+     {
+      "name": "fight",
+      "arity": 2
+     },
+     {
+      "name": "named_after",
+      "arity": 2
+     },
+     {
+      "name": "wins",
+      "arity": 2
+     },
+     {
+      "name": "fighting",
+      "arity": 2
+     },
+     {
+      "name": "named_after_character",
+      "arity": 1
+     },
+     {
+      "name": "in_movie",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Sir Digby",
+     "Chicken Caesar",
+     "Sir Digby Chicken Caesar",
+     "nemesis",
+     "fighting",
+     "wins",
+     "named_after",
+     "named_after_character",
+     "in_movie"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 125
+  },
+  "256": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "cat",
+      "arity": 1
+     },
+     {
+      "name": "mammal",
+      "arity": 1
+     },
+     {
+      "name": "pet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "cat",
+     "mammal",
+     "pet"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"cat\",\"arity\":1},{\"name\":\"mammal\",\"arity\":1},{\"name\":\"pet\",\"arity\":1}],\"constants\":[\"cat\",\"mammal\",\"pet\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "cat",
+      "arity": 1
+     },
+     {
+      "name": "mammal",
+      "arity": 1
+     },
+     {
+      "name": "pet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "cat",
+     "mammal",
+     "pet"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 44
+  },
+  "258": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Greeks",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     },
+     {
+      "name": "mortal",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Greeks",
+     "human"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"human\",\"arity\":1},{\"name\":\"mortal\",\"arity\":1},{\"name\":\"Greeks\",\"arity\":1}],\"constants\":[\"human\",\"Greeks\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "human",
+      "arity": 1
+     },
+     {
+      "name": "mortal",
+      "arity": 1
+     },
+     {
+      "name": "Greeks",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "human",
+     "Greeks"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 42
+  },
+  "259": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hooves",
+      "arity": 1
+     },
+     {
+      "name": "horse",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "hooves",
+     "horse",
+     "human"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"horse\",\"arity\":1},{\"name\":\"hooves\",\"arity\":1},{\"name\":\"human\",\"arity\":1}],\"constants\":[\"horse\",\"hooves\",\"human\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "horse",
+      "arity": 1
+     },
+     {
+      "name": "hooves",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "horse",
+     "hooves",
+     "human"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 42
+  },
+  "262": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "evergreen",
+      "arity": 1
+     },
+     {
+      "name": "fir_tree",
+      "arity": 1
+     },
+     {
+      "name": "object_of_worship",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "evergreen",
+     "fir_tree",
+     "object_of_worship"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"fir_tree\",\"arity\":1},{\"name\":\"evergreen\",\"arity\":1},{\"name\":\"object_of_worship\",\"arity\":1}],\"constants\":[\"fir_tree\",\"evergreen\",\"object_of_worship\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "fir_tree",
+      "arity": 1
+     },
+     {
+      "name": "evergreen",
+      "arity": 1
+     },
+     {
+      "name": "object_of_worship",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "fir_tree",
+     "evergreen",
+     "object_of_worship"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 52
+  },
+  "280": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"happy\",\"arity\":1},{\"name\":\"sad\",\"arity\":1}],\"constants\":[\"event1\",\"event2\",\"event3\",\"event4\",\"event5\",\"event6\",\"event7\",\"event8\",\"event9\",\"event10\",\"event11\",\"event12\",\"event13\",\"event14\",\"event15\",\"event16\",\"event17\",\"event18\",\"event19\",\"event20\",\"event21\",\"event22\",\"event23\",\"event24\",\"event25\",\"event26\",\"event27\",\"event28\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "282": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "four-sided",
+      "arity": 1
+     },
+     {
+      "name": "shape",
+      "arity": 1
+     },
+     {
+      "name": "square",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "four-sided",
+     "shape",
+     "square"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"square\",\"arity\":1},{\"name\":\"four-sided\",\"arity\":1},{\"name\":\"shape\",\"arity\":1}],\"constants\":[\"square\",\"four-sided\",\"shape\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "square",
+      "arity": 1
+     },
+     {
+      "name": "four-sided",
+      "arity": 1
+     },
+     {
+      "name": "shape",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "square",
+     "four-sided",
+     "shape"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 42
+  },
+  "292": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hawk\",\"arity\":1},{\"name\":\"swim\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"hawk\",\"arity\":1},{\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "295": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "affection",
+      "arity": 1
+     },
+     {
+      "name": "love",
+      "arity": 1
+     },
+     {
+      "name": "positive",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"affection\",\"arity\":1},{\"name\":\"love\",\"arity\":1},{\"name\":\"positive\",\"arity\":1}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "affection",
+      "arity": 1
+     },
+     {
+      "name": "love",
+      "arity": 1
+     },
+     {
+      "name": "positive",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 36
+  },
+  "306": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Hamden_Plaza_Subway_store",
+      "arity": 1
+     },
+     {
+      "name": "popular",
+      "arity": 1
+     },
+     {
+      "name": "rating",
+      "arity": 1
+     },
+     {
+      "name": "restaurant",
+      "arity": 1
+     },
+     {
+      "name": "take_out_service",
+      "arity": 1
+     },
+     {
+      "name": "yelp_recommendations",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"restaurant\",\"arity\":1},{\"name\":\"yelp_recommendations\",\"arity\":1},{\"name\":\"rating\",\"arity\":1},{\"name\":\"take_out_service\",\"arity\":1},{\"name\":\"popular\",\"arity\":1},{\"name\":\"Hamden_Plaza_Subway_store\",\"arity\":1}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "restaurant",
+      "arity": 1
+     },
+     {
+      "name": "yelp_recommendations",
+      "arity": 1
+     },
+     {
+      "name": "rating",
+      "arity": 1
+     },
+     {
+      "name": "take_out_service",
+      "arity": 1
+     },
+     {
+      "name": "popular",
+      "arity": 1
+     },
+     {
+      "name": "Hamden_Plaza_Subway_store",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 70
+  },
+  "315": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"transport\",\"arity\":1},{\"name\":\"is\",\"arity\":2},{\"name\":\"is\",\"arity\":2},{\"name\":\"is\",\"arity\":2},{\"name\":\"is\",\"arity\":2}],\"constants\":[\"John's car\",\"Tesla Model 3\",\"single-seat electric car\",\"Solo EV\",\"one-seater\",\"multiple passengers\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"electric cars\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "318": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"show\",\"arity\":1},{\"name\":\"airing\",\"arity\":2},{\"name\":\"gives_out\",\"arity\":2},{\"name\":\"TV\",\"arity\":1},{\"name\":\"episode\",\"arity\":1},{\"name\":\"The_Bachelor\",\"arity\":1},{\"name\":\"portrays\",\"arity\":1},{\"name\":\"real_people\",\"arity\":1},{\"name\":\"reality_TV\",\"arity\":1},{\"name\":\"Breaking_Bad\",\"arity\":1},{\"name\":\"Monday\",\"arity\":1},{\"name\":\"8_pm\",\"arity\":1},{\"name\":\"rose\",\"arity\":1},{\"name\":\"TV_show\",\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "319": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Baked_by_Melissa",
+      "arity": 1
+     },
+     {
+      "name": "Dried_Thai_chilies",
+      "arity": 1
+     },
+     {
+      "name": "baked_sweets",
+      "arity": 1
+     },
+     {
+      "name": "cupcakes",
+      "arity": 1
+     },
+     {
+      "name": "mala_hotpots",
+      "arity": 1
+     },
+     {
+      "name": "spicy",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"baked_sweets\",\"arity\":1},{\"name\":\"spicy\",\"arity\":1},{\"name\":\"cupcakes\",\"arity\":1},{\"name\":\"mala_hotpots\",\"arity\":1},{\"name\":\"Baked_by_Melissa\",\"arity\":1},{\"name\":\"Dried_Thai_chilies\",\"arity\":1}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "baked_sweets",
+      "arity": 1
+     },
+     {
+      "name": "spicy",
+      "arity": 1
+     },
+     {
+      "name": "cupcakes",
+      "arity": 1
+     },
+     {
+      "name": "mala_hotpots",
+      "arity": 1
+     },
+     {
+      "name": "Baked_by_Melissa",
+      "arity": 1
+     },
+     {
+      "name": "Dried_Thai_chilies",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 78
+  },
+  "322": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "earn_profits",
+      "arity": 1
+     },
+     {
+      "name": "growth_stock",
+      "arity": 1
+     },
+     {
+      "name": "is_bought",
+      "arity": 1
+     },
+     {
+      "name": "is_mature",
+      "arity": 1
+     },
+     {
+      "name": "is_stock",
+      "arity": 1
+     },
+     {
+      "name": "is_volatile",
+      "arity": 1
+     },
+     {
+      "name": "mature_stock",
+      "arity": 1
+     },
+     {
+      "name": "price",
+      "arity": 1
+     },
+     {
+      "name": "rapid_price_appreciation",
+      "arity": 1
+     },
+     {
+      "name": "retirement_fund",
+      "arity": 1
+     },
+     {
+      "name": "stock",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "KO"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"growth_stock\",\"arity\":1},{\"name\":\"retirement_fund\",\"arity\":1},{\"name\":\"mature_stock\",\"arity\":1},{\"name\":\"stock\",\"arity\":1},{\"name\":\"price\",\"arity\":1},{\"name\":\"earn_profits\",\"arity\":1},{\"name\":\"rapid_price_appreciation\",\"arity\":1},{\"name\":\"is_bought\",\"arity\":1},{\"name\":\"is_mature\",\"arity\":1},{\"name\":\"is_stock\",\"arity\":1},{\"name\":\"is_volatile\",\"arity\":1}],\"constants\":[\"KO\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "growth_stock",
+      "arity": 1
+     },
+     {
+      "name": "retirement_fund",
+      "arity": 1
+     },
+     {
+      "name": "mature_stock",
+      "arity": 1
+     },
+     {
+      "name": "stock",
+      "arity": 1
+     },
+     {
+      "name": "price",
+      "arity": 1
+     },
+     {
+      "name": "earn_profits",
+      "arity": 1
+     },
+     {
+      "name": "rapid_price_appreciation",
+      "arity": 1
+     },
+     {
+      "name": "is_bought",
+      "arity": 1
+     },
+     {
+      "name": "is_mature",
+      "arity": 1
+     },
+     {
+      "name": "is_stock",
+      "arity": 1
+     },
+     {
+      "name": "is_volatile",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "KO"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 119
+  },
+  "330": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "attend",
+      "arity": 2
+     },
+     {
+      "name": "family",
+      "arity": 1
+     },
+     {
+      "name": "invite",
+      "arity": 2
+     },
+     {
+      "name": "person",
+      "arity": 1
+     },
+     {
+      "name": "wedding_ceremony",
+      "arity": 1
+     },
+     {
+      "name": "wedding_plan",
+      "arity": 1
+     },
+     {
+      "name": "well_attended",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "John",
+     "attend",
+     "family",
+     "invite",
+     "people",
+     "person",
+     "wedding_ceremony",
+     "wedding_plan",
+     "well_attended"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"person\",\"arity\":1},{\"name\":\"wedding_plan\",\"arity\":1},{\"name\":\"wedding_ceremony\",\"arity\":1},{\"name\":\"invite\",\"arity\":2},{\"name\":\"attend\",\"arity\":2},{\"name\":\"well_attended\",\"arity\":1},{\"name\":\"family\",\"arity\":1}],\"constants\":[\"John\",\"people\",\"wedding_ceremony\",\"wedding_plan\",\"invite\",\"attend\",\"well_attended\",\"family\",\"person\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "person",
+      "arity": 1
+     },
+     {
+      "name": "wedding_plan",
+      "arity": 1
+     },
+     {
+      "name": "wedding_ceremony",
+      "arity": 1
+     },
+     {
+      "name": "invite",
+      "arity": 2
+     },
+     {
+      "name": "attend",
+      "arity": 2
+     },
+     {
+      "name": "well_attended",
+      "arity": 1
+     },
+     {
+      "name": "family",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "John",
+     "people",
+     "wedding_ceremony",
+     "wedding_plan",
+     "invite",
+     "attend",
+     "well_attended",
+     "family",
+     "person"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 101
+  },
+  "340": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Grand Slam champion\",\"arity\":1},{\"name\":\"Oscar-nominated actor\",\"arity\":1},{\"name\":\"professional tennis player\",\"arity\":1},{\"name\":\"celebrity\",\"arity\":1},{\"name\":\"athlete\",\"arity\":1},{\"name\":\"well paid\",\"arity\":1},{\"name\":\"tax haven\",\"arity\":1},{\"name\":\"Djokovic\",\"arity\":1}],\"constants\":[\"/Djokovic/Grand Slam champion\",\"/Djokovic/Oscar-nominated actor\",\"/Djokovic/professional tennis player\",\"/Djokovic/cele",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "343": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "analog",
+      "arity": 1
+     },
+     {
+      "name": "digital_media",
+      "arity": 1
+     },
+     {
+      "name": "hardcover_book",
+      "arity": 1
+     },
+     {
+      "name": "printed_text",
+      "arity": 1
+     },
+     {
+      "name": "streaming_service",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "analog",
+     "digital_media",
+     "hardcover_book",
+     "printed_text",
+     "streaming_service"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"digital_media\",\"arity\":1},{\"name\":\"analog\",\"arity\":1},{\"name\":\"printed_text\",\"arity\":1},{\"name\":\"streaming_service\",\"arity\":1},{\"name\":\"hardcover_book\",\"arity\":1},{\"name\":\"1984\",\"arity\":1}],\"constants\":[\"1984\",\"digital_media\",\"analog\",\"printed_text\",\"streaming_service\",\"hardcover_book\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "digital_media",
+      "arity": 1
+     },
+     {
+      "name": "analog",
+      "arity": 1
+     },
+     {
+      "name": "printed_text",
+      "arity": 1
+     },
+     {
+      "name": "streaming_service",
+      "arity": 1
+     },
+     {
+      "name": "hardcover_book",
+      "arity": 1
+     },
+     {
+      "name": "1984",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "1984",
+     "digital_media",
+     "analog",
+     "printed_text",
+     "streaming_service",
+     "hardcover_book"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 90
+  },
+  "350": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"design_style\",\"arity\":1},{\"name\":\"Max\",\"arity\":1},{\"name\":\"brutalist_building\",\"arity\":1},{\"name\":\"interesting_geometry\",\"arity\":1},{\"name\":\"evocative\",\"arity\":1},{\"name\":\"dreamy\",\"arity\":1},{\"name\":\"Zaha_Hadid\",\"arity\":1},{\"name\":\"Kelly_Wearstler\",\"arity\":1}],\"constants\":[\"/Zaha_Hadid\",\"/Max\",\"/brutalist_building\",\"/interesting_geometry\",\"/evocative\",\"/dreamy\",\"/Zaha_Hadid\",\"/Kelly",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "352": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"business_organization\",\"arity\":1},{\"name\":\"legal_entity\",\"arity\":1},{\"name\":\"company\",\"arity\":1},{\"name\":\"private_company\",\"arity\":1},{\"name\":\"legal_obligations\",\"arity\":1},{\"name\":\"created_under_law\",\"arity\":1},{\"name\":\"not_private_company\",\"arity\":1},{\"name\":\"has_legal_obligations\",\"arity\":1},{\"name\":\"created_under_law\",\"arity\":1},{\"name\":\"is_private_company\",\"arity\":1},{\"name\":\"has_legal_obligations\",\"arity\":1},{\"name\":\"created_under_law\",\"arity\":",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "355": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"eatSalads\",\"arity\":1},{\"name\":\"growUpInHealthConsciousHome\",\"arity\":1},{\"name\":\"fulfillDailyNutritionalIntakes\",\"arity\":1},{\"name\":\"disregardPhysicalWellBeing\",\"arity\":1},{\"name\":\"visitGym\",\"arity\":1},{\"name\":\"eatSaladsRegularly\",\"arity\":1},{\"name\":\"growUpInHealthConsciousHome\",\"arity\":1},{\"name\":\"fulfillDailyNutritionalIntakes\",\"arity\":1},{\"name\":\"disregardPhysicalWellBeing\",\"arity\":1},{\"name\":\"visitGym\",\"arity",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "361": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"spill\",\"arity\":1},{\"name\":\"tidy\",\"arity\":1},{\"name\":\"clumsy\",\"arity\":1},{\"name\":\"value\",\"arity\":1},{\"name\":\"family\",\"arity\":1},{\"name\":\"spill\",\"arity\":1},{\"name\":\"value\",\"arity\":1},{\"name\":\"family\",\"arity\":1},{\"name\":\"tidy\",\"arity\":1},{\"name\":\"value\",\"arity\":1},{\"name\":\"family\",\"arity\":1},{\"name\":\"tidy\",\"arity\":1},{\"name\":\"value\",\"arity\":1},{\"name\":\"family\",\"arity\":1},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "363": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hydrocarbon\",\"arity\":1},{\"name\":\"organic_compound\",\"arity\":1},{\"name\":\"alkane\",\"arity\":1},{\"name\":\"chemical_compound\",\"arity\":1},{\"name\":\"contains\",\"arity\":2},{\"name\":\"is\",\"arity\":2},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"contains_only_one_element\",\"arity\":1},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"is_a\",\"arity\":2},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "368": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"works_in_student_jobs_on_campus\",\"arity\":1},{\"name\":\"orders_takeout_frequently_in_college\",\"arity\":1},{\"name\":\"enjoys_dining_hall_meals_and_recipes\",\"arity\":1},{\"name\":\"is_picky\",\"arity\":1},{\"name\":\"spends_a_lot_of_time_eating_and_catching_up_with\",\"arity\":2}],\"constants\":[\"Hannah\",\"Mary's school\",\"college\",\"tutoring\",\"college_tuition\",\"dining_hall_meals_and_recipes\",\"picky_eaters\",\"campus_dining_halls\",\"friends",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "379": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"born\",\"arity\":1},{\"name\":\"hangs\",\"arity\":1},{\"name\":\"plays\",\"arity\":1},{\"name\":\"complains\",\"arity\":1},{\"name\":\"live\",\"arity\":1},{\"name\":\"born_in_multiple_birth\",\"arity\":1},{\"name\":\"born_with_siblings\",\"arity\":1},{\"name\":\"born_together\",\"arity\":1},{\"name\":\"born_with_strangers\",\"arity\":1},{\"name\":\"live_with_strangers\",\"arity\":1},{\"name\":\"born_in_multiple_birth\",\"arity\":1},{\"name\":\"born_with_siblings\",\"arity\":1},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "380": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"perform_in_school_talent_shows\",\"arity\":1},{\"name\":\"attend_school_events\",\"arity\":1},{\"name\":\"be_engaged_with_school_events\",\"arity\":1},{\"name\":\"be_inactive_and_disinterested_community_member\",\"arity\":1},{\"name\":\"chaperone_high_school_dances\",\"arity\":1},{\"name\":\"be_a_student\",\"arity\":1},{\"name\":\"be_a_young_child_or_teenager\",\"arity\":1},{\"name\":\"wish_to_further_academic_career_and_educational_\",\"arity\":1},{\"name\":\"be_inactive_and_disinterested_member",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "385": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"ranked_highly\",\"arity\":1},{\"name\":\"active_player\",\"arity\":1},{\"name\":\"lost_to\",\"arity\":2},{\"name\":\"female_tennis_player\",\"arity\":1},{\"name\":\"male_tennis_player\",\"arity\":1},{\"name\":\"at_Roland_Garros_2022\",\"arity\":1},{\"name\":\"is_male\",\"arity\":1},{\"name\":\"is_female\",\"arity\":1},{\"name\":\"is_ranked_highly\",\"arity\":1},{\"name\":\"is_most_active\",\"arity\":1},{\"name\":\"is_not_male\",\"arity\":1},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "386": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"deadly_disease\",\"arity\":1},{\"name\":\"severe_cancer\",\"arity\":1},{\"name\":\"bile_duct_cancer\",\"arity\":1},{\"name\":\"cholangiocarcinoma\",\"arity\":1},{\"name\":\"mild_flu\",\"arity\":1},{\"name\":\"colorectal_cancer\",\"arity\":1},{\"name\":\"severe_disease\",\"arity\":1},{\"name\":\"low_survival_rate\",\"arity\":1},{\"name\":\"all\",\"arity\":1},{\"name\":\"or\",\"arity\":1},{\"name\":\"and\",\"arity\":1},{\"name\":\"is",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "426": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "appear_in_company",
+      "arity": 1
+     },
+     {
+      "name": "go_to_company_building",
+      "arity": 1
+     },
+     {
+      "name": "is_manager",
+      "arity": 1
+     },
+     {
+      "name": "lunch_at_home",
+      "arity": 1
+     },
+     {
+      "name": "lunch_in_company_building",
+      "arity": 1
+     },
+     {
+      "name": "schedule_meeting_with_customer",
+      "arity": 1
+     },
+     {
+      "name": "work_in_other_countries",
+      "arity": 1
+     },
+     {
+      "name": "work_remotely_from_home",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"schedule_meeting_with_customer\",\"arity\":1},{\"name\":\"go_to_company_building\",\"arity\":1},{\"name\":\"lunch_in_company_building\",\"arity\":1},{\"name\":\"lunch_at_home\",\"arity\":1},{\"name\":\"work_remotely_from_home\",\"arity\":1},{\"name\":\"work_in_other_countries\",\"arity\":1},{\"name\":\"is_manager\",\"arity\":1},{\"name\":\"appear_in_company\",\"arity\":1}],\"constants\":[]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "schedule_meeting_with_customer",
+      "arity": 1
+     },
+     {
+      "name": "go_to_company_building",
+      "arity": 1
+     },
+     {
+      "name": "lunch_in_company_building",
+      "arity": 1
+     },
+     {
+      "name": "lunch_at_home",
+      "arity": 1
+     },
+     {
+      "name": "work_remotely_from_home",
+      "arity": 1
+     },
+     {
+      "name": "work_in_other_countries",
+      "arity": 1
+     },
+     {
+      "name": "is_manager",
+      "arity": 1
+     },
+     {
+      "name": "appear_in_company",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 100
+  },
+  "435": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"student\",\"arity\":1},{\"name\":\"currently_works_in_library\",\"arity\":1},{\"name\":\"computer_science_department\",\"arity\":1},{\"name\":\"part_time_job\",\"arity\":1},{\"name\":\"database_course\",\"arity\":1},{\"name\":\"class_with_professor_david\",\"arity\":1},{\"name\":\"working_in_lab\",\"arity\":1},{\"name\":\"James\",\"arity\":1}],\"constants\":[\"students\",\"computer_science_department\",\"part_time_job\",\"database_course\",\"class_with_professor_david\",\"working_in_lab\",\"James\",\"students\",\"computer_science_department\",\"part_time_job",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "441": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"nice_to_animals\",\"arity\":1},{\"name\":\"mean_to_animals\",\"arity\":1},{\"name\":\"grumpy\",\"arity\":1},{\"name\":\"animal_lover\",\"arity\":1},{\"name\":\"pet_owner\",\"arity\":1}],\"constants\":[\"/tom/\",\"/animals/\",\"/people/\",\"/grumpy_people/\",\"/pet_owners/\",\"/animal_lovers/\",\"/nice_to_animals/\",\"/mean_to_animals/\",\"/grumpy/\",\"/pet_owners/\",\"/animal_lovers/\",\"/nice_to_animals/",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "442": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "BrownSwissCattle",
+      "arity": 1
+     },
+     {
+      "name": "alligator",
+      "arity": 1
+     },
+     {
+      "name": "cow",
+      "arity": 1
+     },
+     {
+      "name": "domesticatedAnimal",
+      "arity": 1
+     },
+     {
+      "name": "pet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BrownSwissCattle",
+     "Ted",
+     "alligator",
+     "cow",
+     "domesticatedAnimal",
+     "pet"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"BrownSwissCattle\",\"arity\":1},{\"name\":\"cow\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"domesticatedAnimal\",\"arity\":1},{\"name\":\"alligator\",\"arity\":1}],\"constants\":[\"Ted\",\"BrownSwissCattle\",\"cow\",\"pet\",\"domesticatedAnimal\",\"alligator\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "BrownSwissCattle",
+      "arity": 1
+     },
+     {
+      "name": "cow",
+      "arity": 1
+     },
+     {
+      "name": "pet",
+      "arity": 1
+     },
+     {
+      "name": "domesticatedAnimal",
+      "arity": 1
+     },
+     {
+      "name": "alligator",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Ted",
+     "BrownSwissCattle",
+     "cow",
+     "pet",
+     "domesticatedAnimal",
+     "alligator"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 78
+  },
+  "452": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"alien\",\"arity\":1},{\"name\":\"extraterrestrial\",\"arity\":1},{\"name\":\"human\",\"arity\":1},{\"name\":\"Mars\",\"arity\":1},{\"name\":\"highly intelligent being\",\"arity\":1},{\"name\":\"Earth\",\"arity\":1},{\"name\":\"Marvin\",\"arity\":1}],\"constants\":[\"alien\",\"extraterrestrial\",\"human\",\"Mars\",\"highly intelligent being\",\"Earth\",\"Marvin\",\"alien\",\"extraterrestrial\",\"human\",\"Mars\",\"highly intelligent being\",\"Earth\",\"Marvin\",\"alien\",\"extraterrestrial\",\"human\",\"Mars\",\"highly",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "456": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "activate_leg_muscles",
+      "arity": 1
+     },
+     {
+      "name": "american_national",
+      "arity": 1
+     },
+     {
+      "name": "jump_shot",
+      "arity": 1
+     },
+     {
+      "name": "leap",
+      "arity": 1
+     },
+     {
+      "name": "professional_basketball_player",
+      "arity": 1
+     },
+     {
+      "name": "yuri",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "activate_leg_muscles",
+     "american_national",
+     "jump_shot",
+     "leap",
+     "professional_basketball_player",
+     "yuri"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"professional_basketball_player\",\"arity\":1},{\"name\":\"american_national\",\"arity\":1},{\"name\":\"jump_shot\",\"arity\":1},{\"name\":\"leap\",\"arity\":1},{\"name\":\"activate_leg_muscles\",\"arity\":1},{\"name\":\"yuri\",\"arity\":1}],\"constants\":[\"professional_basketball_player\",\"american_national\",\"jump_shot\",\"leap\",\"activate_leg_muscles\",\"yuri\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "professional_basketball_player",
+      "arity": 1
+     },
+     {
+      "name": "american_national",
+      "arity": 1
+     },
+     {
+      "name": "jump_shot",
+      "arity": 1
+     },
+     {
+      "name": "leap",
+      "arity": 1
+     },
+     {
+      "name": "activate_leg_muscles",
+      "arity": 1
+     },
+     {
+      "name": "yuri",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "professional_basketball_player",
+     "american_national",
+     "jump_shot",
+     "leap",
+     "activate_leg_muscles",
+     "yuri"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 97
+  },
+  "459": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"animal\",\"arity\":1},{\"name\":\"barks\",\"arity\":1},{\"name\":\"dogs\",\"arity\":1},{\"name\":\"jumps\",\"arity\":1},{\"name\":\"terricolous\",\"arity\":1},{\"name\":\"has_legs\",\"arity\":1},{\"name\":\"KiKi\",\"arity\":1}],\"constants\":[\"/KiKi/\",\"Jane\",\"dogs\",\"KiKi\",\"animals\",\"barks\",\"terricolous\",\"jumps\",\"has_legs\",\"animal\",\"KiKi\",\"KiKi\",\"KiKi\",\"KiKi\",\"KiKi\",\"KiKi\",\"KiKi\",\"KiKi\",\"Ki",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "460": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"appropriate\",\"arity\":1},{\"name\":\"children\",\"arity\":1},{\"name\":\"parents\",\"arity\":1},{\"name\":\"excessive\",\"arity\":1},{\"name\":\"violent\",\"arity\":1},{\"name\":\"rated\",\"arity\":1},{\"name\":\"family-friendly\",\"arity\":1},{\"name\":\"animated\",\"arity\":1},{\"name\":\"rated-General-Audience\",\"arity\":1},{\"name\":\"family-friendly-animated\",\"arity\":1},{\"name\":\"Frozen\",\"arity\":1},{\"name\":\"Hachi\",\"arity\":1},{\"name\":\"Hachi-Tale\",\"arity\":1},{\"name\":\"excessive",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "467": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"mammal\",\"arity\":1},{\"name\":\"animal\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"fly\",\"arity\":1},{\"name\":\"breath\",\"arity\":1},{\"name\":\"wing\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"bird\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"pet\",\"arity\":1},{\"name\":\"pet\",\"arity\":",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "471": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"cute\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"rabbit\",\"arity\":1},{\"name\":\"squirrel\",\"arity\":1},{\"name\":\"skittish\",\"arity\":1},{\"name\":\"calm\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"rabbit\",\"arity\":1},{\"name\":\"squirrel\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"turtle\",\"arity\":1},{\"name\":\"turtle",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  },
+  "472": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Animal",
+      "arity": 1
+     },
+     {
+      "name": "Backbone",
+      "arity": 1
+     },
+     {
+      "name": "Bees",
+      "arity": 1
+     },
+     {
+      "name": "Female",
+      "arity": 1
+     },
+     {
+      "name": "Harry",
+      "arity": 1
+     },
+     {
+      "name": "Invertebrate",
+      "arity": 1
+     },
+     {
+      "name": "Male",
+      "arity": 1
+     },
+     {
+      "name": "QueenBees",
+      "arity": 1
+     },
+     {
+      "name": "Reproduce",
+      "arity": 2
+     },
+     {
+      "name": "Vertebrate",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Backbones",
+     "Bees",
+     "Harry",
+     "Invertebrates",
+     "Vertebrates"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Animal\",\"arity\":1},{\"name\":\"Invertebrate\",\"arity\":1},{\"name\":\"Vertebrate\",\"arity\":1},{\"name\":\"Reproduce\",\"arity\":2},{\"name\":\"Male\",\"arity\":1},{\"name\":\"Female\",\"arity\":1},{\"name\":\"Backbone\",\"arity\":1},{\"name\":\"Bees\",\"arity\":1},{\"name\":\"Harry\",\"arity\":1},{\"name\":\"QueenBees\",\"arity\":1}],\"constants\":[\"Harry\",\"Bees\",\"Invertebrates\",\"Vertebrates\",\"Backbones\"]}",
+   "raw_obj": {
+    "predicates": [
+     {
+      "name": "Animal",
+      "arity": 1
+     },
+     {
+      "name": "Invertebrate",
+      "arity": 1
+     },
+     {
+      "name": "Vertebrate",
+      "arity": 1
+     },
+     {
+      "name": "Reproduce",
+      "arity": 2
+     },
+     {
+      "name": "Male",
+      "arity": 1
+     },
+     {
+      "name": "Female",
+      "arity": 1
+     },
+     {
+      "name": "Backbone",
+      "arity": 1
+     },
+     {
+      "name": "Bees",
+      "arity": 1
+     },
+     {
+      "name": "Harry",
+      "arity": 1
+     },
+     {
+      "name": "QueenBees",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Harry",
+     "Bees",
+     "Invertebrates",
+     "Vertebrates",
+     "Backbones"
+    ]
+   },
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 115
+  },
+  "483": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Property",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"register_to_vote\",\"arity\":1},{\"name\":\"participate_in_election\",\"arity\":1},{\"name\":\"has_citizenship\",\"arity\":1},{\"name\":\"holds_citizenship\",\"arity\":1},{\"name\":\"is_manager\",\"arity\":1},{\"name\":\"can_register_to_vote\",\"arity\":1},{\"name\":\"is_presidential_election\",\"arity\":1},{\"name\":\"is_russian_federation_official\",\"arity\":1},{\"name\":\"is_taiwanese_citizen\",\"arity\":1},{\"name\":\"is_russian_federation\",\"arity\":1},{\"name\":\"",
+   "raw_obj": null,
+   "parse_error": "json_error:JSONDecodeError",
+   "fallback_used": true,
+   "generated_tokens": 128
+  }
+ },
+ "wall_sec": 61.49,
+ "generated_tokens": 7931,
+ "n_stories": 73,
+ "fallback_count": 43
+}
