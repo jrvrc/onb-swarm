@@ -1,0 +1,4054 @@
+{
+ "loop_count": 2,
+ "n_rows": 203,
+ "row_predictions": {
+  "0": {
+   "example_id": 0,
+   "story_id": 0,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "1": {
+   "example_id": 1,
+   "story_id": 0,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "2": {
+   "example_id": 2,
+   "story_id": 0,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "4": {
+   "example_id": 4,
+   "story_id": 2,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "5": {
+   "example_id": 5,
+   "story_id": 2,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 58,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "6": {
+   "example_id": 6,
+   "story_id": 2,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "57": {
+   "example_id": 57,
+   "story_id": 20,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 30,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3]"
+   }
+  },
+  "58": {
+   "example_id": 58,
+   "story_id": 20,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 5]"
+   }
+  },
+  "59": {
+   "example_id": 59,
+   "story_id": 20,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 36,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3]"
+   }
+  },
+  "74": {
+   "example_id": 74,
+   "story_id": 26,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "75": {
+   "example_id": 75,
+   "story_id": 26,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 62,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 283.319
+   }
+  },
+  "76": {
+   "example_id": 76,
+   "story_id": 26,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 8.167
+   }
+  },
+  "133": {
+   "example_id": 133,
+   "story_id": 46,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 68,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2]"
+   }
+  },
+  "134": {
+   "example_id": 134,
+   "story_id": 46,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 68,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2]"
+   }
+  },
+  "147": {
+   "example_id": 147,
+   "story_id": 51,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 4.469
+   }
+  },
+  "148": {
+   "example_id": 148,
+   "story_id": 51,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 33,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 7.869
+   }
+  },
+  "149": {
+   "example_id": 149,
+   "story_id": 51,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4]"
+   }
+  },
+  "171": {
+   "example_id": 171,
+   "story_id": 58,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 20,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 5.404
+   }
+  },
+  "172": {
+   "example_id": 172,
+   "story_id": 58,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 22,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 5.307
+   }
+  },
+  "173": {
+   "example_id": 173,
+   "story_id": 58,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "189": {
+   "example_id": 189,
+   "story_id": 64,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "190": {
+   "example_id": 190,
+   "story_id": 64,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "191": {
+   "example_id": 191,
+   "story_id": 64,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "240": {
+   "example_id": 240,
+   "story_id": 79,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 4]"
+   }
+  },
+  "241": {
+   "example_id": 241,
+   "story_id": 79,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 31,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 4]"
+   }
+  },
+  "242": {
+   "example_id": 242,
+   "story_id": 79,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 4]"
+   }
+  },
+  "243": {
+   "example_id": 243,
+   "story_id": 80,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 72,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5]"
+   }
+  },
+  "244": {
+   "example_id": 244,
+   "story_id": 80,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 32,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5]"
+   }
+  },
+  "245": {
+   "example_id": 245,
+   "story_id": 80,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 76,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5]"
+   }
+  },
+  "253": {
+   "example_id": 253,
+   "story_id": 83,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "254": {
+   "example_id": 254,
+   "story_id": 83,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "289": {
+   "example_id": 289,
+   "story_id": 96,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 29,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 6.589
+   }
+  },
+  "290": {
+   "example_id": 290,
+   "story_id": 96,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 29,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 6.677
+   }
+  },
+  "291": {
+   "example_id": 291,
+   "story_id": 96,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "304": {
+   "example_id": 304,
+   "story_id": 101,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 43,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "305": {
+   "example_id": 305,
+   "story_id": 101,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 32,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "306": {
+   "example_id": 306,
+   "story_id": 101,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 32,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "307": {
+   "example_id": 307,
+   "story_id": 101,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "308": {
+   "example_id": 308,
+   "story_id": 101,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "323": {
+   "example_id": 323,
+   "story_id": 107,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "324": {
+   "example_id": 324,
+   "story_id": 107,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "325": {
+   "example_id": 325,
+   "story_id": 107,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 59,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": null,
+    "unsat_core_ids": [
+     1,
+     2
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 3.594
+   }
+  },
+  "360": {
+   "example_id": 360,
+   "story_id": 120,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "361": {
+   "example_id": 361,
+   "story_id": 120,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "370": {
+   "example_id": 370,
+   "story_id": 124,
+   "status": "consistent",
+   "z3_label": "False",
+   "prediction": "False",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 79,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "False",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "unsat",
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 5,
+    "status": "consistent",
+    "reason": "P_contradicts_C",
+    "solve_ms": 24.771
+   }
+  },
+  "371": {
+   "example_id": 371,
+   "story_id": 124,
+   "status": "consistent",
+   "z3_label": "False",
+   "prediction": "False",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 75,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "False",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "unsat",
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 5,
+    "status": "consistent",
+    "reason": "P_contradicts_C",
+    "solve_ms": 19.075
+   }
+  },
+  "372": {
+   "example_id": 372,
+   "story_id": 124,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 38,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 4,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 5,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 8.489
+   }
+  },
+  "388": {
+   "example_id": 388,
+   "story_id": 131,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 80,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "389": {
+   "example_id": 389,
+   "story_id": 131,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 80,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "411": {
+   "example_id": 411,
+   "story_id": 140,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 33,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "412": {
+   "example_id": 412,
+   "story_id": 140,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 68,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "439": {
+   "example_id": 439,
+   "story_id": 151,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5, 6]"
+   }
+  },
+  "440": {
+   "example_id": 440,
+   "story_id": 151,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 81,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "441": {
+   "example_id": 441,
+   "story_id": 151,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 35,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 5]"
+   }
+  },
+  "442": {
+   "example_id": 442,
+   "story_id": 152,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 3.879
+   }
+  },
+  "443": {
+   "example_id": 443,
+   "story_id": 152,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 3.749
+   }
+  },
+  "456": {
+   "example_id": 456,
+   "story_id": 159,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 23,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5]"
+   }
+  },
+  "457": {
+   "example_id": 457,
+   "story_id": 159,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5]"
+   }
+  },
+  "476": {
+   "example_id": 476,
+   "story_id": 166,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 49,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 10]"
+   }
+  },
+  "477": {
+   "example_id": 477,
+   "story_id": 166,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 10, 11]"
+   }
+  },
+  "478": {
+   "example_id": 478,
+   "story_id": 166,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 89,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 10]"
+   }
+  },
+  "527": {
+   "example_id": 527,
+   "story_id": 183,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 46,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5, 7]"
+   }
+  },
+  "528": {
+   "example_id": 528,
+   "story_id": 183,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 20,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5, 7]"
+   }
+  },
+  "529": {
+   "example_id": 529,
+   "story_id": 183,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 55,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 5, 7]"
+   }
+  },
+  "530": {
+   "example_id": 530,
+   "story_id": 184,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 77,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 7.108
+   }
+  },
+  "531": {
+   "example_id": 531,
+   "story_id": 184,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 20,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 5.076
+   }
+  },
+  "532": {
+   "example_id": 532,
+   "story_id": 184,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 76,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 7.252
+   }
+  },
+  "546": {
+   "example_id": 546,
+   "story_id": 191,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 54,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "547": {
+   "example_id": 547,
+   "story_id": 191,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 58,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "548": {
+   "example_id": 548,
+   "story_id": 192,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2]"
+   }
+  },
+  "549": {
+   "example_id": 549,
+   "story_id": 192,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2]"
+   }
+  },
+  "560": {
+   "example_id": 560,
+   "story_id": 197,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3]"
+   }
+  },
+  "561": {
+   "example_id": 561,
+   "story_id": 197,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 70,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3]"
+   }
+  },
+  "562": {
+   "example_id": 562,
+   "story_id": 197,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 85,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3]"
+   }
+  },
+  "563": {
+   "example_id": 563,
+   "story_id": 198,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 39,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5, 6]"
+   }
+  },
+  "564": {
+   "example_id": 564,
+   "story_id": 198,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 46,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5, 6]"
+   }
+  },
+  "565": {
+   "example_id": 565,
+   "story_id": 198,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 72,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5, 6]"
+   }
+  },
+  "578": {
+   "example_id": 578,
+   "story_id": 203,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "inconsistent_premises",
+    "solve_ms": 3.762
+   }
+  },
+  "579": {
+   "example_id": 579,
+   "story_id": 203,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 26,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "inconsistent_premises",
+    "solve_ms": 3.663
+   }
+  },
+  "580": {
+   "example_id": 580,
+   "story_id": 203,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 93,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 3.997
+   }
+  },
+  "608": {
+   "example_id": 608,
+   "story_id": 213,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 27,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": null,
+    "unsat_core_ids": [
+     3,
+     6
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 6.824
+   }
+  },
+  "609": {
+   "example_id": 609,
+   "story_id": 213,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 92,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": null,
+    "unsat_core_ids": [
+     3,
+     6
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 6.946
+   }
+  },
+  "610": {
+   "example_id": 610,
+   "story_id": 213,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 27,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": null,
+    "unsat_core_ids": [
+     3,
+     6
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 2,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 6.821
+   }
+  },
+  "618": {
+   "example_id": 618,
+   "story_id": 217,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 76,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 4.223
+   }
+  },
+  "619": {
+   "example_id": 619,
+   "story_id": 217,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 60,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 3,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 0,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 4.136
+   }
+  },
+  "621": {
+   "example_id": 621,
+   "story_id": 219,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2]"
+   }
+  },
+  "622": {
+   "example_id": 622,
+   "story_id": 219,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 73,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2]"
+   }
+  },
+  "623": {
+   "example_id": 623,
+   "story_id": 219,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 30,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2]"
+   }
+  },
+  "657": {
+   "example_id": 657,
+   "story_id": 232,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6, 7]"
+   }
+  },
+  "658": {
+   "example_id": 658,
+   "story_id": 232,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6]"
+   }
+  },
+  "659": {
+   "example_id": 659,
+   "story_id": 232,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 66,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6]"
+   }
+  },
+  "663": {
+   "example_id": 663,
+   "story_id": 234,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5]"
+   }
+  },
+  "664": {
+   "example_id": 664,
+   "story_id": 234,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 79,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4]"
+   }
+  },
+  "665": {
+   "example_id": 665,
+   "story_id": 234,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 62,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4]"
+   }
+  },
+  "688": {
+   "example_id": 688,
+   "story_id": 245,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 36,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 8]"
+   }
+  },
+  "700": {
+   "example_id": 700,
+   "story_id": 256,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 96,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 6,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 8.271
+   }
+  },
+  "702": {
+   "example_id": 702,
+   "story_id": 258,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 57,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 10.838
+   }
+  },
+  "703": {
+   "example_id": 703,
+   "story_id": 259,
+   "status": "consistent",
+   "z3_label": "False",
+   "prediction": "False",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 35,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "False",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "unsat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_contradicts_C",
+    "solve_ms": 13.827
+   }
+  },
+  "706": {
+   "example_id": 706,
+   "story_id": 262,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 34,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 13.677
+   }
+  },
+  "724": {
+   "example_id": 724,
+   "story_id": 280,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "726": {
+   "example_id": 726,
+   "story_id": 282,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 54,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 4.401
+   }
+  },
+  "736": {
+   "example_id": 736,
+   "story_id": 292,
+   "status": "consistent",
+   "z3_label": "Uncertain",
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "Uncertain",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "sat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_neither_entails_nor_contradicts_C",
+    "solve_ms": 9.755
+   }
+  },
+  "739": {
+   "example_id": 739,
+   "story_id": 295,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 34,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 2,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 2,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 3.966
+   }
+  },
+  "754": {
+   "example_id": 754,
+   "story_id": 306,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "755": {
+   "example_id": 755,
+   "story_id": 306,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 68,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     1,
+     2
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.711
+   }
+  },
+  "756": {
+   "example_id": 756,
+   "story_id": 306,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 33,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     1,
+     2
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.508
+   }
+  },
+  "786": {
+   "example_id": 786,
+   "story_id": 315,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "787": {
+   "example_id": 787,
+   "story_id": 315,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 22,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "788": {
+   "example_id": 788,
+   "story_id": 315,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[5]"
+   }
+  },
+  "802": {
+   "example_id": 802,
+   "story_id": 318,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 60,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4]"
+   }
+  },
+  "803": {
+   "example_id": 803,
+   "story_id": 318,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 7]"
+   }
+  },
+  "804": {
+   "example_id": 804,
+   "story_id": 318,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 96,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4]"
+   }
+  },
+  "805": {
+   "example_id": 805,
+   "story_id": 319,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5, 6]"
+   }
+  },
+  "806": {
+   "example_id": 806,
+   "story_id": 319,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 40,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5]"
+   }
+  },
+  "807": {
+   "example_id": 807,
+   "story_id": 319,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 70,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5]"
+   }
+  },
+  "808": {
+   "example_id": 808,
+   "story_id": 319,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5, 6]"
+   }
+  },
+  "809": {
+   "example_id": 809,
+   "story_id": 319,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 5, 6]"
+   }
+  },
+  "819": {
+   "example_id": 819,
+   "story_id": 322,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 19,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4]"
+   }
+  },
+  "820": {
+   "example_id": 820,
+   "story_id": 322,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 48,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4]"
+   }
+  },
+  "821": {
+   "example_id": 821,
+   "story_id": 322,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 4, 6]"
+   }
+  },
+  "846": {
+   "example_id": 846,
+   "story_id": 330,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 23,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 6]"
+   }
+  },
+  "847": {
+   "example_id": 847,
+   "story_id": 330,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 29,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 6]"
+   }
+  },
+  "848": {
+   "example_id": 848,
+   "story_id": 330,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 18,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 6]"
+   }
+  },
+  "849": {
+   "example_id": 849,
+   "story_id": 330,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 6, 7]"
+   }
+  },
+  "893": {
+   "example_id": 893,
+   "story_id": 340,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 30,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 7, 8]"
+   }
+  },
+  "894": {
+   "example_id": 894,
+   "story_id": 340,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 30,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 7, 8]"
+   }
+  },
+  "895": {
+   "example_id": 895,
+   "story_id": 340,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 32,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 7, 8]"
+   }
+  },
+  "904": {
+   "example_id": 904,
+   "story_id": 343,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6]"
+   }
+  },
+  "905": {
+   "example_id": 905,
+   "story_id": 343,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6]"
+   }
+  },
+  "906": {
+   "example_id": 906,
+   "story_id": 343,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 5, 6]"
+   }
+  },
+  "927": {
+   "example_id": 927,
+   "story_id": 350,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 73,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 6]"
+   }
+  },
+  "928": {
+   "example_id": 928,
+   "story_id": 350,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 73,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 6]"
+   }
+  },
+  "929": {
+   "example_id": 929,
+   "story_id": 350,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 66,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 6]"
+   }
+  },
+  "933": {
+   "example_id": 933,
+   "story_id": 352,
+   "status": "consistent",
+   "z3_label": "False",
+   "prediction": "False",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 24,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "False",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "unsat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_contradicts_C",
+    "solve_ms": 8.124
+   }
+  },
+  "934": {
+   "example_id": 934,
+   "story_id": 352,
+   "status": "consistent",
+   "z3_label": "False",
+   "prediction": "False",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "False",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "sat",
+    "contradiction_status": "unsat",
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_contradicts_C",
+    "solve_ms": 7.776
+   }
+  },
+  "935": {
+   "example_id": 935,
+   "story_id": 352,
+   "status": "consistent",
+   "z3_label": "True",
+   "prediction": "True",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 89,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 6,
+    "label": "True",
+    "unsat_core_ids": [],
+    "consistency_status": "sat",
+    "entailment_status": "unsat",
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "consistent",
+    "reason": "P_entails_C",
+    "solve_ms": 6.345
+   }
+  },
+  "941": {
+   "example_id": 941,
+   "story_id": 355,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 23,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6]"
+   }
+  },
+  "942": {
+   "example_id": 942,
+   "story_id": 355,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 42,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6]"
+   }
+  },
+  "943": {
+   "example_id": 943,
+   "story_id": 355,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6, 7]"
+   }
+  },
+  "958": {
+   "example_id": 958,
+   "story_id": 361,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6]"
+   }
+  },
+  "959": {
+   "example_id": 959,
+   "story_id": 361,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6, 7]"
+   }
+  },
+  "960": {
+   "example_id": 960,
+   "story_id": 361,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6, 7]"
+   }
+  },
+  "964": {
+   "example_id": 964,
+   "story_id": 363,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 27,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 6]"
+   }
+  },
+  "965": {
+   "example_id": 965,
+   "story_id": 363,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 58,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 6]"
+   }
+  },
+  "966": {
+   "example_id": 966,
+   "story_id": 363,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[4, 6, 7]"
+   }
+  },
+  "979": {
+   "example_id": 979,
+   "story_id": 368,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 4, 5, 7, 8]"
+   }
+  },
+  "980": {
+   "example_id": 980,
+   "story_id": 368,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 4, 5, 7, 8]"
+   }
+  },
+  "981": {
+   "example_id": 981,
+   "story_id": 368,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 4, 5, 7, 8]"
+   }
+  },
+  "1011": {
+   "example_id": 1011,
+   "story_id": 379,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 94,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 5, 6]"
+   }
+  },
+  "1012": {
+   "example_id": 1012,
+   "story_id": 379,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 80,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 5, 6]"
+   }
+  },
+  "1013": {
+   "example_id": 1013,
+   "story_id": 379,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 3, 5, 6, 7]"
+   }
+  },
+  "1014": {
+   "example_id": 1014,
+   "story_id": 380,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 28,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6]"
+   }
+  },
+  "1015": {
+   "example_id": 1015,
+   "story_id": 380,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6, 7]"
+   }
+  },
+  "1016": {
+   "example_id": 1016,
+   "story_id": 380,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 5, 6, 7]"
+   }
+  },
+  "1029": {
+   "example_id": 1029,
+   "story_id": 385,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6, 8]"
+   }
+  },
+  "1030": {
+   "example_id": 1030,
+   "story_id": 385,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 33,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "1031": {
+   "example_id": 1031,
+   "story_id": 385,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6, 8]"
+   }
+  },
+  "1032": {
+   "example_id": 1032,
+   "story_id": 386,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 62,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2]"
+   }
+  },
+  "1033": {
+   "example_id": 1033,
+   "story_id": 386,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 7]"
+   }
+  },
+  "1034": {
+   "example_id": 1034,
+   "story_id": 386,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 7]"
+   }
+  },
+  "1208": {
+   "example_id": 1208,
+   "story_id": 426,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 88,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4]"
+   }
+  },
+  "1209": {
+   "example_id": 1209,
+   "story_id": 426,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 31,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4]"
+   }
+  },
+  "1210": {
+   "example_id": 1210,
+   "story_id": 426,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 4, 8]"
+   }
+  },
+  "1244": {
+   "example_id": 1244,
+   "story_id": 435,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "1245": {
+   "example_id": 1245,
+   "story_id": 435,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 33,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "1246": {
+   "example_id": 1246,
+   "story_id": 435,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "1247": {
+   "example_id": 1247,
+   "story_id": 435,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 27,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3]"
+   }
+  },
+  "1268": {
+   "example_id": 1268,
+   "story_id": 441,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     1,
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.484
+   }
+  },
+  "1269": {
+   "example_id": 1269,
+   "story_id": 441,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 57,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     1,
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 4,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.559
+   }
+  },
+  "1270": {
+   "example_id": 1270,
+   "story_id": 441,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "1271": {
+   "example_id": 1271,
+   "story_id": 442,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 19,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     4,
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.377
+   }
+  },
+  "1272": {
+   "example_id": 1272,
+   "story_id": 442,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "1273": {
+   "example_id": 1273,
+   "story_id": 442,
+   "status": "inconsistent_premises",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "policy": {
+     "schema": "onb.fol_policy.v1",
+     "max_solver_timeout_ms": 500,
+     "max_formulas": 40,
+     "max_quantifier_depth": 3,
+     "max_depth": 6
+    },
+    "formula_count": 5,
+    "label": null,
+    "unsat_core_ids": [
+     4,
+     5
+    ],
+    "consistency_status": "unsat",
+    "entailment_status": null,
+    "contradiction_status": null,
+    "max_quantifier_depth": 1,
+    "max_ast_depth": 3,
+    "status": "inconsistent_premises",
+    "solve_ms": 4.298
+   }
+  },
+  "1301": {
+   "example_id": 1301,
+   "story_id": 452,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "1302": {
+   "example_id": 1302,
+   "story_id": 452,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "1303": {
+   "example_id": 1303,
+   "story_id": 452,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 56,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[6]"
+   }
+  },
+  "1313": {
+   "example_id": 1313,
+   "story_id": 456,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1314": {
+   "example_id": 1314,
+   "story_id": 456,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 89,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1315": {
+   "example_id": 1315,
+   "story_id": 456,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 82,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1316": {
+   "example_id": 1316,
+   "story_id": 456,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 91,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1317": {
+   "example_id": 1317,
+   "story_id": 456,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 6]"
+   }
+  },
+  "1324": {
+   "example_id": 1324,
+   "story_id": 459,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 7]"
+   }
+  },
+  "1325": {
+   "example_id": 1325,
+   "story_id": 459,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 7]"
+   }
+  },
+  "1326": {
+   "example_id": 1326,
+   "story_id": 459,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 70,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[2, 7]"
+   }
+  },
+  "1327": {
+   "example_id": 1327,
+   "story_id": 460,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6, 7, 8]"
+   }
+  },
+  "1328": {
+   "example_id": 1328,
+   "story_id": 460,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6, 7, 8]"
+   }
+  },
+  "1329": {
+   "example_id": 1329,
+   "story_id": 460,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 2, 3, 5, 6, 7, 8]"
+   }
+  },
+  "1348": {
+   "example_id": 1348,
+   "story_id": 467,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 19,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1349": {
+   "example_id": 1349,
+   "story_id": 467,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 25,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1350": {
+   "example_id": 1350,
+   "story_id": 467,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 19,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1361": {
+   "example_id": 1361,
+   "story_id": 471,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 30,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1362": {
+   "example_id": 1362,
+   "story_id": 471,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1363": {
+   "example_id": 1363,
+   "story_id": 471,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 59,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3]"
+   }
+  },
+  "1364": {
+   "example_id": 1364,
+   "story_id": 471,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 7]"
+   }
+  },
+  "1365": {
+   "example_id": 1365,
+   "story_id": 471,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[3, 7]"
+   }
+  },
+  "1366": {
+   "example_id": 1366,
+   "story_id": 472,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 21,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 5]"
+   }
+  },
+  "1367": {
+   "example_id": 1367,
+   "story_id": 472,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 55,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 5]"
+   }
+  },
+  "1368": {
+   "example_id": 1368,
+   "story_id": 472,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 3, 5, 7]"
+   }
+  },
+  "1410": {
+   "example_id": 1410,
+   "story_id": 483,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 31,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "1411": {
+   "example_id": 1411,
+   "story_id": 483,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 31,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "1412": {
+   "example_id": 1412,
+   "story_id": 483,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 66,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "1413": {
+   "example_id": 1413,
+   "story_id": 483,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": null,
+   "conclusion_tokens": 66,
+   "conclusion_finished": true,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1]"
+   }
+  },
+  "1414": {
+   "example_id": 1414,
+   "story_id": 483,
+   "status": "sanity_rejected",
+   "z3_label": null,
+   "prediction": "Uncertain",
+   "conclusion_parse_error": "json_parse_error:JSONDecodeError",
+   "conclusion_tokens": 96,
+   "conclusion_finished": false,
+   "result": {
+    "schema": "onb.fol_result.v1",
+    "status": "sanity_rejected",
+    "label": null,
+    "unsat_core_ids": [],
+    "reason": "missing_ast_cids:[1, 7]"
+   }
+  }
+ }
+}

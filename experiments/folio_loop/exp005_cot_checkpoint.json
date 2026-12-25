@@ -1,0 +1,13 @@
+{
+  "phase": "complete",
+  "utc": "2026-12-25T10:57:24Z",
+  "elapsed_sec": 116.19,
+  "checkpoint_path": "/out/folio_loop/exp005/checkpoints/exp005_cot_checkpoint.json",
+  "checkpoint_on_volume_not_tmp": true,
+  "cot_k_total_wall_sec": 115.648,
+  "cot_scope": "deterministic_stratified_subset_50",
+  "loops": [
+    "2",
+    "4"
+  ]
+}

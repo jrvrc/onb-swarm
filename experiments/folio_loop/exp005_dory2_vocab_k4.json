@@ -1,0 +1,1726 @@
+{
+ "loop_count": 4,
+ "enable_thinking": false,
+ "n_stories": 73,
+ "fallback_count": 0,
+ "fallback_rate": 0.0,
+ "generated_tokens": 2598,
+ "prompt_tokens": 14378,
+ "finished_false": 0,
+ "wall_sec": 49.046,
+ "max_new_tokens": 128,
+ "batch_size": 37,
+ "per_story": {
+  "0": {
+   "story_id": "0",
+   "example_id": 0,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isWildTurkey",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "EasternWildTurkey",
+     "GouldsWildTurkey",
+     "Joey",
+     "MerriamsWildTurkey",
+     "OcellatedWildTurkey",
+     "OsceolaWildTurkey",
+     "RioGrandeWildTurkey",
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isWildTurkey\",\"arity\":1}],\"constants\":[\"Tom\",\"EasternWildTurkey\",\"OsceolaWildTurkey\",\"GouldsWildTurkey\",\"MerriamsWildTurkey\",\"RioGrandeWildTurkey\",\"OcellatedWildTurkey\",\"Joey\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 69,
+   "prompt_tokens": 204,
+   "finished": true
+  },
+  "2": {
+   "story_id": "2",
+   "example_id": 4,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "In",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Billings",
+     "Bristol",
+     "Butte",
+     "Helena",
+     "Missoula",
+     "Montana",
+     "StPierre",
+     "Texarkana",
+     "Texhoma",
+     "WhiteSulphurSprings"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"In\",\"arity\":2}],\"constants\":[\"Billings\",\"Montana\",\"Butte\",\"Helena\",\"Missoula\",\"WhiteSulphurSprings\",\"StPierre\",\"Bristol\",\"Texarkana\",\"Texhoma\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 61,
+   "prompt_tokens": 225,
+   "finished": true
+  },
+  "20": {
+   "story_id": "20",
+   "example_id": 57,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Created",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "TheLegendOfZelda",
+     "Top10List"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Created\",\"arity\":2}],\"constants\":[\"TheLegendOfZelda\",\"Top10List\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 33,
+   "prompt_tokens": 195,
+   "finished": true
+  },
+  "26": {
+   "story_id": "26",
+   "example_id": 74,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "HasTeeth",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Humans",
+     "Platypuses"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"HasTeeth\",\"arity\":2}],\"constants\":[\"Platypuses\",\"Humans\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31,
+   "prompt_tokens": 130,
+   "finished": true
+  },
+  "46": {
+   "story_id": "46",
+   "example_id": 133,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isArtificialSelection",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Aurochs",
+     "HeckCattle"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isArtificialSelection\",\"arity\":1}],\"constants\":[\"HeckCattle\",\"Aurochs\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 33,
+   "prompt_tokens": 161,
+   "finished": true
+  },
+  "51": {
+   "story_id": "51",
+   "example_id": 147,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isSportingEvent",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Tokyo",
+     "UnitedStates",
+     "summerOlympicGames"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSportingEvent\",\"arity\":1}],\"constants\":[\"summerOlympicGames\",\"Tokyo\",\"UnitedStates\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 35,
+   "prompt_tokens": 148,
+   "finished": true
+  },
+  "58": {
+   "story_id": "58",
+   "example_id": 171,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Contains",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Harry",
+     "HenryThoreau",
+     "Walden"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Contains\",\"arity\":2}],\"constants\":[\"Walden\",\"Henry Thoreau\",\"Harry\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31,
+   "prompt_tokens": 152,
+   "finished": true
+  },
+  "64": {
+   "story_id": "64",
+   "example_id": 189,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isAmerican",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Boston",
+     "DaniShapiro",
+     "FamilyHistory",
+     "FamilySecrets"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isAmerican\",\"arity\":1}],\"constants\":[\"DaniShapiro\",\"FamilyHistory\",\"FamilySecrets\",\"Boston\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 37,
+   "prompt_tokens": 199,
+   "finished": true
+  },
+  "79": {
+   "story_id": "79",
+   "example_id": 240,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isStriker",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BayernMunchen",
+     "RobertLewandowski"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isStriker\",\"arity\":1}],\"constants\":[\"RobertLewandowski\",\"BayernMunchen\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 35,
+   "prompt_tokens": 154,
+   "finished": true
+  },
+  "80": {
+   "story_id": "80",
+   "example_id": 243,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "PublishedBy",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "NeapolitanChronicles",
+     "NewVesselPress",
+     "PalaceOfFlies"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"PublishedBy\",\"arity\":2}],\"constants\":[\"NewVesselPress\",\"NeapolitanChronicles\",\"PalaceOfFlies\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 41,
+   "prompt_tokens": 188,
+   "finished": true
+  },
+  "83": {
+   "story_id": "83",
+   "example_id": 253,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isFrom",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Joe",
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isFrom\",\"arity\":2}],\"constants\":[\"Joe\",\"Tom\",\"34\",\"35\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32,
+   "prompt_tokens": 185,
+   "finished": true
+  },
+  "96": {
+   "story_id": "96",
+   "example_id": 289,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Leads",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "CreedBrothers",
+     "DiamondMine",
+     "Imperium",
+     "IvyNile",
+     "RoderickStrong"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Leads\",\"arity\":2}],\"constants\":[\"DiamondMine\",\"RoderickStrong\",\"CreedBrothers\",\"IvyNile\",\"Imperium\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 43,
+   "prompt_tokens": 163,
+   "finished": true
+  },
+  "101": {
+   "story_id": "101",
+   "example_id": 304,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isBornIn",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isBornIn\",\"arity\":2}],\"constants\":[\"1995\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 28,
+   "prompt_tokens": 218,
+   "finished": true
+  },
+  "107": {
+   "story_id": "107",
+   "example_id": 323,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isGerman",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "HeinrichSchmidt"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isGerman\",\"arity\":1}],\"constants\":[\"HeinrichSchmidt\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 28,
+   "prompt_tokens": 147,
+   "finished": true
+  },
+  "120": {
+   "story_id": "120",
+   "example_id": 360,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isSitcom",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "AndrewCollins",
+     "BBCThree",
+     "Badults",
+     "TheSecretDudeSociety"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSitcom\",\"arity\":1}],\"constants\":[\"Badults\",\"Pappy's\",\"Andrew Collins\",\"The Secret Dude Society\",\"BBC Three\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 43,
+   "prompt_tokens": 189,
+   "finished": true
+  },
+  "124": {
+   "story_id": "124",
+   "example_id": 370,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "MountainRangeIn",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "HardingPegmatiteMine",
+     "JuandeOnate",
+     "NewMexico",
+     "PicurisMountains",
+     "Texas"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"MountainRangeIn\",\"arity\":2}],\"constants\":[\"Picuris Mountains\",\"New Mexico\",\"Texas\",\"Juan de Onate\",\"Harding Pegmatite Mine\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 45,
+   "prompt_tokens": 186,
+   "finished": true
+  },
+  "131": {
+   "story_id": "131",
+   "example_id": 388,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isReinforcement",
+      "arity": 1
+     },
+     {
+      "name": "isSupervised",
+      "arity": 1
+     },
+     {
+      "name": "isUnsupervised",
+      "arity": 1
+     },
+     {
+      "name": "requiresData",
+      "arity": 2
+     },
+     {
+      "name": "usesLearning",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "labeledData",
+     "stateOfTheArtTextSummarizationModel"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSupervised\",\"arity\":1},{\"name\":\"isUnsupervised\",\"arity\":1},{\"name\":\"isReinforcement\",\"arity\":1},{\"name\":\"requiresData\",\"arity\":2},{\"name\":\"usesLearning\",\"arity\":2}],\"constants\":[\"stateOfTheArtTextSummarizationModel\",\"labeledData\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 81,
+   "prompt_tokens": 202,
+   "finished": true
+  },
+  "140": {
+   "story_id": "140",
+   "example_id": 411,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "WinnerOf",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Descampe",
+     "Steinhauer"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"WinnerOf\",\"arity\":2}],\"constants\":[\"Steinhauer\",\"Descampe\",\"1992duMaurierClassic\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 40,
+   "prompt_tokens": 243,
+   "finished": true
+  },
+  "151": {
+   "story_id": "151",
+   "example_id": 439,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "IsNamedAfter",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Antarctica",
+     "BarutinCove",
+     "DeceptionIsland",
+     "GreenwichIsland",
+     "SnowIsland",
+     "SouthShetlandIslands"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"IsNamedAfter\",\"arity\":2}],\"constants\":[\"BarutinCove\",\"SnowIsland\",\"GreenwichIsland\",\"DeceptionIsland\",\"SouthShetlandIslands\",\"Antarctica\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 53,
+   "prompt_tokens": 215,
+   "finished": true
+  },
+  "152": {
+   "story_id": "152",
+   "example_id": 442,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "FlyFrom",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "John",
+     "LGA",
+     "Susan"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"FlyFrom\",\"arity\":2}],\"constants\":[\"Susan\",\"John\",\"LGA\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 30,
+   "prompt_tokens": 127,
+   "finished": true
+  },
+  "159": {
+   "story_id": "159",
+   "example_id": 456,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasFavoriteSeason",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Emma",
+     "Fall",
+     "James",
+     "Mia",
+     "Spring",
+     "Summer",
+     "Winter"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hasFavoriteSeason\",\"arity\":2}],\"constants\":[\"Spring\",\"Summer\",\"Fall\",\"Winter\",\"Emma\",\"Mia\",\"James\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 38,
+   "prompt_tokens": 163,
+   "finished": true
+  },
+  "166": {
+   "story_id": "166",
+   "example_id": 476,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isPet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Fluffy",
+     "OliveGarden",
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPet\",\"arity\":1}],\"constants\":[\"Fluffy\",\"Tom\",\"OliveGarden\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32,
+   "prompt_tokens": 277,
+   "finished": true
+  },
+  "183": {
+   "story_id": "183",
+   "example_id": 527,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isMan",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Michael",
+     "Peter",
+     "Windy"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMan\",\"arity\":1}],\"constants\":[\"Michael\",\"Peter\",\"Windy\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29,
+   "prompt_tokens": 225,
+   "finished": true
+  },
+  "184": {
+   "story_id": "184",
+   "example_id": 530,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isPopular",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "BlackMirror",
+     "Karen",
+     "Lisa",
+     "Netflixshow",
+     "StrangerThings"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPopular\",\"arity\":2}],\"constants\":[\"Stranger Things\",\"Netflix show\",\"Karen\",\"Black Mirror\",\"Lisa\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 38,
+   "prompt_tokens": 197,
+   "finished": true
+  },
+  "191": {
+   "story_id": "191",
+   "example_id": 546,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isLanguageGeneration",
+      "arity": 1
+     },
+     {
+      "name": "isTask",
+      "arity": 1
+     },
+     {
+      "name": "isTextSequence",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "MachineTranslation"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isTask\",\"arity\":1},{\"name\":\"isLanguageGeneration\",\"arity\":1},{\"name\":\"isTextSequence\",\"arity\":1}],\"constants\":[\"MachineTranslation\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 47,
+   "prompt_tokens": 165,
+   "finished": true
+  },
+  "192": {
+   "story_id": "192",
+   "example_id": 548,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "InternationalStudent",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Mike"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"InternationalStudent\",\"arity\":1}],\"constants\":[\"Mike\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 171,
+   "finished": true
+  },
+  "197": {
+   "story_id": "197",
+   "example_id": 560,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "costs",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "GRE_test",
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"costs\",\"arity\":2}],\"constants\":[\"Tom\",\"GRE_test\",\"$300\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 33,
+   "prompt_tokens": 218,
+   "finished": true
+  },
+  "198": {
+   "story_id": "198",
+   "example_id": 563,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "HasVirus",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Monkeypox"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"HasVirus\",\"arity\":2}],\"constants\":[\"Monkeypox\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 28,
+   "prompt_tokens": 179,
+   "finished": true
+  },
+  "203": {
+   "story_id": "203",
+   "example_id": 578,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Sucks",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Duster",
+     "Plunger",
+     "Space",
+     "Vacuum",
+     "Vampire"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Sucks\",\"arity\":1}],\"constants\":[\"Plunger\",\"Vacuum\",\"Vampire\",\"Space\",\"Duster\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 39,
+   "prompt_tokens": 141,
+   "finished": true
+  },
+  "213": {
+   "story_id": "213",
+   "example_id": 608,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "InFamily",
+      "arity": 2
+     },
+     {
+      "name": "IsFamily",
+      "arity": 1
+     },
+     {
+      "name": "IsLanguage",
+      "arity": 1
+     },
+     {
+      "name": "RelatedTo",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Basque",
+     "French",
+     "German",
+     "Spanish"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"IsLanguage\",\"arity\":1},{\"name\":\"IsFamily\",\"arity\":1},{\"name\":\"InFamily\",\"arity\":2},{\"name\":\"RelatedTo\",\"arity\":2}],\"constants\":[\"French\",\"Spanish\",\"German\",\"Basque\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 61,
+   "prompt_tokens": 160,
+   "finished": true
+  },
+  "217": {
+   "story_id": "217",
+   "example_id": 618,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "likesMusic",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "George"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"likesMusic\",\"arity\":1}],\"constants\":[\"George\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 148,
+   "finished": true
+  },
+  "219": {
+   "story_id": "219",
+   "example_id": 621,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isMusicPiece",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Beethoven",
+     "SymphonyNo9",
+     "ViennaMusicSociety"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMusicPiece\",\"arity\":1}],\"constants\":[\"SymphonyNo9\",\"Beethoven\",\"ViennaMusicSociety\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 38,
+   "prompt_tokens": 166,
+   "finished": true
+  },
+  "232": {
+   "story_id": "232",
+   "example_id": 657,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isCapitalOf",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Beijing"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isCapitalOf\",\"arity\":2}],\"constants\":[\"Beijing\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 26,
+   "prompt_tokens": 212,
+   "finished": true
+  },
+  "234": {
+   "story_id": "234",
+   "example_id": 663,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isPrivate",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "NewHaven",
+     "YaleUniversity"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPrivate\",\"arity\":1}],\"constants\":[\"YaleUniversity\",\"NewHaven\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 30,
+   "prompt_tokens": 227,
+   "finished": true
+  },
+  "245": {
+   "story_id": "245",
+   "example_id": 688,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isSuperheroMovie",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "SirDigbyChickenCaesar"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSuperheroMovie\",\"arity\":1}],\"constants\":[\"SirDigbyChickenCaesar\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32,
+   "prompt_tokens": 209,
+   "finished": true
+  },
+  "256": {
+   "story_id": "256",
+   "example_id": 700,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "IsCat",
+      "arity": 1
+     },
+     {
+      "name": "IsMammal",
+      "arity": 1
+     },
+     {
+      "name": "IsPet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "cat",
+     "pet"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"IsCat\",\"arity\":1},{\"name\":\"IsMammal\",\"arity\":1},{\"name\":\"IsPet\",\"arity\":1}],\"constants\":[\"cat\",\"pet\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 48,
+   "prompt_tokens": 101,
+   "finished": true
+  },
+  "258": {
+   "story_id": "258",
+   "example_id": 702,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isHuman",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Greeks",
+     "humans"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isHuman\",\"arity\":1}],\"constants\":[\"Greeks\",\"humans\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 28,
+   "prompt_tokens": 100,
+   "finished": true
+  },
+  "259": {
+   "story_id": "259",
+   "example_id": 703,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "HasHooves",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Horse",
+     "Human"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"HasHooves\",\"arity\":1}],\"constants\":[\"Horse\",\"Human\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 28,
+   "prompt_tokens": 102,
+   "finished": true
+  },
+  "262": {
+   "story_id": "262",
+   "example_id": 706,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "IsEvergreen",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "evergreen",
+     "fir",
+     "worship"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"IsEvergreen\",\"arity\":1}],\"constants\":[\"fir\",\"evergreen\",\"worship\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31,
+   "prompt_tokens": 111,
+   "finished": true
+  },
+  "280": {
+   "story_id": "280",
+   "example_id": 724,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isHappy",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "event"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isHappy\",\"arity\":1}],\"constants\":[\"event\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 104,
+   "finished": true
+  },
+  "282": {
+   "story_id": "282",
+   "example_id": 726,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Square",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "square"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Square\",\"arity\":1}],\"constants\":[\"square\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 23,
+   "prompt_tokens": 103,
+   "finished": true
+  },
+  "292": {
+   "story_id": "292",
+   "example_id": 736,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Swims",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Bird",
+     "Hawk"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Swims\",\"arity\":2}],\"constants\":[\"Hawk\",\"Bird\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 27,
+   "prompt_tokens": 102,
+   "finished": true
+  },
+  "295": {
+   "story_id": "295",
+   "example_id": 739,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "AffectionIs",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Love",
+     "Positive"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"AffectionIs\",\"arity\":2}],\"constants\":[\"Love\",\"Positive\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 27,
+   "prompt_tokens": 100,
+   "finished": true
+  },
+  "306": {
+   "story_id": "306",
+   "example_id": 754,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isInYelp",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "HamdenPlazaSubway"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isInYelp\",\"arity\":2}],\"constants\":[\"Hamden Plaza Subway\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31,
+   "prompt_tokens": 245,
+   "finished": true
+  },
+  "315": {
+   "story_id": "315",
+   "example_id": 786,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "CanTransport",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "JohnsCar",
+     "SingleSeatElectricCar",
+     "SoloEV",
+     "TeslaModel3"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"CanTransport\",\"arity\":2}],\"constants\":[\"JohnsCar\",\"TeslaModel3\",\"SingleSeatElectricCar\",\"SoloEV\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 40,
+   "prompt_tokens": 192,
+   "finished": true
+  },
+  "318": {
+   "story_id": "318",
+   "example_id": 802,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isOnMondayAtEight",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BreakingBad"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isOnMondayAtEight\",\"arity\":1}],\"constants\":[\"BreakingBad\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29,
+   "prompt_tokens": 217,
+   "finished": true
+  },
+  "319": {
+   "story_id": "319",
+   "example_id": 805,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isSpicy",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BakedByMelissa",
+     "DriedThaiChilies"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSpicy\",\"arity\":1}],\"constants\":[\"DriedThaiChilies\",\"BakedByMelissa\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 37,
+   "prompt_tokens": 222,
+   "finished": true
+  },
+  "322": {
+   "story_id": "322",
+   "example_id": 819,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isStock",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "KO"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isStock\",\"arity\":1}],\"constants\":[\"KO\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 191,
+   "finished": true
+  },
+  "330": {
+   "story_id": "330",
+   "example_id": 846,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isEngaged",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "John"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isEngaged\",\"arity\":1}],\"constants\":[\"John\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 222,
+   "finished": true
+  },
+  "340": {
+   "story_id": "340",
+   "example_id": 893,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "At",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Djokovic"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"At\",\"arity\":2}],\"constants\":[\"Djokovic\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 26,
+   "prompt_tokens": 243,
+   "finished": true
+  },
+  "343": {
+   "story_id": "343",
+   "example_id": 904,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isDigital",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isDigital\",\"arity\":1}],\"constants\":[\"1984\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 27,
+   "prompt_tokens": 178,
+   "finished": true
+  },
+  "350": {
+   "story_id": "350",
+   "example_id": 927,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "adores",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "KellyWearstler",
+     "Max",
+     "ZahaHadid"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"adores\",\"arity\":2}],\"constants\":[\"Zaha Hadid\",\"Kelly Wearstler\",\"Max\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 34,
+   "prompt_tokens": 236,
+   "finished": true
+  },
+  "352": {
+   "story_id": "352",
+   "example_id": 933,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isOrganization",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "HarvardWeeklyBookClub"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isOrganization\",\"arity\":1}],\"constants\":[\"HarvardWeeklyBookClub\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29,
+   "prompt_tokens": 190,
+   "finished": true
+  },
+  "355": {
+   "story_id": "355",
+   "example_id": 941,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "eatsSalad",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Taylor"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"eatsSalad\",\"arity\":2}],\"constants\":[\"Taylor\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 26,
+   "prompt_tokens": 241,
+   "finished": true
+  },
+  "361": {
+   "story_id": "361",
+   "example_id": 958,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "spills",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Peter"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"spills\",\"arity\":2}],\"constants\":[\"Peter\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 325,
+   "finished": true
+  },
+  "363": {
+   "story_id": "363",
+   "example_id": 964,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "IsOrganic",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"IsOrganic\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 23,
+   "prompt_tokens": 181,
+   "finished": true
+  },
+  "368": {
+   "story_id": "368",
+   "example_id": 979,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "At",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"At\",\"arity\":2}],\"constants\":[\"Mary's school\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 355,
+   "finished": true
+  },
+  "379": {
+   "story_id": "379",
+   "example_id": 1011,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "BornInMultipleBirth",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Luke"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"BornInMultipleBirth\",\"arity\":1}],\"constants\":[\"Luke\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 26,
+   "prompt_tokens": 257,
+   "finished": true
+  },
+  "380": {
+   "story_id": "380",
+   "example_id": 1014,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "InClub",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Bonnie"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"InClub\",\"arity\":2}],\"constants\":[\"Bonnie\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 381,
+   "finished": true
+  },
+  "385": {
+   "story_id": "385",
+   "example_id": 1029,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isRankedHighly",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "CocoGauff",
+     "RafaelNadal",
+     "RolandGarros2022"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isRankedHighly\",\"arity\":2}],\"constants\":[\"Coco Gauff\",\"Iga Świątek\",\"Rafael Nadal\",\"Roland Garros 2022\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 51,
+   "prompt_tokens": 314,
+   "finished": true
+  },
+  "386": {
+   "story_id": "386",
+   "example_id": 1032,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasLowSurvivalRate",
+      "arity": 1
+     },
+     {
+      "name": "isBileDuctCancer",
+      "arity": 1
+     },
+     {
+      "name": "isCholangiocarcinoma",
+      "arity": 1
+     },
+     {
+      "name": "isDisease",
+      "arity": 1
+     },
+     {
+      "name": "isSevereCancer",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "BileDuctCancer",
+     "Cholangiocarcinoma",
+     "ColorectalCancer",
+     "MildFlu"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isDisease\",\"arity\":1},{\"name\":\"hasLowSurvivalRate\",\"arity\":1},{\"name\":\"isSevereCancer\",\"arity\":1},{\"name\":\"isBileDuctCancer\",\"arity\":1},{\"name\":\"isCholangiocarcinoma\",\"arity\":1}],\"constants\":[\"ColorectalCancer\",\"MildFlu\",\"BileDuctCancer\",\"Cholangiocarcinoma\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 100,
+   "prompt_tokens": 238,
+   "finished": true
+  },
+  "426": {
+   "story_id": "426",
+   "example_id": 1208,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isEmployee",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "James"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isEmployee\",\"arity\":1}],\"constants\":[\"James\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 262,
+   "finished": true
+  },
+  "435": {
+   "story_id": "435",
+   "example_id": 1244,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isStudent",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "James"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isStudent\",\"arity\":1}],\"constants\":[\"James\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 249,
+   "finished": true
+  },
+  "441": {
+   "story_id": "441",
+   "example_id": 1268,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "GrumpyPerson",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Tom"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"GrumpyPerson\",\"arity\":1}],\"constants\":[\"Tom\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 177,
+   "finished": true
+  },
+  "442": {
+   "story_id": "442",
+   "example_id": 1271,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isPet",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Ted"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPet\",\"arity\":1}],\"constants\":[\"Ted\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 24,
+   "prompt_tokens": 156,
+   "finished": true
+  },
+  "452": {
+   "story_id": "452",
+   "example_id": 1301,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Alien",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Marvin"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Alien\",\"arity\":1}],\"constants\":[\"Marvin\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 25,
+   "prompt_tokens": 190,
+   "finished": true
+  },
+  "456": {
+   "story_id": "456",
+   "example_id": 1313,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isProfessionalBasketballPlayer",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Yuri"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isProfessionalBasketballPlayer\",\"arity\":1}],\"constants\":[\"Yuri\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29,
+   "prompt_tokens": 206,
+   "finished": true
+  },
+  "459": {
+   "story_id": "459",
+   "example_id": 1324,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "likes",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Jane",
+     "KiKi"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"likes\",\"arity\":2}],\"constants\":[\"Jane\",\"KiKi\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 27,
+   "prompt_tokens": 194,
+   "finished": true
+  },
+  "460": {
+   "story_id": "460",
+   "example_id": 1327,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isFilm",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isFilm\",\"arity\":1}],\"constants\":[\"Hachi: A dog's Tale\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 30,
+   "prompt_tokens": 306,
+   "finished": true
+  },
+  "467": {
+   "story_id": "467",
+   "example_id": 1348,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isPet",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Peter",
+     "Rock"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPet\",\"arity\":2}],\"constants\":[\"Peter\",\"Rock\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 26,
+   "prompt_tokens": 184,
+   "finished": true
+  },
+  "471": {
+   "story_id": "471",
+   "example_id": 1361,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "canBeSpottedNear",
+      "arity": 2
+     },
+     {
+      "name": "isCalm",
+      "arity": 1
+     },
+     {
+      "name": "isCute",
+      "arity": 1
+     },
+     {
+      "name": "isSkittish",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Rockie",
+     "campus"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isCute\",\"arity\":1},{\"name\":\"canBeSpottedNear\",\"arity\":2},{\"name\":\"isSkittish\",\"arity\":1},{\"name\":\"isCalm\",\"arity\":1}],\"constants\":[\"Rockie\",\"campus\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 65,
+   "prompt_tokens": 237,
+   "finished": true
+  },
+  "472": {
+   "story_id": "472",
+   "example_id": 1366,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasBackbone",
+      "arity": 1
+     },
+     {
+      "name": "isAnimal",
+      "arity": 1
+     },
+     {
+      "name": "isBee",
+      "arity": 1
+     },
+     {
+      "name": "isQueenBee",
+      "arity": 1
+     },
+     {
+      "name": "reproducesByMating",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Harry"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isAnimal\",\"arity\":1},{\"name\":\"hasBackbone\",\"arity\":1},{\"name\":\"reproducesByMating\",\"arity\":1},{\"name\":\"isBee\",\"arity\":1},{\"name\":\"isQueenBee\",\"arity\":1}],\"constants\":[\"Harry\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 72,
+   "prompt_tokens": 196,
+   "finished": true
+  },
+  "483": {
+   "story_id": "483",
+   "example_id": 1410,
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isCitizen",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Ekaterina",
+     "RussianFederation",
+     "Taiwan",
+     "UnitedStates",
+     "Vladimir"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isCitizen\",\"arity\":2}],\"constants\":[\"UnitedStates\",\"Taiwan\",\"RussianFederation\",\"Vladimir\",\"Ekaterina\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 40,
+   "prompt_tokens": 281,
+   "finished": true
+  }
+ }
+}
