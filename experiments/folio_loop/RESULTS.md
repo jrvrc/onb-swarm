@@ -288,3 +288,43 @@
 - **Budget note:** original cap `$0.35`; the user approved recovery extensions (~`+$0.15` to ~`$0.50`, then ~`+$0.11` to finish Formalizer `k=4`, ~`$0.60–$0.61` target). Actual spend is `$0.30355987` over the original cap and `$0.04355987` over the rounded `$0.61` extension target. Prior available balance `$1.13556842`; remaining balance after EXP-005 **`$0.48200855`**. All Modal apps stopped.
 - **Local tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **22 passed**.
 - **Artifacts:** `experiments/folio_loop/exp005_dory2_{eval,scored,spend,cot_summary,formalizer_k4_summary,smoke_modal}.json`, `exp005_dory2_{vocab,direct,cot}_k{2,4}.json`, `exp005_dory2_formalizer_{items_k{2,4}.jsonl,rows_k{2,4}}.json`, preserved invalid `exp005_dory2_cot_earlystop_bad_{k2,k4}.json` / `..._bad_summary.json`, checkpoints `exp005_{eval,cot,finish,formalizer_k4}_checkpoint.json`, modules `dory2_{model,eval,folio}.py`, scripts `scripts/exp005_dory2_*_modal.py` and `scripts/exp005_report_local.py`; raw Modal logs at `/out/folio_loop/exp005/eval/`.
+
+---
+
+# EXP-006 — CPU `WordNet` bridge ablation + Dory2.0 `coda` LoRA / `GDP` fork hook (`$0.00`)
+
+**Date:** 2026-12-25
+**Branch:** `exp/dory2-cpu-prep` **Commit:** `ad4d2bc`
+**Spend:** **`$0.00`** (CPU-only; no Modal jobs/GPU; prior EXP-001..005 raw artifacts untouched; no weight download). Dory2.0 weights are **`OpenMDW-1.1`**, distinct from repo core Apache-2.0/MIT; reference layout/cache notes from NVIDIA NeMo Automodel `dory2` (Apache-2.0).
+
+## Verified CPU ablation on saved EXP-005 Dory2.0-4B (`k=4`)
+
+| Variant | Correct | Accuracy | Macro F1 | F1 `T/F/U` | Z3 precision `True / False` | Notes |
+| :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| **A** Saved ASTs + WordNet bridges + filter → Z3 | 74/203 | **36.5%** | 0.2655 | 0.1720 / 0.1143 / 0.5103 | `8/21` (38.1%) / `4/8` (50.0%) | `7` candidates, `4` added, `3` rejected, `0` capped; identical to saved Formalizer `k=4` |
+| **B** Hybrid (saved Z3 `True`/`False`, else Direct `k=4`) | 112/203 | **55.2%** | 0.5446 | 0.6216 / 0.4762 / 0.5359 | `8/21` (38.1%) / `4/8` (50.0%) | `29` Z3 calls, `174` Direct fallbacks |
+| **C** Hybrid + WordNet (Z3+WordNet `True`/`False`, else Direct) | 112/203 | **55.2%** | 0.5446 | 0.6216 / 0.4762 / 0.5359 | `8/21` (38.1%) / `4/8` (50.0%) | identical to B; WordNet neutral |
+| Reference: Dory2 Direct `k=4` | 121/203 | **59.6%** | 0.5920 | 0.6957 / 0.5192 / 0.5610 | — | EXP-005 baseline |
+| Reference: saved Formalizer+Z3 `k=4` | 74/203 | 36.5% | 0.2655 | 0.1720 / 0.1143 / 0.5103 | `8/21` / `4/8` | outcomes `consistent 37`, `inconsistent_premises 22`, `sanity_rejected 144` |
+
+- **Bridges:** `WordNetKnowledgeTool` (`onb.tool.v1`, `nltk.wordnet`, optional SQLite cache, warm avg `0.1418 ms/story`, max `2.1992 ms`, `< 5 ms`) found candidates in `6` stories; `BridgeConsistencyFilter` (`SQLiteGovernor`, `rollback_on_regress=True`, `<= 8/story`) accepted `4` (1 antonym disjointness, 3 IsA), rejected `3` for story `472` whose base premises were already `inconsistent_premises`. Only `1` row received a bridge (story `256`: duplicate of existing `All cats are mammals`), so Variant A has zero label changes (`A vs saved Formalizer p = 1.0`). Rollback itself is covered by a deterministic unit test with a forced `Cat→Mammal` contradiction (`rollback_events >= 1`, accepted `0`).
+- **Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`):**
+
+| Comparison (A vs B) | Correct A vs B | Discordant (A-fixed / B-fixed) | Net | Exact two-sided p |
+| :--- | :---: | :---: | ---: | ---: |
+| A `Z3+WordNet` vs Dory2 Direct `k=4` | 74 vs 121 | 89 (21 / 68) | −47 | `5.9867e-07` |
+| B Hybrid vs Dory2 Direct `k=4` | 112 vs 121 | 9 (0 / 9) | −9 | **`0.00390625`** |
+| C Hybrid+WordNet vs Dory2 Direct `k=4` | 112 vs 121 | 9 (0 / 9) | −9 | **`0.00390625`** |
+| B Hybrid vs saved Formalizer `k=4` | 112 vs 74 | 80 (59 / 21) | +38 | `2.5291e-05` |
+| C Hybrid+WordNet vs saved Formalizer `k=4` | 112 vs 74 | 80 (59 / 21) | +38 | `2.5291e-05` |
+| C Hybrid+WordNet vs B Hybrid | 112 vs 112 | 0 (0 / 0) | 0 | `1.0` |
+
+- **Takeaway:** WordNet bridges are safe but metric-neutral on the existing `k=4` ASTs; hybrid fallback is significantly worse than Direct (`−9` rows, `p = 0.0039`) because only `29` low-precision Z3 `True`/`False` calls override Direct answers. Full timing: `3.335 s` wall, `322.045 ms` Z3 solve total.
+
+## Dory2.0 `coda` LoRA / `GDP` hook + data prep status
+
+- **Inspection (`exp006_dory2_inspection.json`):** local metadata only, no `*.safetensors`; `52 = 14 prelude + 24 core + 14 coda`; `model.layers[0:14]`, `[14:38]`, `[38:52]`; coda attention slot `42`, coda GDP slots `[39,41,44,46,48,50]`; cache has GDP `conv_states`/`recurrent_states` + Attention `attn_k`/`attn_v` + `tokens`/`num_loops`; reference `last_loop` mode keeps one recurrent-attention KV cache written only by last loop (`DoryPastReader`). Lightweight reference modeling files `7` / `123,433` bytes (Apache-2.0).
+- **`Dory2ForkAdapter` (`src/onb_swarm/dory2_fork.py`):** coda-only PEFT LoRA (exact layer/projection regex, `0` LoRA modules / `0` trainable params in prelude/core, frozen base, unmerged); `k ∈ {1..4}` switch for `IDLE`/`ACTIVE`; separated/cloned `(mode,k)` caches (no shared tensor storage) with stale-loop-cache rejection; `IDLE` bypass `max_logits_abs_diff = 0.0` exact; active LoRA changes logits; `k=1→4→2` distinct finite logits; `enable_thinking=False` renders `<think></think>`; `atom1`/`atom2` XGrammar (`sort_keys=False`, `op` first) emits schema-valid JSON on a tiny random-init CPU Dory2 (`torch` GDP kernel).
+- **Data prep (`data/exp006_dory2_prepare_stats.json`):** `enable_thinking=False`, EOS `11`, local tokenizer only: Formalizer train `1,619` / dev `339`; Verifier train `7,000` (3,500 YES / 3,500 NO) / dev `676` (338 / 338). Leak checks all `0`: sentence overlap, story-id overlap, prompt overlap, `enable_thinking=False` violations.
+- **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **29 passed**; `reproduce_metrics.py` → **PASS**.
+- **Artifacts:** `experiments/folio_loop/exp006_cpu_ablation.json`, `exp006_dory2_inspection.json`, `data/exp006_dory2_{formalizer,verifier}_{train,dev}.jsonl`, `data/exp006_dory2_prepare_stats.json`, scripts `scripts/exp006_{cpu_ablation,inspect_dory2,prepare_dory2_data}.py`, tests `tests/test_dory2_fork_and_knowledge.py`.
