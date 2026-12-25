@@ -11,7 +11,7 @@ and actual Modal spend (including failed or rejected attempts).
 | :--- | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | EXP-001 | ZebraLogicBench `grid_mode` (1,000 puzzles) | 4-role swarm / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **91.7%** (917/1,000) vs single 88.6% / best-of-N 89.8% | +3.1 pts vs Arm 2 (`p = 0.001878`); +3.1 pts vs Arm 1 (`p = 7.84e-07`) | 525.1 s (Arm 3) vs 240.6 s (Arm 2) | $1.45121 | verified | `f5122d8` |
 | EXP-002 | FOLIO `validation` (203 rows, 73 stories, held-out) | 4-role verification loop / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **36.9%** (75/203) vs Direct 45.3% / Arm 1 35.5% / Arm 2 35.5% | +1.5 pts vs Arm 1 (`p = 0.5078`), +1.5 pts vs Arm 2 (`p = 0.5488`), −8.4 pts vs Direct (`p = 0.1898`) | 495.2 s (Arm 3) vs 374.4 s (Arm 2) | $0.67700 (train $0.15419 + eval $0.52281) | verified — negative | `2e70379` |
-| EXP-003 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2: scoped XGrammar + non-repeat vocab + stronger verifier | no eval (hard dev_val gates failed) | blocked: Formalizer A 77.0% < 92%; Verifier 47.9% < 75% | train only 1,142.3 s | $0.34705 (train; eval $0.00 not launched) | blocked — negative gate | pending |
+| EXP-003 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2: scoped XGrammar + non-repeat vocab + stronger verifier | no eval (hard dev_val gates failed) | blocked: Formalizer A 77.0% < 92%; Verifier 47.9% < 75% | train only 1,142.3 s | $0.34705 (train; eval $0.00 not launched) | blocked — negative gate | `0b9a592` |
 
 ---
 
@@ -188,7 +188,7 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 
 ### Gated Modal training result (hard gate FAILED — Step 4 eval NOT launched)
 
-**Branch:** `exp/folio-loop` **Commit:** `__RUN_COMMIT__`
+**Branch:** `exp/folio-loop` **Commit:** `0b9a592`
 **App:** `ap-pZyEVRlDUeaecYYVLIJ6rZ` (`onb-swarm-folio-exp003-train`, stopped); elapsed `1,142.34 s`; explicit Volume checkpoint `/out/folio_loop/exp003/checkpoints/exp003_train_checkpoint.json` (never `/tmp`). All raw EXP-002 artifacts untouched; EXP-003 raw outputs under `exp003_*`.
 
 | Internal `dev_val` gate (never validation) | Result | Threshold | Verdict |
