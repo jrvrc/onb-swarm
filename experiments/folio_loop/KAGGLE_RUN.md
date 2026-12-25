@@ -147,6 +147,35 @@ single-GPU / dual-T4 training ETA projections.
     --work-dir /kaggle/working/exp007_dory2
 ```
 
+### Verifier continuation + per-epoch audit (EXP-007 gate recovery)
+
+- `--stage verifier-gate --verifier-gate-tag <tag>` scores the current Verifier
+  adapter on the 676 `dev_val` pairs and persists full per-pair scores plus an
+  audit (`artifacts/exp007_dory2_verifier_dev_scores[_<tag>].json`,
+  `artifacts/exp007_dory2_verifier_audit[_<tag>].json`) with ROC-AUC,
+  rejection at FAR `{3%, 5%, 7%, 10%}`, all false alarms, and top-15 missed hard
+  negatives. Main `--stage train` gates write the untagged audit as well.
+- `--continue-verifier --epochs-verifier <total> --verifier-continue-lr 5e-5
+  --verifier-continue-total-epochs 3` continues a completed Verifier from its
+  saved adapter/optimizer/state using cosine decay without warmup over the
+  planned continuation epochs. Formalizer A/B states remain `completed=true`
+  and are never retrained.
+- `--cache-h-core --h-core-cache-dir /tmp/exp007_h_core_cache` builds/reuses the
+  float16 frozen-prelude+core cache for Verifier training; keep the cache
+  outside `work_dir` so it is not downloaded as a kernel output.
+
+```python
+# Continue Verifier from Epoch 1 -> Epoch 2 (planned schedule through Epoch 3)
+!python scripts/kaggle_dory2_folio.py --stage train --train-roles inverse_verifier \
+    --continue-verifier --epochs-verifier 2 \
+    --verifier-continue-lr 5e-5 --verifier-continue-total-epochs 3 \
+    --microbatch-size 2 --verifier-grad-accum 4 --verifier-lr 1e-4 \
+    --checkpoint-every 25 --cache-h-core --h-core-cache-dir /tmp/exp007_h_core_cache \
+    --work-dir /kaggle/working/exp007_dory2 && \
+python scripts/kaggle_dory2_folio.py --stage verifier-gate --verifier-gate-tag epoch_2 \
+    --work-dir /kaggle/working/exp007_dory2
+```
+
 ### Copy-paste Cell 3 — Stage 1: train coda LoRAs + hard `dev_val` gates
 
 ```python

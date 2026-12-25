@@ -1199,6 +1199,133 @@ def test_tiny_dory2_chat_template_and_xgrammar_schema_valid_json():
     assert list(obj.keys())[0] == "op"
     assert validate_json_text(raw, schema) is True
 
+def test_verifier_continuation_lr_schedule_and_audit_helpers():
+    from scripts import kaggle_dory2_folio as runner
+
+    base = 5e-5
+    first = runner._verifier_continuation_lr_at_step(0, 200, base)
+    mid = runner._verifier_continuation_lr_at_step(99, 200, base)
+    last = runner._verifier_continuation_lr_at_step(199, 200, base)
+    assert math.isclose(first, base, rel_tol=1e-12)
+    assert mid < first
+    assert math.isclose(last, 0.1 * base, rel_tol=1e-9)
+
+    assert runner._roc_auc_binary([0.9, 0.8], [0.2, 0.1]) == 1.0
+    assert runner._roc_auc_binary([0.5, 0.4], [0.4, 0.3]) == 0.875
+    curve = runner._verifier_operating_curve(
+        [0.9, 0.8, 0.2, 0.1], [0.6, 0.3, 0.05, 0.01]
+    )
+    assert [round(x["target_max_false_alarm"], 2) for x in curve] == [0.03, 0.05, 0.07, 0.10]
+    assert all(0.0 <= x["hard_negative_rejection"] <= 1.0 for x in curve)
+
+    pairs = [
+        {
+            "sentence": "No cats are dogs.",
+            "vocab": {"predicates": [{"name": "Cat", "arity": 1}], "constants": []},
+            "ast": {"op": "forall", "var": "x", "body": {"op": "not", "arg": {"op": "atom1", "pred": "Cat", "a": "x", "neg": False}}},
+            "label": "YES",
+            "story_id": 1,
+        },
+        {
+            "sentence": "All cats are dogs.",
+            "vocab": {"predicates": [{"name": "Cat", "arity": 1}], "constants": []},
+            "ast": {"op": "atom1", "pred": "Cat", "a": "x", "neg": False},
+            "label": "YES",
+            "story_id": 2,
+        },
+        {
+            "sentence": "No cats are dogs.",
+            "vocab": {"predicates": [{"name": "Cat", "arity": 1}], "constants": []},
+            "ast": {"op": "forall", "var": "x", "body": {"op": "atom1", "pred": "Cat", "a": "x", "neg": False}},
+            "label": "NO",
+            "story_id": 3,
+        },
+        {
+            "sentence": "All cats are dogs.",
+            "vocab": {"predicates": [{"name": "Cat", "arity": 1}], "constants": []},
+            "ast": {"op": "exists", "var": "x", "body": {"op": "atom1", "pred": "Cat", "a": "x", "neg": False}},
+            "label": "NO",
+            "story_id": 4,
+        },
+    ]
+    scores = [
+        {"p_yes": 0.02, "entailment_log_odds": -3.9, "logit_yes": 2.0, "logit_no": 5.9},
+        {"p_yes": 0.9, "entailment_log_odds": 2.2, "logit_yes": 4.0, "logit_no": 1.8},
+        {"p_yes": 0.8, "entailment_log_odds": 1.4, "logit_yes": 3.0, "logit_no": 1.6},
+        {"p_yes": 0.01, "entailment_log_odds": -4.6, "logit_yes": 1.0, "logit_no": 5.6},
+    ]
+    args = SimpleNamespace(data_dir=str(Path(runner.DEFAULT_DATA_DIR)), dry_run=True)
+    rows_out, audit = runner._verifier_audit_payload(
+        role="inverse_verifier",
+        dev_pairs=pairs,
+        scores=scores,
+        prompts=["p1", "p2", "p3", "p4"],
+        tau_flag=0.05,
+        calibration={"tau_flag": 0.05},
+        tokenizer=None,
+        args=args,
+        gate_tag="unit",
+    )
+    assert len(rows_out) == 4
+    assert audit["false_alarm_count"] == 1
+    assert audit["missed_hard_negative_count"] == 1
+    assert audit["missed_hard_negative_top15"][0]["story_id"] == 3
+    assert audit["false_alarms"][0]["story_id"] == 1
+    assert math.isclose(audit["roc_auc"], 0.75, rel_tol=1e-9)
+    assert len(audit["operating_curve"]) == 4
+    assert audit["false_alarm_stats"]["n"] == 1
+    assert audit["false_alarm_stats"]["quantifiers_mean"] >= 1.0
+
+
+def test_continue_completed_verifier_epochs_dry_run(tmp_path):
+    from scripts import kaggle_dory2_folio as runner
+
+    runner_mod, args, ctx = _dry_run_runner_ctx(
+        tmp_path,
+        ["--microbatch-size", "1", "--checkpoint-every", "1"],
+    )
+    kwargs_ = _verifier_train_kwargs(runner_mod, args, ctx, limit=None)
+    # First epoch completes at step 2 on the tiny dry-run slice.
+    man1 = runner_mod._train_role("inverse_verifier", args, ctx, **kwargs_)
+    assert man1["completed"] is True
+    assert man1["step"] == 2
+    st1 = json.loads(
+        (ctx["checkpoints_dir"] / "inverse_verifier_train_state.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert st1["epoch"] == 1 and st1["completed"] is True
+
+    args.continue_verifier = True
+    args.verifier_continue_lr = 5e-5
+    args.verifier_continue_total_epochs = 3
+    kwargs2 = _verifier_train_kwargs(runner_mod, args, ctx, limit=None)
+    kwargs2["epochs"] = 3
+    man2 = runner_mod._train_role("inverse_verifier", args, ctx, **kwargs2)
+    assert man2["completed"] is True
+    assert man2["resumed_from_checkpoint"] is True
+    assert man2["step"] == 6
+    assert man2["completed_epoch"] == 3
+    assert man2["lr_schedule"] == "cosine_decay_continuation_no_warmup"
+    assert math.isclose(float(man2["lr"]), 5e-5, rel_tol=1e-12)
+    assert man2["lr_phase"]["start_step"] == 2
+    assert man2["lr_phase"]["planned_total_epochs"] == 3
+    assert man2["lr_phase"]["total_steps"] == 4
+    assert 0.0 < float(man2["lr_last"]) <= 5e-5
+    st2 = json.loads(
+        (ctx["checkpoints_dir"] / "inverse_verifier_train_state.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert st2["completed"] is True and st2["step"] == 6 and st2["epoch"] == 3
+    assert st2["lr_phase"]["planned_total_epochs"] == 3
+    log_text = (
+        ctx["artifacts_dir"] / "exp007_dory2_train_inverse_verifier.log"
+    ).read_text(encoding="utf-8")
+    assert "continuation=true" in log_text
+    gc.collect()
+
+
 def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_path):
     """EXP-007: CPU-only dry-run of scripts/kaggle_dory2_folio.py ($0 GPU)."""
     script = REPO_ROOT / "scripts" / "kaggle_dory2_folio.py"
@@ -1338,6 +1465,23 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert man_a["h_core_cache"]["used"] is True
     assert (work / "cache" / "h_core" / "formalizer_train" / "metadata.json").is_file()
     assert (work / "cache" / "h_core" / "verifier_train" / "metadata.json").is_file()
+
+    # Verifier-only gate/audit stage writes full scores, audit, and gate payload.
+    _run(["--stage", "verifier-gate", "--verifier-gate-tag", "epoch_check"])
+    vg = json.loads(
+        (work / "artifacts" / "exp007_dory2_verifier_gate_epoch_check.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert vg["gate_tag"] == "epoch_check"
+    assert "roc_auc" in vg and len(vg["operating_curve"]) == 4
+    scores_path = work / "artifacts" / "exp007_dory2_verifier_dev_scores_epoch_check.json"
+    audit_path = work / "artifacts" / "exp007_dory2_verifier_audit_epoch_check.json"
+    assert scores_path.is_file() and audit_path.is_file()
+    scores_doc = json.loads(scores_path.read_text(encoding="utf-8"))
+    audit_doc = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert len(scores_doc["rows"]) == vg["n_pairs"]
+    assert audit_doc["false_alarm_count"] == vg["false_alarm_count"]
 
     # Stage 2 — partial eval checkpoint (1 row), then resume all 203-style rows.
     _run(

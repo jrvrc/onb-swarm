@@ -785,6 +785,266 @@ def _verifier_lr_at_step(step_idx: int, total_steps: int, base_lr: float) -> flo
     return lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
 
 
+def _verifier_continuation_lr_at_step(
+    local_step_idx: int, total_steps: int, base_lr: float
+) -> float:
+    """Cosine decay without warmup for continued Verifier epochs (e.g. Epochs 2-3)."""
+    total = max(1, int(total_steps))
+    idx = max(0, int(local_step_idx))
+    progress = min(max(idx / float(max(1, total - 1)), 0.0), 1.0)
+    return float(base_lr) * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
+
+
+def _roc_auc_binary(pos_scores: Sequence[float], neg_scores: Sequence[float]) -> float:
+    """Rank-based ROC-AUC for continuous p_yes scores (ties count 0.5)."""
+    pos = [float(x) for x in pos_scores]
+    neg = [float(x) for x in neg_scores]
+    if not pos or not neg:
+        return 0.0
+    wins = 0.0
+    for p in pos:
+        for n in neg:
+            if p > n:
+                wins += 1.0
+            elif p == n:
+                wins += 0.5
+    return float(wins / float(len(pos) * len(neg)))
+
+
+def _verifier_operating_curve(
+    pos_scores: Sequence[float],
+    neg_scores: Sequence[float],
+    far_targets: Sequence[float] = (0.03, 0.05, 0.07, 0.10),
+) -> List[Dict[str, Any]]:
+    from onb_swarm.pheromone import calibrate_verifier_threshold
+
+    out: List[Dict[str, Any]] = []
+    for target in far_targets:
+        cal = calibrate_verifier_threshold(
+            list(pos_scores), list(neg_scores), max_false_alarm=float(target)
+        )
+        out.append(
+            {
+                "target_max_false_alarm": float(target),
+                "achieved_false_alarm_rate": float(cal["false_alarm_rate"]),
+                "hard_negative_rejection": float(cal["hard_negative_rejection"]),
+                "tau_flag": float(cal["tau_flag"]),
+                "n_positive": int(cal["n_positive"]),
+                "n_negative": int(cal["n_negative"]),
+            }
+        )
+    return out
+
+
+def _ast_complexity(ast: Any) -> Dict[str, int]:
+    counts = {
+        "nodes": 0,
+        "negations": 0,
+        "quantifiers": 0,
+        "connectives": 0,
+        "max_depth": 0,
+    }
+
+    def _walk(node: Any, depth: int) -> None:
+        if not isinstance(node, Mapping):
+            return
+        op = str(node.get("op", ""))
+        counts["nodes"] += 1
+        counts["max_depth"] = max(int(counts["max_depth"]), int(depth))
+        if op == "not" or node.get("neg") is True:
+            counts["negations"] += 1
+        if op in ("forall", "exists"):
+            counts["quantifiers"] += 1
+        if op in ("and", "or", "xor", "implies", "iff"):
+            counts["connectives"] += 1
+        for key in ("arg", "body", "left", "right"):
+            if key in node:
+                _walk(node[key], depth + 1)
+
+    _walk(ast, 0)
+    return counts
+
+
+def _verifier_prompt_token_lengths(tokenizer: Any, prompts: Sequence[str]) -> List[int]:
+    try:
+        from onb_swarm.dory2_fork import render_dory2_chat_prompt
+    except Exception:
+        return [len(str(p).split()) for p in prompts]
+    out: List[int] = []
+    for prompt in prompts:
+        try:
+            rendered = render_dory2_chat_prompt(
+                tokenizer, str(prompt), enable_thinking=False
+            )
+            out.append(len(_encode_ids(tokenizer, rendered)))
+        except Exception:
+            out.append(len(str(prompt).split()))
+    return out
+
+
+def _verifier_dev_metadata(
+    args: argparse.Namespace, dev_pairs: Sequence[Mapping[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Align optional dev JSONL ids/prompt_ids with exp003 dev pairs by row."""
+    meta = [
+        {
+            "id": f"dev_val_verifier_{i}",
+            "story_id": p.get("story_id"),
+        }
+        for i, p in enumerate(dev_pairs)
+    ]
+    if bool(getattr(args, "dry_run", False)):
+        return meta
+    path = Path(str(getattr(args, "data_dir", DEFAULT_DATA_DIR))) / "exp006_dory2_verifier_dev.jsonl"
+    try:
+        raw = _load_jsonl(path)
+    except Exception:
+        return meta
+    if len(raw) != len(dev_pairs):
+        return meta
+    for i, (pair, row) in enumerate(zip(dev_pairs, raw)):
+        same = (
+            _norm_text(pair.get("sentence")) == _norm_text(row.get("sentence"))
+            and str(pair.get("story_id")) == str(row.get("story_id"))
+            and str(pair.get("label", "")).upper() == str(row.get("label", "")).upper()
+        )
+        if same:
+            meta[i] = {
+                "id": str(row.get("id", meta[i]["id"])),
+                "story_id": row.get("story_id", pair.get("story_id")),
+            }
+    return meta
+
+
+def _verifier_audit_payload(
+    *,
+    role: str,
+    dev_pairs: Sequence[Mapping[str, Any]],
+    scores: Sequence[Mapping[str, Any]],
+    prompts: Sequence[str],
+    tau_flag: float,
+    calibration: Mapping[str, Any],
+    tokenizer: Any,
+    args: argparse.Namespace,
+    gate_tag: str = "",
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    from experiments.folio_loop.folio_data import ast_to_linear_fol
+
+    meta = _verifier_dev_metadata(args, dev_pairs)
+    prompt_lens = _verifier_prompt_token_lengths(tokenizer, prompts)
+    rows_out: List[Dict[str, Any]] = []
+    for i, (pair, score) in enumerate(zip(dev_pairs, scores)):
+        label = str(pair.get("label", "")).upper()
+        p_yes = float(score.get("p_yes", 0.0))
+        log_odds = float(
+            score.get("entailment_log_odds", score.get("logit_yes", 0.0))
+        )
+        try:
+            fol = ast_to_linear_fol(pair.get("ast"))
+        except Exception:
+            fol = ""
+        tok_len = int(prompt_lens[i]) if i < len(prompt_lens) else 0
+        rows_out.append(
+            {
+                "index": int(i),
+                "id": str(meta[i].get("id", f"dev_val_verifier_{i}")),
+                "story_id": pair.get("story_id", meta[i].get("story_id")),
+                "label": label,
+                "p_yes": p_yes,
+                "entailment_log_odds": log_odds,
+                "logit_yes": score.get("logit_yes"),
+                "logit_no": score.get("logit_no"),
+                "rejected_flag": bool(p_yes < float(tau_flag)),
+                "false_alarm": bool(label == "YES" and p_yes < float(tau_flag)),
+                "missed_hard_negative": bool(
+                    label == "NO" and p_yes >= float(tau_flag)
+                ),
+                "prompt_tokens": tok_len,
+                "effective_prompt_tokens": int(min(tok_len, 512)) if tok_len else 0,
+                "truncated": bool(tok_len > 512),
+                "sentence": str(pair.get("sentence", "")),
+                "fol": str(fol),
+                "ast_complexity": _ast_complexity(pair.get("ast")),
+                "vocab_predicates": len(
+                    ((pair.get("vocab") or {}).get("predicates") or [])
+                ),
+                "vocab_constants": len(
+                    ((pair.get("vocab") or {}).get("constants") or [])
+                ),
+            }
+        )
+
+    pos_rows = [r for r in rows_out if r["label"] == "YES"]
+    neg_rows = [r for r in rows_out if r["label"] == "NO"]
+    pos_scores = [r["p_yes"] for r in pos_rows]
+    neg_scores = [r["p_yes"] for r in neg_rows]
+    roc_auc = _roc_auc_binary(pos_scores, neg_scores)
+    curve = _verifier_operating_curve(pos_scores, neg_scores)
+    false_alarms = [r for r in rows_out if r["false_alarm"]]
+    missed = [r for r in rows_out if r["missed_hard_negative"]]
+    missed_sorted = sorted(missed, key=lambda r: (-float(r["p_yes"]), int(r["index"])))
+
+    def _stats(items: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+        if not items:
+            return {
+                "n": 0,
+                "prompt_tokens_mean": 0.0,
+                "prompt_tokens_max": 0,
+                "truncated_count": 0,
+                "negations_mean": 0.0,
+                "quantifiers_mean": 0.0,
+                "connectives_mean": 0.0,
+                "nodes_mean": 0.0,
+            }
+        n = float(len(items))
+        return {
+            "n": int(len(items)),
+            "prompt_tokens_mean": round(
+                sum(float(r["prompt_tokens"]) for r in items) / n, 3
+            ),
+            "prompt_tokens_max": int(max(int(r["prompt_tokens"]) for r in items)),
+            "truncated_count": int(sum(1 for r in items if r.get("truncated"))),
+            "negations_mean": round(
+                sum(float(r["ast_complexity"]["negations"]) for r in items) / n, 3
+            ),
+            "quantifiers_mean": round(
+                sum(float(r["ast_complexity"]["quantifiers"]) for r in items) / n, 3
+            ),
+            "connectives_mean": round(
+                sum(float(r["ast_complexity"]["connectives"]) for r in items) / n, 3
+            ),
+            "nodes_mean": round(
+                sum(float(r["ast_complexity"]["nodes"]) for r in items) / n, 3
+            ),
+        }
+
+    audit = {
+        "schema": "onb.folio_exp007_dory2_verifier_audit.v1",
+        "exp": EXP_ID,
+        "role": role,
+        "gate_tag": str(gate_tag or ""),
+        "n_rows": int(len(rows_out)),
+        "n_positive": int(len(pos_rows)),
+        "n_negative": int(len(neg_rows)),
+        "tau_flag": float(tau_flag),
+        "far_rule": "false_alarm = label YES and p_yes < tau_flag",
+        "calibration": dict(calibration),
+        "roc_auc": float(roc_auc),
+        "operating_curve": curve,
+        "false_alarm_count": int(len(false_alarms)),
+        "false_alarm_rate": float(len(false_alarms)) / float(max(1, len(pos_rows))),
+        "missed_hard_negative_count": int(len(missed)),
+        "hard_negative_rejection": 1.0
+        - float(len(missed)) / float(max(1, len(neg_rows))),
+        "false_alarm_stats": _stats(false_alarms),
+        "positive_baseline_stats": _stats(pos_rows),
+        "hard_negative_baseline_stats": _stats(neg_rows),
+        "false_alarms": false_alarms,
+        "missed_hard_negative_top15": missed_sorted[:15],
+    }
+    return rows_out, audit
+
+
 def _tensor_stats(value: Any) -> Dict[str, Any]:
     """Return min/max/absmax and non-finite count without raising on NaN."""
     import torch
@@ -3980,7 +4240,16 @@ def _train_role(
     state = _load_json(state_path, default={}) or {}
     if args.force:
         state = {}
-    if state.get("completed") and adapter_dir.joinpath("adapter_model.safetensors").is_file() and not args.force:
+    continue_verifier = bool(getattr(args, "continue_verifier", False)) and role == "inverse_verifier"
+    state_completed = bool(state.get("completed"))
+    state_epoch = int(state.get("epoch", 0))
+    allow_continue = bool(continue_verifier and state and int(epochs) > state_epoch)
+    if (
+        state_completed
+        and adapter_dir.joinpath("adapter_model.safetensors").is_file()
+        and not args.force
+        and not allow_continue
+    ):
         base_logger.log(f"train[{role}]: already completed at step {state.get('step')} (resume skip)")
         man = _load_json(manifest_path, default={}) or {}
         return {**man, "resumed_from_checkpoint": True, "skipped_completed": True}
@@ -3996,11 +4265,59 @@ def _train_role(
     total_supervised_tokens = int(state.get("total_supervised_tokens", 0))
     last_good: Dict[str, Any] = dict(state.get("last_good") or {})
     pre_clip_grad_norm_last = state.get("pre_clip_grad_norm_last")
+    prior_manifest = _load_json(manifest_path, default={}) or {}
     t0 = time.time()
     batch_cfg = _effective_batch_config(args, dry_run=dry_run, role=role)
     microbatch_size = int(batch_cfg["microbatch_size"])
     grad_accum = int(batch_cfg["grad_accum"])
     effective_batch_rows = int(batch_cfg["effective_batch_rows"])
+    continuation_mode = bool(
+        continue_verifier
+        and resumed
+        and (bool(state.get("lr_phase")) or int(epochs) > state_epoch)
+    )
+    phase_meta: Dict[str, Any] = {}
+    if continuation_mode:
+        phase_meta = dict(state.get("lr_phase") or {})
+        if not phase_meta:
+            cont_lr = getattr(args, "verifier_continue_lr", None)
+            cont_lr = float(cont_lr) if cont_lr is not None else float(lr)
+            planned_total = getattr(args, "verifier_continue_total_epochs", None)
+            planned_total = int(planned_total) if planned_total else int(epochs)
+            planned_total = max(int(epochs), planned_total)
+            epoch_plan_rows = _build_microbatch_queue(
+                rows,
+                role=role,
+                max_seq_len=int(args.max_seq_len),
+                microbatch_size=microbatch_size,
+                seed=seed,
+                epochs=int(epoch) + 1,
+                start_epoch=int(epoch),
+                start_cursor=0,
+                mix_within_lengths=True,
+            )
+            steps_per_epoch = max(
+                1, int(math.ceil(len(epoch_plan_rows) / float(max(1, grad_accum))))
+            )
+            total_phase_steps = max(
+                1, int(steps_per_epoch) * max(1, int(planned_total) - int(epoch))
+            )
+            phase_meta = {
+                "schedule": "cosine_decay_continuation_no_warmup",
+                "base_lr": float(cont_lr),
+                "start_epoch": int(epoch),
+                "planned_total_epochs": int(planned_total),
+                "start_step": int(start_step),
+                "steps_per_epoch": int(steps_per_epoch),
+                "total_steps": int(total_phase_steps),
+            }
+        if int(epochs) > int(phase_meta.get("planned_total_epochs", 0) or 0):
+            raise ValueError(
+                f"requested epochs={epochs} exceeds continuation planned_total_epochs="
+                f"{phase_meta.get('planned_total_epochs')}"
+            )
+        if state_completed:
+            losses = []
     logger.log(
         f"train[{role}]: start rank={rank} alpha={alpha} rows={len(rows)} "
         f"device={device} dtype={dtype_name} kernel={kernel} "
@@ -4008,6 +4325,15 @@ def _train_role(
         f"effective_batch_rows={effective_batch_rows} cache_h_core={bool(args.cache_h_core)} "
         f"min_scale={min_scale} max_consecutive_amp_skips={max_consecutive_skips} "
         f"resume={resumed} step={start_step} epoch={epoch} cursor={cursor}"
+        + (
+            f" continuation=true lr_schedule={phase_meta.get('schedule')} "
+            f"continuation_base_lr={phase_meta.get('base_lr')} "
+            f"phase_start_step={phase_meta.get('start_step')} "
+            f"phase_total_steps={phase_meta.get('total_steps')} "
+            f"planned_total_epochs={phase_meta.get('planned_total_epochs')}"
+            if continuation_mode
+            else ""
+        )
     )
 
     if dry_run:
@@ -4245,9 +4571,34 @@ def _train_role(
             "num_loops": int(args.num_loops),
             "seed": int(seed),
             "epochs": int(epochs),
-            "lr": float(lr),
+            "completed_epoch": int(epoch),
+            "lr": (
+                float(phase_meta.get("base_lr", lr))
+                if continuation_mode
+                else float(lr)
+            ),
             "lr_schedule": (
-                "5pct_linear_warmup_cosine" if role == "inverse_verifier" else "constant"
+                "cosine_decay_continuation_no_warmup"
+                if continuation_mode
+                else (
+                    "5pct_linear_warmup_cosine"
+                    if role == "inverse_verifier"
+                    else "constant"
+                )
+            ),
+            **(
+                {
+                    "initial_lr": float(
+                        prior_manifest.get(
+                            "initial_lr", prior_manifest.get("lr", float(lr))
+                        )
+                    ),
+                    "lr_phase": copy.deepcopy(phase_meta),
+                    "continued_from_epoch": int(phase_meta.get("start_epoch", 0)),
+                    "continued_from_step": int(phase_meta.get("start_step", 0)),
+                }
+                if continuation_mode
+                else {}
             ),
             "batch_size": int(args.batch_size),
             "microbatch_size": int(microbatch_size),
@@ -4302,33 +4653,33 @@ def _train_role(
             )
             man["lr_last"] = round(float(current_lr), 10)
         _save_json(manifest_path, man)
-        _save_json(
-            state_path,
-            {
-                "schema": "onb.folio_exp007_dory2_train_state.v1",
-                "role": role,
-                "step": int(step),
-                "epoch": int(epoch),
-                "cursor": int(cursor),
-                "completed": bool(completed_flag),
-                "limit_reached": bool(limit_reached),
-                "losses": [round(float(x), 6) for x in losses[-200:]],
-                "amp_skipped_steps": int(amp_skipped_steps),
-                "non_skipped_steps": int(non_skipped_steps),
-                "adamw_step": int(adamw_step),
-                "consecutive_skips": int(consecutive_skips),
-                "pre_clip_grad_norm_last": pre_clip_grad_norm_last,
-                "total_supervised_tokens": int(total_supervised_tokens),
-                "microbatch_size": int(microbatch_size),
-                "grad_accum": int(grad_accum),
-                "effective_batch_rows": int(effective_batch_rows),
-                "bucketing": state_note_bucketing,
-                "last_good": copy.deepcopy(last_good),
-                "updated_utc": _utc(),
-                "tag": tag,
-                "checkpoint_path": str(state_path),
-            },
-        )
+        state_payload = {
+            "schema": "onb.folio_exp007_dory2_train_state.v1",
+            "role": role,
+            "step": int(step),
+            "epoch": int(epoch),
+            "cursor": int(cursor),
+            "completed": bool(completed_flag),
+            "limit_reached": bool(limit_reached),
+            "losses": [round(float(x), 6) for x in losses[-200:]],
+            "amp_skipped_steps": int(amp_skipped_steps),
+            "non_skipped_steps": int(non_skipped_steps),
+            "adamw_step": int(adamw_step),
+            "consecutive_skips": int(consecutive_skips),
+            "pre_clip_grad_norm_last": pre_clip_grad_norm_last,
+            "total_supervised_tokens": int(total_supervised_tokens),
+            "microbatch_size": int(microbatch_size),
+            "grad_accum": int(grad_accum),
+            "effective_batch_rows": int(effective_batch_rows),
+            "bucketing": state_note_bucketing,
+            "last_good": copy.deepcopy(last_good),
+            "updated_utc": _utc(),
+            "tag": tag,
+            "checkpoint_path": str(state_path),
+        }
+        if continuation_mode:
+            state_payload["lr_phase"] = copy.deepcopy(phase_meta)
+        _save_json(state_path, state_payload)
         logger.log(
             f"train[{role}]: checkpoint tag={tag} step={step} epoch={epoch} "
             f"cursor={cursor} completed={completed_flag} limit_reached={limit_reached} "
@@ -4397,7 +4748,14 @@ def _train_role(
                         )
                     ),
                 )
-                current_lr = _verifier_lr_at_step(step, total_scheduled_steps, lr)
+                if continuation_mode:
+                    current_lr = _verifier_continuation_lr_at_step(
+                        int(step) - int(phase_meta.get("start_step", start_step)),
+                        int(phase_meta.get("total_steps", 1)),
+                        float(phase_meta.get("base_lr", lr)),
+                    )
+                else:
+                    current_lr = _verifier_lr_at_step(step, total_scheduled_steps, lr)
             for group in optimizer.param_groups:
                 group["lr"] = float(current_lr)
             adapter.model.zero_grad(set_to_none=True)
@@ -4925,6 +5283,7 @@ def _verifier_dev_gate(
     dev_pairs: Sequence[Mapping[str, Any]],
     yes_id: int,
     no_id: int,
+    artifact_tag: str = "",
 ) -> Dict[str, Any]:
     import time
     from experiments.folio_loop.folio_data import verifier_prompt_linear
@@ -4941,6 +5300,40 @@ def _verifier_dev_gate(
     pos = [float(sc["p_yes"]) for sc, p in zip(scores, dev_pairs) if str(p["label"]).upper() == "YES"]
     neg = [float(sc["p_yes"]) for sc, p in zip(scores, dev_pairs) if str(p["label"]).upper() == "NO"]
     cal = calibrate_verifier_threshold(pos, neg, max_false_alarm=float(args.verifier_max_fa))
+    tag = str(artifact_tag or "").strip()
+    suffix = f"_{tag}" if tag else ""
+    rows_out, audit = _verifier_audit_payload(
+        role=role,
+        dev_pairs=dev_pairs,
+        scores=scores,
+        prompts=prompts,
+        tau_flag=float(cal["tau_flag"]),
+        calibration=cal,
+        tokenizer=ctx.get("tokenizer"),
+        args=args,
+        gate_tag=tag,
+    )
+    scores_path = ctx["artifacts_dir"] / f"exp007_dory2_verifier_dev_scores{suffix}.json"
+    audit_path = ctx["artifacts_dir"] / f"exp007_dory2_verifier_audit{suffix}.json"
+    state_path = ctx["checkpoints_dir"] / "inverse_verifier_train_state.json"
+    v_state = _load_json(state_path, default={}) or {}
+    _save_json(
+        scores_path,
+        {
+            "schema": "onb.folio_exp007_dory2_verifier_dev_scores.v1",
+            "exp": EXP_ID,
+            "role": role,
+            "gate_tag": tag,
+            "verifier_epoch": v_state.get("epoch"),
+            "verifier_step": v_state.get("step"),
+            "tau_flag": float(cal["tau_flag"]),
+            "calibration": cal,
+            "roc_auc": float(audit["roc_auc"]),
+            "operating_curve": audit["operating_curve"],
+            "rows": rows_out,
+        },
+    )
+    _save_json(audit_path, audit)
     block = {
         "role": role,
         "n_pairs": len(dev_pairs),
@@ -4955,14 +5348,28 @@ def _verifier_dev_gate(
         "max_false_alarm": float(args.verifier_max_fa),
         "verifier_prefill_scope": "ACTIVE coda LoRA on prefill+answer (prelude/core frozen)",
         "score_wall_sec": round(wall, 3),
+        "roc_auc": float(audit["roc_auc"]),
+        "operating_curve": audit["operating_curve"],
+        "false_alarm_count": int(audit["false_alarm_count"]),
+        "missed_hard_negative_count": int(audit["missed_hard_negative_count"]),
+        "audit_path": str(audit_path),
+        "scores_path": str(scores_path),
+        "gate_tag": tag,
     }
     block["verifier_gate_passed"] = bool(
         float(cal["hard_negative_rejection"]) >= float(args.verifier_min_rejection)
         and float(cal["false_alarm_rate"]) <= float(args.verifier_max_fa)
     )
+    curve_log = ", ".join(
+        f"{int(round(100 * float(pt['target_max_false_alarm'])))}%->"
+        f"{float(pt['hard_negative_rejection']):.3f}"
+        for pt in audit["operating_curve"]
+    )
     logger.log(
         f"gate verifier[{role}]: tau={cal['tau_flag']:.6f} "
         f"rejection={cal['hard_negative_rejection']:.3f} FAR={cal['false_alarm_rate']:.3f} "
+        f"AUC={audit['roc_auc']:.4f} rej_by_FAR=[{curve_log}] "
+        f"false_alarms={audit['false_alarm_count']} missed_neg={audit['missed_hard_negative_count']} "
         f"pass={block['verifier_gate_passed']} wall={wall:.2f}s"
     )
     return block
@@ -5368,6 +5775,124 @@ def _run_train_gates(
     if not gates["gates_passed"]:
         raise GateFailure("; ".join(gates["failures"]))
     return summary
+
+
+def run_verifier_gate(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
+    """Score the current Verifier adapter on dev_val and persist full audit data."""
+    import gc
+
+    logger: RunLogger = ctx["logger"]
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    tag = str(getattr(args, "verifier_gate_tag", "") or "").strip()
+    suffix = f"_{tag}" if tag else ""
+    smoke = _load_json(artifacts_dir / "exp007_dory2_smoke.json", default={}) or {}
+    tokenizer = ctx["tokenizer"]
+    if args.dry_run:
+        import torch
+
+        ctx["train_device"] = "cpu"
+        ctx["dtype"] = torch.float32
+        ctx["dtype_name"] = "float32"
+        ctx["kernel"] = "torch"
+        base_model = build_tiny_model(tokenizer, seed=TRAIN_SEED, device="cpu")
+        runtime = MultiAdapterRuntime(
+            base_model,
+            tokenizer,
+            work_dir / "adapters",
+            device="cpu",
+            num_loops=int(args.num_loops),
+        )
+        backend = ctx.get("backend") or DryRunBackend(tokenizer, ctx["mock_data"])
+        ctx["runtime"] = runtime
+        ctx["backend"] = backend
+    else:
+        import torch
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("verifier-gate requires a CUDA GPU")
+        ctx["train_device"] = f"cuda:{int(args.gpu_index)}"
+        ctx["dtype_name"] = str(smoke.get("dtype", "float16"))
+        ctx["dtype"] = getattr(torch, ctx["dtype_name"])
+        ctx["kernel"] = str(smoke.get("kernel_selected", "torch"))
+        _tok, base_model, _info = _load_real_base_model(
+            args.model_id,
+            device=ctx["train_device"],
+            dtype=ctx["dtype"],
+            kernel=ctx["kernel"],
+            logger=logger,
+            trust_remote_probe=False,
+        )
+        runtime = MultiAdapterRuntime(
+            base_model,
+            tokenizer,
+            work_dir / "adapters",
+            device=ctx["train_device"],
+            num_loops=int(args.num_loops),
+        )
+        backend = RealBackend(
+            runtime,
+            tokenizer,
+            device=ctx["train_device"],
+            num_loops=int(args.num_loops),
+        )
+    if not bool(runtime.scope_report.get("scope_ok")):
+        raise GateFailure("loaded adapters failed coda-only scope check")
+
+    dev_data = _dev_data_for_gates(args, ctx)
+    if args.dry_run:
+        verifier_dev_pairs = list(dev_data["verifier_dev_pairs"])
+    else:
+        verifier_dev_pairs = list(dev_data.get("verifier_dev_pairs") or [])
+        if not verifier_dev_pairs:
+            raise GateFailure("dev_val verifier pairs missing from exp003_prepared_v2.json")
+    yes_id = int(_encode_ids(tokenizer, "YES")[0])
+    no_id = int(_encode_ids(tokenizer, "NO")[0])
+    block = _verifier_dev_gate(
+        "inverse_verifier",
+        backend,
+        ctx,
+        args=args,
+        dev_pairs=verifier_dev_pairs,
+        yes_id=yes_id,
+        no_id=no_id,
+        artifact_tag=tag,
+    )
+    man_path = work_dir / "adapters" / "inverse_verifier" / "training_manifest.json"
+    man = _load_json(man_path, default={}) or {}
+    man.update(
+        {
+            "tau_flag": float(block["tau_flag"]),
+            "labels": block["labels"],
+            "dev_val_calibration": block["calibration"],
+            "verifier_prefill_scope": block["verifier_prefill_scope"],
+            "roc_auc": float(block.get("roc_auc", 0.0)),
+            "operating_curve": block.get("operating_curve"),
+            "last_verifier_gate_tag": tag,
+        }
+    )
+    _save_json(man_path, man)
+    payload = {
+        "schema": "onb.folio_exp007_dory2_verifier_gate.v1",
+        "exp": EXP_ID,
+        "dry_run": bool(args.dry_run),
+        "gate_tag": tag,
+        **block,
+    }
+    gate_path = artifacts_dir / f"exp007_dory2_verifier_gate{suffix}.json"
+    _save_json(gate_path, payload)
+    logger.log(f"verifier-gate: saved {gate_path} tag={tag!r}")
+    try:
+        del backend
+        del runtime
+        del base_model
+        gc.collect()
+        if (not args.dry_run) and __import__("torch").cuda.is_available():
+            __import__("torch").cuda.synchronize()
+            __import__("torch").cuda.empty_cache()
+    except Exception:
+        pass
+    return payload
 
 
 def _strip_cli_args(
@@ -7590,7 +8115,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     p.add_argument(
         "--stage",
-        choices=["smoke", "train", "eval", "eval-merge", "all"],
+        choices=["smoke", "train", "eval", "eval-merge", "all", "verifier-gate"],
         default="all",
     )
     p.add_argument("--dry-run", action="store_true", help="CPU-only tiny dummy Dory2 + mock dataset slice ($0 GPU)")
@@ -7652,6 +8177,28 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--epochs-formalizer-a", type=int, default=1)
     p.add_argument("--epochs-formalizer-b", type=int, default=1)
     p.add_argument("--epochs-verifier", type=int, default=1)
+    p.add_argument(
+        "--continue-verifier",
+        action="store_true",
+        help="continue inverse Verifier from a completed state to --epochs-verifier",
+    )
+    p.add_argument(
+        "--verifier-continue-lr",
+        type=float,
+        default=None,
+        help="base LR for continued Verifier cosine decay (defaults to --verifier-lr)",
+    )
+    p.add_argument(
+        "--verifier-continue-total-epochs",
+        type=int,
+        default=None,
+        help="planned final Verifier epoch count for continuation LR schedule (e.g. 3)",
+    )
+    p.add_argument(
+        "--verifier-gate-tag",
+        default="",
+        help="suffix tag for verifier-gate artifacts (e.g. epoch_2)",
+    )
     p.add_argument("--lr-formalizer", type=float, default=3e-4)
     p.add_argument(
         "--verifier-lr",
@@ -7773,6 +8320,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             merge_result = _merge_eval_shards(ctx["work_dir"], shard_total=shard_total)
             result["eval_merge"] = merge_result
             result["status"] = "merged"
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
+        if args.stage == "verifier-gate":
+            vg = run_verifier_gate(args, ctx)
+            result["verifier_gate"] = vg
+            result["status"] = "completed"
             print(json.dumps(result, indent=2, sort_keys=True))
             return 0
         if args.stage in ("smoke", "all"):
