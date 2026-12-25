@@ -63,6 +63,8 @@ def main() -> int:
         "pre-registered `72%` branch; **Arm 2 and Arm 3 were NOT launched**. Only Arm 1 validation accuracy is reported."
     )
     lines.append("")
+    lines.append("**Branch:** `exp/folio-loop` **Commit:** `6f60c27`")
+    lines.append("")
     lines.append("## Step 0 — Local structural fixes ($0.00)")
     lines.append("")
     lines.append(

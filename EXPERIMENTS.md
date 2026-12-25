@@ -12,7 +12,7 @@ and actual Modal spend (including failed or rejected attempts).
 | EXP-001 | ZebraLogicBench `grid_mode` (1,000 puzzles) | 4-role swarm / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **91.7%** (917/1,000) vs single 88.6% / best-of-N 89.8% | +3.1 pts vs Arm 2 (`p = 0.001878`); +3.1 pts vs Arm 1 (`p = 7.84e-07`) | 525.1 s (Arm 3) vs 240.6 s (Arm 2) | $1.45121 | verified | `f5122d8` |
 | EXP-002 | FOLIO `validation` (203 rows, 73 stories, held-out) | 4-role verification loop / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **36.9%** (75/203) vs Direct 45.3% / Arm 1 35.5% / Arm 2 35.5% | +1.5 pts vs Arm 1 (`p = 0.5078`), +1.5 pts vs Arm 2 (`p = 0.5488`), −8.4 pts vs Direct (`p = 0.1898`) | 495.2 s (Arm 3) vs 374.4 s (Arm 2) | $0.67700 (train $0.15419 + eval $0.52281) | verified — negative | `2e70379` |
 | EXP-003 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2: scoped XGrammar + non-repeat vocab + stronger verifier | no eval (hard dev_val gates failed) | blocked: Formalizer A 77.0% < 92%; Verifier 47.9% < 75% | train only 1,142.3 s | $0.34705 (train; eval $0.00 not launched) | blocked — negative gate | `0b9a592` |
-| EXP-004 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2.1: 384-cap Formalizer + linear FOL verifier + `onb.fork.v2` active upper-layer prefill (Arm 1 only branch) | **35.5%** (72/203) Arm 1 vs reused Direct 45.3% / CoT 42.9% | Arm 1 −9.9 pts vs Direct (`p = 0.0953`), −7.4 pts vs CoT (`p = 0.1915`); verifier dev `58.3% < 72%` branch → Arm 2/3 not run | Arm 1 `177.0 s` + vocab `42.3 s`; verifier train `407.2 s` | $0.28792 (Step 1 $0.08161 + verifier train $0.14088 + eval Arm 1 $0.06543) | verified — Arm 1-only negative; verifier below branch | `__RUN_COMMIT__` |
+| EXP-004 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2.1: 384-cap Formalizer + linear FOL verifier + `onb.fork.v2` active upper-layer prefill (Arm 1 only branch) | **35.5%** (72/203) Arm 1 vs reused Direct 45.3% / CoT 42.9% | Arm 1 −9.9 pts vs Direct (`p = 0.0953`), −7.4 pts vs CoT (`p = 0.1915`); verifier dev `58.3% < 72%` branch → Arm 2/3 not run | Arm 1 `177.0 s` + vocab `42.3 s`; verifier train `407.2 s` | $0.30038 (Step 1 $0.08161 + verifier train $0.14088 + eval Arm 1 $0.07789) | verified — Arm 1-only negative; verifier below branch | `6f60c27` |
 
 ---
 
@@ -216,7 +216,7 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 
 ## EXP-004 — FOLIO v2.1: 384-token Formalizer, linear FOL verifier & `onb.fork.v2` active upper-layer prefill (`experiments/folio_loop/`) — ARM 1 ONLY (VERIFIER BELOW 72% BRANCH)
 
-**Branch:** `exp/folio-loop` **Commit:** `__RUN_COMMIT__`
+**Branch:** `exp/folio-loop` **Commit:** `6f60c27`
 **Question:** can raising Formalizer A's generation cap (`192 -> 384`) with raw failure logging and replacing the frozen-prefill last-token verifier with an `onb.fork.v2` ACTIVE upper-layer path (0..16 frozen, LoRA[17..27] ON across prompt continuation + YES/NO step) fix the EXP-003 blockers and make FOLIO learning competitive with frozen Direct `45.3%` / CoT `42.9%` on held-out `validation`?
 **Budget/safety guardrails:** total EXP-004 Modal spend `<= $0.95` (Step 1 cap `<= $0.06`, Step 2 cap `<= $0.30`, Step 3 cap `<= $0.40`; Arm 1-only eval cap `<= $0.12`), leaving `~$0.48+` untouched; reuse EXP-002 Arm 0 Direct/CoT without GPU re-spend; preserve EXP-002/003 artifacts untouched; new outputs only under `exp004_*`; explicit Volume checkpoints (never `/tmp`); stop all Modal apps; preserve `0.0` idle drift, `0..16` frozen, `prefill_disabled_verified=true`, `merged=false`, `0/500` idle FP, `1.000` sensor recall, strict zero-leakage, `onb.trace.v2` where applicable; do not `git push`.
 
@@ -236,7 +236,7 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 | Formalizer A `sanity_gate()` pass (339 items, cap 384) | **`316/339` (`93.2%`)**, `0` arity, `0` unbound, `23` still truncated | `>= 92%`, 0 arity/unbound | PASS |
 
 - **Pass `>= 92%` → kept saved EXP-003 Formalizer A/B adapters unchanged** (no Formalizer retrain; saves ~$0.25). Raw per-item records for all 339 items are persisted in `artifacts/exp004_formalizer_cap.json`; the 23 unfinished items all hit exactly 384 tokens (`json_parse_error:JSONDecodeError`), proving the remaining failures are completion-cap truncations, not grammar arity/unbound errors.
-- **Honest Step-1 overage:** actual Step-1 direct billing was **`$0.08161025`** vs the `$0.06` sub-cap (overage **`+$0.02161025`**) because the single-pass multi-schema decode took `211.4 s` keeping chunks alive for the 23 items that ran to the 384-token cap. The gate result was valid, so no retry was spent. Overall EXP-004 cap was still respected (`$0.28792` total vs `$0.95`).
+- **Honest Step-1 overage:** actual Step-1 direct billing was **`$0.08161025`** vs the `$0.06` sub-cap (overage **`+$0.02161025`**) because the single-pass multi-schema decode took `211.4 s` keeping chunks alive for the 23 items that ran to the 384-token cap. The gate result was valid, so no retry was spent. Overall EXP-004 cap was still respected (`$0.30038` total vs `$0.95`).
 
 ### Step 2 — Inverse Verifier training & internal `dev_val` gate
 
@@ -276,9 +276,9 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 2. **Verifier improvement still short of branch:** active upper-layer prefill + linear FOL + `r=16` moved dev rejection `47.9% -> 58.3%` at `4.7%` FA (`+10.4 pts`) but missed the `72%` branch by `13.7 pts`; soup hurt, best single epoch 2 was `59.5%`. Arm 2/3 were correctly skipped rather than spending GPU on a weak verifier.
 3. **Formalizer cap fixed but not error-free:** raising cap to 384 moved dev sanity pass `77.0% -> 93.2%` (gate pass) and validation parse rate `46.4% -> 95.7%`, but `23/339` dev and `25/580` validation items are still truncated; raw strings are now persisted for diagnosis.
 4. **Arm 1-only negative result:** frozen Direct `45.3%` still beats fixed Arm 1 `35.5%` (`p=0.0953`), confirming the bottleneck is now FOL solver/formalization semantics (51 inconsistent premises + 47 sanity-rejected rows, 143 Uncertain predictions), not arity/unbound grammar or vocab fallback.
-5. **Guardrails worked:** total EXP-004 spend **`$0.28791874`** vs `$0.95` cap (`$0.66208126` headroom); available balance before `$1.43594504` → untouched after **`~$1.14802630`**; all apps stopped.
+5. **Guardrails worked:** total EXP-004 spend **`$0.30037662`** vs `$0.95` cap (`$0.64962338` headroom); available balance before `$1.43594504` → untouched after **`~$1.13556842`**; all apps stopped.
 
-**Actual Modal spend (billing report per-app buckets):** Step 1 `$0.08161025` (app `ap-018uIxhIQWSgJDwAcOWgU6`, `$0.02161` over `$0.06` sub-cap) + Step 2 `$0.14087876` (app `ap-LMa89XVj4yP3eDWuiiaolU`, under `$0.30` cap) + Step 3 Arm 1 `$0.06542973` (app `ap-alliyJfhfwAPcJWn4ESXM7`, under `$0.12` cap) = **`$0.28791874`**. All apps stopped.
+**Actual Modal spend (billing report per-app buckets):** Step 1 `$0.08161025` (app `ap-018uIxhIQWSgJDwAcOWgU6`, `$0.02161` over `$0.06` sub-cap) + Step 2 `$0.14087876` (app `ap-LMa89XVj4yP3eDWuiiaolU`, under `$0.30` cap) + Step 3 Arm 1 `$0.07788761` (app `ap-alliyJfhfwAPcJWn4ESXM7`, under `$0.12` cap) = **`$0.30037662`**. All apps stopped.
 
 **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -q tests/` → **22 passed** (including new `ast_to_linear_fol`, `onb.fork.v2` 0..16 frozen / 17..27 active parity, idle zero-drift tests); `reproduce_metrics.py` passed.
 

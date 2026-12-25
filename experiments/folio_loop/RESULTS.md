@@ -128,9 +128,15 @@
 
 ---
 
+---
+
+---
+
 # FOLIO v2.1 — EXP-004 Results (384-Token Formalizer, Linear FOL Verifier, onb.fork.v2 Active Upper-Layer Prefill)
 
 **STATUS: Arm 1 only (pre-registered branch).** Formalizer A at 384 tokens passed `316/339` (93.2% >= 92%) with `0` arity / `0` unbound errors, so saved EXP-003 Formalizer A/B adapters were kept as-is. The new `onb.fork.v2` active upper-layer Inverse Verifier improved internal `dev_val` rejection to **58.3%** at **4.7%** FA (from `47.9%`), but stayed below the pre-registered `72%` branch; **Arm 2 and Arm 3 were NOT launched**. Only Arm 1 validation accuracy is reported.
+
+**Branch:** `exp/folio-loop` **Commit:** `6f60c27`
 
 ## Step 0 — Local structural fixes ($0.00)
 
@@ -195,7 +201,7 @@
 
 ## Failed / rejected attempts, spend & lessons
 
-- **Actual Modal spend:** Step 1 `$0.08161025` (cap `$0.06`; honest overage `+$0.02161025`) + Step 2 `$0.14087876` (cap `$0.30`) + Step 3 Arm 1 `$0.06542973` (cap `$0.12`) = **`$0.28791874`** vs `$0.95` EXP-004 cap (remaining `$0.66208126`); available balance `~$1.1480263` untouched; all apps stopped.
+- **Actual Modal spend:** Step 1 `$0.08161025` (cap `$0.06`; honest overage `+$0.02161025`) + Step 2 `$0.14087876` (cap `$0.30`) + Step 3 Arm 1 `$0.07788761` (cap `$0.12`) = **`$0.30037662`** vs `$0.95` EXP-004 cap (remaining `$0.64962338`); available balance `~$1.13556842` untouched; all apps stopped.
 - **Step 1 sub-budget overage:** the 384-token Formalizer check took `258.4 s` total (`211.4 s` decode) and cost `$0.08161`, exceeding the `$0.06` sub-cap by `$0.02161` because the single-pass multi-schema decode kept chunks alive for 23 items that ran to the 384-token cap. Gate result was valid (93.2% >= 92%), so no retry was spent.
 - **Verifier still below branch:** active upper-layer prefill + linear FOL + r=16 improved rejection `47.9% -> 58.3%` at ~4.7% FA (+10.4 pts) but missed the 72% branch; 2-checkpoint soup was worse (`57.4%`) and epoch 2 best single (`59.5%`). Per pre-registered branch, Arm 2/3 were not run.
 - **Arm 1 accuracy still below frozen Direct:** `72/203 (35.5%)` vs `92/203 (45.3%)` (Macro F1 `0.300` vs `0.402`; McNemar `p=0.0953`). Formalizer completion improved to `95.7%` on validation, but the remaining 25 truncated items plus wrong/over-constrained Z3 outcomes keep `Uncertain` predictions high (`143/203`).
