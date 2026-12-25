@@ -1,0 +1,39 @@
+{
+ "schema": "onb.exp004_folio_mcnemar.v1",
+ "comparisons": {
+  "arm1_vs_arm0_direct": {
+   "discordant_pairs": 130,
+   "fixed_by_A": 55,
+   "regressed_by_A": 75,
+   "net_gain_A_minus_B": -20,
+   "exact_two_sided_p": 0.09525341143251807,
+   "exact_one_sided_p_improvement": 0.04762670571625904,
+   "chi2_continuity_corrected": 2.776923076923077,
+   "p_chi2_continuity_corrected": 0.0956317332907913,
+   "n_puzzles": 203,
+   "arm_A_correct": 72,
+   "arm_B_correct": 92,
+   "arm_A_accuracy": 0.35467980295566504,
+   "arm_B_accuracy": 0.45320197044334976,
+   "both_correct": 17,
+   "both_wrong": 56
+  },
+  "arm1_vs_arm0_cot": {
+   "discordant_pairs": 115,
+   "fixed_by_A": 50,
+   "regressed_by_A": 65,
+   "net_gain_A_minus_B": -15,
+   "exact_two_sided_p": 0.19149593512028196,
+   "exact_one_sided_p_improvement": 0.09574796756014098,
+   "chi2_continuity_corrected": 1.7043478260869565,
+   "p_chi2_continuity_corrected": 0.19172035648289287,
+   "n_puzzles": 203,
+   "arm_A_correct": 72,
+   "arm_B_correct": 87,
+   "arm_A_accuracy": 0.35467980295566504,
+   "arm_B_accuracy": 0.42857142857142855,
+   "both_correct": 22,
+   "both_wrong": 66
+  }
+ }
+}

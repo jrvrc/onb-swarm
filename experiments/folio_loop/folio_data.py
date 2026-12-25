@@ -25,6 +25,7 @@ from onb_swarm.fol_compiler import (
     ast_depth,
     ast_max_quantifier_depth,
     ast_to_json,
+    ast_to_linear_fol,
     canonical_node,
     collect_story_vocab,
     is_atom_op,
@@ -123,6 +124,21 @@ def verifier_prompt(sentence: str, vocab: Mapping[str, Any], ast: Mapping[str, A
         f"{format_vocab_block(vocab)}\n"
         f"Sentence: {str(sentence).strip()}\n"
         f"AST: {ast_to_json(ast)}\n"
+        "Answer:"
+    )
+
+
+def verifier_prompt_linear(
+    sentence: str, vocab: Mapping[str, Any], ast: Mapping[str, Any]
+) -> str:
+    """Compact FOL verifier prompt using deterministic linear FOL symbols."""
+    return (
+        "Verify whether the FOL formula faithfully formalizes the sentence "
+        "using the vocabulary. Answer YES if faithful, NO if any symbol, "
+        "argument, quantifier, connective or polarity is wrong.\n"
+        f"{format_vocab_block(vocab)}\n"
+        f"Sentence: {str(sentence).strip()}\n"
+        f"FOL: {ast_to_linear_fol(ast)}\n"
         "Answer:"
     )
 

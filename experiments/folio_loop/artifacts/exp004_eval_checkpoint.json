@@ -1,0 +1,9 @@
+{
+  "phase": "complete",
+  "utc": "2026-12-25T05:05:36Z",
+  "elapsed_sec": 245.55,
+  "checkpoint_path": "/out/folio_loop/exp004/checkpoints/exp004_eval_checkpoint.json",
+  "checkpoint_on_volume_not_tmp": true,
+  "total_wall_sec": 245.55,
+  "report_path": "/out/folio_loop/exp004/eval/exp004_eval_report.json"
+}

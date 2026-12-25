@@ -1,0 +1,9 @@
+{
+ "source": "/root/onb-swarm/experiments/folio_loop/artifacts/arm0.json",
+ "reused": true,
+ "no_gpu_respent": true,
+ "direct_generated_tokens": 232,
+ "cot_generated_tokens": 13531,
+ "direct_wall_sec": 3.93,
+ "cot_wall_sec": 49.33
+}

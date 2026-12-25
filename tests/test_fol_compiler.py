@@ -385,3 +385,127 @@ def test_fol_loop_round_rollback_and_trace_v2():
         for s in spans
     )
     assert board.governor.current_facts("row-1")["status"] == fc.STATUS_CONSISTENT
+
+
+def test_ast_to_linear_fol_deterministic_compact_and_roundtrip_symbols():
+    ast = fc.parse_fol_formula(
+        "∀x (DrinksCoffee(x) → CaffeineDependent(x))"
+    )
+    text = fc.ast_to_linear_fol(ast)
+    assert text == "∀x (DrinksCoffee(x) → CaffeineDependent(x))"
+    assert fc.ast_to_linear_fol(ast) == text  # deterministic
+    assert "{" not in text and '"op"' not in text
+    # All connectives, negation, equality and quantifiers are linearized.
+    eq = fc.parse_fol_formula("¬(a = b) ∧ A(a)")
+    assert fc.ast_to_linear_fol(eq) == "¬(a = b) ∧ A(a)"
+    full = fc.parse_fol_formula(
+        "∃x (A(x) ∨ (R(x, a) ⊕ (B(x) ↔ ¬C(x))))"
+    )
+    lin = fc.ast_to_linear_fol(full)
+    assert lin.startswith("∃x (")
+    for sym in ("∨", "⊕", "↔", "¬"):
+        assert sym in lin
+    # Nested binary children keep unambiguous parentheses.
+    nested = fc.parse_fol_formula("(A(a) ∧ B(a)) → C(a)")
+    assert fc.ast_to_linear_fol(nested) == "A(a) ∧ B(a) → C(a)"
+    grouped = fc.parse_fol_formula("A(a) ∧ (B(a) → C(a))")
+    assert fc.ast_to_linear_fol(grouped) == "A(a) ∧ (B(a) → C(a))"
+    # Legacy atom nodes serialize identically to atom1/atom2.
+    legacy = {"op": "atom", "pred": "R", "args": ["a", "b"], "neg": True}
+    assert fc.ast_to_linear_fol(legacy) == "¬R(a, b)"
+
+
+def test_fork_v2_active_upper_prefill_lower_16_frozen_and_idle_zero_drift(monkeypatch):
+    import types
+    import torch
+    from transformers import Qwen2Config, Qwen2ForCausalLM
+    from onb.backends.lora import LoRABackend
+    from onb.backends.composition import layer_l_scope
+    import experiments.folio_loop.folio_runtime as fr
+
+    torch.manual_seed(7)
+    cfg = Qwen2Config(
+        vocab_size=128,
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=28,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+        max_position_embeddings=128,
+        tie_word_embeddings=False,
+    )
+    model = Qwen2ForCausalLM(cfg).eval()
+    for p in model.parameters():
+        p.requires_grad_(False)
+    scope = layer_l_scope(total_layers=28, freeze_through=16)
+    lora = LoRABackend(
+        model=model,
+        suffixes=("q_proj", "v_proj"),
+        layer_indices=scope.layer_indices,
+        upper_layer_start=scope.upper_layer_start,
+        kv_cache_policy=scope.kv_cache_policy,
+    )
+    assert lora.layer_indices() == list(range(17, 28))
+    # Register a deterministic non-zero adapter on upper layers only.
+    weights = []
+    for w in lora.wrappers:
+        in_f = w.base.in_features
+        out_f = w.base.out_features
+        a = torch.randn(4, in_f) * 0.05
+        b = torch.randn(out_f, 4) * 0.05
+        weights.append((a, b))
+    lora.register_adapter("inverse_verifier", rank=4, alpha=8.0, weights=weights)
+
+    ids = torch.tensor([[5, 6, 7, 8]], dtype=torch.long)
+    # Idle bypass: all adapters off path must be bit-identical (0.0 drift).
+    lora.disable_all()
+    with torch.inference_mode():
+        base_out = model(input_ids=ids, use_cache=False)
+        pref_out = lora.prefill(model, input_ids=ids, use_cache=False)
+    assert float((base_out.logits - pref_out.logits).abs().max().item()) == 0.0
+
+    # Lower 0..16 outputs are frozen/identical with adapters ON vs OFF; upper
+    # 17..27 layers are active and change the final logits.
+    with torch.inference_mode():
+        lora.disable_all()
+        off_h = model(input_ids=ids, use_cache=False, output_hidden_states=True)
+        lora.activate("inverse_verifier", has_prefill_cache=False)
+        on_h = model(input_ids=ids, use_cache=False, output_hidden_states=True)
+        lora.deactivate()
+    # hidden_states[0] is embedding; [1..17] are outputs of layers 0..16.
+    for idx in range(0, 18):
+        assert torch.equal(on_h.hidden_states[idx], off_h.hidden_states[idx]), idx
+    assert float((on_h.logits - off_h.logits).abs().max().item()) > 0.0
+
+    # Active verifier scoring helper matches the exact full-active forward
+    # (prompt continuation + YES/NO prediction all with 17..27 LoRA ON).
+    fake_tok = types.SimpleNamespace(
+        pad_token_id=0,
+        eos_token_id=0,
+        decode=lambda ids, **kw: "YES",
+    )
+    monkeypatch.setattr(fr, "render_ids", lambda tok, prompt: [5, 6, 7, 8])
+    lora.disable_all()
+    # Ensure helper has a valid pad id and runs the active path without
+    # invoking the all-disabled lora.prefill() method.
+    lora.prefill_calls = 0
+    res = fr.score_verifier_active_prefill_batch(
+        model,
+        fake_tok,
+        lora,
+        ["verify"],
+        yes_id=9,
+        no_id=10,
+        device="cpu",
+        adapter_name="inverse_verifier",
+        batch_size=1,
+    )
+    assert res[0]["verifier_path"] == "onb_fork_v2_active_upper_prefill_17_27_lora"
+    assert lora.prefill_calls == 0
+    assert lora.prefill_disabled_verified is True
+    with torch.inference_mode():
+        lora.activate("inverse_verifier", has_prefill_cache=False)
+        ref = model(input_ids=ids, use_cache=False, logits_to_keep=1).logits[:, -1, :]
+        lora.deactivate()
+    assert abs(res[0]["logit_yes"] - float(ref[0, 9].item())) < 1e-5
+    assert abs(res[0]["logit_no"] - float(ref[0, 10].item())) < 1e-5

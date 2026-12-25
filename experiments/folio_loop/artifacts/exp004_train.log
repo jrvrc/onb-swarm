@@ -1,0 +1,24 @@
+[04:52:25] tokenizer ready; YES id=14004 NO id=8996
+[04:52:30] verifier linear encoded {"dev_max_len": 251, "dev_mean_len": 144.93, "dev_n": 676, "dev_stats": {"max_len": 251, "n_encoded": 676, "n_skipped": 0}, "overlap_dev_val": 0, "overlap_train_val": 0, "train_max_len": 324, "train_mean_len": 134.83, "train_n": 7000, "train_stats": {"max_len": 324, "n_encoded": 7000, "n_skipped": 0}}
+[04:52:32] loading frozen host and training active-upper-layer verifier (r=16, layers 17..27)
+[04:53:08] {"stage": "verifier_train", "step": 50, "loss": 0.5515, "elapsed_sec": 29.0}
+[04:53:36] {"stage": "verifier_train", "step": 100, "loss": 0.3526, "elapsed_sec": 57.2}
+[04:54:03] {"stage": "verifier_train", "step": 150, "loss": 0.3183, "elapsed_sec": 84.2}
+[04:54:32] {"stage": "verifier_train", "step": 200, "loss": 0.2498, "elapsed_sec": 112.7}
+[04:54:51] {"stage": "verifier_val", "epoch": 1, "raw_accuracy_at_0_5": 0.8002958579881657, "hard_negative_rejection": 0.5295857988165681, "false_alarm_rate": 0.047337278106508875, "tau_flag": 0.017986209962091555, "elapsed_sec": 131.9}
+[04:55:10] {"stage": "verifier_train", "step": 250, "loss": 0.6567, "elapsed_sec": 150.6}
+[04:55:38] {"stage": "verifier_train", "step": 300, "loss": 0.0109, "elapsed_sec": 178.8}
+[04:56:05] {"stage": "verifier_train", "step": 350, "loss": 0.0426, "elapsed_sec": 206.3}
+[04:56:32] {"stage": "verifier_train", "step": 400, "loss": 0.0002, "elapsed_sec": 233.4}
+[04:57:04] {"stage": "verifier_val", "epoch": 2, "raw_accuracy_at_0_5": 0.8535502958579881, "hard_negative_rejection": 0.5946745562130178, "false_alarm_rate": 0.047337278106508875, "tau_flag": 0.1480471980316895, "elapsed_sec": 264.6}
+[04:57:11] {"stage": "verifier_train", "step": 450, "loss": 0.3072, "elapsed_sec": 271.9}
+[04:57:39] {"stage": "verifier_train", "step": 500, "loss": 0.0024, "elapsed_sec": 299.5}
+[04:58:07] {"stage": "verifier_train", "step": 550, "loss": 0.4611, "elapsed_sec": 327.9}
+[04:58:34] {"stage": "verifier_train", "step": 600, "loss": 0.0213, "elapsed_sec": 355.1}
+[04:59:02] {"stage": "verifier_train", "step": 650, "loss": 0.0819, "elapsed_sec": 383.2}
+[04:59:16] {"stage": "verifier_val", "epoch": 3, "raw_accuracy_at_0_5": 0.8387573964497042, "hard_negative_rejection": 0.5857988165680473, "false_alarm_rate": 0.047337278106508875, "tau_flag": 0.0446808702726502, "elapsed_sec": 397.1}
+[04:59:26] {"stage": "verifier_soup_eval", "soup_epochs": [2, 3], "hard_negative_rejection": 0.5739644970414202, "false_alarm_rate": 0.047337278106508875, "tau_flag": 0.07585818002124356}
+[04:59:28] Verifier done: {"elapsed_sec": 407.18, "steps_done": 657, "epochs_completed": 3, "train_loss_mean": 0.2836243771308051, "base_layers_0_16_unchanged": true, "verifier_train_path": "onb_fork_v2_active_upper_prefill_17_27_lora", "tau_flag": 0.1480471980316895}
+[04:59:28] loading fresh host + ONB LoRABackend (EXP-003 Formalizer A/B + EXP-004 Verifier)
+[04:59:43] ONB active-path verifier gate: {"branch": "arm1_only", "fa": 0.047337278106508875, "idle_drift": 0.0, "rejection": 0.5828402366863905, "tau_flag": 0.14033624949008322, "wall_sec": 9.42}
+[04:59:46] EXP-004 Step 2 complete; gates_passed=False branch=arm1_only failures=["verifier_hard_negative_rejection 0.5828 < 0.72"]

@@ -538,6 +538,7 @@ def evaluate_verifier_onb_path(
     no_id: int,
     device: str,
     batch_size: int = 64,
+    active_upper_prefill: bool = False,
 ) -> Dict[str, Any]:
     model.eval()
     pad_id = int(
@@ -558,26 +559,39 @@ def evaluate_verifier_onb_path(
             enabled=bool(str(device).startswith("cuda")),
         )
         with torch.autocast(**autocast):
-            with torch.no_grad():
-                with model.disable_adapter():
-                    pf = model(
-                        input_ids=batch["input_ids"],
-                        attention_mask=batch["attention_mask"],
-                        position_ids=batch["position_ids"],
-                        use_cache=True,
-                        **logits_kw,
-                    )
-                past = pf.past_key_values
-                cropped = crop_past_key_values(past, max_len - 1) if max_len > 1 else past
-            out = model(
-                input_ids=batch["last_input_ids"],
-                attention_mask=batch["attention_mask"],
-                position_ids=batch["last_positions"],
-                past_key_values=cropped,
-                use_cache=True,
-                **logits_kw,
-            )
-            logits = out.logits[:, -1, :].float()
+            if active_upper_prefill:
+                # onb.fork.v2 ACTIVE verifier path: layers 0..16 have no LoRA
+                # attached (frozen), layers 17..27 LoRA ON for the whole prompt
+                # continuation + the YES/NO prediction step (matches training).
+                out = model(
+                    input_ids=batch["input_ids"],
+                    attention_mask=batch["attention_mask"],
+                    position_ids=batch["position_ids"],
+                    use_cache=False,
+                    **logits_kw,
+                )
+                logits = out.logits[:, -1, :].float()
+            else:
+                with torch.no_grad():
+                    with model.disable_adapter():
+                        pf = model(
+                            input_ids=batch["input_ids"],
+                            attention_mask=batch["attention_mask"],
+                            position_ids=batch["position_ids"],
+                            use_cache=True,
+                            **logits_kw,
+                        )
+                    past = pf.past_key_values
+                    cropped = crop_past_key_values(past, max_len - 1) if max_len > 1 else past
+                out = model(
+                    input_ids=batch["last_input_ids"],
+                    attention_mask=batch["attention_mask"],
+                    position_ids=batch["last_positions"],
+                    past_key_values=cropped,
+                    use_cache=True,
+                    **logits_kw,
+                )
+                logits = out.logits[:, -1, :].float()
             vals = (logits[:, int(yes_id)] - logits[:, int(no_id)]).detach().cpu().tolist()
         for row, i in enumerate(idxs):
             diffs[i] = float(vals[row])
@@ -627,6 +641,7 @@ def train_verifier_onb_path(
     device: str = "cuda",
     dtype_name: str = "bfloat16",
     soup_top_k: int = 2,
+    active_upper_prefill: bool = False,
     log_fn: Callable[[str], None] = print,
 ) -> Dict[str, Any]:
     t0 = time.time()
@@ -687,26 +702,38 @@ def train_verifier_onb_path(
                 enabled=bool(str(device).startswith("cuda")),
             )
             with torch.autocast(**autocast):
-                with torch.no_grad():
-                    with model.disable_adapter():
-                        pf = model(
-                            input_ids=batch["input_ids"],
-                            attention_mask=batch["attention_mask"],
-                            position_ids=batch["position_ids"],
-                            use_cache=True,
-                            **logits_kw,
-                        )
-                    past = pf.past_key_values
-                    cropped = crop_past_key_values(past, max_len - 1) if max_len > 1 else past
-                out = model(
-                    input_ids=batch["last_input_ids"],
-                    attention_mask=batch["attention_mask"],
-                    position_ids=batch["last_positions"],
-                    past_key_values=cropped,
-                    use_cache=True,
-                    **logits_kw,
-                )
-                logits = out.logits[:, -1, :]
+                if active_upper_prefill:
+                    # Exact onb.fork.v2 ACTIVE path: 0..16 frozen (no LoRA
+                    # attached), 17..27 LoRA ON across prompt + YES/NO step.
+                    out = model(
+                        input_ids=batch["input_ids"],
+                        attention_mask=batch["attention_mask"],
+                        position_ids=batch["position_ids"],
+                        use_cache=False,
+                        **logits_kw,
+                    )
+                    logits = out.logits[:, -1, :]
+                else:
+                    with torch.no_grad():
+                        with model.disable_adapter():
+                            pf = model(
+                                input_ids=batch["input_ids"],
+                                attention_mask=batch["attention_mask"],
+                                position_ids=batch["position_ids"],
+                                use_cache=True,
+                                **logits_kw,
+                            )
+                        past = pf.past_key_values
+                        cropped = crop_past_key_values(past, max_len - 1) if max_len > 1 else past
+                    out = model(
+                        input_ids=batch["last_input_ids"],
+                        attention_mask=batch["attention_mask"],
+                        position_ids=batch["last_positions"],
+                        past_key_values=cropped,
+                        use_cache=True,
+                        **logits_kw,
+                    )
+                    logits = out.logits[:, -1, :]
                 # Pair order [NO, YES] matches binary labels 0=NO, 1=YES.
                 pair_logits = torch.stack(
                     [logits[:, int(no_id)], logits[:, int(yes_id)]], dim=-1
@@ -742,6 +769,7 @@ def train_verifier_onb_path(
             no_id=no_id,
             device=device,
             batch_size=64,
+            active_upper_prefill=active_upper_prefill,
         )
         metric_key = (
             float(metrics["hard_negative_rejection"]),
@@ -801,6 +829,7 @@ def train_verifier_onb_path(
                 no_id=no_id,
                 device=device,
                 batch_size=64,
+                active_upper_prefill=active_upper_prefill,
             )
             soup_key = (
                 float(soup_metrics["hard_negative_rejection"]),
@@ -862,8 +891,18 @@ def train_verifier_onb_path(
         "layers_to_transform": list(TARGET_LAYERS),
         "freeze_through": 16,
         "kv_cache_policy": "upper_layers_only",
-        "verifier_train_path": "onb_frozen_prefill_last_token_lora",
-        "gate_metric_path": "onb_frozen_prefill_last_token_lora",
+        "verifier_train_path": (
+            "onb_fork_v2_active_upper_prefill_17_27_lora"
+            if active_upper_prefill
+            else "onb_frozen_prefill_last_token_lora"
+        ),
+        "gate_metric_path": (
+            "onb_fork_v2_active_upper_prefill_17_27_lora"
+            if active_upper_prefill
+            else "onb_frozen_prefill_last_token_lora"
+        ),
+        "lower_layers_0_16_frozen": True,
+        "active_upper_layers": list(TARGET_LAYERS),
         "validation": best_gate,
         "checkpoint_soup": soup_info,
         "tau_flag": float((best_gate or {}).get("tau_flag", 0.5)),
@@ -1482,5 +1521,324 @@ def score_verifier_onb_batch(
                 "p_yes": p_yes_from_logits(diff, 0.0),
                 "sigmoid_diff": sigmoid(diff),
                 "prompt_tokens": int(len(id_lists[i])),
+            }
+    return [r for r in results if r is not None]
+
+
+@torch.no_grad()
+def score_verifier_active_prefill_batch(
+    model: Any,
+    tokenizer: Any,
+    lora: LoRABackend,
+    prompts: Sequence[str],
+    *,
+    yes_id: int,
+    no_id: int,
+    device: str = "cuda",
+    adapter_name: str = "inverse_verifier",
+    batch_size: int = 48,
+    max_seq_len: int = 768,
+) -> List[Dict[str, Any]]:
+    """Score FOL faithfulness on ``onb.fork.v2`` ACTIVE upper-layer path.
+
+    Layers ``0..16`` (``0..L_fork``) contain no adapters and stay 100% frozen;
+    layers ``17..27`` have the verifier LoRA enabled for the complete prompt
+    continuation and the final ``YES/NO`` prediction token.  This is the exact
+    path used while training the EXP-004 verifier.
+    """
+    if not prompts:
+        return []
+    id_lists = [render_ids(tokenizer, p) for p in prompts]
+    id_lists = [x[-max_seq_len:] if len(x) > max_seq_len else x for x in id_lists]
+    pad_id = int(
+        tokenizer.pad_token_id
+        if tokenizer.pad_token_id is not None
+        else tokenizer.eos_token_id
+    )
+    logits_kw = last_logit_kwargs(model)
+    results: List[Optional[Dict[str, Any]]] = [None] * len(prompts)
+    order = sorted(range(len(prompts)), key=lambda i: len(id_lists[i]))
+    from onb_swarm.pheromone import p_yes_from_logits, sigmoid
+
+    for start in range(0, len(order), int(batch_size)):
+        idxs = order[start : start + int(batch_size)]
+        max_len = max(len(id_lists[i]) for i in idxs)
+        batch = len(idxs)
+        input_ids = torch.full((batch, max_len), pad_id, dtype=torch.long, device=device)
+        attention_mask = torch.zeros((batch, max_len), dtype=torch.long, device=device)
+        for row, i in enumerate(idxs):
+            ids = id_lists[i]
+            pos = max_len - len(ids)
+            input_ids[row, pos:] = torch.tensor(ids, dtype=torch.long, device=device)
+            attention_mask[row, pos:] = 1
+        prefill_positions = (attention_mask.long().cumsum(dim=-1) - 1).clamp_min(0)
+        lora.activate(str(adapter_name), has_prefill_cache=False)
+        try:
+            with torch.inference_mode():
+                out = model(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    position_ids=prefill_positions,
+                    use_cache=False,
+                    **logits_kw,
+                )
+                logits = out.logits[:, -1, :].float()
+                ly = logits[:, int(yes_id)]
+                ln = logits[:, int(no_id)]
+                diffs = (ly - ln).detach().cpu().tolist()
+        finally:
+            lora.deactivate()
+        for row, i in enumerate(idxs):
+            diff = float(diffs[row])
+            results[i] = {
+                "logit_yes": float(ly[row].item()),
+                "logit_no": float(ln[row].item()),
+                "entailment_log_odds": diff,
+                "p_yes": p_yes_from_logits(diff, 0.0),
+                "sigmoid_diff": sigmoid(diff),
+                "prompt_tokens": int(len(id_lists[i])),
+                "verifier_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+            }
+    return [r for r in results if r is not None]
+
+
+@torch.no_grad()
+def decode_constrained_onb_multi_schema_batch(
+    model: Any,
+    tokenizer: Any,
+    lora: LoRABackend,
+    prompts: Sequence[str],
+    *,
+    schemas: Sequence[Mapping[str, Any]],
+    adapter_name: str,
+    device: str = "cuda",
+    max_new_tokens: int = 384,
+    temperature: float = 0.0,
+    batch_size: int = 32,
+    seed_base: int = 1000,
+    max_seq_len: int = 1024,
+) -> List[Dict[str, Any]]:
+    """Frozen-host prefills + LoRA decode with a distinct XGrammar schema per row.
+
+    Unlike :func:`decode_constrained_onb_batch` (one story/schema per call),
+    this batches prompts from many stories together while keeping an
+    independent XGrammar matcher per row.  Prompt prefill still runs frozen
+    (LoRA OFF), decode runs the active upper-layer adapter, and every row owns
+    the exact per-story ``onb.schema.v2`` schema.
+    """
+    if not prompts:
+        return []
+    if len(prompts) != len(schemas):
+        raise ValueError("prompts and schemas must have the same length")
+    try:
+        from onb.backends.constrained_json import (
+            _XGrammarMask,
+            validate_json_text,
+        )
+        import xgrammar as _xgr  # noqa: F401
+    except Exception as exc:  # pragma: no cover - depends on optional package
+        raise RuntimeError(
+            "multi-schema constrained decode requires xgrammar installed"
+        ) from exc
+
+    id_lists = [render_ids(tokenizer, p) for p in prompts]
+    id_lists = [x[-max_seq_len:] if len(x) > max_seq_len else x for x in id_lists]
+    pad_id = int(
+        tokenizer.pad_token_id
+        if tokenizer.pad_token_id is not None
+        else tokenizer.eos_token_id
+    )
+    eos_ids = set(stop_token_ids(tokenizer))
+    if tokenizer.eos_token_id is not None:
+        eos_ids.add(int(tokenizer.eos_token_id))
+    logits_kw = last_logit_kwargs(model)
+    temp = float(temperature or 0.0)
+    results: List[Optional[Dict[str, Any]]] = [None] * len(prompts)
+    order = sorted(range(len(prompts)), key=lambda i: len(id_lists[i]))
+
+    def _apply_bitmask(
+        logits: torch.Tensor,
+        active_rows: Sequence[int],
+        row_masks: Sequence[Any],
+    ) -> torch.Tensor:
+        vocab = int(logits.shape[-1])
+        out = logits.clone()
+        rows = out[list(active_rows)].clone()
+        xgr = row_masks[0]._xgr
+        grammar_vocab = int(row_masks[0]._grammar_vocab_size or vocab)
+        grammar_vocab = max(1, min(grammar_vocab, vocab))
+        alloc = getattr(xgr, "allocate_token_bitmask", None)
+        if callable(alloc):
+            bitmask = alloc(len(active_rows), grammar_vocab)
+        else:  # pragma: no cover - older xgrammar fallback
+            bitmask = torch.full(
+                (len(active_rows), max(1, (grammar_vocab + 31) // 32)),
+                -1,
+                dtype=torch.int32,
+                device=logits.device,
+            )
+        for j, rm in enumerate(row_masks):
+            rm._matcher.fill_next_token_bitmask(bitmask, j)
+        bitmask = bitmask.to(logits.device)
+        apply_inplace = getattr(xgr, "apply_token_bitmask_inplace", None)
+        if callable(apply_inplace):
+            if grammar_vocab < vocab:
+                sub = rows[:, :grammar_vocab].clone()
+                apply_inplace(sub, bitmask, vocab_size=grammar_vocab)
+                rows[:, :grammar_vocab] = sub
+                rows[:, grammar_vocab:] = float("-inf")
+            else:
+                apply_inplace(rows, bitmask, vocab_size=vocab)
+        else:  # pragma: no cover - older xgrammar fallback
+            words = bitmask.to(torch.int64)
+            shifts = torch.arange(32, device=words.device, dtype=torch.int64).view(
+                1, 1, 32
+            )
+            bits = ((words.unsqueeze(-1) >> shifts) & 1).reshape(
+                len(active_rows), -1
+            )
+            allowed = torch.zeros(
+                (len(active_rows), vocab), dtype=torch.bool, device=out.device
+            )
+            allowed[:, :grammar_vocab] = bits[:, :grammar_vocab].bool().to(out.device)
+            rows = rows.masked_fill(~allowed, float("-inf"))
+        out[list(active_rows)] = rows
+        return out
+
+    for start in range(0, len(order), int(batch_size)):
+        idxs = order[start : start + int(batch_size)]
+        max_len = max(len(id_lists[i]) for i in idxs)
+        batch = len(idxs)
+        input_ids = torch.full((batch, max_len), pad_id, dtype=torch.long, device=device)
+        attention_mask = torch.zeros((batch, max_len), dtype=torch.long, device=device)
+        for row, i in enumerate(idxs):
+            ids = id_lists[i]
+            pos = max_len - len(ids)
+            input_ids[row, pos:] = torch.tensor(ids, dtype=torch.long, device=device)
+            attention_mask[row, pos:] = 1
+        prefill_positions = (attention_mask.long().cumsum(dim=-1) - 1).clamp_min(0)
+        row_schemas = [copy.deepcopy(dict(schemas[i])) for i in idxs]
+        row_masks = []
+        for schema in row_schemas:
+            mask = _XGrammarMask(schema, tokenizer)
+            if not mask._ensure():
+                raise RuntimeError("xgrammar grammar matcher unavailable")
+            row_masks.append(mask)
+        generated: List[List[int]] = [[] for _ in range(batch)]
+        finished = [False] * batch
+        samplers = (
+            [
+                torch.Generator(device=device).manual_seed(int(seed_base) + int(i))
+                for i in idxs
+            ]
+            if temp > 0.0
+            else None
+        )
+        try:
+            with torch.inference_mode():
+                prefill_out = lora.prefill(
+                    model,
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    position_ids=prefill_positions,
+                    use_cache=True,
+                    **logits_kw,
+                )
+                lora.activate(str(adapter_name), has_prefill_cache=True)
+                past = prefill_out.past_key_values
+                if max_len > 1:
+                    cropped = crop_past_key_values(past, max_len - 1)
+                    last_positions = (
+                        attention_mask.sum(dim=-1, keepdim=True) - 1
+                    ).clamp_min(0)
+                    out = model(
+                        input_ids=input_ids[:, -1:],
+                        attention_mask=attention_mask,
+                        position_ids=last_positions,
+                        past_key_values=cropped,
+                        use_cache=True,
+                        **logits_kw,
+                    )
+                else:
+                    out = model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        position_ids=prefill_positions,
+                        use_cache=True,
+                        **logits_kw,
+                    )
+                past = out.past_key_values
+                logits = out.logits[:, -1, :]
+                current_mask = attention_mask
+                for _ in range(int(max_new_tokens)):
+                    active = [r for r in range(batch) if not finished[r]]
+                    if not active:
+                        break
+                    logits = _apply_bitmask(
+                        logits, active, [row_masks[r] for r in active]
+                    )
+                    if temp > 0.0:
+                        probs = torch.softmax(logits.float() / temp, dim=-1).clamp_min(0.0)
+                        tokens = torch.zeros(batch, dtype=torch.long, device=device)
+                        for r in active:
+                            row_probs = probs[r].reshape(-1)
+                            if (
+                                not bool(torch.isfinite(row_probs).all())
+                                or float(row_probs.sum().item()) <= 0.0
+                            ):
+                                tokens[r] = int(logits[r].argmax(dim=-1).item())
+                            else:
+                                tokens[r] = int(
+                                    torch.multinomial(
+                                        row_probs, 1, generator=samplers[r]
+                                    ).item()
+                                )
+                    else:
+                        tokens = logits.argmax(dim=-1)
+                    for r in active:
+                        tok = int(tokens[r].item())
+                        if tok in eos_ids:
+                            finished[r] = True
+                            continue
+                        generated[r].append(tok)
+                        row_masks[r].accept(tok)
+                        text_r = tokenizer.decode(generated[r], skip_special_tokens=True)
+                        if validate_json_text(text_r, row_schemas[r]):
+                            finished[r] = True
+                    if all(finished):
+                        break
+                    next_ids = torch.full((batch, 1), pad_id, dtype=torch.long, device=device)
+                    for r in range(batch):
+                        if not finished[r]:
+                            next_ids[r, 0] = int(generated[r][-1])
+                    next_positions = current_mask.sum(dim=-1, keepdim=True)
+                    current_mask = torch.cat(
+                        [
+                            current_mask,
+                            torch.ones((batch, 1), dtype=current_mask.dtype, device=device),
+                        ],
+                        dim=1,
+                    )
+                    out = model(
+                        input_ids=next_ids,
+                        attention_mask=current_mask,
+                        position_ids=next_positions,
+                        past_key_values=past,
+                        use_cache=True,
+                        **logits_kw,
+                    )
+                    past = out.past_key_values
+                    logits = out.logits[:, -1, :]
+        finally:
+            lora.deactivate()
+        for row, i in enumerate(idxs):
+            results[i] = {
+                "text": tokenizer.decode(generated[row], skip_special_tokens=True)
+                if generated[row]
+                else "",
+                "generated_tokens": int(len(generated[row])),
+                "finished": bool(finished[row]),
+                "prompt_tokens": int(len(id_lists[i])),
+                "temperature": temp,
             }
     return [r for r in results if r is not None]

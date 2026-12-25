@@ -1,0 +1,2037 @@
+{
+ "schema": "onb.folio_exp004_vocab_extraction.v1",
+ "exp": "EXP-004",
+ "n_stories": 73,
+ "fallback_count": 0,
+ "fallback_rate": 0.0,
+ "generated_tokens": 4136,
+ "wall_sec": 42.34,
+ "stories": {
+  "0": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isWildTurkey",
+      "arity": 1
+     },
+     {
+      "name": "notTypeOfWildTurkey",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isWildTurkey\",\"arity\":1},{\"name\":\"notTypeOfWildTurkey\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 33
+  },
+  "2": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "city_in_state",
+      "arity": 2
+     },
+     {
+      "name": "state_contains_city",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Billings",
+     "Bismarck",
+     "Butte",
+     "Helena",
+     "Missoula",
+     "StPierre",
+     "WhiteSulphurSprings"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"city_in_state\",\"arity\":2},{\"name\":\"state_contains_city\",\"arity\":2}],\"constants\":[\"Billings\",\"Butte\",\"Helena\",\"Missoula\",\"White Sulphur Springs\",\"St Pierre\",\"Bismarck\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 56
+  },
+  "20": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "gameCompanyCreated",
+      "arity": 1
+     },
+     {
+      "name": "hasMoreThanOneMillionCopies",
+      "arity": 1
+     },
+     {
+      "name": "isOnTopTenList",
+      "arity": 1
+     },
+     {
+      "name": "madeByJapaneseGameCompany",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"gameCompanyCreated\",\"arity\":1},{\"name\":\"isOnTopTenList\",\"arity\":1},{\"name\":\"hasMoreThanOneMillionCopies\",\"arity\":1},{\"name\":\"madeByJapaneseGameCompany\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 59
+  },
+  "26": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasTeeth",
+      "arity": 2
+     },
+     {
+      "name": "mammals",
+      "arity": 1
+     },
+     {
+      "name": "platypuses",
+      "arity": 1
+     },
+     {
+      "name": "reptiles",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"mammals\",\"arity\":1},{\"name\":\"hasTeeth\",\"arity\":2},{\"name\":\"platypuses\",\"arity\":1},{\"name\":\"reptiles\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 50
+  },
+  "46": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "artificial_selection",
+      "arity": 2
+     },
+     {
+      "name": "aurochs",
+      "arity": 1
+     },
+     {
+      "name": "breeding_back",
+      "arity": 1
+     },
+     {
+      "name": "heck_cattle_bred_back",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"breeding_back\",\"arity\":1},{\"name\":\"artificial_selection\",\"arity\":2},{\"name\":\"heck_cattle_bred_back\",\"arity\":1},{\"name\":\"aurochs\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 53
+  },
+  "51": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "lastSummerOlympicGamesWasIn",
+      "arity": 2
+     },
+     {
+      "name": "medalsWonMostByCountry",
+      "arity": 2
+     },
+     {
+      "name": "sportingEvent",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"sportingEvent\",\"arity\":1},{\"name\":\"lastSummerOlympicGamesWasIn\",\"arity\":2},{\"name\":\"medalsWonMostByCountry\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 48
+  },
+  "58": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "becomes_smarter",
+      "arity": 1
+     },
+     {
+      "name": "contains",
+      "arity": 1
+     },
+     {
+      "name": "gains_knowledge",
+      "arity": 1
+     },
+     {
+      "name": "is_smart",
+      "arity": 1
+     },
+     {
+      "name": "reads",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"contains\",\"arity\":1},{\"name\":\"reads\",\"arity\":2},{\"name\":\"gains_knowledge\",\"arity\":1},{\"name\":\"becomes_smarter\",\"arity\":1},{\"name\":\"is_smart\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 57
+  },
+  "64": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "cityOfBirth",
+      "arity": 1
+     },
+     {
+      "name": "createdBy",
+      "arity": 2
+     },
+     {
+      "name": "isAmericanCity",
+      "arity": 1
+     },
+     {
+      "name": "isNovel",
+      "arity": 1
+     },
+     {
+      "name": "isPodcast",
+      "arity": 1
+     },
+     {
+      "name": "isWriter",
+      "arity": 2
+     },
+     {
+      "name": "writtenBy",
+      "arity": 2
+     },
+     {
+      "name": "yearOfPublication",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPodcast\",\"arity\":1},{\"name\":\"isNovel\",\"arity\":1},{\"name\":\"isAmericanCity\",\"arity\":1},{\"name\":\"isWriter\",\"arity\":2},{\"name\":\"createdBy\",\"arity\":2},{\"name\":\"writtenBy\",\"arity\":2},{\"name\":\"yearOfPublication\",\"arity\":1},{\"name\":\"cityOfBirth\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 86
+  },
+  "79": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is_a",
+      "arity": 1
+     },
+     {
+      "name": "plays_for",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "RobertLewandowski"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"is_a\",\"arity\":1},{\"name\":\"plays_for\",\"arity\":2}],\"constants\":[\"Robert Lewandowski\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32
+  },
+  "80": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "publishes",
+      "arity": 1
+     },
+     {
+      "name": "translated_from",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "NeapolitanChronicles",
+     "NewVesselPress",
+     "PalaceofFlies"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"publishes\",\"arity\":1},{\"name\":\"translated_from\",\"arity\":2}],\"constants\":[\"New Vessel Press\",\"Neapolitan Chronicles\",\"Palace of Flies\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 43
+  },
+  "83": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "beginsWith35",
+      "arity": 1
+     },
+     {
+      "name": "doesNotBeginWith34",
+      "arity": 1
+     },
+     {
+      "name": "isFromIstanbul",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isFromIstanbul\",\"arity\":1},{\"name\":\"doesNotBeginWith34\",\"arity\":1},{\"name\":\"beginsWith35\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 46
+  },
+  "96": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "includes",
+      "arity": 2
+     },
+     {
+      "name": "leads",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "IvyNile",
+     "RoderickStrong"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"leads\",\"arity\":1},{\"name\":\"includes\",\"arity\":2}],\"constants\":[\"Roderick Strong\",\"Ivy Nile\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 34
+  },
+  "101": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isCommonlyKnownAs",
+      "arity": 1
+     },
+     {
+      "name": "playsFor",
+      "arity": 2
+     },
+     {
+      "name": "wasLoanedOutTo",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isCommonlyKnownAs\",\"arity\":1},{\"name\":\"playsFor\",\"arity\":2},{\"name\":\"wasLoanedOutTo\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 43
+  },
+  "107": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "German",
+      "arity": 1
+     },
+     {
+      "name": "Nazi_Reichstag",
+      "arity": 1
+     },
+     {
+      "name": "Prussian_State_Parliament",
+      "arity": 1
+     },
+     {
+      "name": "Russian",
+      "arity": 1
+     },
+     {
+      "name": "member_of",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"German\",\"arity\":1},{\"name\":\"Russian\",\"arity\":1},{\"name\":\"member_of\",\"arity\":2},{\"name\":\"Prussian_State_Parliament\",\"arity\":1},{\"name\":\"Nazi_Reichstag\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 60
+  },
+  "120": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is_a_series",
+      "arity": 1
+     },
+     {
+      "name": "piloted_on",
+      "arity": 2
+     },
+     {
+      "name": "stars_members_of",
+      "arity": 2
+     },
+     {
+      "name": "used_as_working_title_for",
+      "arity": 2
+     },
+     {
+      "name": "was_pilot_in",
+      "arity": 3
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"is_a_series\",\"arity\":1},{\"name\":\"stars_members_of\",\"arity\":2},{\"name\":\"piloted_on\",\"arity\":2},{\"name\":\"was_pilot_in\",\"arity\":3},{\"name\":\"used_as_working_title_for\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 64
+  },
+  "124": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "HardingPegmatiteMine",
+      "arity": 1
+     },
+     {
+      "name": "JuanDeOnateVisited",
+      "arity": 2
+     },
+     {
+      "name": "MountainRangeInTexasWithMinesDonated",
+      "arity": 3
+     },
+     {
+      "name": "NewMexicoOrTexas",
+      "arity": 2
+     },
+     {
+      "name": "PicurisMountains",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"PicurisMountains\",\"arity\":1},{\"name\":\"NewMexicoOrTexas\",\"arity\":2},{\"name\":\"JuanDeOnateVisited\",\"arity\":2},{\"name\":\"HardingPegmatiteMine\",\"arity\":1},{\"name\":\"MountainRangeInTexasWithMinesDonated\",\"arity\":3}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 76
+  },
+  "131": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "labeled_data",
+      "arity": 1
+     },
+     {
+      "name": "machine_learning_algorithm",
+      "arity": 1
+     },
+     {
+      "name": "reinforcement_learning",
+      "arity": 1
+     },
+     {
+      "name": "supervised_learning",
+      "arity": 1
+     },
+     {
+      "name": "text_summarization_model",
+      "arity": 2
+     },
+     {
+      "name": "unsupervised_learning",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"supervised_learning\",\"arity\":1},{\"name\":\"unsupervised_learning\",\"arity\":1},{\"name\":\"reinforcement_learning\",\"arity\":1},{\"name\":\"text_summarization_model\",\"arity\":2},{\"name\":\"machine_learning_algorithm\",\"arity\":1},{\"name\":\"labeled_data\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 74
+  },
+  "140": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "descampe",
+      "arity": 1
+     },
+     {
+      "name": "from_belgium",
+      "arity": 1
+     },
+     {
+      "name": "is_on_leaderboard",
+      "arity": 1
+     },
+     {
+      "name": "on_leaderboard",
+      "arity": 1
+     },
+     {
+      "name": "participated_in",
+      "arity": 2
+     },
+     {
+      "name": "six_way_tie",
+      "arity": 1
+     },
+     {
+      "name": "steinhauer",
+      "arity": 1
+     },
+     {
+      "name": "was_winner",
+      "arity": 1
+     },
+     {
+      "name": "winner",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"winner\",\"arity\":1},{\"name\":\"participated_in\",\"arity\":2},{\"name\":\"six_way_tie\",\"arity\":1},{\"name\":\"on_leaderboard\",\"arity\":1},{\"name\":\"from_belgium\",\"arity\":1},{\"name\":\"is_on_leaderboard\",\"arity\":1},{\"name\":\"was_winner\",\"arity\":1},{\"name\":\"descampe\",\"arity\":1},{\"name\":\"steinhauer\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 100
+  },
+  "151": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasNameAfterSettlement",
+      "arity": 1
+     },
+     {
+      "name": "isLocatedIn",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Antarctica",
+     "BarutinCove",
+     "Bulgaria",
+     "DeceptionIsland",
+     "GreenwichIsland",
+     "SnowIsland"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isLocatedIn\",\"arity\":2},{\"name\":\"hasNameAfterSettlement\",\"arity\":1}],\"constants\":[\"Barutin Cove\",\"Bulgaria\",\"Snow Island\",\"Greenwich Island\",\"Deception Island\",\"Antarctica\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 55
+  },
+  "152": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "flies",
+      "arity": 1
+     },
+     {
+      "name": "flights_to",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "John",
+     "LGAairport",
+     "Susan"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"flies\",\"arity\":1},{\"name\":\"flights_to\",\"arity\":2}],\"constants\":[\"Susan\",\"LGA airport\",\"John\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 35
+  },
+  "159": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasLongVacation",
+      "arity": 1
+     },
+     {
+      "name": "isFavoriteSeason",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "Emma",
+     "Fall",
+     "James",
+     "Spring",
+     "Summer",
+     "Winter"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isFavoriteSeason\",\"arity\":1},{\"name\":\"hasLongVacation\",\"arity\":1}],\"constants\":[\"Spring\",\"Summer\",\"Fall\",\"Winter\",\"Emma\",\"James\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 42
+  },
+  "166": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "allowed_to_move_in_with_pet",
+      "arity": 1
+     },
+     {
+      "name": "required_deposit_for_renting_an_apartmen",
+      "arity": 2
+     },
+     {
+      "name": "security_deposit_greater_than_or_equal",
+      "arity": 3
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"allowed_to_move_in_with_pet\",\"arity\":1},{\"name\":\"required_deposit_for_renting_an_apartmen\",\"arity\":2},{\"name\":\"security_deposit_greater_than_or_equal\",\"arity\":3}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 52
+  },
+  "183": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "canBlockShooting",
+      "arity": 2
+     },
+     {
+      "name": "tallerThan",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"tallerThan\",\"arity\":1},{\"name\":\"canBlockShooting\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31
+  },
+  "184": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "bingeWatches",
+      "arity": 2
+     },
+     {
+      "name": "doesntDownload",
+      "arity": 1
+     },
+     {
+      "name": "downloads",
+      "arity": 1
+     },
+     {
+      "name": "isPopular",
+      "arity": 1
+     },
+     {
+      "name": "sharesWith",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPopular\",\"arity\":1},{\"name\":\"bingeWatches\",\"arity\":2},{\"name\":\"downloads\",\"arity\":1},{\"name\":\"doesntDownload\",\"arity\":1},{\"name\":\"sharesWith\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 57
+  },
+  "191": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "language_generation_task",
+      "arity": 1
+     },
+     {
+      "name": "language_understanding_task",
+      "arity": 1
+     },
+     {
+      "name": "machine_translation",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"language_generation_task\",\"arity\":1},{\"name\":\"language_understanding_task\",\"arity\":1},{\"name\":\"machine_translation\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 40
+  },
+  "192": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasF1Visa",
+      "arity": 1
+     },
+     {
+      "name": "hasJ1Visa",
+      "arity": 1
+     },
+     {
+      "name": "needsToApplyForCPTOrOPTIfInUSWithF1VISA",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hasF1Visa\",\"arity\":1},{\"name\":\"hasJ1Visa\",\"arity\":1},{\"name\":\"needsToApplyForCPTOrOPTIfInUSWithF1VISA\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 58
+  },
+  "197": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "costs",
+      "arity": 1
+     },
+     {
+      "name": "proves_economic_hardship",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"costs\",\"arity\":1},{\"name\":\"proves_economic_hardship\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32
+  },
+  "198": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "animalsAre",
+      "arity": 2
+     },
+     {
+      "name": "areMammals",
+      "arity": 1
+     },
+     {
+      "name": "canOccurInAnimals",
+      "arity": 2
+     },
+     {
+      "name": "feelsTiredWhenGettingTheFlu",
+      "arity": 1
+     },
+     {
+      "name": "getFlu",
+      "arity": 1
+     },
+     {
+      "name": "haveSymptomsOf",
+      "arity": 3
+     },
+     {
+      "name": "isMonkeypoxVirus",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMonkeypoxVirus\",\"arity\":1},{\"name\":\"canOccurInAnimals\",\"arity\":2},{\"name\":\"areMammals\",\"arity\":1},{\"name\":\"animalsAre\",\"arity\":2},{\"name\":\"haveSymptomsOf\",\"arity\":3},{\"name\":\"getFlu\",\"arity\":1},{\"name\":\"feelsTiredWhenGettingTheFlu\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 93
+  },
+  "203": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is_a_household_appliance",
+      "arity": 2
+     },
+     {
+      "name": "sucks",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"sucks\",\"arity\":1},{\"name\":\"is_a_household_appliance\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32
+  },
+  "213": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isIndoEuropeanLanguage",
+      "arity": 1
+     },
+     {
+      "name": "isRelatedTo",
+      "arity": 2
+     },
+     {
+      "name": "isRomanceLanguage",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isRomanceLanguage\",\"arity\":1},{\"name\":\"isIndoEuropeanLanguage\",\"arity\":1},{\"name\":\"isRelatedTo\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 43
+  },
+  "217": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "can_compose",
+      "arity": 2
+     },
+     {
+      "name": "likes",
+      "arity": 1
+     },
+     {
+      "name": "wants_to_compose",
+      "arity": 1
+     },
+     {
+      "name": "will_compose",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"likes\",\"arity\":1},{\"name\":\"wants_to_compose\",\"arity\":1},{\"name\":\"can_compose\",\"arity\":2},{\"name\":\"will_compose\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 50
+  },
+  "219": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is_a_composer",
+      "arity": 1
+     },
+     {
+      "name": "premiered_music_piece",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"is_a_composer\",\"arity\":1},{\"name\":\"premiered_music_piece\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 34
+  },
+  "232": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "capitalCityOf",
+      "arity": 2
+     },
+     {
+      "name": "capitalOf",
+      "arity": 1
+     },
+     {
+      "name": "hostedOlympics",
+      "arity": 2
+     },
+     {
+      "name": "locatedIn",
+      "arity": 2
+     },
+     {
+      "name": "rankedAmongBestUniversities",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"capitalOf\",\"arity\":1},{\"name\":\"capitalCityOf\",\"arity\":2},{\"name\":\"locatedIn\",\"arity\":2},{\"name\":\"hostedOlympics\",\"arity\":2},{\"name\":\"rankedAmongBestUniversities\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 63
+  },
+  "234": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "has_endowment_of",
+      "arity": 2
+     },
+     {
+      "name": "is_private_Ivy_League_research_universi",
+      "arity": 1
+     },
+     {
+      "name": "moved_to",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"moved_to\",\"arity\":1},{\"name\":\"is_private_Ivy_League_research_universi\",\"arity\":1},{\"name\":\"has_endowment_of\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 48
+  },
+  "245": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "fights",
+      "arity": 2
+     },
+     {
+      "name": "wins",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "SirDigbyChickenCaesar"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"wins\",\"arity\":1},{\"name\":\"fights\",\"arity\":2}],\"constants\":[\"Sir Digby Chicken Caesar\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32
+  },
+  "256": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isMammal",
+      "arity": 1
+     },
+     {
+      "name": "isPet",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMammal\",\"arity\":1},{\"name\":\"isPet\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 30
+  },
+  "258": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isGreek",
+      "arity": 1
+     },
+     {
+      "name": "isHuman",
+      "arity": 1
+     },
+     {
+      "name": "isMortal",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMortal\",\"arity\":1},{\"name\":\"isHuman\",\"arity\":1},{\"name\":\"isGreek\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 38
+  },
+  "259": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasHooves",
+      "arity": 1
+     },
+     {
+      "name": "isHorse",
+      "arity": 1
+     },
+     {
+      "name": "isHuman",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hasHooves\",\"arity\":1},{\"name\":\"isHuman\",\"arity\":1},{\"name\":\"isHorse\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 39
+  },
+  "262": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isEvergreen",
+      "arity": 1
+     },
+     {
+      "name": "isFirTree",
+      "arity": 1
+     },
+     {
+      "name": "isObjectOfWorship",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isEvergreen\",\"arity\":1},{\"name\":\"isFirTree\",\"arity\":1},{\"name\":\"isObjectOfWorship\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 44
+  },
+  "280": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isHappy",
+      "arity": 1
+     },
+     {
+      "name": "isSad",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "event"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isHappy\",\"arity\":1},{\"name\":\"isSad\",\"arity\":1}],\"constants\":[\"event\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29
+  },
+  "282": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasFourSides",
+      "arity": 2
+     },
+     {
+      "name": "isSquare",
+      "arity": 1
+     }
+    ],
+    "constants": [
+     "square"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isSquare\",\"arity\":1},{\"name\":\"hasFourSides\",\"arity\":2}],\"constants\":[\"square\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31
+  },
+  "292": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "bird_is_hawk",
+      "arity": 2
+     },
+     {
+      "name": "hawk_swims",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hawk_swims\",\"arity\":1},{\"name\":\"bird_is_hawk\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 31
+  },
+  "295": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "affection",
+      "arity": 1
+     },
+     {
+      "name": "love",
+      "arity": 1
+     },
+     {
+      "name": "positive",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"affection\",\"arity\":1},{\"name\":\"love\",\"arity\":1},{\"name\":\"positive\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 35
+  },
+  "306": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "doesNotProvideTakeOutService",
+      "arity": 1
+     },
+     {
+      "name": "hasManyNegativeReviews",
+      "arity": 1
+     },
+     {
+      "name": "isInYelpRecommendations",
+      "arity": 1
+     },
+     {
+      "name": "popularAmongResidents",
+      "arity": 1
+     },
+     {
+      "name": "ratingGreaterThanFour",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hasManyNegativeReviews\",\"arity\":1},{\"name\":\"isInYelpRecommendations\",\"arity\":1},{\"name\":\"popularAmongResidents\",\"arity\":1},{\"name\":\"ratingGreaterThanFour\",\"arity\":1},{\"name\":\"doesNotProvideTakeOutService\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 67
+  },
+  "315": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "passenger_count",
+      "arity": 2
+     },
+     {
+      "name": "transporter",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"transporter\",\"arity\":1},{\"name\":\"passenger_count\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 29
+  },
+  "318": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "allShowsPortrayingLivesOfRealPeopleAre",
+      "arity": 1
+     },
+     {
+      "name": "givesOutRosesOnTV",
+      "arity": 1
+     },
+     {
+      "name": "isAnEpisodeOf",
+      "arity": 2
+     },
+     {
+      "name": "portraysLivesOfRealPeople",
+      "arity": 1
+     },
+     {
+      "name": "realityTVShow",
+      "arity": 1
+     },
+     {
+      "name": "showAiring",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"showAiring\",\"arity\":1},{\"name\":\"givesOutRosesOnTV\",\"arity\":1},{\"name\":\"isAnEpisodeOf\",\"arity\":2},{\"name\":\"portraysLivesOfRealPeople\",\"arity\":1},{\"name\":\"allShowsPortrayingLivesOfRealPeopleAre\",\"arity\":1},{\"name\":\"realityTVShow\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 88
+  },
+  "319": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "baked_sweets",
+      "arity": 1
+     },
+     {
+      "name": "cupcakes",
+      "arity": 2
+     },
+     {
+      "name": "dried_thai_chilies",
+      "arity": 1
+     },
+     {
+      "name": "mala_hotpots",
+      "arity": 1
+     },
+     {
+      "name": "not_baked_sweets",
+      "arity": 1
+     },
+     {
+      "name": "products_of_Baked_by_Melissa",
+      "arity": 1
+     },
+     {
+      "name": "spicy",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"baked_sweets\",\"arity\":1},{\"name\":\"cupcakes\",\"arity\":2},{\"name\":\"mala_hotpots\",\"arity\":1},{\"name\":\"products_of_Baked_by_Melissa\",\"arity\":1},{\"name\":\"spicy\",\"arity\":1},{\"name\":\"not_baked_sweets\",\"arity\":1},{\"name\":\"dried_thai_chilies\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 91
+  },
+  "322": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "growth_stock",
+      "arity": 1
+     },
+     {
+      "name": "retirement_fund_suitable",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"growth_stock\",\"arity\":1},{\"name\":\"retirement_fund_suitable\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 32
+  },
+  "330": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "hasLargerFamily",
+      "arity": 1
+     },
+     {
+      "name": "hasWellAttendedWedding",
+      "arity": 1
+     },
+     {
+      "name": "invitesOthersToCeremonyOrMakesPlans",
+      "arity": 2
+     },
+     {
+      "name": "isEngaged",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isEngaged\",\"arity\":1},{\"name\":\"invitesOthersToCeremonyOrMakesPlans\",\"arity\":2},{\"name\":\"hasWellAttendedWedding\",\"arity\":1},{\"name\":\"hasLargerFamily\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 61
+  },
+  "340": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "GrandSlamchampion",
+      "arity": 1
+     },
+     {
+      "name": "Oscar-nominatedactor",
+      "arity": 1
+     },
+     {
+      "name": "athlete",
+      "arity": 1
+     },
+     {
+      "name": "celebrity",
+      "arity": 1
+     },
+     {
+      "name": "famous",
+      "arity": 1
+     },
+     {
+      "name": "professionaltennisplayer",
+      "arity": 1
+     },
+     {
+      "name": "taxhaven",
+      "arity": 1
+     },
+     {
+      "name": "wellpaid",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"Grand Slam champion\",\"arity\":1},{\"name\":\"Oscar-nominated actor\",\"arity\":1},{\"name\":\"professional tennis player\",\"arity\":1},{\"name\":\"celebrity\",\"arity\":1},{\"name\":\"athlete\",\"arity\":1},{\"name\":\"well paid\",\"arity\":1},{\"name\":\"famous\",\"arity\":1},{\"name\":\"tax haven\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 87
+  },
+  "343": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "analog_media",
+      "arity": 1
+     },
+     {
+      "name": "digital_media",
+      "arity": 1
+     },
+     {
+      "name": "hardcover_book",
+      "arity": 1
+     },
+     {
+      "name": "is_a",
+      "arity": 2
+     },
+     {
+      "name": "printed_text",
+      "arity": 1
+     },
+     {
+      "name": "streaming_service",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"digital_media\",\"arity\":1},{\"name\":\"analog_media\",\"arity\":1},{\"name\":\"printed_text\",\"arity\":1},{\"name\":\"streaming_service\",\"arity\":1},{\"name\":\"hardcover_book\",\"arity\":1},{\"name\":\"is_a\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 68
+  },
+  "350": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "adores",
+      "arity": 1
+     },
+     {
+      "name": "brutalist_buildings",
+      "arity": 1
+     },
+     {
+      "name": "dreamy_designs",
+      "arity": 2
+     },
+     {
+      "name": "evocative_designs",
+      "arity": 2
+     },
+     {
+      "name": "interesting_geometries",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"adores\",\"arity\":1},{\"name\":\"interesting_geometries\",\"arity\":1},{\"name\":\"brutalist_buildings\",\"arity\":1},{\"name\":\"evocative_designs\",\"arity\":2},{\"name\":\"dreamy_designs\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 65
+  },
+  "352": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "business_organization",
+      "arity": 1
+     },
+     {
+      "name": "company",
+      "arity": 1
+     },
+     {
+      "name": "created_under_law",
+      "arity": 1
+     },
+     {
+      "name": "has_legal_obligations",
+      "arity": 1
+     },
+     {
+      "name": "is_a",
+      "arity": 2
+     },
+     {
+      "name": "legal_entity",
+      "arity": 1
+     },
+     {
+      "name": "not_private_company",
+      "arity": 1
+     },
+     {
+      "name": "private_company",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"business_organization\",\"arity\":1},{\"name\":\"legal_entity\",\"arity\":1},{\"name\":\"company\",\"arity\":1},{\"name\":\"private_company\",\"arity\":1},{\"name\":\"created_under_law\",\"arity\":1},{\"name\":\"not_private_company\",\"arity\":1},{\"name\":\"has_legal_obligations\",\"arity\":1},{\"name\":\"is_a\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 87
+  },
+  "355": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "disregardPhysicalWellBeing",
+      "arity": 1
+     },
+     {
+      "name": "eatSalads",
+      "arity": 1
+     },
+     {
+      "name": "fulfillDailyNutritionalIntakes",
+      "arity": 1
+     },
+     {
+      "name": "growUpInHealthConsciousHome",
+      "arity": 1
+     },
+     {
+      "name": "visitGymOnceADay",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"eatSalads\",\"arity\":1},{\"name\":\"growUpInHealthConsciousHome\",\"arity\":1},{\"name\":\"fulfillDailyNutritionalIntakes\",\"arity\":1},{\"name\":\"disregardPhysicalWellBeing\",\"arity\":1},{\"name\":\"visitGymOnceADay\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 74
+  },
+  "361": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "clumsy",
+      "arity": 2
+     },
+     {
+      "name": "goes_out_frequently",
+      "arity": 1
+     },
+     {
+      "name": "is_tidy",
+      "arity": 1
+     },
+     {
+      "name": "spills_food",
+      "arity": 1
+     },
+     {
+      "name": "values_order_and_spotlessness",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"spills_food\",\"arity\":1},{\"name\":\"is_tidy\",\"arity\":1},{\"name\":\"clumsy\",\"arity\":2},{\"name\":\"goes_out_frequently\",\"arity\":1},{\"name\":\"values_order_and_spotlessness\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 64
+  },
+  "363": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "containsCarbon",
+      "arity": 1
+     },
+     {
+      "name": "hasOnlyOneElement",
+      "arity": 1
+     },
+     {
+      "name": "isAlkane",
+      "arity": 1
+     },
+     {
+      "name": "isChemicalCompound",
+      "arity": 1
+     },
+     {
+      "name": "isHydrocarbon",
+      "arity": 1
+     },
+     {
+      "name": "isMixture",
+      "arity": 1
+     },
+     {
+      "name": "isNotAChemicalCompoundOrAnAlkane",
+      "arity": 2
+     },
+     {
+      "name": "isOrganicCompound",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isHydrocarbon\",\"arity\":1},{\"name\":\"isOrganicCompound\",\"arity\":1},{\"name\":\"isAlkane\",\"arity\":1},{\"name\":\"isChemicalCompound\",\"arity\":1},{\"name\":\"containsCarbon\",\"arity\":1},{\"name\":\"isMixture\",\"arity\":1},{\"name\":\"hasOnlyOneElement\",\"arity\":1},{\"name\":\"isNotAChemicalCompoundOrAnAlkane\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 102
+  },
+  "368": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "enjoy_dining_hall_meals_and_recipes",
+      "arity": 1
+     },
+     {
+      "name": "order_takeout_frequently_in_college",
+      "arity": 1
+     },
+     {
+      "name": "spend_a_lot_of_time_eating_and_catching_",
+      "arity": 2
+     },
+     {
+      "name": "work_in_student_jobs_on_campus",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"work_in_student_jobs_on_campus\",\"arity\":1},{\"name\":\"order_takeout_frequently_in_college\",\"arity\":1},{\"name\":\"enjoy_dining_hall_meals_and_recipes\",\"arity\":1},{\"name\":\"spend_a_lot_of_time_eating_and_catching_\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 77
+  },
+  "379": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "complains_about_annoying_siblings",
+      "arity": 1
+     },
+     {
+      "name": "hangs_out_with_siblings",
+      "arity": 1
+     },
+     {
+      "name": "lives_at_home",
+      "arity": 1
+     },
+     {
+      "name": "plays_with_siblings",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"hangs_out_with_siblings\",\"arity\":1},{\"name\":\"plays_with_siblings\",\"arity\":2},{\"name\":\"lives_at_home\",\"arity\":1},{\"name\":\"complains_about_annoying_siblings\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 61
+  },
+  "380": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "attends_school_talent_shows",
+      "arity": 1
+     },
+     {
+      "name": "chaperones_high_school_dances",
+      "arity": 1
+     },
+     {
+      "name": "is_engaged_with_school_events",
+      "arity": 1
+     },
+     {
+      "name": "is_inactive_and_disinterested_member_of_",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"attends_school_talent_shows\",\"arity\":1},{\"name\":\"is_engaged_with_school_events\",\"arity\":1},{\"name\":\"chaperones_high_school_dances\",\"arity\":1},{\"name\":\"is_inactive_and_disinterested_member_of_\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 66
+  },
+  "385": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "is_most_active_player_in_major_tennis",
+      "arity": 2
+     },
+     {
+      "name": "lost_to_Iga_Swiatek_at_Roland_Garros_202",
+      "arity": 1
+     },
+     {
+      "name": "ranked_highly",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"ranked_highly\",\"arity\":1},{\"name\":\"is_most_active_player_in_major_tennis\",\"arity\":2},{\"name\":\"lost_to_Iga_Swiatek_at_Roland_Garros_202\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 62
+  },
+  "386": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "bile_duct_cancer",
+      "arity": 1
+     },
+     {
+      "name": "cholangiocarcinoma",
+      "arity": 1
+     },
+     {
+      "name": "colorectal_cancer",
+      "arity": 1
+     },
+     {
+      "name": "deadly_disease",
+      "arity": 1
+     },
+     {
+      "name": "mild_flu",
+      "arity": 1
+     },
+     {
+      "name": "severe_cancer",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"deadly_disease\",\"arity\":1},{\"name\":\"severe_cancer\",\"arity\":2},{\"name\":\"bile_duct_cancer\",\"arity\":1},{\"name\":\"cholangiocarcinoma\",\"arity\":1},{\"name\":\"mild_flu\",\"arity\":1},{\"name\":\"colorectal_cancer\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 81
+  },
+  "426": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "appear_in_company",
+      "arity": 1
+     },
+     {
+      "name": "go_to_company_building_today",
+      "arity": 1
+     },
+     {
+      "name": "has_lunch_in_company_building",
+      "arity": 1
+     },
+     {
+      "name": "is_manager",
+      "arity": 1
+     },
+     {
+      "name": "lunch_home",
+      "arity": 2
+     },
+     {
+      "name": "schedule_meeting_with_customer",
+      "arity": 1
+     },
+     {
+      "name": "work_in_other_countries",
+      "arity": 1
+     },
+     {
+      "name": "work_remotely_from_home",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"schedule_meeting_with_customer\",\"arity\":1},{\"name\":\"go_to_company_building_today\",\"arity\":1},{\"name\":\"has_lunch_in_company_building\",\"arity\":1},{\"name\":\"lunch_home\",\"arity\":2},{\"name\":\"work_remotely_from_home\",\"arity\":1},{\"name\":\"work_in_other_countries\",\"arity\":1},{\"name\":\"is_manager\",\"arity\":1},{\"name\":\"appear_in_company\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 101
+  },
+  "435": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "currentlyWorksInLibrary",
+      "arity": 2
+     },
+     {
+      "name": "hasPartTimeJobOfferedByUniversity",
+      "arity": 2
+     },
+     {
+      "name": "isStudent",
+      "arity": 1
+     },
+     {
+      "name": "takingDatabaseCourse",
+      "arity": 1
+     },
+     {
+      "name": "workingInLab",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isStudent\",\"arity\":1},{\"name\":\"currentlyWorksInLibrary\",\"arity\":2},{\"name\":\"hasPartTimeJobOfferedByUniversity\",\"arity\":2},{\"name\":\"takingDatabaseCourse\",\"arity\":1},{\"name\":\"workingInLab\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 65
+  },
+  "441": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "animal_lovers",
+      "arity": 1
+     },
+     {
+      "name": "grumpy_people",
+      "arity": 1
+     },
+     {
+      "name": "mean_to_animals",
+      "arity": 2
+     },
+     {
+      "name": "nice_to_animals",
+      "arity": 1
+     },
+     {
+      "name": "pet_owners",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"nice_to_animals\",\"arity\":1},{\"name\":\"mean_to_animals\",\"arity\":2},{\"name\":\"grumpy_people\",\"arity\":1},{\"name\":\"animal_lovers\",\"arity\":1},{\"name\":\"pet_owners\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 62
+  },
+  "442": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "domesticatedAnimal",
+      "arity": 1
+     },
+     {
+      "name": "isPet",
+      "arity": 1
+     },
+     {
+      "name": "petOrBrownSwissCattle",
+      "arity": 2
+     }
+    ],
+    "constants": [
+     "Ted"
+    ]
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isPet\",\"arity\":1},{\"name\":\"domesticatedAnimal\",\"arity\":1},{\"name\":\"petOrBrownSwissCattle\",\"arity\":2}],\"constants\":[\"Ted\"]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 45
+  },
+  "452": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "Earth",
+      "arity": 1
+     },
+     {
+      "name": "Mars",
+      "arity": 1
+     },
+     {
+      "name": "alien",
+      "arity": 1
+     },
+     {
+      "name": "extraterrestrial",
+      "arity": 1
+     },
+     {
+      "name": "human",
+      "arity": 1
+     },
+     {
+      "name": "intelligent",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"alien\",\"arity\":1},{\"name\":\"extraterrestrial\",\"arity\":1},{\"name\":\"human\",\"arity\":1},{\"name\":\"intelligent\",\"arity\":1},{\"name\":\"Earth\",\"arity\":1},{\"name\":\"Mars\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 62
+  },
+  "456": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "activatesLegMuscles",
+      "arity": 1
+     },
+     {
+      "name": "canDoJumpShots",
+      "arity": 1
+     },
+     {
+      "name": "doesNotActivateLegMuscles",
+      "arity": 1
+     },
+     {
+      "name": "isAmericanNational",
+      "arity": 1
+     },
+     {
+      "name": "leapsStraightIntoTheAir",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isAmericanNational\",\"arity\":1},{\"name\":\"canDoJumpShots\",\"arity\":1},{\"name\":\"leapsStraightIntoTheAir\",\"arity\":1},{\"name\":\"activatesLegMuscles\",\"arity\":1},{\"name\":\"doesNotActivateLegMuscles\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 70
+  },
+  "459": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "isTerricolousOrHasLegs",
+      "arity": 2
+     },
+     {
+      "name": "likes",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"likes\",\"arity\":1},{\"name\":\"isTerricolousOrHasLegs\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 33
+  },
+  "460": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "canWatchWithoutParentalGuidance",
+      "arity": 2
+     },
+     {
+      "name": "containsExcessiveEroticAndViolentContent",
+      "arity": 1
+     },
+     {
+      "name": "isAppropriateForAllAges",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isAppropriateForAllAges\",\"arity\":1},{\"name\":\"canWatchWithoutParentalGuidance\",\"arity\":2},{\"name\":\"containsExcessiveEroticAndViolentContent\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 54
+  },
+  "467": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "breathes",
+      "arity": 1
+     },
+     {
+      "name": "canFly",
+      "arity": 1
+     },
+     {
+      "name": "hasWings",
+      "arity": 2
+     },
+     {
+      "name": "isAnimal",
+      "arity": 1
+     },
+     {
+      "name": "isMammal",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isMammal\",\"arity\":1},{\"name\":\"isAnimal\",\"arity\":1},{\"name\":\"canFly\",\"arity\":1},{\"name\":\"breathes\",\"arity\":1},{\"name\":\"hasWings\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 59
+  },
+  "471": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "areRabbitsOrSquirrels",
+      "arity": 2
+     },
+     {
+      "name": "canBeSpottedNearCampus",
+      "arity": 1
+     },
+     {
+      "name": "isCute",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"isCute\",\"arity\":1},{\"name\":\"canBeSpottedNearCampus\",\"arity\":1},{\"name\":\"areRabbitsOrSquirrels\",\"arity\":2}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 49
+  },
+  "472": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "all_bees_do_not_reproduce_by_male_and_f",
+      "arity": 2
+     },
+     {
+      "name": "all_queen_bees_are_bees",
+      "arity": 1
+     },
+     {
+      "name": "are_invertebrates_or_vertebrates",
+      "arity": 1
+     },
+     {
+      "name": "has_backbone",
+      "arity": 1
+     },
+     {
+      "name": "is_animal",
+      "arity": 1
+     },
+     {
+      "name": "reproduce_by_male_and_female_mating",
+      "arity": 2
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"is_animal\",\"arity\":1},{\"name\":\"reproduce_by_male_and_female_mating\",\"arity\":2},{\"name\":\"has_backbone\",\"arity\":1},{\"name\":\"are_invertebrates_or_vertebrates\",\"arity\":1},{\"name\":\"all_bees_do_not_reproduce_by_male_and_f\",\"arity\":2},{\"name\":\"all_queen_bees_are_bees\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 94
+  },
+  "483": {
+   "vocab": {
+    "predicates": [
+     {
+      "name": "canParticipateInElection",
+      "arity": 1
+     },
+     {
+      "name": "canRegisterToVote",
+      "arity": 1
+     },
+     {
+      "name": "hasTaiwaneseCitizenship",
+      "arity": 1
+     },
+     {
+      "name": "holdsTaiwaneseCitizenshipOrRussianFeder",
+      "arity": 2
+     },
+     {
+      "name": "isCitizenOfUS",
+      "arity": 1
+     },
+     {
+      "name": "isManagerAtGazprom",
+      "arity": 1
+     }
+    ],
+    "constants": []
+   },
+   "raw_text": "{\"predicates\":[{\"name\":\"canRegisterToVote\",\"arity\":1},{\"name\":\"isCitizenOfUS\",\"arity\":1},{\"name\":\"hasTaiwaneseCitizenship\",\"arity\":1},{\"name\":\"holdsTaiwaneseCitizenshipOrRussianFeder\",\"arity\":2},{\"name\":\"isManagerAtGazprom\",\"arity\":1},{\"name\":\"canParticipateInElection\",\"arity\":1}],\"constants\":[]}",
+   "parse_error": null,
+   "fallback_used": false,
+   "generated_tokens": 92
+  }
+ }
+}

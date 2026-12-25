@@ -293,6 +293,79 @@ def ast_to_json(node: Mapping[str, Any], *, indent: Optional[int] = None) -> str
     return json.dumps(canon, sort_keys=False, indent=indent)
 
 
+_LINEAR_PREC = {
+    "iff": 1,
+    "implies": 2,
+    "or": 3,
+    "xor": 3,
+    "and": 4,
+}
+_LINEAR_SYMBOL = {
+    "iff": "↔",
+    "implies": "→",
+    "or": "∨",
+    "xor": "⊕",
+    "and": "∧",
+}
+_LINEAR_QUANT = {"forall": "∀", "exists": "∃"}
+
+
+def ast_to_linear_fol(node: Mapping[str, Any]) -> str:
+    """Deterministically pretty-print an AST as compact symbolic FOL.
+
+    This is a pure formatting helper for the Inverse Verifier prompt: it
+    linearizes the decoded ``atom1``/``atom2`` JSON tree into a compact,
+    unambiguous formula such as ``∀x (DrinksCoffee(x) → CaffeineDependent(x))``
+    (roughly 20-35 tokens) instead of ~150 tokens of JSON punctuation.  It is
+    deterministic, never evaluates model output, and supports legacy ``atom``.
+    """
+    canon = canonical_node(node)
+
+    def render(n: Mapping[str, Any], parent_prec: int = 0) -> str:
+        op = str(n.get("op", ""))
+        if is_atom_op(op):
+            pred, args, neg = atom_parts(n)
+            args_s = ", ".join(str(a) for a in args)
+            if pred == EQ_PRED and len(args) == 2:
+                core = f"{args[0]} = {args[1]}"
+                if neg:
+                    core = f"¬({core})"
+                if parent_prec >= 5:
+                    return f"({core})"
+                return core
+            core = f"{pred}({args_s})"
+            if neg:
+                core = f"¬{core}"
+            if parent_prec > 5:
+                return f"({core})"
+            return core
+        if op == "not":
+            inner = render(n.get("arg"), 5)
+            return f"¬{inner}"
+        if op in _LINEAR_PREC:
+            prec = _LINEAR_PREC[op]
+            left = render(n.get("left"), prec)
+            right = render(n.get("right"), prec)
+            core = f"{left} {_LINEAR_SYMBOL[op]} {right}"
+            if prec < parent_prec:
+                return f"({core})"
+            return core
+        if op in _LINEAR_QUANT:
+            q = _LINEAR_QUANT[op]
+            var = str(n.get("var", ""))
+            body_node = n.get("body")
+            body = render(body_node, 0)
+            if isinstance(body_node, Mapping) and str(body_node.get("op")) in _LINEAR_PREC:
+                body = f"({body})"
+            core = f"{q}{var} {body}"
+            if parent_prec > 0:
+                return f"({core})"
+            return core
+        raise ValueError(f"unsupported op {op!r}")
+
+    return render(canon)
+
+
 def ast_depth(node: Mapping[str, Any]) -> int:
     if not isinstance(node, Mapping):
         return 0
@@ -1591,6 +1664,7 @@ __all__ = [
     "ast_depth",
     "ast_max_quantifier_depth",
     "ast_to_json",
+    "ast_to_linear_fol",
     "build_fol_ast_schema",
     "canonical_node",
     "collect_story_vocab",

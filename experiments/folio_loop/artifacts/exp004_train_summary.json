@@ -1,0 +1,592 @@
+{
+  "schema": "onb.folio_exp004_verifier_train.v1",
+  "exp": "EXP-004",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "elapsed_sec": 448.31,
+  "checkpoint_path": "/out/folio_loop/exp004/checkpoints/exp004_train_checkpoint.json",
+  "checkpoint_on_volume_not_tmp": true,
+  "formalizer_adapters_reused_from_exp003": true,
+  "formalizer_a_adapter": "/out/folio_loop/exp003/adapters/formalizer_a",
+  "formalizer_b_adapter": "/out/folio_loop/exp003/adapters/formalizer_b",
+  "inverse_verifier": {
+    "elapsed_sec": 407.18,
+    "steps_done": 657,
+    "epochs_completed": 3,
+    "stop_reason": "epochs_complete",
+    "train_loss_last": 0.0010178699158132076,
+    "train_loss_mean": 0.2836243771308051,
+    "trainable_params": 856064,
+    "trainable_tensors": 44,
+    "base_layers_0_16_unchanged": true,
+    "merged": false,
+    "rank": 16,
+    "alpha": 32.0,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "layers_to_transform": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "freeze_through": 16,
+    "kv_cache_policy": "upper_layers_only",
+    "verifier_train_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+    "gate_metric_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+    "lower_layers_0_16_frozen": true,
+    "active_upper_layers": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "validation": {
+      "n_positive": 338,
+      "n_negative": 338,
+      "hard_negative_rejection": 0.5828402366863905,
+      "false_alarm_rate": 0.047337278106508875,
+      "tau_flag": 0.14033624949008322,
+      "positive_p_yes_mean": 0.7939834328546195,
+      "negative_p_yes_mean": 0.20734096547795852,
+      "wall_sec": 9.42,
+      "score_calls": 676,
+      "prompt_style": "ast_to_linear_fol",
+      "calibration_on_extracted_dev_vocabs": true
+    },
+    "checkpoint_soup": {
+      "enabled": true,
+      "used": false,
+      "best_single_epoch": 2,
+      "best_single_metric": {
+        "hard_negative_rejection": 0.5946745562130178,
+        "false_alarm_rate": 0.047337278106508875,
+        "raw_accuracy_at_0_5": 0.8535502958579881
+      },
+      "top_k": 2,
+      "soup_metric": {
+        "hard_negative_rejection": 0.5739644970414202,
+        "false_alarm_rate": 0.047337278106508875,
+        "raw_accuracy_at_0_5": 0.841715976331361
+      },
+      "soup_epochs": [
+        2,
+        3
+      ]
+    },
+    "tau_flag": 0.14033624949008322,
+    "adapter_name": "inverse_verifier",
+    "adapter_role": "inverse_verifier",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "labels": {
+      "yes_id": 14004,
+      "no_id": 8996,
+      "yes_ids": [
+        14004
+      ],
+      "no_ids": [
+        8996
+      ],
+      "yes_token": "YES",
+      "no_token": "NO"
+    },
+    "encoded": {
+      "train": {
+        "n_encoded": 7000,
+        "n_skipped": 0,
+        "max_len": 324
+      },
+      "dev": {
+        "n_encoded": 676,
+        "n_skipped": 0,
+        "max_len": 251
+      }
+    },
+    "prompt_style": "ast_to_linear_fol",
+    "prefill_disabled_verified": true,
+    "seed": 20261231,
+    "exp": "EXP-004",
+    "active_upper_prefill_layers": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "frozen_trunk_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "onb_path_dev_calibration": {
+      "n_positive": 338,
+      "n_negative": 338,
+      "hard_negative_rejection": 0.5828402366863905,
+      "false_alarm_rate": 0.047337278106508875,
+      "tau_flag": 0.14033624949008322,
+      "positive_p_yes_mean": 0.7939834328546195,
+      "negative_p_yes_mean": 0.20734096547795852,
+      "wall_sec": 9.42,
+      "score_calls": 676,
+      "prompt_style": "ast_to_linear_fol",
+      "calibration_on_extracted_dev_vocabs": true
+    }
+  },
+  "onb_path_check": {
+    "registered_adapters": [
+      "formalizer_a",
+      "formalizer_b",
+      "inverse_verifier"
+    ],
+    "layer_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "frozen_trunk_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "active_upper_layers": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "merged_seen": false,
+    "prefill_disabled_verified": true,
+    "idle_drift_max_abs_diff": 0.0,
+    "idle_drift_zero": true,
+    "idle_drift_pct": 0.0,
+    "fork_contract": {
+      "schema": "onb.fork.v2",
+      "num_layers": 28,
+      "sensor_taps": [
+        16
+      ],
+      "L_fork": 16,
+      "tau_layers": [
+        16,
+        20,
+        24,
+        26
+      ],
+      "adapter_start_layer": 17,
+      "adapter_end_layer": 27,
+      "upper_layers_only": true,
+      "prefix_bytes_unchanged": true
+    },
+    "verifier_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+    "verifier_onb_path_dev": {
+      "n_positive": 338,
+      "n_negative": 338,
+      "hard_negative_rejection": 0.5828402366863905,
+      "false_alarm_rate": 0.047337278106508875,
+      "tau_flag": 0.14033624949008322,
+      "positive_p_yes_mean": 0.7939834328546195,
+      "negative_p_yes_mean": 0.20734096547795852,
+      "wall_sec": 9.42,
+      "score_calls": 676,
+      "prompt_style": "ast_to_linear_fol",
+      "calibration_on_extracted_dev_vocabs": true
+    },
+    "verifier_manifest_validation": {
+      "n": 676,
+      "n_positive": 338,
+      "n_negative": 338,
+      "raw_accuracy_at_0_5": 0.8535502958579881,
+      "calibration": {
+        "tau_flag": 0.1480471980316895,
+        "hard_negative_rejection": 0.5946745562130178,
+        "false_alarm_rate": 0.047337278106508875,
+        "n_positive": 338,
+        "n_negative": 338,
+        "max_false_alarm": 0.05,
+        "positive_p_yes_mean": 0.7934137983250094,
+        "negative_p_yes_mean": 0.20621577351539658,
+        "positive_p_yes_min": 0.0029810327298548972,
+        "negative_p_yes_max": 0.991422514586288
+      },
+      "tau_flag": 0.1480471980316895,
+      "hard_negative_rejection": 0.5946745562130178,
+      "false_alarm_rate": 0.047337278106508875
+    }
+  },
+  "gates": {
+    "schema": "onb.exp004_gates.v1",
+    "thresholds": {
+      "vocab_fallback_rate_max": 0.1,
+      "formalizer_a_sanity_pass_rate_min": 0.92,
+      "formalizer_a_arity_errors_max": 0,
+      "formalizer_a_unbound_errors_max": 0,
+      "verifier_hard_negative_rejection_branch_min": 0.72,
+      "verifier_hard_negative_rejection_target": 0.75,
+      "verifier_false_alarm_rate_max": 0.05
+    },
+    "gates_passed": false,
+    "failures": [
+      "verifier_hard_negative_rejection 0.5828 < 0.72"
+    ],
+    "vocab_extractor_dev": {
+      "n_stories": 42,
+      "fallback_count": 0,
+      "fallback_rate": 0.0,
+      "wall_sec": 31.72
+    },
+    "formalizer_a_dev": {
+      "items_total": 339,
+      "items_ok": 316,
+      "sanity_pass_rate": 0.9321533923303835,
+      "error_codes": {
+        "json_parse_error:JSONDecodeError": 23
+      },
+      "arity_errors": 0,
+      "unbound_variable_errors": 0,
+      "truncated_finished_false": 23,
+      "max_new_tokens": 384,
+      "raw_artifact": "/out/folio_loop/exp004/checkpoints/exp004_formalizer_cap.json"
+    },
+    "inverse_verifier_onb_dev": {
+      "n_positive": 338,
+      "n_negative": 338,
+      "hard_negative_rejection": 0.5828402366863905,
+      "false_alarm_rate": 0.047337278106508875,
+      "tau_flag": 0.14033624949008322,
+      "positive_p_yes_mean": 0.7939834328546195,
+      "negative_p_yes_mean": 0.20734096547795852,
+      "wall_sec": 9.42,
+      "score_calls": 676,
+      "prompt_style": "ast_to_linear_fol",
+      "calibration_on_extracted_dev_vocabs": true
+    },
+    "branch_decision": "arm1_only",
+    "onb_path_check": {
+      "registered_adapters": [
+        "formalizer_a",
+        "formalizer_b",
+        "inverse_verifier"
+      ],
+      "layer_indices": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "frozen_trunk_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "active_upper_layers": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "merged_seen": false,
+      "prefill_disabled_verified": true,
+      "idle_drift_max_abs_diff": 0.0,
+      "idle_drift_zero": true,
+      "idle_drift_pct": 0.0,
+      "fork_contract": {
+        "schema": "onb.fork.v2",
+        "num_layers": 28,
+        "sensor_taps": [
+          16
+        ],
+        "L_fork": 16,
+        "tau_layers": [
+          16,
+          20,
+          24,
+          26
+        ],
+        "adapter_start_layer": 17,
+        "adapter_end_layer": 27,
+        "upper_layers_only": true,
+        "prefix_bytes_unchanged": true
+      },
+      "verifier_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+      "verifier_onb_path_dev": {
+        "n_positive": 338,
+        "n_negative": 338,
+        "hard_negative_rejection": 0.5828402366863905,
+        "false_alarm_rate": 0.047337278106508875,
+        "tau_flag": 0.14033624949008322,
+        "positive_p_yes_mean": 0.7939834328546195,
+        "negative_p_yes_mean": 0.20734096547795852,
+        "wall_sec": 9.42,
+        "score_calls": 676,
+        "prompt_style": "ast_to_linear_fol",
+        "calibration_on_extracted_dev_vocabs": true
+      },
+      "verifier_manifest_validation": {
+        "n": 676,
+        "n_positive": 338,
+        "n_negative": 338,
+        "raw_accuracy_at_0_5": 0.8535502958579881,
+        "calibration": {
+          "tau_flag": 0.1480471980316895,
+          "hard_negative_rejection": 0.5946745562130178,
+          "false_alarm_rate": 0.047337278106508875,
+          "n_positive": 338,
+          "n_negative": 338,
+          "max_false_alarm": 0.05,
+          "positive_p_yes_mean": 0.7934137983250094,
+          "negative_p_yes_mean": 0.20621577351539658,
+          "positive_p_yes_min": 0.0029810327298548972,
+          "negative_p_yes_max": 0.991422514586288
+        },
+        "tau_flag": 0.1480471980316895,
+        "hard_negative_rejection": 0.5946745562130178,
+        "false_alarm_rate": 0.047337278106508875
+      }
+    }
+  },
+  "gates_passed": false,
+  "branch_decision": "arm1_only",
+  "dataset_stats": {
+    "dataset": "tasksource/folio",
+    "split_seed": 20261224,
+    "label_balance": {
+      "train": {
+        "True": 388,
+        "False": 289,
+        "Uncertain": 324
+      },
+      "validation": {
+        "Uncertain": 69,
+        "True": 72,
+        "False": 62
+      }
+    },
+    "story_counts": {
+      "train_total": 340,
+      "validation_total": 73,
+      "story_overlap_train_val": 0,
+      "train_split_stories": 215,
+      "dev_val_stories": 42,
+      "train_split_rows": 600,
+      "dev_val_rows": 118,
+      "target_dev_val_rows": 120
+    },
+    "overlap_vs_validation": {
+      "exact_premises": 0,
+      "normalized_premises": 0,
+      "exact_conclusions": 0,
+      "normalized_conclusions": 0,
+      "train_story_ids": 0,
+      "dev_val_story_ids": 0,
+      "dev_val_conclusions": 0,
+      "dev_val_rows_any_sentence": 0,
+      "train_rows_any_sentence": 0,
+      "dropped_train_rows_due_val_sentence_overlap": 9,
+      "train_item_val_overlap": 0,
+      "dev_item_val_overlap": 0,
+      "verifier_train_val_overlap": 0,
+      "verifier_dev_val_overlap": 0,
+      "synth_a_val_overlap": 0,
+      "synth_b_val_overlap": 0
+    },
+    "parser_train_stats": {
+      "rows_total": 1001,
+      "rows_parsed_clean": 727,
+      "rows_skipped": 274,
+      "rows_dropped_val_sentence_overlap": 9,
+      "row_error_first_code": {
+        "trailing_tokens": 52,
+        "depth_exceeded": 27,
+        "syntax_error": 74,
+        "free_variable": 94,
+        "arity_conflict": 14,
+        "shadowed_binder": 5,
+        "too_many_binders": 8
+      },
+      "line_error_codes": {
+        "trailing_tokens": 67,
+        "depth_exceeded": 138,
+        "syntax_error": 103,
+        "free_variable": 118,
+        "arity_conflict": 14,
+        "shadowed_binder": 5,
+        "too_many_binders": 8
+      },
+      "z3_statuses": {
+        "consistent": 724,
+        "inconsistent_premises": 3
+      },
+      "z3_labels": {
+        "True": 174,
+        "Uncertain": 432,
+        "False": 118,
+        "None": 3
+      },
+      "roundtrip_consistent_rows": 724,
+      "roundtrip_label_agreement": 502,
+      "roundtrip_label_agreement_rate_on_consistent": 0.6933701657458563
+    },
+    "formalizer_train_items": 1619,
+    "formalizer_dev_items": 339,
+    "synth_a": {
+      "n": 2000,
+      "kinds": {
+        "synthetic": 2000
+      },
+      "max_depth": 7,
+      "max_quantifier_depth": 2
+    },
+    "synth_b": {
+      "n": 2400,
+      "kinds": {
+        "synthetic": 2400
+      },
+      "max_depth": 7,
+      "max_quantifier_depth": 2
+    },
+    "atom_format": "atom1/atom2 (arity-split, quantifier-scoped)",
+    "dev_val_stories_for_gate": 42,
+    "verifier_train": {
+      "n_pairs": 7000,
+      "n_positive": 3500,
+      "n_negative": 3500,
+      "mutation_counts": {
+        "wrong_predicate": 435,
+        "and_to_xor": 106,
+        "swapped_args": 189,
+        "added_not": 1014,
+        "atom_polarity": 690,
+        "swapped_constant": 454,
+        "xor_to_or": 15,
+        "implies_to_and": 87,
+        "flipped_implies": 90,
+        "or_to_and": 43,
+        "forall_exists": 121,
+        "dropped_not": 83,
+        "iff_to_implies": 11,
+        "or_to_xor": 45,
+        "and_to_or": 98,
+        "xor_to_and": 19
+      },
+      "seed": 20261231
+    },
+    "verifier_dev": {
+      "n_pairs": 676,
+      "n_positive": 338,
+      "n_negative": 338,
+      "mutation_counts": {
+        "wrong_predicate": 56,
+        "flipped_implies": 6,
+        "atom_polarity": 58,
+        "swapped_constant": 49,
+        "dropped_not": 9,
+        "added_not": 92,
+        "and_to_or": 11,
+        "swapped_args": 21,
+        "implies_to_and": 12,
+        "xor_to_and": 1,
+        "or_to_xor": 2,
+        "forall_exists": 10,
+        "and_to_xor": 8,
+        "or_to_and": 3
+      },
+      "seed": 20261232
+    },
+    "unique_train_story_vocab_predicates": 1090,
+    "unique_dev_story_vocab_predicates": 269,
+    "elapsed_sec": 20.99
+  },
+  "all_apps_stopped": true
+}

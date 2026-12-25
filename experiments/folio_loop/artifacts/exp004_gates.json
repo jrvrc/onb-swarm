@@ -1,0 +1,159 @@
+{
+  "schema": "onb.exp004_gates.v1",
+  "thresholds": {
+    "vocab_fallback_rate_max": 0.1,
+    "formalizer_a_sanity_pass_rate_min": 0.92,
+    "formalizer_a_arity_errors_max": 0,
+    "formalizer_a_unbound_errors_max": 0,
+    "verifier_hard_negative_rejection_branch_min": 0.72,
+    "verifier_hard_negative_rejection_target": 0.75,
+    "verifier_false_alarm_rate_max": 0.05
+  },
+  "gates_passed": false,
+  "failures": [
+    "verifier_hard_negative_rejection 0.5828 < 0.72"
+  ],
+  "vocab_extractor_dev": {
+    "n_stories": 42,
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "wall_sec": 31.72
+  },
+  "formalizer_a_dev": {
+    "items_total": 339,
+    "items_ok": 316,
+    "sanity_pass_rate": 0.9321533923303835,
+    "error_codes": {
+      "json_parse_error:JSONDecodeError": 23
+    },
+    "arity_errors": 0,
+    "unbound_variable_errors": 0,
+    "truncated_finished_false": 23,
+    "max_new_tokens": 384,
+    "raw_artifact": "/out/folio_loop/exp004/checkpoints/exp004_formalizer_cap.json"
+  },
+  "inverse_verifier_onb_dev": {
+    "n_positive": 338,
+    "n_negative": 338,
+    "hard_negative_rejection": 0.5828402366863905,
+    "false_alarm_rate": 0.047337278106508875,
+    "tau_flag": 0.14033624949008322,
+    "positive_p_yes_mean": 0.7939834328546195,
+    "negative_p_yes_mean": 0.20734096547795852,
+    "wall_sec": 9.42,
+    "score_calls": 676,
+    "prompt_style": "ast_to_linear_fol",
+    "calibration_on_extracted_dev_vocabs": true
+  },
+  "branch_decision": "arm1_only",
+  "onb_path_check": {
+    "registered_adapters": [
+      "formalizer_a",
+      "formalizer_b",
+      "inverse_verifier"
+    ],
+    "layer_indices": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "frozen_trunk_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "active_upper_layers": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "merged_seen": false,
+    "prefill_disabled_verified": true,
+    "idle_drift_max_abs_diff": 0.0,
+    "idle_drift_zero": true,
+    "idle_drift_pct": 0.0,
+    "fork_contract": {
+      "schema": "onb.fork.v2",
+      "num_layers": 28,
+      "sensor_taps": [
+        16
+      ],
+      "L_fork": 16,
+      "tau_layers": [
+        16,
+        20,
+        24,
+        26
+      ],
+      "adapter_start_layer": 17,
+      "adapter_end_layer": 27,
+      "upper_layers_only": true,
+      "prefix_bytes_unchanged": true
+    },
+    "verifier_path": "onb_fork_v2_active_upper_prefill_17_27_lora",
+    "verifier_onb_path_dev": {
+      "n_positive": 338,
+      "n_negative": 338,
+      "hard_negative_rejection": 0.5828402366863905,
+      "false_alarm_rate": 0.047337278106508875,
+      "tau_flag": 0.14033624949008322,
+      "positive_p_yes_mean": 0.7939834328546195,
+      "negative_p_yes_mean": 0.20734096547795852,
+      "wall_sec": 9.42,
+      "score_calls": 676,
+      "prompt_style": "ast_to_linear_fol",
+      "calibration_on_extracted_dev_vocabs": true
+    },
+    "verifier_manifest_validation": {
+      "n": 676,
+      "n_positive": 338,
+      "n_negative": 338,
+      "raw_accuracy_at_0_5": 0.8535502958579881,
+      "calibration": {
+        "tau_flag": 0.1480471980316895,
+        "hard_negative_rejection": 0.5946745562130178,
+        "false_alarm_rate": 0.047337278106508875,
+        "n_positive": 338,
+        "n_negative": 338,
+        "max_false_alarm": 0.05,
+        "positive_p_yes_mean": 0.7934137983250094,
+        "negative_p_yes_mean": 0.20621577351539658,
+        "positive_p_yes_min": 0.0029810327298548972,
+        "negative_p_yes_max": 0.991422514586288
+      },
+      "tau_flag": 0.1480471980316895,
+      "hard_negative_rejection": 0.5946745562130178,
+      "false_alarm_rate": 0.047337278106508875
+    }
+  }
+}
