@@ -1,0 +1,20 @@
+{
+  "schema": "onb.folio_exp003_modal_spend.v1",
+  "train_usd": 0.34705475,
+  "train_apps": {
+    "ap-pZyEVRlDUeaecYYVLIJ6rZ_gated_train": 0.34705475
+  },
+  "eval_usd": 0.0,
+  "eval_launched": false,
+  "eval_launched_reason": "hard dev_val gates failed per protocol; Step 4 eval not launched",
+  "total_usd": 0.34705475,
+  "train_allocation_usd": 0.6,
+  "eval_allocation_usd": 0.4,
+  "task_cap_usd": 1.0,
+  "task_remaining_under_cap_usd": 0.65294525,
+  "train_allocation_remaining_usd": 0.25294525,
+  "available_balance_before_exp003_usd": 1.78299979,
+  "available_balance_untouched_after_usd": 1.43594504,
+  "all_apps_stopped": true,
+  "accounting_basis": "Modal billing report per-app buckets (actual billed cost) for 2026-12-25"
+}

@@ -1,0 +1,386 @@
+{
+  "schema": "onb.exp003_gates.v1",
+  "thresholds": {
+    "vocab_fallback_rate_max": 0.1,
+    "formalizer_a_sanity_pass_rate_min": 0.92,
+    "formalizer_a_arity_errors_max": 0,
+    "formalizer_a_unbound_errors_max": 0,
+    "verifier_hard_negative_rejection_min": 0.75,
+    "verifier_false_alarm_rate_max": 0.05
+  },
+  "gates_passed": false,
+  "failures": [
+    "formalizer_a_sanity_pass_rate 0.7699 < 0.92",
+    "verifier_hard_negative_rejection 0.4793 < 0.75"
+  ],
+  "vocab_extractor_dev": {
+    "n_stories": 42,
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "generated_tokens": 2357,
+    "wall_sec": 31.99,
+    "per_story": [
+      {
+        "story_id": "5",
+        "fallback_used": false,
+        "predicates": 11,
+        "constants": 0,
+        "generated_tokens": 113,
+        "parse_error": null
+      },
+      {
+        "story_id": "8",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 39,
+        "parse_error": null
+      },
+      {
+        "story_id": "13",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 50,
+        "parse_error": null
+      },
+      {
+        "story_id": "32",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 1,
+        "generated_tokens": 31,
+        "parse_error": null
+      },
+      {
+        "story_id": "41",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 46,
+        "parse_error": null
+      },
+      {
+        "story_id": "56",
+        "fallback_used": false,
+        "predicates": 5,
+        "constants": 0,
+        "generated_tokens": 61,
+        "parse_error": null
+      },
+      {
+        "story_id": "60",
+        "fallback_used": false,
+        "predicates": 7,
+        "constants": 0,
+        "generated_tokens": 83,
+        "parse_error": null
+      },
+      {
+        "story_id": "62",
+        "fallback_used": false,
+        "predicates": 8,
+        "constants": 0,
+        "generated_tokens": 89,
+        "parse_error": null
+      },
+      {
+        "story_id": "66",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 44,
+        "parse_error": null
+      },
+      {
+        "story_id": "68",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 43,
+        "parse_error": null
+      },
+      {
+        "story_id": "74",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 1,
+        "generated_tokens": 32,
+        "parse_error": null
+      },
+      {
+        "story_id": "84",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 0,
+        "generated_tokens": 29,
+        "parse_error": null
+      },
+      {
+        "story_id": "86",
+        "fallback_used": false,
+        "predicates": 7,
+        "constants": 0,
+        "generated_tokens": 101,
+        "parse_error": null
+      },
+      {
+        "story_id": "95",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 38,
+        "parse_error": null
+      },
+      {
+        "story_id": "102",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 0,
+        "generated_tokens": 29,
+        "parse_error": null
+      },
+      {
+        "story_id": "122",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 43,
+        "parse_error": null
+      },
+      {
+        "story_id": "160",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 39,
+        "parse_error": null
+      },
+      {
+        "story_id": "170",
+        "fallback_used": false,
+        "predicates": 5,
+        "constants": 0,
+        "generated_tokens": 63,
+        "parse_error": null
+      },
+      {
+        "story_id": "177",
+        "fallback_used": false,
+        "predicates": 6,
+        "constants": 0,
+        "generated_tokens": 82,
+        "parse_error": null
+      },
+      {
+        "story_id": "196",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 37,
+        "parse_error": null
+      },
+      {
+        "story_id": "207",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 0,
+        "generated_tokens": 27,
+        "parse_error": null
+      },
+      {
+        "story_id": "208",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 5,
+        "generated_tokens": 42,
+        "parse_error": null
+      },
+      {
+        "story_id": "220",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 0,
+        "generated_tokens": 26,
+        "parse_error": null
+      },
+      {
+        "story_id": "238",
+        "fallback_used": false,
+        "predicates": 7,
+        "constants": 0,
+        "generated_tokens": 95,
+        "parse_error": null
+      },
+      {
+        "story_id": "243",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 56,
+        "parse_error": null
+      },
+      {
+        "story_id": "244",
+        "fallback_used": false,
+        "predicates": 2,
+        "constants": 1,
+        "generated_tokens": 34,
+        "parse_error": null
+      },
+      {
+        "story_id": "271",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 41,
+        "parse_error": null
+      },
+      {
+        "story_id": "291",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 39,
+        "parse_error": null
+      },
+      {
+        "story_id": "298",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 1,
+        "generated_tokens": 45,
+        "parse_error": null
+      },
+      {
+        "story_id": "329",
+        "fallback_used": false,
+        "predicates": 7,
+        "constants": 0,
+        "generated_tokens": 97,
+        "parse_error": null
+      },
+      {
+        "story_id": "338",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 38,
+        "parse_error": null
+      },
+      {
+        "story_id": "339",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 62,
+        "parse_error": null
+      },
+      {
+        "story_id": "346",
+        "fallback_used": false,
+        "predicates": 5,
+        "constants": 0,
+        "generated_tokens": 78,
+        "parse_error": null
+      },
+      {
+        "story_id": "390",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 62,
+        "parse_error": null
+      },
+      {
+        "story_id": "403",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 41,
+        "parse_error": null
+      },
+      {
+        "story_id": "406",
+        "fallback_used": false,
+        "predicates": 3,
+        "constants": 0,
+        "generated_tokens": 51,
+        "parse_error": null
+      },
+      {
+        "story_id": "411",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 68,
+        "parse_error": null
+      },
+      {
+        "story_id": "438",
+        "fallback_used": false,
+        "predicates": 5,
+        "constants": 0,
+        "generated_tokens": 60,
+        "parse_error": null
+      },
+      {
+        "story_id": "469",
+        "fallback_used": false,
+        "predicates": 7,
+        "constants": 0,
+        "generated_tokens": 84,
+        "parse_error": null
+      },
+      {
+        "story_id": "473",
+        "fallback_used": false,
+        "predicates": 4,
+        "constants": 0,
+        "generated_tokens": 47,
+        "parse_error": null
+      },
+      {
+        "story_id": "476",
+        "fallback_used": false,
+        "predicates": 8,
+        "constants": 0,
+        "generated_tokens": 88,
+        "parse_error": null
+      },
+      {
+        "story_id": "486",
+        "fallback_used": false,
+        "predicates": 9,
+        "constants": 0,
+        "generated_tokens": 84,
+        "parse_error": null
+      }
+    ]
+  },
+  "formalizer_a_dev": {
+    "items_total": 339,
+    "items_ok": 261,
+    "sanity_pass_rate": 0.7699115044247787,
+    "error_codes": {
+      "json_parse_error:JSONDecodeError": 78
+    },
+    "arity_errors": 0,
+    "unbound_variable_errors": 0,
+    "op_first_rate": 1.0,
+    "generated_tokens": 33833,
+    "wall_sec": 303.41,
+    "vocab_source": "dev_val extracted vocabs (same pipeline as eval)"
+  },
+  "inverse_verifier_onb_dev": {
+    "n_positive": 338,
+    "n_negative": 338,
+    "hard_negative_rejection": 0.47928994082840237,
+    "false_alarm_rate": 0.04437869822485207,
+    "tau_flag": 0.10669059394565118,
+    "positive_p_yes_mean": 0.709308260424399,
+    "negative_p_yes_mean": 0.266704850936404,
+    "wall_sec": 14.55,
+    "score_calls": 676
+  }
+}

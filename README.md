@@ -115,7 +115,7 @@ The certified `917/1,000` run exposed one initially-solved regression (`lgp-test
 
 ## Next experiments
 
-1. **FOLIO multi-role swarm (EXP-002, completed — negative):** 4-role loop reached `36.9%` vs frozen Direct `45.3%`; next lever is fixing frozen-base Vocab Extractor repetition/truncation and formalizer variable binding before a re-run (see `EXPERIMENTS.md` EXP-002).
+1. **FOLIO v2 (EXP-003, blocked at hard dev_val gates — no eval):** scoped XGrammar removed arity/unbound errors and the vocab guard fixed fallback (`43/73 -> 0/42`), but Formalizer A sanity pass (`77.0% < 92%`) and verifier rejection (`47.9% < 75%`) failed gates, so validation eval was not launched; see `EXPERIMENTS.md` EXP-003.
 2. **Byzantine contagion & immune swarm phase transitions** — inject adversarial/timeout/poisoned roles over signed replication packets (`onb.sync.v1`) and map consensus breakdown vs pheromone `rho` / quorum thresholds.
 3. **`.nmod` social emergence** — exchange cartridge-level "memes" (bounded LoRA/task deltas) between frozen hosts through the ONB cartridge bus (`onb.cartridge`/`onb.fork`) and measure emergent task specialization.
 

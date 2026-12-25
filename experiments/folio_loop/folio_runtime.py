@@ -626,6 +626,7 @@ def train_verifier_onb_path(
     max_train_seconds: float = 220.0,
     device: str = "cuda",
     dtype_name: str = "bfloat16",
+    soup_top_k: int = 2,
     log_fn: Callable[[str], None] = print,
 ) -> Dict[str, Any]:
     t0 = time.time()
@@ -655,9 +656,11 @@ def train_verifier_onb_path(
     dtype = torch.bfloat16 if str(dtype_name).lower() in ("bf16", "bfloat16") else torch.float32
     rng = torch.Generator()
     rng.manual_seed(int(seed))
-    best_state: Optional[Dict[str, torch.Tensor]] = None
-    best_metric = None
+    epoch_candidates: List[
+        Tuple[Tuple[float, float, float], Dict[str, torch.Tensor], Dict[str, Any], int]
+    ] = []
     best_gate: Optional[Dict[str, Any]] = None
+    soup_info: Dict[str, Any] = {"enabled": bool(int(soup_top_k) >= 2), "used": False}
     steps = 0
     losses: List[float] = []
     epochs_completed = 0
@@ -758,23 +761,78 @@ def train_verifier_onb_path(
                 }
             )
         )
-        if best_metric is None or metric_key > best_metric:
-            best_metric = metric_key
-            best_gate = metrics
-            best_state = {
-                name: p.detach().clone()
-                for name, p in model.named_parameters()
-                if p.requires_grad
-            }
+        snapshot = {
+            name: p.detach().clone()
+            for name, p in model.named_parameters()
+            if p.requires_grad
+        }
+        epoch_candidates.append((metric_key, snapshot, metrics, epoch + 1))
         if not hit_budget:
             epochs_completed += 1
         if hit_budget:
             break
-    if best_state is not None:
+    # Select best single epoch and optionally a 2-checkpoint weight soup.
+    chosen_state: Optional[Dict[str, torch.Tensor]] = None
+    if epoch_candidates:
+        ranked = sorted(epoch_candidates, key=lambda x: x[0], reverse=True)
+        best_key, chosen_state, best_gate, best_epoch = ranked[0]
+        soup_info["best_single_epoch"] = int(best_epoch)
+        soup_info["best_single_metric"] = {
+            "hard_negative_rejection": float(best_gate["hard_negative_rejection"]),
+            "false_alarm_rate": float(best_gate["false_alarm_rate"]),
+            "raw_accuracy_at_0_5": float(best_gate["raw_accuracy_at_0_5"]),
+        }
+        top_k = max(1, min(int(soup_top_k), len(ranked)))
+        soup_info["top_k"] = int(top_k)
+        if top_k >= 2:
+            soup_state = {
+                name: sum(ranked[i][1][name].float() for i in range(top_k)) / float(top_k)
+                for name in ranked[0][1]
+            }
+            with torch.no_grad():
+                for name, p in model.named_parameters():
+                    if p.requires_grad and name in soup_state:
+                        p.copy_(soup_state[name].to(device=p.device, dtype=p.dtype))
+            soup_metrics = evaluate_verifier_onb_path(
+                model,
+                tokenizer,
+                val_items,
+                yes_id=yes_id,
+                no_id=no_id,
+                device=device,
+                batch_size=64,
+            )
+            soup_key = (
+                float(soup_metrics["hard_negative_rejection"]),
+                -float(soup_metrics["false_alarm_rate"]),
+                float(soup_metrics["raw_accuracy_at_0_5"]),
+            )
+            soup_info["soup_metric"] = {
+                "hard_negative_rejection": float(soup_metrics["hard_negative_rejection"]),
+                "false_alarm_rate": float(soup_metrics["false_alarm_rate"]),
+                "raw_accuracy_at_0_5": float(soup_metrics["raw_accuracy_at_0_5"]),
+            }
+            soup_info["soup_epochs"] = [int(ranked[i][3]) for i in range(top_k)]
+            log_fn(
+                json.dumps(
+                    {
+                        "stage": "verifier_soup_eval",
+                        "soup_epochs": soup_info["soup_epochs"],
+                        "hard_negative_rejection": soup_metrics["hard_negative_rejection"],
+                        "false_alarm_rate": soup_metrics["false_alarm_rate"],
+                        "tau_flag": soup_metrics["tau_flag"],
+                    }
+                )
+            )
+            if soup_key >= best_key:
+                chosen_state = soup_state
+                best_gate = soup_metrics
+                soup_info["used"] = True
+    if chosen_state is not None:
         with torch.no_grad():
             for name, p in model.named_parameters():
-                if p.requires_grad and name in best_state:
-                    p.copy_(best_state[name].to(device=p.device, dtype=p.dtype))
+                if p.requires_grad and name in chosen_state:
+                    p.copy_(chosen_state[name].to(device=p.device, dtype=p.dtype))
     base_unchanged = frozen_layers_unchanged(model, base_snapshot)
     model.eval()
     out_path = Path(out_dir)
@@ -807,6 +865,7 @@ def train_verifier_onb_path(
         "verifier_train_path": "onb_frozen_prefill_last_token_lora",
         "gate_metric_path": "onb_frozen_prefill_last_token_lora",
         "validation": best_gate,
+        "checkpoint_soup": soup_info,
         "tau_flag": float((best_gate or {}).get("tau_flag", 0.5)),
     }
 
@@ -1180,6 +1239,8 @@ def decode_constrained_frozen_batch(
     temperature: float = 0.0,
     batch_size: int = 8,
     seed_base: int = 2000,
+    repetition_penalty: float = 1.0,
+    no_repeat_guard: Any = None,
 ) -> List[Dict[str, Any]]:
     """Batched frozen-host constrained JSON generation (no LoRA active)."""
     if not prompts:
@@ -1244,6 +1305,26 @@ def decode_constrained_frozen_batch(
                         prefix_ids_batch=[list(g) for g in generated],
                         finished_batch=list(finished),
                     )
+                    if float(repetition_penalty or 1.0) != 1.0:
+                        masked = masked.clone()
+                        pen = float(repetition_penalty)
+                        for r in active:
+                            seen_ids = {int(t) for t in generated[r]}
+                            if not seen_ids:
+                                continue
+                            idx_t = torch.tensor(
+                                sorted(seen_ids), dtype=torch.long, device=masked.device
+                            )
+                            vals = masked[r, idx_t]
+                            masked[r, idx_t] = torch.where(
+                                vals > 0, vals / pen, vals * pen
+                            )
+                    if no_repeat_guard is not None:
+                        prefix_texts = [
+                            tokenizer.decode(generated[r], skip_special_tokens=True)
+                            for r in range(batch)
+                        ]
+                        masked = no_repeat_guard.mask_logits(masked, prefix_texts)
                     if temp > 0.0:
                         probs = torch.softmax(masked.float() / temp, dim=-1).clamp_min(0.0)
                         tokens = torch.zeros(batch, dtype=torch.long, device=device)

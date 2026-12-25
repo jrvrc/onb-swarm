@@ -30,6 +30,7 @@ cap)* so an over-permissive database can never raise a hard ceiling.
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sqlite3
@@ -59,8 +60,15 @@ HARD_MAX_FORMULAS = 40
 HARD_MAX_QUANTIFIER_DEPTH = 3
 MAX_ARITY = 4
 
+ATOM_OPS: Tuple[str, ...] = ("atom1", "atom2", "atom3", "atom4")
+LEGACY_ATOM_OP = "atom"
+_ATOM_ARG_KEYS: Tuple[str, ...] = ("a", "b", "c", "d")
 NODE_OPS: Tuple[str, ...] = (
     "atom",
+    "atom1",
+    "atom2",
+    "atom3",
+    "atom4",
     "not",
     "and",
     "or",
@@ -72,6 +80,35 @@ NODE_OPS: Tuple[str, ...] = (
 )
 BINARY_OPS: Tuple[str, ...] = ("and", "or", "xor", "implies", "iff")
 QUANTIFIER_OPS: Tuple[str, ...] = ("forall", "exists")
+
+
+def is_atom_op(op: Any) -> bool:
+    return str(op) == LEGACY_ATOM_OP or str(op) in ATOM_OPS
+
+
+def atom_op_for_arity(arity: int) -> str:
+    arity = int(arity)
+    if 1 <= arity <= len(_ATOM_ARG_KEYS):
+        return f"atom{arity}"
+    return LEGACY_ATOM_OP
+
+
+def atom_op_arity(op: Any) -> Optional[int]:
+    op = str(op)
+    if op in ATOM_OPS:
+        return int(op[4:])
+    return None
+
+
+def atom_parts(node: Mapping[str, Any]) -> Tuple[str, List[Any], bool]:
+    """Return ``(pred, args, neg)`` for atom/atom1..atom4 nodes."""
+    op = str(node.get("op", ""))
+    if op in ATOM_OPS:
+        arity = int(op[4:])
+        args = [node.get(k) for k in _ATOM_ARG_KEYS[:arity]]
+    else:
+        args = list(node.get("args") or [])
+    return str(node.get("pred")), args, bool(node.get("neg", False))
 
 _PRED_NAME_RE = re.compile(r"^[^\s(){},]+$")
 
@@ -217,6 +254,13 @@ def canonical_node(node: Any) -> Dict[str, Any]:
     if not isinstance(node, Mapping):
         raise ValueError("AST node must be a mapping")
     op = str(node.get("op", ""))
+    if op in ATOM_OPS:
+        arity = int(op[4:])
+        out: Dict[str, Any] = {"op": op, "pred": node.get("pred")}
+        for key in _ATOM_ARG_KEYS[:arity]:
+            out[key] = node.get(key)
+        out["neg"] = bool(node.get("neg", False))
+        return out
     if op == "atom":
         return {
             "op": "atom",
@@ -253,7 +297,7 @@ def ast_depth(node: Mapping[str, Any]) -> int:
     if not isinstance(node, Mapping):
         return 0
     op = node.get("op")
-    if op == "atom":
+    if is_atom_op(op):
         return 1
     if op == "not":
         return 1 + ast_depth(node.get("arg"))
@@ -289,86 +333,155 @@ def build_fol_ast_schema(
     vocab: Mapping[str, Any],
     *,
     max_depth: int = HARD_MAX_DEPTH,
+    max_quantifier_depth: int = HARD_MAX_QUANTIFIER_DEPTH,
     predicates: Optional[Sequence[str]] = None,
     constants: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
-    """Build recursive ``onb.schema.v2`` schema with ``op`` first.
+    """Build arity-split, quantifier-scoped ``onb.schema.v2`` schema.
 
-    ``predicates``/``constants`` may be passed explicitly to skip re-normalising
-    an already canonical vocabulary.
+    * Atoms are split strictly by arity (``atom1`` / ``atom2`` / ...), with a
+      predicate enum containing only the story predicates of that exact arity.
+    * Each atom's term enum contains the story constants plus only the
+      variables bound by enclosing ``forall``/``exists`` quantifiers.  At the
+      root no variables are allowed.
+    * Quantifiers bind canonical names by nesting depth (``x`` then ``y`` then
+      ``z``) and recursion is bounded by ``max_depth`` and
+      ``max_quantifier_depth``.
+    * Every object property order is explicit and ``op`` is always first
+      (``sort_keys=False``; never alphabetically sorted).
     """
     if predicates is None or constants is None:
         norm = normalize_vocab(vocab)
-        pred_names = [p["name"] for p in norm["predicates"]]
-        const_names = list(norm["constants"])
     else:
-        pred_names = sorted({str(p) for p in predicates})
-        const_names = sorted({str(c) for c in constants})
+        norm = normalize_vocab(
+            {
+                "predicates": [
+                    {"name": str(p), "arity": 1} for p in predicates
+                ],
+                "constants": [str(c) for c in constants],
+            }
+        )
+    const_names = list(norm["constants"])
+    preds_by_arity: Dict[int, List[str]] = {}
+    for p in norm["predicates"]:
+        arity = int(p["arity"])
+        if 1 <= arity <= len(_ATOM_ARG_KEYS):
+            preds_by_arity.setdefault(arity, []).append(str(p["name"]))
+    for arity in preds_by_arity:
+        preds_by_arity[arity] = sorted(set(preds_by_arity[arity]))
+    arities = sorted(preds_by_arity)
 
-    arg_enum = sorted(set(VARS) | set(const_names))
-    atom_def = {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["op", "pred", "args", "neg"],
-        "properties": {
-            "op": {"const": "atom"},
-            "pred": {"type": "string", "enum": pred_names},
-            "args": {
-                "type": "array",
-                "minItems": 0,
-                "maxItems": MAX_ARITY,
-                "items": {"type": "string", "enum": arg_enum},
-            },
-            "neg": {"type": "boolean"},
-        },
-    }
-    defs: Dict[str, Any] = {"atom": atom_def}
-    refs: List[Dict[str, Any]] = [{"$ref": "#/$defs/atom"}]
-    defs["not"] = {
-        "type": "object",
-        "additionalProperties": False,
-        "required": ["op", "arg"],
-        "properties": {
-            "op": {"const": "not"},
-            "arg": {"$ref": "#/$defs/node"},
-        },
-    }
-    refs.append({"$ref": "#/$defs/not"})
-    for op in BINARY_OPS:
-        defs[op] = {
-            "type": "object",
-            "additionalProperties": False,
-            "required": ["op", "left", "right"],
-            "properties": {
-                "op": {"const": op},
-                "left": {"$ref": "#/$defs/node"},
-                "right": {"$ref": "#/$defs/node"},
-            },
-        }
-        refs.append({"$ref": f"#/$defs/{op}"})
-    for op in QUANTIFIER_OPS:
-        defs[op] = {
-            "type": "object",
-            "additionalProperties": False,
-            "required": ["op", "var", "body"],
-            "properties": {
-                "op": {"const": op},
-                "var": {"type": "string", "enum": list(VARS)},
-                "body": {"$ref": "#/$defs/node"},
-            },
-        }
-        refs.append({"$ref": f"#/$defs/{op}"})
-    defs["node"] = {"anyOf": refs}
+    max_d = max(0, min(int(max_depth), HARD_MAX_DEPTH))
+    max_q = max(0, min(int(max_quantifier_depth), HARD_MAX_QUANTIFIER_DEPTH))
+
+    defs: Dict[str, Any] = {}
+    atom_memo: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    node_memo: Dict[Tuple[int, int], Optional[Dict[str, Any]]] = {}
+
+    def term_enum_for(qd: int) -> List[str]:
+        return sorted(set(const_names) | set(VARS[:qd]))
+
+    def atom_ref(arity: int, qd: int) -> Optional[Dict[str, Any]]:
+        term_enum = term_enum_for(qd)
+        if not term_enum:
+            return None
+        memo_key = (arity, qd)
+        if memo_key not in atom_memo:
+            name = f"atom{arity}_q{qd}"
+            keys = ["op", "pred", *list(_ATOM_ARG_KEYS[:arity]), "neg"]
+            props: Dict[str, Any] = {
+                "op": {"const": f"atom{arity}"},
+                "pred": {"type": "string", "enum": list(preds_by_arity[arity])},
+            }
+            for key in _ATOM_ARG_KEYS[:arity]:
+                props[key] = {"type": "string", "enum": list(term_enum)}
+            props["neg"] = {"type": "boolean"}
+            defs[name] = {
+                "type": "object",
+                "additionalProperties": False,
+                "required": keys,
+                "properties": props,
+            }
+            atom_memo[memo_key] = {"$ref": f"#/$defs/{name}"}
+        return atom_memo[memo_key]
+
+    def node_ref(r: int, qd: int) -> Optional[Dict[str, Any]]:
+        memo_key = (r, qd)
+        if memo_key in node_memo:
+            return node_memo[memo_key]
+        key = f"node_r{r}_q{qd}"
+        variants: List[Dict[str, Any]] = []
+        for arity in arities:
+            aref = atom_ref(arity, qd)
+            if aref is not None:
+                variants.append(aref)
+        if r >= 1:
+            child = node_ref(r - 1, qd)
+            if child is not None:
+                variants.append(
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["op", "arg"],
+                        "properties": {
+                            "op": {"const": "not"},
+                            "arg": copy.deepcopy(child),
+                        },
+                    }
+                )
+                variants.append(
+                    {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "required": ["op", "left", "right"],
+                        "properties": {
+                            "op": {"type": "string", "enum": list(BINARY_OPS)},
+                            "left": copy.deepcopy(child),
+                            "right": copy.deepcopy(child),
+                        },
+                    }
+                )
+            if qd < max_q and qd < len(VARS):
+                qchild = node_ref(r - 1, qd + 1)
+                if qchild is not None:
+                    variants.append(
+                        {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": ["op", "var", "body"],
+                            "properties": {
+                                "op": {
+                                    "type": "string",
+                                    "enum": list(QUANTIFIER_OPS),
+                                },
+                                "var": {"const": str(VARS[qd])},
+                                "body": copy.deepcopy(qchild),
+                            },
+                        }
+                    )
+        if not variants:
+            node_memo[memo_key] = None
+            return None
+        defs[key] = {"anyOf": variants}
+        ref = {"$ref": f"#/$defs/{key}"}
+        node_memo[memo_key] = ref
+        return ref
+
+    root_ref = node_ref(max_d, 0)
+    if root_ref is None:
+        raise ValueError(
+            "vocabulary cannot form any schema-valid formula within depth/scope caps"
+        )
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "title": "onb.fol_ast.v2",
+        "title": "onb.fol_ast.v2.scoped",
         "description": (
-            f"Compact First-Order Logic AST (op first, max depth {int(max_depth)})."
+            "Arity-split quantifier-scoped First-Order Logic AST "
+            f"(op first, max depth {max_d}, max quantifiers {max_q})."
         ),
-        "anyOf": refs,
+        "anyOf": [root_ref],
         "$defs": defs,
     }
-
 
 def schema_property_order(schema: Mapping[str, Any]) -> Dict[str, List[str]]:
     """Return property-key order for every object schema (for order tests)."""
@@ -434,12 +547,23 @@ def sanity_gate(
         errors.append({"code": "unsupported_op", "message": f"unsupported op {op!r}"})
         return {"ok": False, "errors": errors, "depth": _depth, "max_quantifier_depth": _qdepth}
 
-    expected_keys = {
-        "atom": {"op", "pred", "args", "neg"},
-        "not": {"op", "arg"},
-        "forall": {"op", "var", "body"},
-        "exists": {"op", "var", "body"},
-    }.get(str(op), {"op", "left", "right"})
+    if is_atom_op(op):
+        if op == "atom":
+            expected_keys = {"op", "pred", "args", "neg"}
+        else:
+            arity_op = int(str(op)[4:])
+            expected_keys = {
+                "op",
+                "pred",
+                *list(_ATOM_ARG_KEYS[:arity_op]),
+                "neg",
+            }
+    elif op in ("not",):
+        expected_keys = {"op", "arg"}
+    elif op in QUANTIFIER_OPS:
+        expected_keys = {"op", "var", "body"}
+    else:
+        expected_keys = {"op", "left", "right"}
     extra = set(node.keys()) - expected_keys
     missing = expected_keys - set(node.keys())
     if extra:
@@ -448,12 +572,12 @@ def sanity_gate(
         errors.append({"code": "missing_keys", "message": f"missing keys {sorted(missing)}"})
     if errors and (extra or missing):
         # Continue only if structurally usable; otherwise stop.
-        if op == "atom" and missing:
+        if is_atom_op(op) and missing:
             return {"ok": False, "errors": errors, "depth": _depth, "max_quantifier_depth": _qdepth}
-        if op != "atom" and (missing & {"left", "right", "arg", "body"}):
+        if not is_atom_op(op) and (missing & {"left", "right", "arg", "body"}):
             return {"ok": False, "errors": errors, "depth": _depth, "max_quantifier_depth": _qdepth}
 
-    if op == "atom":
+    if is_atom_op(op):
         pred = node.get("pred")
         if not isinstance(pred, str) or (pred != EQ_PRED and pred not in preds):
             errors.append(
@@ -463,17 +587,24 @@ def sanity_gate(
         neg = node.get("neg")
         if not isinstance(neg, bool):
             errors.append({"code": "invalid_neg", "message": "atom.neg must be bool"})
-        args = node.get("args")
-        if not isinstance(args, list):
-            errors.append({"code": "invalid_args", "message": "atom.args must be a list"})
-            return {"ok": False, "errors": errors, "depth": _depth, "max_quantifier_depth": _qdepth}
-        arity = 2 if pred == EQ_PRED else int(preds[pred])
-        if len(args) != arity:
+        if op == "atom":
+            args = node.get("args")
+            if not isinstance(args, list):
+                errors.append({"code": "invalid_args", "message": "atom.args must be a list"})
+                return {"ok": False, "errors": errors, "depth": _depth, "max_quantifier_depth": _qdepth}
+            arity = 2 if pred == EQ_PRED else int(preds[pred])
+            got_arity = len(args)
+        else:
+            arity_op = int(str(op)[4:])
+            args = [node.get(k) for k in _ATOM_ARG_KEYS[:arity_op]]
+            arity = 2 if pred == EQ_PRED else int(preds[pred])
+            got_arity = arity_op
+        if got_arity != arity:
             errors.append(
                 {
                     "code": "arity_mismatch",
-                    "message": f"{pred}: got {len(args)} args, expected {arity}",
-                    "details": {"pred": pred, "got": len(args), "expected": arity},
+                    "message": f"{pred}: got {got_arity} args, expected {arity}",
+                    "details": {"pred": pred, "got": got_arity, "expected": arity},
                 }
             )
         for i, arg in enumerate(args):
@@ -596,10 +727,10 @@ def _z3_build(
     z3_mod: Any,
 ) -> Any:
     op = node.get("op")
-    if op == "atom":
-        pred = str(node.get("pred"))
+    if is_atom_op(op):
+        pred, raw_args, neg = atom_parts(node)
         args = []
-        for a in node.get("args") or []:
+        for a in raw_args:
             key = str(a)
             if key in var_exprs and key != "__sort__":
                 args.append(var_exprs[key])
@@ -611,7 +742,7 @@ def _z3_build(
             expr = args[0] == args[1]
         else:
             expr = pred_fns[pred](*args)
-        if bool(node.get("neg", False)):
+        if neg:
             expr = z3_mod.Not(expr)
         return expr
     if op == "not":
@@ -1203,7 +1334,13 @@ class _Parser:
             left = self._resolve_arg(name, pos)
             right = self._resolve_arg(rhs_tok[1], rhs_tok[2])
             eq = canonical_node(
-                {"op": "atom", "pred": EQ_PRED, "args": [left, right], "neg": False}
+                {
+                    "op": atom_op_for_arity(2),
+                    "pred": EQ_PRED,
+                    "a": left,
+                    "b": right,
+                    "neg": False,
+                }
             )
             if op_tok == "NEQ":
                 return canonical_node({"op": "not", "arg": eq})
@@ -1223,8 +1360,20 @@ class _Parser:
                         continue
                     break
             self.take("RPAREN")
+            if not args:
+                return canonical_node(
+                    {"op": "atom", "pred": name, "args": [], "neg": False}
+                )
             return canonical_node(
-                {"op": "atom", "pred": name, "args": args, "neg": False}
+                {
+                    "op": atom_op_for_arity(len(args)),
+                    "pred": name,
+                    **{
+                        key: arg
+                        for key, arg in zip(_ATOM_ARG_KEYS, args)
+                    },
+                    "neg": False,
+                }
             )
         raise FolParseError(
             "expected_parenthesis",
@@ -1251,9 +1400,10 @@ def _collect_symbols(
     bound: Sequence[str] = (),
 ) -> None:
     op = node.get("op")
-    if op == "atom":
-        pred = str(node.get("pred"))
-        args = [str(a) for a in (node.get("args") or [])]
+    if is_atom_op(op):
+        pred, raw_args, _neg = atom_parts(node)
+        pred = str(pred)
+        args = [str(a) for a in raw_args]
         arity = len(args)
         if pred == EQ_PRED:
             if arity != 2:
@@ -1417,6 +1567,12 @@ def collect_story_vocab(
 
 __all__ = [
     "SCHEMA_VERSION",
+    "ATOM_OPS",
+    "LEGACY_ATOM_OP",
+    "atom_op_for_arity",
+    "atom_parts",
+    "atom_op_arity",
+    "is_atom_op",
     "RESULT_SCHEMA",
     "STATUS_CONSISTENT",
     "STATUS_INCONSISTENT_PREMISES",

@@ -20,11 +20,14 @@ from onb_swarm.fol_compiler import (
     EQ_PRED,
     LABELS,
     VARS,
+    atom_op_for_arity,
+    atom_parts,
     ast_depth,
     ast_max_quantifier_depth,
     ast_to_json,
     canonical_node,
     collect_story_vocab,
+    is_atom_op,
     normalize_vocab,
     sanity_gate,
 )
@@ -37,7 +40,11 @@ SYNTH_B_SEED = 20261233
 
 VOCAB_SCHEMA = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "onb.fol_vocab.v1",
+    "title": "onb.fol_vocab.v2",
+    "description": (
+        "Compact non-repeating FOL vocabulary: at most 16 predicates and 12 "
+        "constants; generate distinct symbols and stop when done."
+    ),
     "type": "object",
     "additionalProperties": False,
     "required": ["predicates", "constants"],
@@ -45,21 +52,21 @@ VOCAB_SCHEMA = {
         "predicates": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 28,
+            "maxItems": 16,
             "items": {
                 "type": "object",
                 "additionalProperties": False,
                 "required": ["name", "arity"],
                 "properties": {
-                    "name": {"type": "string", "minLength": 1, "maxLength": 48},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 40},
                     "arity": {"type": "integer", "minimum": 1, "maximum": 4},
                 },
             },
         },
         "constants": {
             "type": "array",
-            "maxItems": 32,
-            "items": {"type": "string", "minLength": 1, "maxLength": 48},
+            "maxItems": 12,
+            "items": {"type": "string", "minLength": 1, "maxLength": 40},
         },
     },
 }
@@ -93,10 +100,11 @@ def format_vocab_block(vocab: Mapping[str, Any]) -> str:
 def formalizer_prompt(sentence: str, vocab: Mapping[str, Any]) -> str:
     return (
         "Translate the sentence into a compact First-Order Logic JSON AST.\n"
-        "Use ONLY the listed predicates (exact name/arity) and constants; "
-        "variables are x, y, z.\n"
+        "Use ONLY the listed predicates with their exact arity and constants; "
+        "bind variables with forall/exists (x, then y, then z).\n"
         "Node shapes (op first): "
-        "{\"op\":\"atom\",\"pred\":name,\"args\":[var_or_const],\"neg\":false}; "
+        "{\"op\":\"atom1\",\"pred\":unary,\"a\":term,\"neg\":false}; "
+        "{\"op\":\"atom2\",\"pred\":binary,\"a\":term,\"b\":term,\"neg\":false}; "
         "{\"op\":\"not\",\"arg\":node}; "
         "{\"op\":\"and|or|xor|implies|iff\",\"left\":node,\"right\":node}; "
         "{\"op\":\"forall|exists\",\"var\":\"x\",\"body\":node}.\n"
@@ -133,9 +141,10 @@ def vocab_extractor_prompt(premises_lines: Sequence[str], conclusions: Sequence[
     prem = "\n".join(f"- {str(x).strip()}" for x in premises_lines)
     conc = "\n".join(f"- {str(x).strip()}" for x in conclusions)
     return (
-        "Extract the First-Order Logic vocabulary for this story. Predicates "
-        "must be CamelCase names with arity 1-4; constants are the named "
-        "entities/objects used in the story. Use only symbols from the text.\n"
+        "Extract a compact First-Order Logic vocabulary for this story. "
+        "List 3 to 8 DISTINCT CamelCase predicates (arity 1 or 2) and at most "
+        "10 DISTINCT named constants from the text. Never repeat a predicate "
+        "or constant; stop immediately after the lists.\n"
         f"Premises:\n{prem}\n"
         f"Conclusions:\n{conc}\n"
         "JSON:"
@@ -197,7 +206,7 @@ def sanitize_extracted_vocab(obj: Any) -> Dict[str, Any]:
         if name in predicates and predicates[name] != arity:
             continue
         predicates[name] = arity
-        if len(predicates) >= 28:
+        if len(predicates) >= 16:
             break
     for c in raw_consts:
         s = str(c).strip().replace(" ", "")
@@ -207,7 +216,7 @@ def sanitize_extracted_vocab(obj: Any) -> Dict[str, Any]:
             continue
         if s not in constants:
             constants.append(s)
-        if len(constants) >= 32:
+        if len(constants) >= 12:
             break
     if not predicates:
         predicates["Property"] = 1
@@ -218,6 +227,144 @@ def sanitize_extracted_vocab(obj: Any) -> Dict[str, Any]:
             "constants": sorted(constants),
         }
     )
+
+
+# ---------------------------------------------------------------------------
+# Non-repeating vocab extraction guard (lightweight predicate/constant loop
+# protection during constrained decoding)
+# ---------------------------------------------------------------------------
+
+_VOCAB_NAME_RE = re.compile(r'"name"\s*:\s*"')
+
+
+def _scan_json_string_from(text: str, start: int) -> Tuple[str, bool]:
+    """Scan a JSON string value starting just after its opening quote."""
+    buf: List[str] = []
+    i = start
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "\\" and i + 1 < n:
+            buf.append(text[i : i + 2])
+            i += 2
+            continue
+        if ch == '"':
+            return "".join(buf), True
+        buf.append(ch)
+        i += 1
+    return "".join(buf), False
+
+
+def scan_vocab_prefix(prefix_text: str) -> Dict[str, Any]:
+    """Inspect a partial vocab JSON text for duplicate predicate/constant loops.
+
+    Returns the completed predicate names, whether a predicate ``"name"``
+    string is currently open and equals an already-emitted predicate, and the
+    analogous values for ``"constants"``.  The decoder masks closing-quote
+    tokens when ``duplicate_open`` is true, forcing the model to differ the
+    symbol instead of closing a duplicate string.
+    """
+    text = str(prefix_text or "")
+    seen_preds: List[str] = []
+    current_pred: Optional[str] = None
+    pos = 0
+    while True:
+        m = _VOCAB_NAME_RE.search(text, pos)
+        if not m:
+            break
+        value, closed = _scan_json_string_from(text, m.end())
+        if closed:
+            seen_preds.append(value)
+            pos = m.end() + len(value) + 1
+        else:
+            current_pred = value
+            break
+    seen_pred_set = {x.strip().casefold() for x in seen_preds if x.strip()}
+    duplicate_pred = bool(
+        current_pred is not None
+        and current_pred.strip()
+        and current_pred.strip().casefold() in seen_pred_set
+    )
+
+    seen_consts: List[str] = []
+    current_const: Optional[str] = None
+    cidx = text.find('"constants"')
+    if cidx >= 0:
+        colon = text.find(":", cidx)
+        if colon >= 0:
+            i = colon + 1
+            while i < len(text) and text[i].isspace():
+                i += 1
+            if i < len(text) and text[i] == "[":
+                i += 1
+                while i < len(text):
+                    ch = text[i]
+                    if ch.isspace() or ch == ",":
+                        i += 1
+                        continue
+                    if ch == "]":
+                        break
+                    if ch == '"':
+                        value, closed = _scan_json_string_from(text, i + 1)
+                        if closed:
+                            seen_consts.append(value)
+                            i = i + 1 + len(value) + 1
+                            continue
+                        current_const = value
+                        break
+                    i += 1
+    seen_const_set = {x.strip().casefold() for x in seen_consts if x.strip()}
+    duplicate_const = bool(
+        current_const is not None
+        and current_const.strip()
+        and current_const.strip().casefold() in seen_const_set
+    )
+    return {
+        "seen_predicates": seen_preds,
+        "current_open_predicate": current_pred,
+        "duplicate_predicate_open": duplicate_pred,
+        "seen_constants": seen_consts,
+        "current_open_constant": current_const,
+        "duplicate_constant_open": duplicate_const,
+        "duplicate_open": duplicate_pred or duplicate_const,
+    }
+
+
+class VocabNoRepeatGuard:
+    """Lightweight logits guard banning closure of duplicate vocab strings."""
+
+    def __init__(self, tokenizer: Any) -> None:
+        self.tokenizer = tokenizer
+        quote_ids: List[int] = []
+        try:
+            vocab = tokenizer.get_vocab()
+            for tok, idx in vocab.items():
+                if '"' in str(tok):
+                    quote_ids.append(int(idx))
+        except Exception:
+            quote_ids = []
+        self.quote_token_ids = sorted(set(quote_ids))
+
+    def duplicate_open(self, prefix_text: str) -> bool:
+        return bool(scan_vocab_prefix(prefix_text)["duplicate_open"])
+
+    def mask_logits(self, logits: Any, prefix_texts: Sequence[str]) -> Any:
+        if not self.quote_token_ids:
+            return logits
+        import torch
+
+        masked = logits.clone()
+        vocab = int(masked.shape[-1])
+        ids = [i for i in self.quote_token_ids if 0 <= i < vocab]
+        if not ids:
+            return masked
+        idx_tensor = torch.tensor(ids, dtype=torch.long, device=masked.device)
+        for row, prefix in enumerate(prefix_texts):
+            if row >= masked.shape[0]:
+                break
+            if self.duplicate_open(prefix):
+                masked[row, idx_tensor] = float("-inf")
+        return masked
 
 
 # ---------------------------------------------------------------------------
@@ -271,9 +418,21 @@ _BINARY_LEX = {
 
 
 def _atom(pred: str, args: Sequence[str], neg: bool = False) -> Dict[str, Any]:
-    return canonical_node(
-        {"op": "atom", "pred": pred, "args": list(args), "neg": bool(neg)}
-    )
+    args = list(args)
+    if not args:
+        return canonical_node(
+            {"op": "atom", "pred": pred, "args": [], "neg": bool(neg)}
+        )
+    if len(args) > 4:
+        raise ValueError(f"unsupported atom arity {len(args)}")
+    node: Dict[str, Any] = {
+        "op": atom_op_for_arity(len(args)),
+        "pred": pred,
+    }
+    for key, arg in zip(("a", "b", "c", "d"), args):
+        node[key] = arg
+    node["neg"] = bool(neg)
+    return canonical_node(node)
 
 
 def _node(op: str, **kwargs: Any) -> Dict[str, Any]:
@@ -349,8 +508,8 @@ class _SynthGen:
         choice = self.rng.choice(
             [
                 "atom", "not", "and", "or", "xor", "implies", "iff",
-                "forall", "exists", "nested_quant", "only", "unless",
-                "neither",
+                "forall", "forall_no", "exists", "exists_not", "nested_quant",
+                "only", "unless", "neither",
             ]
         )
         self.kind_counts[choice] += 1
@@ -393,24 +552,42 @@ class _SynthGen:
                     f"{sa} if and only if {sb[0].lower() + sb[1:]}."
                 )
             return _node(choice, left=a, right=b), text
-        if choice in ("forall", "exists"):
-            # All <unary1> are <unary2>. / Some <unary1> are <unary2>.
+        if choice in ("forall", "forall_no", "exists", "exists_not"):
+            # All/No A are B. / Some A are (not) B.
             p1 = self.rng.choice(sorted(_UNARY_LEX.keys()))
             p2 = self.rng.choice(sorted(_UNARY_ADJ.keys()))
             var = self.rng.choice(VARS[:2])
             left = _atom(p1, [var])
             right = _atom(p2, [var])
-            if choice == "forall":
-                neg_right = self.rng.random() < 0.35
+            if choice in ("forall", "forall_no"):
+                neg_right = choice == "forall_no" or self.rng.random() < 0.35
                 if neg_right:
                     body = _node("implies", left=left, right=_atom(p2, [var], neg=True))
-                    text = f"No {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
+                    if self.diversity == "high" and self.rng.random() < 0.5:
+                        text = f"None of the {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
+                    else:
+                        text = f"No {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
                 else:
                     body = _node("implies", left=left, right=right)
-                    text = f"Every {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
+                    if self.diversity == "high" and self.rng.random() < 0.5:
+                        text = f"All {_UNARY_LEX[p1]} are {_UNARY_ADJ[p2]}."
+                    else:
+                        text = f"Every {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
                 return _node("forall", var=var, body=body), text
+            if choice == "exists_not":
+                body = _node(
+                    "and", left=left, right=_node("not", arg=_atom(p2, [var]))
+                )
+                if self.diversity == "high" and self.rng.random() < 0.5:
+                    text = f"There is a {_UNARY_LEX[p1]} that is not {_UNARY_ADJ[p2]}."
+                else:
+                    text = f"Some {_UNARY_LEX[p1]} is not {_UNARY_ADJ[p2]}."
+                return _node("exists", var=var, body=body), text
             body = _node("and", left=left, right=right)
-            text = f"Some {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
+            if self.diversity == "high" and self.rng.random() < 0.5:
+                text = f"There exists a {_UNARY_LEX[p1]} that is {_UNARY_ADJ[p2]}."
+            else:
+                text = f"Some {_UNARY_LEX[p1]} is {_UNARY_ADJ[p2]}."
             return _node("exists", var=var, body=body), text
         if choice == "nested_quant":
             p1 = self.rng.choice(sorted(_UNARY_LEX.keys()))
@@ -441,10 +618,16 @@ class _SynthGen:
             c = self._const()
             a = _atom(p1, [c])
             b = _atom(p2, [c])
-            text = (
-                f"{c.capitalize()} is {_UNARY_LEX[p1]} only if "
-                f"{c.capitalize()} is {_UNARY_ADJ[p2]}."
-            )
+            if self.diversity == "high" and self.rng.random() < 0.5:
+                text = (
+                    f"{c.capitalize()} is {_UNARY_LEX[p1]} only when "
+                    f"{c.capitalize()} is {_UNARY_ADJ[p2]}."
+                )
+            else:
+                text = (
+                    f"{c.capitalize()} is {_UNARY_LEX[p1]} only if "
+                    f"{c.capitalize()} is {_UNARY_ADJ[p2]}."
+                )
             return _node("implies", left=a, right=b), text
         if choice == "unless":
             p1 = self.rng.choice(sorted(_UNARY_LEX.keys()))
@@ -452,10 +635,16 @@ class _SynthGen:
             c = self._const()
             a = _atom(p1, [c])
             b = _atom(p2, [c])
-            text = (
-                f"{c.capitalize()} is {_UNARY_LEX[p1]} unless "
-                f"{c.capitalize()} is {_UNARY_ADJ[p2]}."
-            )
+            if self.diversity == "high" and self.rng.random() < 0.5:
+                text = (
+                    f"Unless {c.capitalize()} is {_UNARY_ADJ[p2]}, "
+                    f"{c.lower()} is {_UNARY_LEX[p1]}."
+                )
+            else:
+                text = (
+                    f"{c.capitalize()} is {_UNARY_LEX[p1]} unless "
+                    f"{c.capitalize()} is {_UNARY_ADJ[p2]}."
+                )
             return _node("or", left=a, right=b), text
         # neither ... nor ...
         p1 = self.rng.choice(sorted(_UNARY_LEX.keys()))
@@ -641,28 +830,28 @@ def hard_negative_mutations(
             mutations.append(("dropped_not", _replace_at(ast, path, node["arg"])))
         else:
             mutations.append(("added_not", _replace_at(ast, path, {"op": "not", "arg": node})))
-        if node.get("op") == "atom":
-            flipped = dict(node)
-            flipped["neg"] = not bool(node.get("neg", False))
-            mutations.append(("atom_polarity", _replace_at(ast, path, flipped)))
+        if is_atom_op(node.get("op")):
+            pred, args, neg = atom_parts(node)
+            mutations.append(
+                ("atom_polarity", _replace_at(ast, path, _atom(pred, args, not neg)))
+            )
 
     # 4) Argument/constant swaps and predicate substitution on atoms.
     for path, node in nodes:
-        if node.get("op") != "atom":
+        if not is_atom_op(node.get("op")):
             continue
-        pred = str(node.get("pred"))
-        args = list(node.get("args") or [])
+        pred, args, neg = atom_parts(node)
         arity = len(args)
-        # Swap two constants in args.
+        # Swap two distinct args (binary argument reversal / variable swap).
         for i in range(arity):
             for j in range(i + 1, arity):
-                if args[i] in constants and args[j] in constants and args[i] != args[j]:
+                if args[i] != args[j]:
                     new_args = list(args)
                     new_args[i], new_args[j] = new_args[j], new_args[i]
                     mutations.append(
                         (
                             "swapped_args",
-                            _replace_at(ast, path, {"op": "atom", "pred": pred, "args": new_args, "neg": node.get("neg", False)}),
+                            _replace_at(ast, path, _atom(pred, new_args, neg)),
                         )
                     )
         # Replace a constant argument with another vocab constant.
@@ -676,7 +865,7 @@ def hard_negative_mutations(
                         mutations.append(
                             (
                                 "swapped_constant",
-                                _replace_at(ast, path, {"op": "atom", "pred": pred, "args": new_args, "neg": node.get("neg", False)}),
+                                _replace_at(ast, path, _atom(pred, new_args, neg)),
                             )
                         )
         # Wrong predicate of the same arity.
@@ -686,7 +875,7 @@ def hard_negative_mutations(
             mutations.append(
                 (
                     "wrong_predicate",
-                    _replace_at(ast, path, {"op": "atom", "pred": new_pred, "args": args, "neg": node.get("neg", False)}),
+                    _replace_at(ast, path, _atom(new_pred, args, neg)),
                 )
             )
 
@@ -752,7 +941,7 @@ def sample_verifier_pairs(
         muts = hard_negative_mutations(p["ast"], p["vocab"], rng)
         if not muts:
             continue
-        kind, mut = muts[(idx + attempts) % len(muts)]
+        kind, mut = muts[rng.randrange(len(muts))]
         pairs.append(
             {
                 "sentence": p["sentence"],

@@ -11,6 +11,7 @@ and actual Modal spend (including failed or rejected attempts).
 | :--- | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
 | EXP-001 | ZebraLogicBench `grid_mode` (1,000 puzzles) | 4-role swarm / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **91.7%** (917/1,000) vs single 88.6% / best-of-N 89.8% | +3.1 pts vs Arm 2 (`p = 0.001878`); +3.1 pts vs Arm 1 (`p = 7.84e-07`) | 525.1 s (Arm 3) vs 240.6 s (Arm 2) | $1.45121 | verified | `f5122d8` |
 | EXP-002 | FOLIO `validation` (203 rows, 73 stories, held-out) | 4-role verification loop / `Qwen2.5-1.5B-Instruct` (frozen host, unmerged LoRAs) | **36.9%** (75/203) vs Direct 45.3% / Arm 1 35.5% / Arm 2 35.5% | +1.5 pts vs Arm 1 (`p = 0.5078`), +1.5 pts vs Arm 2 (`p = 0.5488`), −8.4 pts vs Direct (`p = 0.1898`) | 495.2 s (Arm 3) vs 374.4 s (Arm 2) | $0.67700 (train $0.15419 + eval $0.52281) | verified — negative | `2e70379` |
+| EXP-003 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2: scoped XGrammar + non-repeat vocab + stronger verifier | no eval (hard dev_val gates failed) | blocked: Formalizer A 77.0% < 92%; Verifier 47.9% < 75% | train only 1,142.3 s | $0.34705 (train; eval $0.00 not launched) | blocked — negative gate | pending |
 
 ---
 
@@ -154,3 +155,60 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 6. **Interpretation:** a frozen 1.5B host + 2k–3k training items + tiny LoRAs is far from sufficient for human-written FOL: frozen Direct (`45.3%`) beats every learning arm; the 4-role loop provides a small, non-significant rescue signal (+3 rows, 6 rescues vs 3 regressions) and demonstrates rollback safety (`inconsistent_premises` 1→0) but does not generalize the ZebraLogic result yet.
 
 **Artifacts:** `experiments/folio_loop/RESULTS.md`, `artifacts/{report.json,cases.jsonl,mcnemar.json,arm0.json,arm1.json,arm2.json,arm3.json,role_counterfactual.json,vocab_extraction.json,blackboard.sqlite,train_result.json,train_summary.json,modal_spend.json,eval_result.json}`, adapters under `experiments/folio_loop/adapters/` (`6.7 MB` total), prepared data/policy under `experiments/folio_loop/{data,policy}/`.
+
+## EXP-003 — FOLIO v2: diagnostic gate, arity/scope-safe XGrammar, non-repeating vocab & stronger verifier (`experiments/folio_loop/`) — BLOCKED AT HARD DEV GATES (NO EVAL)
+
+**Branch:** `exp/folio-loop`
+**Question:** can fixing the three EXP-002 upstream bottlenecks (Vocab Extractor `43/73` fallbacks, Formalizer A `269/580` sanity pass, Verifier `46.4%` rejection at `4.7%` FA) make the FOLIO learning arms competitive with frozen Direct `45.3%` / CoT `42.9%` on held-out `validation`?
+**Budget/safety guardrails:** total EXP-003 Modal spend `<= $1.00` (`<= $0.60` train + `<= $0.40` eval), leaving `~$0.78+` of remaining balance untouched; reuse EXP-002 Arm 0 Direct/CoT without GPU re-spend; all EXP-002 raw artifacts stay untouched; EXP-003 writes only `exp003_*` / `v2_*` files; explicit Volume checkpoints (never `/tmp`); stop all Modal apps; preserve `0.0` idle drift, `merged=false`, `0/500` idle FP, `1.000` sensor recall, strict `story_id` zero-leakage; do not `git push`.
+
+### Step 0 — Local diagnostic gate on EXP-002 (`$0.00`, `experiments/folio_loop/exp003_diagnostic.json`)
+
+3-class confusion matrices (rows = gold `True / False / Uncertain`, columns = predicted):
+
+| Arm | Gold → pred `True / False / Uncertain` | Correct | Predicted counts (`T/F/U`) |
+| :--- | :--- | ---: | :---: |
+| Arm 0 Direct | `True`: 37/34/1; `False`: 8/49/5; `Uncertain`: 22/41/6 | 92/203 (45.3%) | 67/124/12 |
+| Arm 0 CoT | `True`: 34/14/24; `False`: 4/41/17; `Uncertain`: 22/35/12 | 87/203 (42.9%) | 60/90/53 |
+| Arm 1 | `True`: 2/0/70; `False`: 0/2/60; `Uncertain`: 1/0/68 | 72/203 (35.5%) | 3/2/198 |
+| Arm 2 | `True`: 3/0/69; `False`: 1/2/59; `Uncertain`: 2/0/67 | 72/203 (35.5%) | 6/2/195 |
+| Arm 3 | `True`: 6/0/66; `False`: 2/2/58; `Uncertain`: 2/0/67 | 75/203 (36.9%) | 10/2/191 |
+
+- **Macro F1 `0.208` was an `Uncertain` collapse caused by rejected formulas:** Arm 1 predicted `Uncertain` on **198/203** rows (only 3 True, 2 False), so class F1 `True 0.053 / False 0.062 / Uncertain 0.509` is dominated by the `sanity_rejected` fallback label `Uncertain`, not calibrated 3-way reasoning. Arm 3 made only 12 non-Uncertain predictions (`10 T / 2 F / 191 U`).
+- **Cleanly parsed subset** (Vocab did **not** fall back AND every premise + conclusion passed `sanity_gate()`): only **15 rows / 9 stories** qualified. Accuracy on that subset: Arm 0 Direct **5/15 (33.3%)**, CoT **4/15 (26.7%)**, Arm 1 **10/15 (66.7%)**, Arm 2 **10/15 (66.7%)**, Arm 3 **8/15 (53.3%)**. Signal is on the right side for Arm 1 but tiny because 58.9% of stories had fallback vocab and 53.6% of items failed `sanity_gate`.
+- **Exact breakdown of the 311/580 rejected items:** `arity_mismatch` **200** (premises 100 / conclusions 100), `unbound_variable` **109** (premises 76 / conclusions 33), `json_parse_error` **2** (1 premise / 1 conclusion); `out_of_vocabulary` **0**, `depth_exceeded` **0**, quantifier-depth **0**. All 311 had AST set to `None` after rejection; 269/580 passed.
+
+### Structural fixes implemented locally ($0.00)
+
+- **Non-repeating Vocab Extractor (`onb.fol_vocab.v2`):** compact schema (`predicates maxItems=16`, `constants maxItems=12`), concise "3–8 distinct predicates / never repeat / stop" prompt, `repetition_penalty=1.15`, plus a closing-quote no-repeat guard (`VocabNoRepeatGuard` + `scan_vocab_prefix`) that masks quote tokens when a predicate/constant string is about to close a duplicate. Dev_val fallback gate `<=10%`.
+- **Arity-split / quantifier-scoped XGrammar (`src/onb_swarm/fol_compiler.py`, `sort_keys=False`, `op` first):** atoms split by exact arity (`atom1`/`atom2`/…); schema term enums are story constants only at root, plus `x` inside `forall/exists` binding `x`, plus `x,y` inside nested `y` (then `z`), quantifier depth `<=3`, AST depth `<=6` edges. `sanity_gate`, Z3 compilation, and gold parser updated to the new AST ops with legacy `atom` still accepted. No `exec()`; `max_solver_timeout_ms=500`, `max_formulas=40`.
+- **Stronger strictly `story_id`-disjoint training data (`experiments/folio_loop/data/exp003_ref_v2` files, distinct `exp003_*`):** FOLIO train re-parsed to `atom1`/`atom2` (same clean coverage `727/1001` rows; round-trip agreement `69.3%`); expanded synthetic pools `2,000` base + `2,400` high-diversity covering *only if / unless / neither…nor / no A is B / some A are not B*; verifier **7,000** balanced pairs (3,500 gold YES + 3,500 hard-negative NO across flipped `implies`, `and↔or↔xor`, `forall↔exists`, dropped/added `not`, swapped args/constants, wrong predicate). Asserted `0` story_id / premise / conclusion / sentence overlap vs validation.
+- **Schema compile benchmark (local CPU, cached Qwen tokenizer, 15 story vocab schemas):** XGrammar compile mean **`13.72 ms`**, median `13.30 ms`, max **`18.30 ms`** (`under_50ms=true`); builtin prefix grammar mean `1.28 ms` (`experiments/folio_loop/exp003_schema_benchmark.json`). Scoped schema makes arity mismatch and unbound variables unreachable in the grammar itself (tests assert this, not only `sanity_gate`).
+- **Local tests:** `pytest` **20 passed** locally (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` needed due local ROS plugin) including grammar-level arity/unbound rejection, non-repeat vocab guard, no-`exec`, `op`-first order, SQLite caps, Z3 3-way, rollback/trace.
+
+### Gated Modal training result (hard gate FAILED — Step 4 eval NOT launched)
+
+**Branch:** `exp/folio-loop` **Commit:** `__RUN_COMMIT__`
+**App:** `ap-pZyEVRlDUeaecYYVLIJ6rZ` (`onb-swarm-folio-exp003-train`, stopped); elapsed `1,142.34 s`; explicit Volume checkpoint `/out/folio_loop/exp003/checkpoints/exp003_train_checkpoint.json` (never `/tmp`). All raw EXP-002 artifacts untouched; EXP-003 raw outputs under `exp003_*`.
+
+| Internal `dev_val` gate (never validation) | Result | Threshold | Verdict |
+| :--- | ---: | :--- | :--- |
+| Vocab Extractor fallback | **`0/42` (0.0%)**, 2,357 tokens, 32.0 s | `<= 10%` | PASS |
+| Formalizer A `sanity_gate()` pass | **`261/339` (77.0%)**; `0` arity errors, `0` unbound-variable errors; `78` `json_parse_error:JSONDecodeError`; `op`-first `1.000` | `>= 92%`, 0 arity, 0 unbound | **FAIL** |
+| Inverse Verifier ONB frozen-prefill gate (338 pos / 338 neg) | **47.9%** hard-negative rejection at **4.4%** FA, `tau_flag=0.106691` | `>= 75%` at `<= 5%` FA | **FAIL** |
+| Idle drift / prefill / merged safety | `max_abs_diff=0.0` (`0.000000%`), `prefill_disabled_verified=true`, `merged=false`, `merged_seen=false` | `0.0`, true, false | PASS |
+
+- **Protocol stop:** because two hard pre-eval gates failed, **Step 4 validation eval was not launched**; `validation` labels/FOL were never used. EXP-003 has no validation accuracy, confusion matrix, clean-subset accuracy, or McNemar values to report honestly; the only EXP-003 results are the Step 0 diagnostic gate on EXP-002 and these internal dev_val gates.
+- **Vocab fix succeeded:** fallback collapsed from EXP-002 `43/73` (58.9%) to **`0/42` (0.0%)** on internal dev_val, with only 2,357 generated tokens (vs 7,931 in EXP-002) in 32.0 s. The compact schema + repetition penalty + closing-quote guard prevented predicate looping.
+- **Formalizer A grammar fix partial:** arity and unbound-variable errors went to **0** structurally (grammar enforces both), and `op`-first stayed `1.000`; average generated length was `33,833/339 ≈ 99.8` tokens. The **78/339 JSON failures** are incomplete/truncated JSON at the gate's `max_new_tokens=192` cap (XGrammar only permits schema-valid prefixes; per-item raw texts/finished flags were not persisted by the gate — logging gap). Pass rate `77.0%` missed the required `>=92%`.
+- **Verifier stronger data did not clear gate:** trained 3 epochs / 657 steps (436.6 s, mean loss 0.4524) on 7,000 pairs with frozen prefill (LoRA OFF) + last-token LoRA; epoch-3 dev rejection `47.0%` @ `4.4%` FA, 2-checkpoint soup (epochs 3+2) selected with `47.0%` soup metric (`raw_acc 0.777`) and ONB-path gate `47.9%` @ `4.4%` FA — only +1.5 pts over EXP-002 `46.4%`, still 27.1 pts short of `75%`.
+- **Training adapters (unmerged, failed-gate run, saved for audit under `experiments/folio_loop/exp003_adapters/`):** Formalizer A `r=16`, 302 steps, epoch 1, mean loss 0.0795, 147.7 s; Formalizer B `r=8`, 335 steps, epoch 1, mean loss 0.0841, 164.4 s; Inverse Verifier `r=8`, 657 steps, 3 epochs, mean loss 0.4524, 436.6 s, soup epochs `[3, 2]`, `merged=false`, `base_layers_0_16_unchanged=true`.
+- **Hardware spend:** train app `$0.34705475` (single app, 1,142.34 s); eval **`$0.00`** (not launched). **EXP-003 total `$0.34705475`** vs `$1.00` cap (`<= $0.60` train / `<= $0.40` eval) → `$0.65294525` cap headroom; remaining balance after `~$1.43594504` (leaves ample untouched balance; all Modal apps stopped).
+
+### Failed / rejected attempts & lessons (EXP-003)
+
+1. **Formalizer generation cap vs grammar branching:** removing arity/unbound failures via grammar did not bound output length enough; 78/339 dev items hit the 192-token gate cap and became JSONDecodeErrors. The hard gate correctly blocked validation eval (`77.0% < 92%`). Next attempt needs a larger generation budget or a schema branch/depth budget that keeps max AST serialization within cap, plus saving `finished`/raw texts in the gate to distinguish truncation from other failures.
+2. **Verifier capacity/data mix ceiling:** 7,000 synthetic+real pairs, 3 epochs, and a 2-checkpoint soup barely moved rejection (`46.4% → 47.9%` at ~4.4% FA). Synthetic negatives are easy to fit relative to real FOLIO dev negatives, and frozen-prefill last-token LoRA capacity at `r=8` leaves overlapping score distributions. Next attempt should inspect per-mutation rejection, rebalance/curriculum real dev-like hard negatives, and consider more capacity/steps (still dropping within the explicit `r=8`, LoRA-OFF-prefill contract only if task constraints are revised).
+3. **Guardrail worked as intended:** total spend was only `$0.347` and no `$0.40` eval was wasted on an invalid Formalizer arm. Because Step 4 was blocked, no `0/500` idle-FP / `1.000` sensor-recall eval probe or `onb.trace.v2` span check was run for EXP-003; training-side idle drift `0.0`, `merged=false`, `prefill_disabled_verified=true` passed. All apps stopped.
+
+**Artifacts:** `experiments/folio_loop/exp003_diagnostic.json`, `exp003_schema_benchmark.json`, `artifacts/exp003_{train_result,train_summary,gates,train_checkpoint,train.log,modal_spend}.json`, `exp003_adapters/`, `data/exp003_{prepare_stats,prepared_v2,validation_inputs,validation_labels}.json`, scripts `exp003_{diagnose,prepare_data,train_modal,eval_modal,report_local,benchmark_schema}.py`; EXP-002 `RESULTS.md` section preserved and EXP-003 gate-failure section appended.

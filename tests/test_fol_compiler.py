@@ -3,12 +3,19 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from onb.trace import TraceRecorder
+from onb.backends.constrained_json import JSONSchemaPrefixGrammar, validate_json_text
 from onb_swarm import fol_compiler as fc
+from experiments.folio_loop.folio_data import VocabNoRepeatGuard, scan_vocab_prefix
 from onb_swarm.fol_loop import (
     ROLE_BLACKBOARD,
     ROLE_FORMALIZER_B,
@@ -28,7 +35,12 @@ VOCAB = {
 
 
 def _atom(pred: str, args, neg=False):
-    return {"op": "atom", "pred": pred, "args": list(args), "neg": bool(neg)}
+    args = list(args)
+    if len(args) == 1:
+        return {"op": "atom1", "pred": pred, "a": args[0], "neg": bool(neg)}
+    if len(args) == 2:
+        return {"op": "atom2", "pred": pred, "a": args[0], "b": args[1], "neg": bool(neg)}
+    return {"op": "atom", "pred": pred, "args": args, "neg": bool(neg)}
 
 
 def test_fol_compiler_has_no_exec_on_model_output():
@@ -49,14 +61,24 @@ def test_fol_compiler_has_no_exec_on_model_output():
 def test_schema_is_op_first_and_order_preserving():
     schema = fc.build_fol_ast_schema(VOCAB)
     order = fc.schema_property_order(schema)
-    assert order["$.$defs.atom"] == ["op", "pred", "args", "neg"]
-    assert order["$.$defs.not"] == ["op", "arg"]
-    assert order["$.$defs.and"] == ["op", "left", "right"]
-    assert order["$.$defs.forall"] == ["op", "var", "body"]
+    assert order["$.$defs.atom1_q0"] == ["op", "pred", "a", "neg"]
+    assert order["$.$defs.atom2_q0"] == ["op", "pred", "a", "b", "neg"]
+    assert order["$.$defs.atom1_q1"] == ["op", "pred", "a", "neg"]
+    assert order["$.$defs.atom2_q2"] == ["op", "pred", "a", "b", "neg"]
+    # Every object schema variant keeps op as its first property key.
+    for path, keys in order.items():
+        assert keys[0] == "op", (path, keys)
     text = json.dumps(schema, sort_keys=False, separators=(",", ":"))
     assert text.index('"properties":{"op"') >= 0
-    ast = {"op": "atom", "pred": "A", "args": ["a"], "neg": False}
-    assert fc.ast_to_json(ast).startswith('{"op":"atom"')
+    ast = {"op": "atom1", "pred": "A", "a": "a", "neg": False}
+    assert fc.ast_to_json(ast).startswith('{"op":"atom1"')
+    # Scoped term enums: root has constants only; q1 adds x; q2 adds x,y.
+    assert schema["$defs"]["atom1_q0"]["properties"]["a"]["enum"] == ["a", "b"]
+    assert schema["$defs"]["atom1_q1"]["properties"]["a"]["enum"] == ["a", "b", "x"]
+    assert schema["$defs"]["atom2_q2"]["properties"]["b"]["enum"] == ["a", "b", "x", "y"]
+    # Predicate enums are strictly split by arity.
+    assert schema["$defs"]["atom1_q0"]["properties"]["pred"]["enum"] == ["A"]
+    assert schema["$defs"]["atom2_q0"]["properties"]["pred"]["enum"] == ["R"]
 
 
 def test_parser_handles_connectives_quantifiers_equality_and_canonical_order():
@@ -64,12 +86,18 @@ def test_parser_handles_connectives_quantifiers_equality_and_canonical_order():
     ast = fc.parse_fol_formula(p)
     assert ast["op"] == "forall"
     assert ast["body"]["op"] == "implies"
+    assert ast["body"]["left"] == {"op": "atom1", "pred": "A", "a": "x", "neg": False}
     assert ast["body"]["right"]["op"] == "xor"
+    assert ast["body"]["right"]["left"] == {
+        "op": "atom2", "pred": "R", "a": "x", "b": "a", "neg": False
+    }
     assert fc.ast_to_json(ast).startswith('{"op":"forall","var":"x","body"')
     eq = fc.parse_fol_formula("¬(a = b) ∧ A(a)")
     assert eq["op"] == "and"
     assert eq["left"]["op"] == "not"
     assert eq["left"]["arg"]["pred"] == fc.EQ_PRED
+    assert eq["left"]["arg"]["op"] == "atom2"
+    assert eq["right"] == {"op": "atom1", "pred": "A", "a": "a", "neg": False}
     # Only/unless/neither are represented via standard connectives by the
     # parser when annotations contain the Unicode operators.
     iffs = fc.parse_fol_formula("A(a) ↔ ¬A(b)")
@@ -153,6 +181,103 @@ def test_policy_caps_sqlite_and_tool_contract(tmp_path):
     assert outcome.schema == "onb.tool.v1"
     assert outcome.status == fc.STATUS_CONSISTENT
     assert outcome.facts_json["label"] == "True"
+
+
+
+
+def test_scoped_grammar_rejects_arity_and_unbound_before_sanity_gate():
+    schema = fc.build_fol_ast_schema(VOCAB, max_depth=6, max_quantifier_depth=3)
+    grammar = JSONSchemaPrefixGrammar(schema)
+
+    def complete(obj):
+        return grammar.is_complete(json.dumps(obj, separators=(",", ":")))
+
+    valid_u = {"op": "atom1", "pred": "A", "a": "a", "neg": False}
+    valid_b = {"op": "atom2", "pred": "R", "a": "a", "b": "b", "neg": False}
+    assert complete(valid_u) and validate_json_text(json.dumps(valid_u), schema)
+    assert complete(valid_b) and validate_json_text(json.dumps(valid_b), schema)
+    # Arity mismatch is rejected by the grammar itself.
+    bad_arity = {"op": "atom2", "pred": "A", "a": "a", "b": "b", "neg": False}
+    assert not complete(bad_arity)
+    assert not validate_json_text(json.dumps(bad_arity), schema)
+    # Unbound variable at root rejected by grammar itself.
+    unbound = {"op": "atom1", "pred": "A", "a": "x", "neg": False}
+    assert not complete(unbound)
+    assert not validate_json_text(json.dumps(unbound), schema)
+    # Bound x accepted; nested exists y accepts x/y but rejects z binder.
+    bound_x = {
+        "op": "forall",
+        "var": "x",
+        "body": {"op": "atom1", "pred": "A", "a": "x", "neg": False},
+    }
+    assert complete(bound_x)
+    nested = {
+        "op": "forall",
+        "var": "x",
+        "body": {
+            "op": "exists",
+            "var": "y",
+            "body": {"op": "atom2", "pred": "R", "a": "x", "b": "y", "neg": False},
+        },
+    }
+    assert complete(nested)
+    wrong_binder = {
+        "op": "forall",
+        "var": "x",
+        "body": {
+            "op": "exists",
+            "var": "z",
+            "body": {"op": "atom1", "pred": "A", "a": "x", "neg": False},
+        },
+    }
+    assert not complete(wrong_binder)
+    escaped_y = {
+        "op": "forall",
+        "var": "x",
+        "body": {"op": "atom1", "pred": "A", "a": "y", "neg": False},
+    }
+    assert not complete(escaped_y)
+    # Quantifier depth cap: 3 nested binders accepted, 4th is not in grammar.
+    q3 = {
+        "op": "forall",
+        "var": "x",
+        "body": {
+            "op": "forall",
+            "var": "y",
+            "body": {
+                "op": "forall",
+                "var": "z",
+                "body": {"op": "atom1", "pred": "A", "a": "z", "neg": False},
+            },
+        },
+    }
+    assert complete(q3)
+
+
+def test_vocab_no_repeat_guard_prevents_duplicate_predicate_loops():
+    dup_prefix = '{"predicates":[{"name":"city","arity":1},{"name":"city'
+    info = scan_vocab_prefix(dup_prefix)
+    assert info["seen_predicates"] == ["city"]
+    assert info["current_open_predicate"] == "city"
+    assert info["duplicate_predicate_open"] is True
+    distinct_prefix = '{"predicates":[{"name":"city","arity":1},{"name":"country'
+    assert scan_vocab_prefix(distinct_prefix)["duplicate_open"] is False
+    dup_const = '{"predicates":[{"name":"P","arity":1}],"constants":["a","a'
+    assert scan_vocab_prefix(dup_const)["duplicate_constant_open"] is True
+
+    class FakeTokenizer:
+        def get_vocab(self):
+            return {'"': 1, '",': 2, '}': 3, 'a': 4, 'city': 5}
+
+    guard = VocabNoRepeatGuard(FakeTokenizer())
+    assert guard.quote_token_ids == [1, 2]
+    import torch
+
+    logits = torch.zeros((2, 5))
+    masked = guard.mask_logits(logits, [dup_prefix, distinct_prefix])
+    assert torch.isneginf(masked[0, 1]) and torch.isneginf(masked[0, 2])
+    assert float(masked[0, 3]) == 0.0 and float(masked[0, 4]) == 0.0
+    assert torch.equal(masked[1], logits[1])
 
 
 def test_fol_loop_validator_consistency_preservation():

@@ -1,0 +1,107 @@
+{
+  "elapsed_sec": 436.62,
+  "steps_done": 657,
+  "epochs_completed": 3,
+  "stop_reason": "epochs_complete",
+  "train_loss_last": 0.20331315696239471,
+  "train_loss_mean": 0.4523968009984821,
+  "trainable_params": 428032,
+  "trainable_tensors": 44,
+  "base_layers_0_16_unchanged": true,
+  "merged": false,
+  "rank": 8,
+  "alpha": 16.0,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "layers_to_transform": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "freeze_through": 16,
+  "kv_cache_policy": "upper_layers_only",
+  "verifier_train_path": "onb_frozen_prefill_last_token_lora",
+  "gate_metric_path": "onb_frozen_prefill_last_token_lora",
+  "validation": {
+    "n_positive": 338,
+    "n_negative": 338,
+    "hard_negative_rejection": 0.47928994082840237,
+    "false_alarm_rate": 0.04437869822485207,
+    "tau_flag": 0.10669059394565118,
+    "positive_p_yes_mean": 0.709308260424399,
+    "negative_p_yes_mean": 0.266704850936404,
+    "wall_sec": 14.55,
+    "score_calls": 676
+  },
+  "checkpoint_soup": {
+    "enabled": true,
+    "used": true,
+    "best_single_epoch": 3,
+    "best_single_metric": {
+      "hard_negative_rejection": 0.47041420118343197,
+      "false_alarm_rate": 0.04437869822485207,
+      "raw_accuracy_at_0_5": 0.7751479289940828
+    },
+    "top_k": 2,
+    "soup_metric": {
+      "hard_negative_rejection": 0.47041420118343197,
+      "false_alarm_rate": 0.04437869822485207,
+      "raw_accuracy_at_0_5": 0.7766272189349113
+    },
+    "soup_epochs": [
+      3,
+      2
+    ]
+  },
+  "tau_flag": 0.10669059394565118,
+  "adapter_name": "inverse_verifier",
+  "adapter_role": "inverse_verifier",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "labels": {
+    "yes_id": 14004,
+    "no_id": 8996,
+    "yes_ids": [
+      14004
+    ],
+    "no_ids": [
+      8996
+    ],
+    "yes_token": "YES",
+    "no_token": "NO"
+  },
+  "encoded": {
+    "train": {
+      "n_encoded": 7000,
+      "n_skipped": 0,
+      "max_len": 512
+    },
+    "dev": {
+      "n_encoded": 676,
+      "n_skipped": 0,
+      "max_len": 475
+    }
+  },
+  "prefill_disabled_verified": true,
+  "seed": 20261231,
+  "onb_path_dev_calibration": {
+    "n_positive": 338,
+    "n_negative": 338,
+    "hard_negative_rejection": 0.47928994082840237,
+    "false_alarm_rate": 0.04437869822485207,
+    "tau_flag": 0.10669059394565118,
+    "positive_p_yes_mean": 0.709308260424399,
+    "negative_p_yes_mean": 0.266704850936404,
+    "wall_sec": 14.55,
+    "score_calls": 676
+  }
+}

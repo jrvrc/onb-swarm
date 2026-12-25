@@ -1,0 +1,103 @@
+{
+  "schema": "onb.exp003_schema_benchmark.v1",
+  "xgrammar_available": true,
+  "n_schemas": 15,
+  "compile_ms_mean": 13.72,
+  "compile_ms_median": 13.3,
+  "compile_ms_max": 18.3,
+  "compile_ms_min": 9.57,
+  "builtin_grammar_ms_mean": 1.28,
+  "under_50ms": true,
+  "per_story": [
+    {
+      "predicates": 1,
+      "constants": 0,
+      "schema_bytes": 11343,
+      "compile_ms": 9.57
+    },
+    {
+      "predicates": 2,
+      "constants": 1,
+      "schema_bytes": 12230,
+      "compile_ms": 10.02
+    },
+    {
+      "predicates": 2,
+      "constants": 3,
+      "schema_bytes": 14158,
+      "compile_ms": 12.33
+    },
+    {
+      "predicates": 3,
+      "constants": 4,
+      "schema_bytes": 14234,
+      "compile_ms": 11.65
+    },
+    {
+      "predicates": 15,
+      "constants": 11,
+      "schema_bytes": 17002,
+      "compile_ms": 18.3
+    },
+    {
+      "predicates": 11,
+      "constants": 4,
+      "schema_bytes": 15262,
+      "compile_ms": 13.9
+    },
+    {
+      "predicates": 11,
+      "constants": 5,
+      "schema_bytes": 17910,
+      "compile_ms": 16.24
+    },
+    {
+      "predicates": 11,
+      "constants": 6,
+      "schema_bytes": 15330,
+      "compile_ms": 14.06
+    },
+    {
+      "predicates": 11,
+      "constants": 6,
+      "schema_bytes": 15002,
+      "compile_ms": 13.06
+    },
+    {
+      "predicates": 11,
+      "constants": 10,
+      "schema_bytes": 15270,
+      "compile_ms": 13.17
+    },
+    {
+      "predicates": 12,
+      "constants": 4,
+      "schema_bytes": 15018,
+      "compile_ms": 12.61
+    },
+    {
+      "predicates": 12,
+      "constants": 7,
+      "schema_bytes": 15318,
+      "compile_ms": 13.3
+    },
+    {
+      "predicates": 12,
+      "constants": 8,
+      "schema_bytes": 16226,
+      "compile_ms": 16.04
+    },
+    {
+      "predicates": 12,
+      "constants": 11,
+      "schema_bytes": 16214,
+      "compile_ms": 16.67
+    },
+    {
+      "predicates": 12,
+      "constants": 11,
+      "schema_bytes": 16194,
+      "compile_ms": 14.89
+    }
+  ]
+}

@@ -79,3 +79,45 @@
 
 - See `EXPERIMENTS.md` EXP-002 for the complete pre-registered protocol, failed/rejected attempts (if any), and lessons learned.
 
+---
+
+# FOLIO v2 — EXP-003 Results (Diagnostic Gate, Scoped XGrammar, Non-Repeating Vocab & Stronger Verifier)
+
+**STATUS: HARD PRE-EVAL GATES FAILED — Step 4 validation eval NOT launched (per protocol).** No `validation` accuracy/McNemar/confusion metrics exist for EXP-003 because the training script refused to proceed past failed internal `dev_val` gates. No validation labels or gold FOL were read for training, tuning, or gate decisions.
+
+## Step 0 — Local diagnostic gate on EXP-002 (`$0.00`)
+
+
+## EXP-003 training and hard dev_val gates (`$0.00` eval due gate stop)
+
+| Gate (internal `dev_val`, never validation) | Result | Threshold | Pass |
+| :--- | ---: | :--- | :--- |
+| Vocab Extractor fallback | `0/42` (0.0%) | `<= 10%` | PASS |
+| Formalizer A `sanity_gate()` pass | `261/339` (77.0%); errors `{'json_parse_error:JSONDecodeError': 78}` | `>= 92%`, 0 arity, 0 unbound | FAIL |
+| Verifier ONB-path hard-negative rejection | `47.9%` at FA `4.4%` | `>= 75%` at `<= 5%` FA | FAIL |
+| Idle drift / merged / prefill-disabled | `0.0` / `False` / `True` | `0.0` / false / true | PASS |
+
+- **All gates passed:** `False`. Failures: `['formalizer_a_sanity_pass_rate 0.7699 < 0.92', 'verifier_hard_negative_rejection 0.4793 < 0.75']`. Per protocol **Step 4 eval was NOT launched** (eval spend `$0.00`).
+- **Vocab fix confirmed:** fallback `43/73` (58.9%) in EXP-002 → **`0/42` (0.0%)** on dev_val; only `2357` generated tokens in `31.99 s` (compact schema `maxItems 16/12`, concise prompt, repetition penalty, closing-quote no-repeat guard).
+- **Formalizer A:** grammar structurally removed arity and unbound-variable errors (`0` / `0`, `op`-first rate `1.0`), but `{'json_parse_error:JSONDecodeError': 78}` — **78/339 items did not complete as valid JSON within the 192-token gate cap**. Because XGrammar only emits schema-valid prefixes, these are incomplete/truncated JSON outputs at the cap (per-item raw texts were not persisted by the gate — logging gap to fix). Pass rate `77.0%` missed `>=92%`.
+- **Verifier:** expanded to 7,000 balanced pairs (3,500 gold / 3,500 hard negatives) and trained 3 epochs (657 steps, 436.6 s) with LoRA OFF prefill; a 2-checkpoint soup (epochs 3+2) was selected but did **not** improve rejection. ONB-path dev rejection `47.9%` at `4.4%` FA (`tau_flag=0.106691`), only +1.5 pts over EXP-002 `46.4%`; missed the `75%` gate by 27.1 pts.
+- **Schema compile benchmark (CPU, Qwen tokenizer, 15 story vocab schemas):** XGrammar mean `13.72 ms`, median `13.3 ms`, max `18.3 ms` (`under_50ms=True`); builtin prefix grammar mean `1.28 ms`.
+
+## Adapters / training summaries (failed gate run, unmerged, explicit Volume path)
+
+| Adapter | Rank | Layers | Merged | Steps | Epochs | Mean loss | Wall |
+| :--- | ---: | :--- | :--- | ---: | ---: | ---: | ---: |
+| Formalizer A | 16 | 17..27 | False | 302 | 1 | 0.07949022436822882 | 147.68 s |
+| Formalizer B | 8 | 17..27 | False | 335 | 1 | 0.08407564023387994 | 164.4 s |
+| Inverse Verifier | 8 | 17..27 | False | 657 | 3 | 0.4523968009984821 | 436.62 s |
+
+- Training data: FOLIO train re-parsed to `atom1/atom2` (`727/1001` rows clean, round-trip agreement `69.3%`); synthetic `2,000 + 2,400` expanded diverse pool; verifier `7,000` balanced pairs; strict `0` story/premise/conclusion/sentence overlap vs validation.
+- Real-model idle drift `max_abs_diff=0.0` (`0.000000%`), `prefill_disabled_verified=True`, `merged=False`, `merged_seen=False`, ONB layers `17..27`; all Modal apps stopped. (Eval-side 0/500 idle-FP & 1.000 sensor-recall probes were not run because Step 4 eval was blocked; training idle-drift check passed.)
+
+## Failed / rejected attempts, spend & lessons
+
+- **Actual Modal spend:** train `$0.34705475` (single gated app, `1142.34 s` elapsed) + eval `$0.0` (not launched) = **`$0.34705475`** vs `$1.00` EXP-003 cap (`<= $0.60` train / `<= $0.40` eval); headroom `$0.65294525`; remaining balance after `~$1.43594504`. All apps stopped.
+- **Attempt 1 (this run):** fixed Vocab fallback completely (`0/42`), fixed arity/unbound by grammar (`0/0`), but did not pass Formalizer completion-token cap or Verifier quality gates; hard gate intentionally stopped before any validation evaluation.
+- **Next fixes indicated (not run — would exceed gate-stop protocol / new budget):** raise Formalizer generation cap (or cap grammar tree branching/depth) and persist per-item `finished` flags/raw texts; strengthen verifier with more capacity/steps or a harder-balanced training mix and inspect score separation at the 5% FA threshold before re-attempting gates.
+
+**Artifacts:** `experiments/folio_loop/exp003_diagnostic.json`, `exp003_schema_benchmark.json`, `artifacts/exp003_{train_result,train_summary,gates,train_checkpoint,train.log,modal_spend}.json`, `exp003_adapters/` (unmerged failed-gate adapters), prepared `data/exp003_*`; EXP-002 raw artifacts left untouched.

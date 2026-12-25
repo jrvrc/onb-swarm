@@ -1,0 +1,266 @@
+{
+  "all_items_sanity_ok_subset_aux": {
+    "arms": {
+      "arm0_cot": {
+        "accuracy": 0.26666666666666666,
+        "correct": 4,
+        "n": 15
+      },
+      "arm0_direct": {
+        "accuracy": 0.3333333333333333,
+        "correct": 5,
+        "n": 15
+      },
+      "arm1_single_cartridge": {
+        "accuracy": 0.6666666666666666,
+        "correct": 10,
+        "n": 15
+      },
+      "arm2_matched_best_of_n": {
+        "accuracy": 0.6666666666666666,
+        "correct": 10,
+        "n": 15
+      },
+      "arm3_four_role_loop": {
+        "accuracy": 0.5333333333333333,
+        "correct": 8,
+        "n": 15
+      }
+    },
+    "definition": "every premise + conclusion passed sanity_gate() (vocab fallback ignored)",
+    "n_rows": 15
+  },
+  "arm1_status_counts": {
+    "consistent": 16,
+    "inconsistent_premises": 1,
+    "sanity_rejected": 186
+  },
+  "arm3_status_counts": {
+    "consistent": 36,
+    "sanity_rejected": 167
+  },
+  "arm_summary": {
+    "arm0_cot": {
+      "accuracy": 0.42857142857142855,
+      "correct": 87,
+      "n": 203,
+      "pred_counts": {
+        "False": 90,
+        "True": 60,
+        "Uncertain": 53
+      }
+    },
+    "arm0_direct": {
+      "accuracy": 0.45320197044334976,
+      "correct": 92,
+      "n": 203,
+      "pred_counts": {
+        "False": 124,
+        "True": 67,
+        "Uncertain": 12
+      }
+    },
+    "arm1_single_cartridge": {
+      "accuracy": 0.35467980295566504,
+      "correct": 72,
+      "n": 203,
+      "pred_counts": {
+        "False": 2,
+        "True": 3,
+        "Uncertain": 198
+      }
+    },
+    "arm2_matched_best_of_n": {
+      "accuracy": 0.35467980295566504,
+      "correct": 72,
+      "n": 203,
+      "pred_counts": {
+        "False": 2,
+        "True": 6,
+        "Uncertain": 195
+      }
+    },
+    "arm3_four_role_loop": {
+      "accuracy": 0.3694581280788177,
+      "correct": 75,
+      "n": 203,
+      "pred_counts": {
+        "False": 2,
+        "True": 10,
+        "Uncertain": 191
+      }
+    }
+  },
+  "cleanly_parsed_subset": {
+    "arms": {
+      "arm0_cot": {
+        "accuracy": 0.26666666666666666,
+        "correct": 4,
+        "n": 15
+      },
+      "arm0_direct": {
+        "accuracy": 0.3333333333333333,
+        "correct": 5,
+        "n": 15
+      },
+      "arm1_single_cartridge": {
+        "accuracy": 0.6666666666666666,
+        "correct": 10,
+        "n": 15
+      },
+      "arm2_matched_best_of_n": {
+        "accuracy": 0.6666666666666666,
+        "correct": 10,
+        "n": 15
+      },
+      "arm3_four_role_loop": {
+        "accuracy": 0.5333333333333333,
+        "correct": 8,
+        "n": 15
+      }
+    },
+    "definition": "Vocab did NOT fall back AND every premise + conclusion passed sanity_gate()",
+    "example_ids": [
+      1271,
+      1272,
+      1273,
+      1366,
+      1367,
+      1368,
+      700,
+      702,
+      703,
+      706,
+      726,
+      739,
+      819,
+      820,
+      821
+    ],
+    "n_rows": 15,
+    "n_stories": 9
+  },
+  "conclusion_code_counts": {
+    "arity_mismatch": 100,
+    "json_parse_error:JSONDecodeError": 1,
+    "unbound_variable": 33
+  },
+  "confusion_matrices": {
+    "arm0_cot": {
+      "False": {
+        "False": 41,
+        "True": 4,
+        "Uncertain": 17
+      },
+      "True": {
+        "False": 14,
+        "True": 34,
+        "Uncertain": 24
+      },
+      "Uncertain": {
+        "False": 35,
+        "True": 22,
+        "Uncertain": 12
+      }
+    },
+    "arm0_direct": {
+      "False": {
+        "False": 49,
+        "True": 8,
+        "Uncertain": 5
+      },
+      "True": {
+        "False": 34,
+        "True": 37,
+        "Uncertain": 1
+      },
+      "Uncertain": {
+        "False": 41,
+        "True": 22,
+        "Uncertain": 6
+      }
+    },
+    "arm1_single_cartridge": {
+      "False": {
+        "False": 2,
+        "True": 0,
+        "Uncertain": 60
+      },
+      "True": {
+        "False": 0,
+        "True": 2,
+        "Uncertain": 70
+      },
+      "Uncertain": {
+        "False": 0,
+        "True": 1,
+        "Uncertain": 68
+      }
+    },
+    "arm2_matched_best_of_n": {
+      "False": {
+        "False": 2,
+        "True": 1,
+        "Uncertain": 59
+      },
+      "True": {
+        "False": 0,
+        "True": 3,
+        "Uncertain": 69
+      },
+      "Uncertain": {
+        "False": 0,
+        "True": 2,
+        "Uncertain": 67
+      }
+    },
+    "arm3_four_role_loop": {
+      "False": {
+        "False": 2,
+        "True": 2,
+        "Uncertain": 58
+      },
+      "True": {
+        "False": 0,
+        "True": 6,
+        "Uncertain": 66
+      },
+      "Uncertain": {
+        "False": 0,
+        "True": 2,
+        "Uncertain": 67
+      }
+    }
+  },
+  "error_code_multi_counts": {
+    "arity_mismatch": 200,
+    "unbound_variable": 109
+  },
+  "item_status_counts": {
+    "ok": 269,
+    "parse_or_missing": 2,
+    "sanity:arity_mismatch": 200,
+    "sanity:unbound_variable": 109
+  },
+  "items_total": 580,
+  "n_rows": 203,
+  "n_stories": 73,
+  "parse_tags": {
+    "json_parse_error:JSONDecodeError": 2,
+    "sanity_rejected:arity_mismatch": 200,
+    "sanity_rejected:unbound_variable": 109
+  },
+  "premise_code_counts": {
+    "arity_mismatch": 100,
+    "json_parse_error:JSONDecodeError": 1,
+    "unbound_variable": 76
+  },
+  "rejected_first_code_counts": {
+    "arity_mismatch": 200,
+    "json_parse_error:JSONDecodeError": 2,
+    "unbound_variable": 109
+  },
+  "schema": "onb.exp003_diagnostic.v1",
+  "source": "EXP-002 artifacts (read-only)",
+  "vocab_fallback_stories": 43
+}
