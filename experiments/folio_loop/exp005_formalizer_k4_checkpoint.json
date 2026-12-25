@@ -1,0 +1,17 @@
+{
+  "phase": "complete",
+  "utc": "2026-12-25T11:28:53Z",
+  "elapsed_sec": 85.96,
+  "checkpoint_path": "/out/folio_loop/exp005/checkpoints/exp005_formalizer_k4_checkpoint.json",
+  "checkpoint_on_volume_not_tmp": true,
+  "formalizer_items": 580,
+  "formalizer_parsed": 437,
+  "formalizer_tokens": 36476,
+  "solver_outcomes": {
+    "sanity_rejected": 144,
+    "inconsistent_premises": 22,
+    "consistent": 37,
+    "solver_unknown": 0
+  },
+  "total_wall_sec": 85.96
+}

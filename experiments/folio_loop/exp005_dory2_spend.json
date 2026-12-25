@@ -1,0 +1,83 @@
+{
+ "schema": "onb.folio_exp005_modal_spend.v1",
+ "exp": "EXP-005",
+ "billing_date": "2026-12-25",
+ "accounting_basis": "Modal billing report per-app buckets (actual billed cost)",
+ "apps": [
+  {
+   "app_id": "ap-IexwwKt0mzuUrBbtLTyegs",
+   "description": "onb-swarm-folio-exp005-dory2-probe",
+   "bucket": "probe",
+   "usd": 0.0032025
+  },
+  {
+   "app_id": "ap-jADkqnKqofUUCEIkvjK0on",
+   "description": "onb-swarm-folio-exp005-dory2-probe",
+   "bucket": "probe",
+   "usd": 0.01282403
+  },
+  {
+   "app_id": "ap-9Jm0JXVScDYW8DsbT6PSBE",
+   "description": "onb-swarm-folio-exp005-dory2-smoke",
+   "bucket": "smoke",
+   "usd": 0.06286266
+  },
+  {
+   "app_id": "ap-BVfzQoDdXwwWNZKVagn4iK",
+   "description": "onb-swarm-folio-exp005-dory2-eval",
+   "bucket": "main_eval_timeout_at_840s",
+   "usd": 0.24886421
+  },
+  {
+   "app_id": "ap-zyB4CA7w9C84DIbZMcNFUv",
+   "description": "onb-swarm-folio-exp005-dory2-cot",
+   "bucket": "cot_early_stop_bug_rerun",
+   "usd": 0.03611992
+  },
+  {
+   "app_id": "ap-gMROE005j7dqiP0HsnpJxK",
+   "description": "onb-swarm-folio-exp005-dory2-finish",
+   "bucket": "formalizer_k4_timeout_plus_corrected_cot",
+   "usd": 0.12687804
+  },
+  {
+   "app_id": "ap-pvy7UNr0tfWiXFGPGDYjXN",
+   "description": "onb-swarm-folio-exp005-dory2-formalizer-k4",
+   "bucket": "formalizer_k4_576_of_580",
+   "usd": 0.14274502
+  },
+  {
+   "app_id": "ap-XrIUZACfwiV1V3MhoI77z0",
+   "description": "onb-swarm-folio-exp005-dory2-formalizer-k4",
+   "bucket": "formalizer_k4_resume_final_4_items",
+   "usd": 0.02006349
+  }
+ ],
+ "by_bucket": {
+  "probe_usd": 0.01602653,
+  "smoke_usd": 0.06286266,
+  "main_eval_timeout_usd": 0.24886421,
+  "cot_early_stop_bug_rerun_usd": 0.03611992,
+  "finish_recovery_usd": 0.12687804,
+  "formalizer_k4_576_usd": 0.14274502,
+  "formalizer_k4_resume_usd": 0.02006349
+ },
+ "total_usd": 0.65355987,
+ "original_cap_usd": 0.35,
+ "original_overage_usd": 0.30355987,
+ "extensions": [
+  {
+   "approval": "user selected 'Finish both properly (~+$0.12)' with up to ~$0.15 extra",
+   "target_total_usd": 0.5
+  },
+  {
+   "approval": "user selected 'Spend ~$0.11 to finish Formalizer k=4'",
+   "target_total_usd": 0.61
+  }
+ ],
+ "final_overage_vs_last_target_usd": 0.04355987,
+ "prior_available_balance_before_exp005_usd": 1.13556842,
+ "remaining_balance_after_exp005_usd": 0.48200855,
+ "all_apps_stopped": true,
+ "notes": "Actual spend exceeded the original $0.35 cap after user-approved extensions for recovery from a wall-deadline abort and the early-stop CoT bug. The final Formalizer k=4 run completed 576/580 items before its internal deadline, saved progress to the explicit /out Volume, and finished the last 4 items in a small resume app."
+}

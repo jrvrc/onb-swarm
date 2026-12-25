@@ -1,0 +1,47 @@
+{
+ "loop_count": 4,
+ "enable_thinking": false,
+ "n_rows": 203,
+ "n_items": 580,
+ "items_total": 580,
+ "items_parsed_sanity_ok": 437,
+ "parsed_rate": 0.753448275862069,
+ "parse_error_count": 143,
+ "error_codes": {
+  "json_parse_error:JSONDecodeError": 143
+ },
+ "truncated_finished_false": 143,
+ "generated_tokens": 36476,
+ "prompt_tokens": 121534,
+ "wall_sec": 493.13,
+ "solve_wall_sec": 0.62,
+ "max_new_tokens": 96,
+ "batch_size": 48,
+ "solver_outcomes": {
+  "sanity_rejected": 144,
+  "inconsistent_premises": 22,
+  "consistent": 37,
+  "solver_unknown": 0
+ },
+ "resumed_items": 576,
+ "total_wall_sec": 86.667,
+ "total_wall_two_app_sec": 566.7,
+ "num_batches": 13,
+ "batch_decode_walls_sec": [
+  81.24,
+  30.42,
+  30.4,
+  30.54,
+  30.74,
+  30.77,
+  31.16,
+  31.32,
+  31.6,
+  32.03,
+  32.74,
+  34.37,
+  65.8
+ ],
+ "resumed_first_batch_warmup_sec": 65.8,
+ "note": "576/580 items completed in first run then saved progress on Volume; final 4-item batch completed in resume app; 143/580 items cap-truncated at max_new_tokens=96."
+}
