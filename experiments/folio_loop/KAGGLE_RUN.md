@@ -1,0 +1,176 @@
+# EXP-007 — Kaggle `T4 x2` runner for Dory2.0-4B FOLIO (`$0.00` Modal)
+
+Self-contained runner: [`scripts/kaggle_dory2_folio.py`](../../scripts/kaggle_dory2_folio.py).
+All checkpoints/artifacts go under `/kaggle/working/exp007_dory2/`; no Modal jobs
+or paid GPUs are used. Dory2.0 weights are **OpenMDW-1.1** (distinct from this
+repo's Apache-2.0/MIT core); the standalone Dory2 wrapper retains NVIDIA NeMo
+Automodel **Apache-2.0** attribution.
+
+## Kaggle notebook settings (before running any cell)
+
+1. Create a new Kaggle Notebook and attach the `tasksource/folio` dataset if you
+   want a fresh copy; the repo already contains the checked-in zero-leakage
+   `exp003_validation_*` split and `exp005_dory2_*` artifacts used by the runner.
+2. Right sidebar → **Session options**:
+   - **Accelerator:** `GPU T4 x2` (32 GB total; the runner trains/evaluates on
+     `cuda:0` inside 16 GB using coda-only LoRA + gradient checkpointing).
+   - **Internet:** `ON` (needed for `pip install` and the Dory2 checkpoint).
+   - **Persistence:** optional; `/kaggle/working/exp007_dory2/` is resumable
+     within the session and can be downloaded as a bundle.
+3. Run the setup cell once. It installs the pinned runtime pieces and the
+   `open-neural-bus@v1.1.0` core. `torch` is kept as Kaggle's preinstalled
+   2.x CUDA build unless it is missing.
+
+### Copy-paste Cell 1 — setup
+
+```python
+%cd /kaggle/working
+import os, pathlib, subprocess, sys
+
+# Persistent HF cache on /kaggle/working (do not use /tmp for outputs).
+os.environ.setdefault("HF_HOME", "/kaggle/working/hf_cache")
+pathlib.Path(os.environ["HF_HOME"]).mkdir(parents=True, exist_ok=True)
+
+REPO = pathlib.Path("/kaggle/working/onb-swarm")
+if not REPO.exists():
+    !git clone -b exp/dory2-cpu-prep https://github.com/jrvrc/onb-swarm.git /kaggle/working/onb-swarm
+
+%cd /kaggle/working/onb-swarm
+
+# Core dependencies (Kaggle T4 image already ships a CUDA torch 2.x).
+!python -m pip install -q "transformers>=4.57.0,<5" "safetensors>=0.4.5" \
+    "huggingface_hub>=0.34.0,<1" "peft>=0.13" "accelerate>=1.1.1" \
+    "xgrammar>=0.1.10" "z3-solver>=4.12" "nltk>=3.8" "einops" "pyyaml>=6.0"
+# GDP kernels for Dory2 (T4 sm_75 may fall back to the pure-torch GDP path;
+# the runner probes bf16/fp16 and reports kernel_selected in the smoke JSON).
+!python -m pip install -q "flash-linear-attention>=0.3" || true
+!python -m pip install -q "open-neural-bus @ git+https://github.com/jrvrc/open-neural-bus.git@v1.1.0"
+!python -m pip install -q --no-deps -e .
+
+# Optional CPU-only sanity check of the full orchestration (no model download).
+!python scripts/kaggle_dory2_folio.py --dry-run --stage all \
+    --work-dir /kaggle/working/exp007_dory2_dryrun --checkpoint-every 1 \
+    --eval-checkpoint-every 1
+```
+
+> If `flash-linear-attention` fails to install or its Triton kernels reject
+> `sm_75`, leave it uninstalled or ignore the warning: `--stage smoke` probes
+> both `bfloat16` and `float16` and automatically uses the pure-PyTorch GDP
+> kernel (`kernel_selected: "torch"`), reporting the exact diagnostic.
+
+### Copy-paste Cell 2 — Stage 0: 60-second T4 compatibility smoke gate
+
+```python
+%cd /kaggle/working/onb-swarm
+!python scripts/kaggle_dory2_folio.py --stage smoke \
+    --work-dir /kaggle/working/exp007_dory2 2>&1 | tee /kaggle/working/exp007_dory2_smoke.log
+```
+
+Checks and records in `/kaggle/working/exp007_dory2/artifacts/exp007_dory2_smoke.json`:
+
+- GPU name/capability (`T4` = `sm_75`) and `bf16`/`fp16` FLA GDP probe + fallback;
+- Dory2 checkpoint load (`trust_remote_code=True` config probe + audited standalone
+  weight loader; no remote code is shipped by the checkpoint);
+- coda-only LoRA scope (`0` trainable params in prelude `0..13` and core `14..37`);
+- one `gradient_checkpointing=True` coda-LoRA backward step and peak VRAM
+  `<= 16384 MB` on `cuda:0`;
+- one ordered `atom1`/`atom2` XGrammar decode (`sort_keys=False`, `op` first);
+- one exact `0.0` IDLE bypass logits-diff check.
+
+If the smoke gate fails, the script exits with code `2` and prints failures;
+do not run `--stage train` until it passes.
+
+### Copy-paste Cell 3 — Stage 1: train coda LoRAs + hard `dev_val` gates
+
+```python
+%cd /kaggle/working/onb-swarm
+!python scripts/kaggle_dory2_folio.py --stage train \
+    --work-dir /kaggle/working/exp007_dory2 2>&1 | tee /kaggle/working/exp007_dory2_train.log
+```
+
+Trains three unmerged coda-only adapters (checkpoint every `50` steps to
+`/kaggle/working/exp007_dory2/`; re-running the command resumes):
+
+- `formalizer_a` — `r=16, alpha=32`, seed `20261225`, `enable_thinking=False`;
+- `formalizer_b` — `r=8, alpha=16`, diverse seed/order (`seed+17`, dropout `0.05`);
+- `inverse_verifier` — `r=8, alpha=16`, exact ACTIVE coda prefill scope
+  (prelude/core frozen), calibrated only on internal `dev_val` (`tau_flag`).
+
+Hard gates (written to `artifacts/exp007_dory2_gates.json`; eval refuses to run
+unless they pass):
+
+- Formalizer A/B `sanity_gate >= 92%`, `0` arity errors, `0` unbound-variable errors;
+- Verifier hard-negative rejection `>= 75%` at false-alarm rate `<= 5%`,
+  `tau_flag` calibrated strictly on `dev_val` (never validation);
+- dev-val Z3 True/False precision records the gated Hybrid fallback decision.
+
+Useful optional knobs if a Kaggle session is short:
+`--max-steps-per-role 200` (pauses cleanly; re-run to resume),
+`--epochs-formalizer-a 1 --epochs-formalizer-b 1 --epochs-verifier 1`.
+
+### Copy-paste Cell 4 — Stage 2: full 203-row FOLIO evaluation + bundle
+
+```python
+%cd /kaggle/working/onb-swarm
+!python scripts/kaggle_dory2_folio.py --stage eval \
+    --work-dir /kaggle/working/exp007_dory2 2>&1 | tee /kaggle/working/exp007_dory2_eval.log
+```
+
+The runner checkpoints every `10` rows (`checkpoints/eval_checkpoint.json`) and
+resumes on re-run. It evaluates the full `tasksource/folio` `validation` split
+(203 rows / 73 stories), reusing the saved EXP-005 `Dory2 Direct k=4`
+(`121/203 = 59.6%`) predictions as the baseline:
+
+- **Arm 1:** Dory2 coda `Formalizer A` + ordered XGrammar + Z3 (`k=4`);
+- **Arm 2:** matched extra-generated-token `best-of-N` clones (`Formalizer A`, `T=0.4`);
+- **Arm 3:** 4-role loop (`Formalizer A` + `Inverse Verifier` + frozen `Rewriter`
+  + `Formalizer B` + `Z3` + consistency-preserving rollback over
+  `onb.blackboard.v1`, `onb.trace.v2` spans);
+- **Arm 4 (Hybrid + Bridge):** same Arm 3 loop, adding up to `<= 3`
+  consistency-checked `Dory2 Bridge Proposer` axioms only when Z3 returns
+  `Uncertain`, then falling back to `Dory2 Direct k=4` if still `Uncertain`
+  (gated on dev-val Z3 True/False precision). Disable with
+  `--disable-bridge-proposer` if desired.
+
+It verifies exact `0.0` IDLE drift, `0/500` idle arbitration false positives,
+and `onb.trace.v2` span validity, computes exact paired McNemar p-values vs the
+`59.6%` baseline, and writes a ready-to-download bundle:
+
+```python
+# Final artifacts under /kaggle/working/exp007_dory2/:
+#   artifacts/exp007_dory2_{smoke,gates,train_summary,eval,summary,predictions,...}
+#   artifacts/exp007_dory2_arm3_trace.jsonl, exp007_dory2_arm4_trace.jsonl
+#   adapters/{formalizer_a,formalizer_b,inverse_verifier}/...
+#   exp007_dory2_bundle.tar.gz
+import json, pathlib
+work = pathlib.Path("/kaggle/working/exp007_dory2")
+print(json.dumps(json.loads((work / "exp007_dory2_summary.json").read_text()), indent=2))
+print("bundle:", work / "exp007_dory2_bundle.tar.gz")
+```
+
+Download `exp007_dory2_bundle.tar.gz` (or the `artifacts/` + `adapters/`
+directories) from the Kaggle output pane and unpack into the repo for EXP-007
+reporting. A partial eval can be stopped/resumed at any row with
+`--eval-row-limit 10` (then re-run without it); `--force` restarts a stage.
+
+## Quick CPU dry-run locally
+
+```bash
+PYTHONPATH=src python scripts/kaggle_dory2_folio.py \
+  --dry-run --stage all --work-dir /tmp/exp007_dryrun \
+  --checkpoint-every 1 --eval-checkpoint-every 1
+```
+
+`--dry-run` uses the tiny 2/2/2 dummy Dory2 config and a 3-row mock slice on CPU
+(`$0.00`, no GPU, no weight download); it exercises smoke, gradient-checkpointed
+backward, checkpoint/resume, hard gates, all 4 arms, Bridge Proposer,
+SQLiteGovernor rollback, trace validation, McNemar and bundling.
+
+## Expected artifacts to bring back into the repo
+
+- `exp007_dory2_{smoke,gates,train_summary,eval,summary,predictions,arm3_results,arm4_results}.json/jsonl`
+- `exp007_dory2_arm{3,4}_trace.jsonl`
+- `adapters/{formalizer_a,formalizer_b,inverse_verifier}/{adapter_config.json,adapter_model.safetensors,training_manifest.json}`
+- `exp007_dory2_bundle.tar.gz`
+
+No certified `EXP-001..006` raw artifacts are modified by this runner.

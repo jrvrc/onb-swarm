@@ -5,7 +5,10 @@ from __future__ import annotations
 import copy
 import glob
 import json
+import os
+import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -474,3 +477,167 @@ def test_tiny_dory2_chat_template_and_xgrammar_schema_valid_json():
     obj = json.loads(raw)
     assert list(obj.keys())[0] == "op"
     assert validate_json_text(raw, schema) is True
+
+def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_path):
+    """EXP-007: CPU-only dry-run of scripts/kaggle_dory2_folio.py ($0 GPU)."""
+    script = REPO_ROOT / "scripts" / "kaggle_dory2_folio.py"
+    work = tmp_path / "exp007_dory2"
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(REPO_ROOT / "src"), str(REPO_ROOT), env.get("PYTHONPATH", "")]
+    )
+    base_cmd = [sys.executable, str(script), "--dry-run", "--work-dir", str(work)]
+
+    def _run(extra, timeout=180):
+        res = subprocess.run(
+            base_cmd + list(extra),
+            cwd=str(REPO_ROOT),
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+        )
+        assert res.returncode == 0, (
+            f"dry-run failed args={extra}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}"
+        )
+        return res
+
+    # Stage 0 — tiny dummy Dory2 smoke (backward, XGrammar, exact 0.0 IDLE).
+    _run(["--stage", "smoke", "--force"])
+    smoke = json.loads(
+        (work / "artifacts" / "exp007_dory2_smoke.json").read_text(encoding="utf-8")
+    )
+    assert smoke["passed"] is True
+    assert smoke["dry_run"] is True
+    assert smoke["modal_spend_usd"] == 0.0
+    assert smoke["idle_bypass"]["max_logits_abs_diff"] == 0.0
+    assert smoke["idle_bypass"]["exact_zero"] is True
+    assert smoke["xgrammar_decode"]["schema_valid"] is True
+    assert smoke["xgrammar_decode"]["first_key"] == "op"
+    assert smoke["lora_scope"]["prelude_trainable_params"] == 0
+    assert smoke["lora_scope"]["core_trainable_params"] == 0
+    assert smoke["lora_scope"]["coda_trainable_params"] > 0
+    assert smoke["backward_step"]["ok"] is True
+    assert smoke["backward_step"]["fits_16gb"] is True
+    assert smoke["gradient_checkpointing"]["enabled"] is True
+
+    # Stage 1 — train one step per role, then resume to completion + gates.
+    _run(
+        [
+            "--stage",
+            "train",
+            "--max-steps-per-role",
+            "1",
+            "--checkpoint-every",
+            "1",
+        ]
+    )
+    paused = json.loads(
+        (work / "artifacts" / "exp007_dory2_train_summary.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert paused["completed"] is False
+    assert paused["status"] == "paused_at_step_limit"
+    for role in ("formalizer_a", "formalizer_b", "inverse_verifier"):
+        st = json.loads(
+            (work / "checkpoints" / f"{role}_train_state.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        assert st["step"] == 1
+        assert st["completed"] is False
+        assert (work / "adapters" / role / "adapter_model.safetensors").is_file()
+
+    _run(["--stage", "train", "--checkpoint-every", "1"])
+    trained = json.loads(
+        (work / "artifacts" / "exp007_dory2_train_summary.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert trained["completed"] is True
+    assert trained["status"] == "completed"
+    assert trained["gates_passed"] is True
+    gates = json.loads(
+        (work / "artifacts" / "exp007_dory2_gates.json").read_text(encoding="utf-8")
+    )
+    assert gates["gates_passed"] is True
+    assert gates["formalizer_a_dev"]["sanity_pass_rate"] >= 0.92
+    assert gates["inverse_verifier_dev"]["hard_negative_rejection"] >= 0.75
+    assert gates["inverse_verifier_dev"]["false_alarm_rate"] <= 0.05
+    assert gates["hybrid_direct_fallback_gate_passed"] is True
+    # Resume actually picked up the checkpoint round.
+    man_a = json.loads(
+        (work / "adapters" / "formalizer_a" / "training_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert man_a["step"] == 2
+    assert man_a["completed"] is True
+    assert man_a["resumed_from_checkpoint"] is True
+    assert man_a["merged"] is False
+    assert man_a["coda_only_scope_ok"] is True
+    assert man_a["prelude_trainable_params"] == 0
+    assert man_a["core_trainable_params"] == 0
+
+    # Stage 2 — partial eval checkpoint (1 row), then resume all 203-style rows.
+    _run(
+        [
+            "--stage",
+            "eval",
+            "--eval-row-limit",
+            "1",
+            "--eval-checkpoint-every",
+            "1",
+        ]
+    )
+    part = json.loads(
+        (work / "checkpoints" / "eval_checkpoint.json").read_text(encoding="utf-8")
+    )
+    assert part["partial"] is True
+    assert len(part["arm1"]["row_results"]) == 1
+    assert len(part["arm3"]["row_results"]) == 0
+
+    _run(["--stage", "eval", "--eval-checkpoint-every", "1"])
+    ev = json.loads(
+        (work / "artifacts" / "exp007_dory2_eval.json").read_text(encoding="utf-8")
+    )
+    assert ev["checkpoint_resumed"] is True
+    assert ev["dry_run"] is True
+    assert ev["modal_spend_usd"] == 0.0
+    assert ev["baseline"]["direct_k4_n"] == 3
+    assert set(ev["arms"]) == {
+        "baseline_direct_k4",
+        "arm1_formalizer_a_z3_k4",
+        "arm2_matched_best_of_n",
+        "arm3_four_role_loop",
+        "arm4_hybrid_bridge",
+    }
+    assert ev["arms"]["arm1_formalizer_a_z3_k4"]["correct"] == 2
+    assert ev["arms"]["arm3_four_role_loop"]["correct"] == 2
+    assert ev["arms"]["arm4_hybrid_bridge"]["correct"] == 3
+    assert ev["arms"]["arm2_matched_best_of_n"]["within_cap"] is True
+    assert ev["arms"]["arm4_hybrid_bridge"]["bridges_accepted"] >= 1
+    assert ev["mcnemar"]["comparisons"]["arm4_vs_baseline_direct_k4"]["net_gain_A_minus_B"] == 2
+    assert ev["mcnemar"]["comparisons"]["arm4_vs_arm3"]["fixed_by_A"] == 1
+    assert ev["safety"]["idle_drift_zero"] is True
+    assert ev["safety"]["idle_bypass"]["max_logits_abs_diff"] == 0.0
+    assert ev["safety"]["idle_fpr"] == "0/500"
+    assert ev["safety"]["idle_fp"]["fires"] == 0
+    assert ev["safety"]["trace_validation"]["valid"] is True
+    assert ev["safety"]["arm3_trace_validation"]["spans"] > 0
+    assert ev["safety"]["arm4_trace_validation"]["spans"] > 0
+    final_ckpt = json.loads(
+        (work / "checkpoints" / "eval_checkpoint.json").read_text(encoding="utf-8")
+    )
+    assert final_ckpt["completed"] is True
+    assert len(final_ckpt["arm1"]["row_results"]) == 3
+    assert len(final_ckpt["arm3"]["row_results"]) == 3
+    bundle = work / "exp007_dory2_bundle.tar.gz"
+    assert bundle.is_file() and bundle.stat().st_size > 0
+    with tarfile.open(bundle, "r:gz") as tf:
+        names = set(tf.getnames())
+    assert "artifacts/exp007_dory2_eval.json" in names
+    assert "artifacts/exp007_dory2_summary.json" in names
+    assert "adapters/formalizer_a/adapter_model.safetensors" in names
+    assert "adapters/inverse_verifier/training_manifest.json" in names
