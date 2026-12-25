@@ -21,6 +21,7 @@ eval = [
     "transformers>=4.40.0",
     "peft>=0.10.0",
     "xgrammar>=0.1.10",
+    "nltk>=3.8",
     "modal>=0.73",
 ]
 train = [
