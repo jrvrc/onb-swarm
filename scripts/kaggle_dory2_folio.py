@@ -78,6 +78,10 @@ DRY_RUN_STEPS_DEFAULT = 2
 T4_SM75 = (7, 5)
 VRAM_LIMIT_MB = 16384
 GRAD_SCALER_INIT_SCALE = 128.0
+GRAD_SCALER_MIN_SCALE = 1.0
+MAX_CONSECUTIVE_AMP_SKIPS = 15
+VERIFIER_LR_DEFAULT = 1e-4
+VERIFIER_GRAD_ACCUM_DEFAULT = 4
 
 
 class SmokeFailure(RuntimeError):
@@ -86,6 +90,10 @@ class SmokeFailure(RuntimeError):
 
 class GateFailure(RuntimeError):
     """Raised when a hard Stage 1 dev_val gate fails."""
+
+
+class AmpFailFast(RuntimeError):
+    """Raised when AMP stability guards trigger a fail-fast abort."""
 
 
 # ---------------------------------------------------------------------------
@@ -540,6 +548,8 @@ def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
                 h = layer(h, stream, cond, layer.layer_idx + slot_offset)
         return h
 
+    if "_exp007_orig_run_segment" not in inner.__dict__:
+        inner._exp007_orig_run_segment = inner.__dict__.get("_run_segment")
     inner._run_segment = _checkpointed_run_segment.__get__(inner, type(inner))
     inner._exp007_gradient_checkpointing = True
     return {
@@ -552,6 +562,281 @@ def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
         "prelude_core_autograd_disabled": True,
         "coda_input_detached": True,
     }
+
+
+def _release_role_memory(
+    *,
+    adapter: Any = None,
+    base: Any = None,
+    optimizer: Any = None,
+    trainable: Optional[Sequence[Any]] = None,
+    h_cache: Any = None,
+    logger: Any = None,
+    role: str = "",
+    dry_run: bool = False,
+) -> None:
+    """Break Dory2 gradient-checkpoint/ref cycles and explicitly release GPU memory.
+
+    The gradient-checkpointing patch stores a bound method on ``inner``; that
+    creates a reference cycle (``inner -> __dict__ -> bound method -> inner``)
+    which keeps the entire 4B fp16 host alive without an explicit GC pass.
+    Restoring the original method and clearing adapter/PEFT references makes
+    role transitions deterministic on a 16 GB T4.
+    """
+    import gc
+    import torch
+
+    try:
+        from onb_swarm.dory2_fork import unwrap_dory2_base_model
+
+        if adapter is not None:
+            try:
+                inner = getattr(unwrap_dory2_base_model(adapter.vanilla_model), "model", None)
+            except Exception:
+                inner = None
+            if inner is not None:
+                orig = inner.__dict__.get("_exp007_orig_run_segment")
+                if orig is not None:
+                    inner._run_segment = orig
+                else:
+                    inner.__dict__.pop("_run_segment", None)
+                inner.__dict__.pop("_exp007_orig_run_segment", None)
+                inner.__dict__.pop("_exp007_gradient_checkpointing", None)
+                try:
+                    inner.coda_autograd_only = False
+                except Exception:
+                    pass
+            try:
+                adapter.reset_cache()
+            except Exception:
+                pass
+            try:
+                adapter.model = None
+                adapter.peft_model = None
+                adapter.lora_attached = False
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    if optimizer is not None:
+        try:
+            optimizer.zero_grad(set_to_none=True)
+        except Exception:
+            pass
+    if trainable is not None:
+        for param in trainable:
+            try:
+                param.grad = None
+            except Exception:
+                pass
+    if h_cache is not None:
+        try:
+            h_cache.close()
+        except Exception:
+            pass
+
+    if not dry_run:
+        try:
+            if torch.cuda.is_available():
+                torch.cuda.synchronize()
+        except Exception:
+            pass
+    collected = int(gc.collect())
+    if logger is not None:
+        logger.log(
+            f"train[{role}]: memory cleanup gc_collected={collected} "
+            f"cuda_sync={bool(not dry_run and torch.cuda.is_available())}"
+        )
+    if not dry_run:
+        try:
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except Exception:
+            pass
+
+
+def _grad_scale_is_safe(scale: Any, min_scale: float = GRAD_SCALER_MIN_SCALE) -> bool:
+    """Return True only when GradScaler scale is finite and safely invertible."""
+    try:
+        s = float(scale)
+        m = float(min_scale)
+    except Exception:
+        return False
+    if not (math.isfinite(s) and math.isfinite(m) and s > 0.0 and m > 0.0):
+        return False
+    if s < m:
+        return False
+    inv = 1.0 / s
+    if not math.isfinite(inv):
+        return False
+    # Match GradScaler's float32 reciprocal path (2**-128 -> float32 inf).
+    try:
+        import torch
+
+        inv_f32 = float(torch.tensor(inv, dtype=torch.float32).item())
+        if not math.isfinite(inv_f32):
+            return False
+    except Exception:
+        pass
+    return True
+
+
+def _grads_all_finite(trainable: Sequence[Any]) -> bool:
+    import torch
+
+    for param in trainable:
+        grad = getattr(param, "grad", None)
+        if grad is not None and not bool(torch.isfinite(grad).all().item()):
+            return False
+    return True
+
+
+def _apply_optimizer_step_guarded(
+    optimizer: Any,
+    trainable: Sequence[Any],
+    scaler: Any,
+    *,
+    min_scale: float = GRAD_SCALER_MIN_SCALE,
+) -> Dict[str, Any]:
+    """Unscale/check/clip/step with a hard guard against scale=subnormal NaN.
+
+    A GradScaler whose scale has underflowed to a subnormal can compute
+    float32 ``inv_scale = inf``; zero/subnormal grads * inf become NaN while
+    PyTorch's fused non-finite check can leave ``found_inf == 0``.  Therefore
+    we never call ``scaler.step`` when our own scale/grad checks fail, and we
+    never let the scaler step with NaN grads.
+    """
+    import torch
+
+    use_scaler = bool(scaler is not None and getattr(scaler, "is_enabled", lambda: False)())
+    scale_before = float(scaler.get_scale()) if use_scaler else 1.0
+    scale_ok = _grad_scale_is_safe(scale_before, min_scale)
+    scale_after_unscale = scale_before
+    if use_scaler and scale_ok:
+        scaler.unscale_(optimizer)
+        scale_after_unscale = float(scaler.get_scale())
+        scale_ok = _grad_scale_is_safe(scale_after_unscale, min_scale)
+    grads_finite = bool(scale_ok and _grads_all_finite(trainable))
+    info: Dict[str, Any] = {
+        "applied": False,
+        "reason": "",
+        "scale_before": scale_before,
+        "scale_after": scale_before,
+        "grads_finite": bool(grads_finite),
+        "scale_ok": bool(scale_ok),
+        "pre_clip_grad_norm": None,
+    }
+    if not (scale_ok and grads_finite):
+        info["reason"] = "invalid_grad_scale" if not scale_ok else "nonfinite_grads"
+        for param in trainable:
+            try:
+                param.grad = None
+            except Exception:
+                pass
+        if use_scaler:
+            base_scale = scale_after_unscale if (math.isfinite(scale_after_unscale) and scale_after_unscale > 0) else scale_before
+            if not (math.isfinite(base_scale) and base_scale > 0):
+                base_scale = float(min_scale)
+            new_scale = max(float(min_scale), float(base_scale) * 0.5)
+            scaler.update(new_scale=new_scale)
+            info["scale_after"] = float(new_scale)
+        return info
+
+    pre_clip = float(torch.nn.utils.clip_grad_norm_(trainable, 1.0).item())
+    info["pre_clip_grad_norm"] = pre_clip
+    if not math.isfinite(pre_clip):
+        info["applied"] = False
+        info["reason"] = "nonfinite_grad_norm"
+        for param in trainable:
+            param.grad = None
+        if use_scaler:
+            new_scale = max(float(min_scale), float(scale_after_unscale) * 0.5)
+            scaler.update(new_scale=new_scale)
+            info["scale_after"] = float(new_scale)
+        return info
+
+    if use_scaler:
+        scaler.step(optimizer)
+        scaler.update()
+        info["scale_after"] = float(scaler.get_scale())
+    else:
+        optimizer.step()
+        info["scale_after"] = 1.0
+    for param in trainable:
+        try:
+            param.grad = None
+        except Exception:
+            pass
+    info["applied"] = True
+    return info
+
+
+def _verifier_lr_at_step(step_idx: int, total_steps: int, base_lr: float) -> float:
+    """5% linear warmup then cosine decay for the inverse Verifier role."""
+    total = max(1, int(total_steps))
+    idx = max(0, int(step_idx))
+    warmup = max(1, int(round(0.05 * total)))
+    lr = float(base_lr)
+    if idx < warmup:
+        return lr * float(idx + 1) / float(warmup)
+    progress = (idx - warmup) / float(max(1, total - warmup))
+    progress = min(max(progress, 0.0), 1.0)
+    return lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
+
+
+def _tensor_stats(value: Any) -> Dict[str, Any]:
+    """Return min/max/absmax and non-finite count without raising on NaN."""
+    import torch
+
+    if value is None:
+        return {"min": None, "max": None, "absmax": None, "nonfinite": 0, "numel": 0}
+    t = value.detach().float()
+    if t.numel() == 0:
+        return {"min": None, "max": None, "absmax": None, "nonfinite": 0, "numel": 0}
+    nonfinite = int((~torch.isfinite(t)).sum().item())
+    finite_t = t[torch.isfinite(t)]
+    if finite_t.numel() == 0:
+        return {
+            "min": None,
+            "max": None,
+            "absmax": None,
+            "nonfinite": nonfinite,
+            "numel": int(t.numel()),
+        }
+    return {
+        "min": round(float(finite_t.min().item()), 6),
+        "max": round(float(finite_t.max().item()), 6),
+        "absmax": round(float(finite_t.abs().max().item()), 6),
+        "nonfinite": nonfinite,
+        "numel": int(t.numel()),
+    }
+
+
+def _model_params_all_finite(trainable: Sequence[Any]) -> bool:
+    import torch
+
+    for param in trainable:
+        try:
+            if not bool(torch.isfinite(param).all().item()):
+                return False
+        except Exception:
+            return False
+    return True
+
+
+def _optimizer_state_all_finite(optimizer: Any) -> bool:
+    import torch
+
+    try:
+        for state in optimizer.state.values():
+            for val in state.values():
+                if torch.is_tensor(val) and val.is_floating_point():
+                    if not bool(torch.isfinite(val).all().item()):
+                        return False
+    except Exception:
+        return False
+    return True
 
 
 def _save_peft_adapter(peft_model: Any, out_dir: Path) -> Dict[str, Any]:
@@ -3050,9 +3335,15 @@ def _row_target_tokens(
 
 
 def _effective_batch_config(
-    args: argparse.Namespace, *, dry_run: bool
+    args: argparse.Namespace, *, dry_run: bool, role: str = "formalizer_a"
 ) -> Dict[str, int]:
-    """Resolve microbatch size while keeping effective batch constant."""
+    """Resolve microbatch size while keeping effective batch constant.
+
+    The inverse Verifier supports ``--verifier-grad-accum`` as an explicit
+    accumulation-window size (number of micro-batches).  With the default
+    ``microbatch_size=2, verifier_grad_accum=4`` this gives 8 rows/step for
+    smoother binary CE gradients, without changing Formalizer effective batch.
+    """
     requested_micro = max(1, int(getattr(args, "microbatch_size", 1) or 1))
     if dry_run:
         microbatch = max(1, min(requested_micro, 2))
@@ -3064,6 +3355,19 @@ def _effective_batch_config(
             "dry_run_capped": bool(microbatch != requested_micro),
         }
     base_batch = max(1, int(args.batch_size))
+    if role == "inverse_verifier":
+        vga = getattr(args, "verifier_grad_accum", None)
+        if vga is not None and int(vga) > 0:
+            accum = int(vga)
+            effective = base_batch * requested_micro * accum
+            return {
+                "microbatch_size": int(requested_micro),
+                "grad_accum": int(accum),
+                "effective_batch_rows": int(effective),
+                "requested_microbatch_size": int(requested_micro),
+                "dry_run_capped": False,
+                "verifier_grad_accum_override": True,
+            }
     base_accum = max(1, int(args.grad_accum))
     effective = base_batch * base_accum
     if requested_micro > effective:
@@ -3091,12 +3395,33 @@ def _epoch_length_plan(
     microbatch_size: int,
     seed: int,
     epoch: int,
+    *,
+    mix_within_lengths: bool = False,
 ) -> List[List[int]]:
-    """Length-grouped buckets, shuffled deterministically per epoch."""
+    """Length-grouped buckets, shuffled deterministically per epoch.
+
+    When ``mix_within_lengths=True`` rows sharing an exact length are shuffled
+    before pairing/chunking.  The Verifier JSONL is label-block-ordered
+    (all YES then all NO); stable tie-breaking by row index otherwise pairs
+    adjacent same-label rows ~96% of the time even though label is uncorrelated
+    with length.
+    """
     micro = max(1, int(microbatch_size))
+    rng = random.Random(int(seed) + int(epoch) * 1009 + 7919)
+    if mix_within_lengths:
+        by_length: Dict[int, List[int]] = {}
+        for idx, length in enumerate(lengths):
+            by_length.setdefault(int(length), []).append(int(idx))
+        groups: List[List[int]] = []
+        for length in sorted(by_length):
+            bucket = list(by_length[length])
+            rng.shuffle(bucket)
+            groups.extend(bucket[i : i + micro] for i in range(0, len(bucket), micro))
+        rng.shuffle(groups)
+        return groups
     order = sorted(range(len(lengths)), key=lambda i: (int(lengths[i]), int(i)))
     groups = [order[i : i + micro] for i in range(0, len(order), micro)]
-    random.Random(int(seed) + int(epoch) * 1009 + 7919).shuffle(groups)
+    rng.shuffle(groups)
     return groups
 
 
@@ -3110,11 +3435,20 @@ def _build_microbatch_queue(
     epochs: int,
     start_epoch: int,
     start_cursor: int,
+    mix_within_lengths: Optional[bool] = None,
 ) -> List[Dict[str, Any]]:
     lengths = [_row_seq_len(r, role, max_seq_len) for r in rows]
+    if mix_within_lengths is None:
+        mix_within_lengths = bool(role == "inverse_verifier")
     queue: List[Dict[str, Any]] = []
     for ep in range(max(0, int(start_epoch)), int(epochs)):
-        plan = _epoch_length_plan(lengths, microbatch_size, seed, ep)
+        plan = _epoch_length_plan(
+            lengths,
+            microbatch_size,
+            seed,
+            ep,
+            mix_within_lengths=bool(mix_within_lengths),
+        )
         offset = 0
         for group in plan:
             start = offset
@@ -3607,6 +3941,7 @@ def _train_role(
     data_path: Path,
     limit: Optional[int] = None,
 ) -> Dict[str, Any]:
+    import gc
     import torch
     import torch.nn.functional as F
     from onb_swarm.dory2_fork import Dory2ForkAdapter
@@ -3628,6 +3963,11 @@ def _train_role(
     dtype_name = ctx["dtype_name"]
     kernel = ctx["kernel"]
     tokenizer = ctx["tokenizer"]
+    min_scale = float(getattr(args, "grad_scaler_min_scale", GRAD_SCALER_MIN_SCALE) or GRAD_SCALER_MIN_SCALE)
+    max_consecutive_skips = int(
+        getattr(args, "max_consecutive_amp_skips", MAX_CONSECUTIVE_AMP_SKIPS)
+        or MAX_CONSECUTIVE_AMP_SKIPS
+    )
 
     if role in ("formalizer_a", "formalizer_b"):
         rows = _formalizer_rows_for(data_path, limit=limit)
@@ -3649,11 +3989,15 @@ def _train_role(
     start_step = int(state.get("step", 0))
     epoch = int(state.get("epoch", 0))
     cursor = int(state.get("cursor", 0))
-    losses: List[float] = list(state.get("losses", []))
+    losses: List[float] = [float(x) for x in (state.get("losses") or []) if isinstance(x, (int, float)) and math.isfinite(float(x))]
     amp_skipped_steps = int(state.get("amp_skipped_steps", 0))
+    non_skipped_steps = int(state.get("non_skipped_steps", 0))
+    adamw_step = int(state.get("adamw_step", 0))
     total_supervised_tokens = int(state.get("total_supervised_tokens", 0))
+    last_good: Dict[str, Any] = dict(state.get("last_good") or {})
+    pre_clip_grad_norm_last = state.get("pre_clip_grad_norm_last")
     t0 = time.time()
-    batch_cfg = _effective_batch_config(args, dry_run=dry_run)
+    batch_cfg = _effective_batch_config(args, dry_run=dry_run, role=role)
     microbatch_size = int(batch_cfg["microbatch_size"])
     grad_accum = int(batch_cfg["grad_accum"])
     effective_batch_rows = int(batch_cfg["effective_batch_rows"])
@@ -3662,6 +4006,7 @@ def _train_role(
         f"device={device} dtype={dtype_name} kernel={kernel} "
         f"microbatch_size={microbatch_size} grad_accum={grad_accum} "
         f"effective_batch_rows={effective_batch_rows} cache_h_core={bool(args.cache_h_core)} "
+        f"min_scale={min_scale} max_consecutive_amp_skips={max_consecutive_skips} "
         f"resume={resumed} step={start_step} epoch={epoch} cursor={cursor}"
     )
 
@@ -3771,7 +4116,15 @@ def _train_role(
     window_weight = 1
     completed = False
     limit_reached = False
-    t_epoch = 0
+    consecutive_skips = int(state.get("consecutive_skips", 0))
+    nonfinite_loss_events: List[Dict[str, Any]] = []
+    last_binary_stats: Optional[Dict[str, Any]] = None
+    current_lr = float(lr)
+    state_note_bucketing = (
+        "length_grouped_shuffled_buckets_mixed_within_lengths"
+        if role == "inverse_verifier"
+        else "length_grouped_shuffled_buckets"
+    )
     loss_weighting = (
         "token_mean_over_effective_batch(non_ignore_tokens_only)"
         if role in ("formalizer_a", "formalizer_b")
@@ -3787,9 +4140,78 @@ def _train_role(
         epochs=epochs,
         start_epoch=epoch,
         start_cursor=cursor,
+        mix_within_lengths=(role == "inverse_verifier"),
     )
+    total_scheduled_steps = int(start_step) + max(
+        1, int(math.ceil(len(queue) / float(max(1, grad_accum))))
+    )
+    role_failure_diag_path = artifacts_dir / f"exp007_dory2_failure_diagnostics_{role}.json"
+    failure_diag_path = artifacts_dir / "failure_diagnostics.json"
+
+    def _write_failure_diagnostics(
+        reason: str, *, extra: Optional[Mapping[str, Any]] = None
+    ) -> Dict[str, Any]:
+        diag = {
+            "schema": "onb.folio_exp007_dory2_failure_diagnostics.v1",
+            "exp": EXP_ID,
+            "role": role,
+            "reason": str(reason),
+            "step": int(step),
+            "next_step": int(step + 1),
+            "epoch": int(epoch),
+            "cursor": int(cursor),
+            "scale": (
+                float(scaler.get_scale())
+                if scaler is not None and getattr(scaler, "is_enabled", lambda: False)()
+                else None
+            ),
+            "min_scale": float(min_scale),
+            "consecutive_skips": int(consecutive_skips),
+            "amp_skips": int(amp_skipped_steps),
+            "non_skipped": int(non_skipped_steps),
+            "adamw_step": int(adamw_step),
+            "pre_clip_grad_norm_last": pre_clip_grad_norm_last,
+            "loss_last": float(losses[-1]) if losses else None,
+            "last_logits_binary": last_binary_stats,
+            "nonfinite_loss_events": copy.deepcopy(nonfinite_loss_events[-20:]),
+            "last_good": copy.deepcopy(last_good),
+            "diagnostics_path": str(failure_diag_path),
+            "role_diagnostics_path": str(role_failure_diag_path),
+            "utc": _utc(),
+        }
+        if extra:
+            diag.update(dict(extra))
+        _save_json(failure_diag_path, diag)
+        _save_json(role_failure_diag_path, diag)
+        logger.log(
+            f"train[{role}]: FAIL-FAST abort reason={reason} "
+            f"diagnostics={failure_diag_path} "
+            + json.dumps(
+                {
+                    "step": int(step),
+                    "next_step": int(step + 1),
+                    "scale": diag.get("scale"),
+                    "min_scale": min_scale,
+                    "consecutive_skips": consecutive_skips,
+                    "amp_skips": amp_skipped_steps,
+                    "non_skipped": non_skipped_steps,
+                    "adamw_step": adamw_step,
+                    "last_good": last_good,
+                },
+                sort_keys=True,
+            )
+        )
+        return diag
 
     def _save_checkpoint(*, completed_flag: bool, tag: str) -> None:
+        if not _model_params_all_finite(trainable) or not _optimizer_state_all_finite(optimizer):
+            diag = _write_failure_diagnostics(
+                "refused_to_save_nonfinite_checkpoint",
+                extra={"refused_tag": str(tag), "refused_completed_flag": bool(completed_flag)},
+            )
+            raise AmpFailFast(
+                f"train[{role}]: refusing to overwrite finite checkpoint at step {step} with non-finite params/state ({diag['diagnostics_path']})"
+            )
         _save_peft_adapter(adapter.peft_model, adapter_dir)
         if scaler is not None:
             torch.save(
@@ -3798,6 +4220,19 @@ def _train_role(
             )
         else:
             torch.save({"optimizer": optimizer.state_dict(), "scaler": None}, str(opt_path))
+        last_good.update(
+            {
+                "role": role,
+                "step": int(step),
+                "tag": str(tag),
+                "adapter_dir": str(adapter_dir),
+                "adapter_path": str(adapter_dir / "adapter_model.safetensors"),
+                "optimizer_path": str(opt_path),
+                "state_path": str(state_path),
+                "utc": _utc(),
+            }
+        )
+        _save_json(ctx["checkpoints_dir"] / f"{role}_last_good.json", last_good)
         man = {
             "schema": "onb.folio_exp007_dory2_adapter_manifest.v1",
             "exp": EXP_ID,
@@ -3811,11 +4246,14 @@ def _train_role(
             "seed": int(seed),
             "epochs": int(epochs),
             "lr": float(lr),
+            "lr_schedule": (
+                "5pct_linear_warmup_cosine" if role == "inverse_verifier" else "constant"
+            ),
             "batch_size": int(args.batch_size),
             "microbatch_size": int(microbatch_size),
             "grad_accum": int(grad_accum),
             "effective_batch_rows": int(effective_batch_rows),
-            "bucketing": "length_grouped_shuffled_buckets",
+            "bucketing": state_note_bucketing,
             "loss_weighting": loss_weighting,
             "gradient_checkpointing": gc_patch,
             "coda_autograd_isolation": coda_autograd,
@@ -3830,14 +4268,22 @@ def _train_role(
             "step": int(step),
             "loss_mean": round(sum(losses) / len(losses), 6) if losses else None,
             "loss_last": round(float(losses[-1]), 6) if losses else None,
+            "pre_clip_grad_norm_last": pre_clip_grad_norm_last,
+            "grad_norm_scaling": "pre_clip_global_l2_clipped_to_1.0",
             "amp_scaler_enabled": bool(scaler_enabled),
             "amp_scaler_init_scale": float(GRAD_SCALER_INIT_SCALE) if scaler_enabled else None,
+            "grad_scaler_min_scale": float(min_scale),
+            "max_consecutive_amp_skips": int(max_consecutive_skips),
             "amp_skipped_steps": int(amp_skipped_steps),
+            "non_skipped_steps": int(non_skipped_steps),
+            "adamw_step": int(adamw_step),
+            "consecutive_skips": int(consecutive_skips),
             "total_supervised_tokens": int(total_supervised_tokens),
             "h_core_cache": h_cache_info,
             "resumed_from_checkpoint": bool(resumed),
             "limit_reached": bool(limit_reached),
             "completed": bool(completed_flag),
+            "last_good": copy.deepcopy(last_good),
             "elapsed_sec": round(time.time() - t0, 2),
             "dry_run": dry_run,
             "device": str(device),
@@ -3851,6 +4297,10 @@ def _train_role(
                 "Matches Dory2ForkAdapter ACTIVE prefill scope: coda LoRA active for the "
                 "entire sequence; layers 0..13 prelude + 24 core layers remain frozen."
             )
+            man["verifier_grad_accum_override"] = bool(
+                batch_cfg.get("verifier_grad_accum_override", False)
+            )
+            man["lr_last"] = round(float(current_lr), 10)
         _save_json(manifest_path, man)
         _save_json(
             state_path,
@@ -3864,10 +4314,16 @@ def _train_role(
                 "limit_reached": bool(limit_reached),
                 "losses": [round(float(x), 6) for x in losses[-200:]],
                 "amp_skipped_steps": int(amp_skipped_steps),
+                "non_skipped_steps": int(non_skipped_steps),
+                "adamw_step": int(adamw_step),
+                "consecutive_skips": int(consecutive_skips),
+                "pre_clip_grad_norm_last": pre_clip_grad_norm_last,
                 "total_supervised_tokens": int(total_supervised_tokens),
                 "microbatch_size": int(microbatch_size),
                 "grad_accum": int(grad_accum),
                 "effective_batch_rows": int(effective_batch_rows),
+                "bucketing": state_note_bucketing,
+                "last_good": copy.deepcopy(last_good),
                 "updated_utc": _utc(),
                 "tag": tag,
                 "checkpoint_path": str(state_path),
@@ -3876,8 +4332,41 @@ def _train_role(
         logger.log(
             f"train[{role}]: checkpoint tag={tag} step={step} epoch={epoch} "
             f"cursor={cursor} completed={completed_flag} limit_reached={limit_reached} "
-            f"amp_skips={amp_skipped_steps}"
+            f"amp_skips={amp_skipped_steps} non_skipped={non_skipped_steps} "
+            f"adamw_step={adamw_step} pre_clip_grad_norm={pre_clip_grad_norm_last}"
         )
+
+    def _step_log_payload(
+        *,
+        reason: Optional[str] = None,
+        applied: Optional[bool] = None,
+        extra: Optional[Mapping[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "step": int(step),
+            "epoch": int(epoch),
+            "cursor": int(cursor),
+            "lr": round(float(current_lr), 10),
+            "loss": round(float(losses[-1]), 6) if losses else None,
+            "last_logits_binary": copy.deepcopy(last_binary_stats) if role == "inverse_verifier" else None,
+            "pre_clip_grad_norm": pre_clip_grad_norm_last,
+            "scale": (
+                round(float(scaler.get_scale()), 10)
+                if scaler is not None and getattr(scaler, "is_enabled", lambda: False)()
+                else 1.0
+            ),
+            "consecutive_skips": int(consecutive_skips),
+            "amp_skips": int(amp_skipped_steps),
+            "non_skipped": int(non_skipped_steps),
+            "adamw_step": int(adamw_step),
+        }
+        if reason is not None:
+            payload["reason"] = str(reason)
+        if applied is not None:
+            payload["applied"] = bool(applied)
+        if extra:
+            payload.update(dict(extra))
+        return payload
 
     adapter.model.train()
     qi = 0
@@ -3897,6 +4386,7 @@ def _train_role(
                     role=role,
                     max_seq_len=max_seq_len,
                 )
+                current_lr = float(lr)
             else:
                 window_weight = max(
                     1,
@@ -3907,158 +4397,249 @@ def _train_role(
                         )
                     ),
                 )
+                current_lr = _verifier_lr_at_step(step, total_scheduled_steps, lr)
+            for group in optimizer.param_groups:
+                group["lr"] = float(current_lr)
             adapter.model.zero_grad(set_to_none=True)
             pending_loss_sum = 0.0
             pending_examples = 0
+            window_nonfinite = False
+            skip_remaining_window = False
 
         item = queue[qi]
         batch_idxs = [int(i) for i in item["indices"]]
         batch_rows = [rows[i] for i in batch_idxs]
-        loss_sum = None
-        n_examples = 0
-        if role in ("formalizer_a", "formalizer_b"):
-            if h_cache is not None:
-                h_rows = h_cache.get_rows(batch_idxs)
-                input_ids, attention, labels_t, h_core_batch = (
-                    _collate_cached_formalizer_batch(
-                        batch_rows,
-                        h_rows,
-                        pad_id=pad_id,
-                        device=device,
-                        model_dtype=ctx["dtype"],
+        row_ids = [
+            str(r.get("id", int(idx))) for r, idx in zip(batch_rows, batch_idxs)
+        ]
+        batch_seq_lens = [
+            int(_row_seq_len(r, role, max_seq_len)) for r in batch_rows
+        ]
+        diag_labels = (
+            [str(r.get("label", "")) for r in batch_rows]
+            if role == "inverse_verifier"
+            else [[int(x) for x in (r.get("target_ids") or [])] for r in batch_rows]
+        )
+        if not skip_remaining_window:
+            logits_tensor = None
+            loss_sum = None
+            loss = None
+            n_examples = 0
+            if role in ("formalizer_a", "formalizer_b"):
+                if h_cache is not None:
+                    h_rows = h_cache.get_rows(batch_idxs)
+                    input_ids, attention, labels_t, h_core_batch = (
+                        _collate_cached_formalizer_batch(
+                            batch_rows,
+                            h_rows,
+                            pad_id=pad_id,
+                            device=device,
+                            model_dtype=ctx["dtype"],
+                        )
                     )
-                )
-                with torch.autocast(
-                    device_type="cuda",
-                    dtype=ctx["dtype"],
-                    enabled=use_cuda,
-                ):
-                    logits = adapter.vanilla_model.forward_from_h_core(
-                        h_core_batch,
-                        attention,
-                        num_loops=int(args.num_loops),
-                        logits_to_keep=0,
-                    ).logits.float()[:, :-1, :]
-                    target = labels_t[:, 1:].reshape(-1)
-                    loss_sum = F.cross_entropy(
-                        logits.reshape(-1, logits.shape[-1]),
-                        target,
-                        ignore_index=-100,
-                        reduction="sum",
+                    with torch.autocast(
+                        device_type="cuda",
+                        dtype=ctx["dtype"],
+                        enabled=use_cuda,
+                    ):
+                        logits_tensor = adapter.vanilla_model.forward_from_h_core(
+                            h_core_batch,
+                            attention,
+                            num_loops=int(args.num_loops),
+                            logits_to_keep=0,
+                        ).logits.float()[:, :-1, :]
+                        target = labels_t[:, 1:].reshape(-1)
+                        loss_sum = F.cross_entropy(
+                            logits_tensor.reshape(-1, logits_tensor.shape[-1]),
+                            target,
+                            ignore_index=-100,
+                            reduction="sum",
+                        )
+                        n_examples = max(0, int((target != -100).sum().item()))
+                        loss = loss_sum / float(max(1, n_examples))
+                else:
+                    input_ids, attention, labels_t = _collate_lm_batch(
+                        batch_rows, pad_id=pad_id, device=device
                     )
-                    n_examples = max(0, int((target != -100).sum().item()))
-                    loss = loss_sum / float(max(1, n_examples))
+                    if input_ids.shape[1] > max_seq_len:
+                        input_ids = input_ids[:, :max_seq_len]
+                        attention = attention[:, :max_seq_len]
+                        labels_t = labels_t[:, :max_seq_len]
+                    with torch.autocast(
+                        device_type="cuda",
+                        dtype=ctx["dtype"],
+                        enabled=use_cuda,
+                    ):
+                        out = adapter(
+                            input_ids=input_ids,
+                            attention_mask=attention,
+                            use_cache=False,
+                            fresh_cache=True,
+                            num_loops=int(args.num_loops),
+                            logits_to_keep=0,
+                        )
+                        logits_tensor = out.logits.float()[:, :-1, :]
+                        target = labels_t[:, 1:].reshape(-1)
+                        loss_sum = F.cross_entropy(
+                            logits_tensor.reshape(-1, logits_tensor.shape[-1]),
+                            target,
+                            ignore_index=-100,
+                            reduction="sum",
+                        )
+                        n_examples = max(0, int((target != -100).sum().item()))
+                        loss = loss_sum / float(max(1, n_examples))
             else:
-                input_ids, attention, labels_t = _collate_lm_batch(
-                    batch_rows, pad_id=pad_id, device=device
+                if h_cache is not None:
+                    h_rows = h_cache.get_rows(batch_idxs)
+                    input_ids, attention, labels_bin, h_core_batch = (
+                        _collate_cached_verifier_batch(
+                            batch_rows,
+                            h_rows,
+                            pad_id=pad_id,
+                            device=device,
+                            model_dtype=ctx["dtype"],
+                        )
+                    )
+                    with torch.autocast(
+                        device_type="cuda",
+                        dtype=ctx["dtype"],
+                        enabled=use_cuda,
+                    ):
+                        logits_tensor = adapter.vanilla_model.forward_from_h_core(
+                            h_core_batch,
+                            attention,
+                            num_loops=int(args.num_loops),
+                            logits_to_keep=0,
+                        ).logits.float()
+                        last_idx = attention.sum(dim=-1).long() - 1
+                        row_idx = torch.arange(logits_tensor.shape[0], device=logits_tensor.device)
+                        last_logits = logits_tensor[row_idx, last_idx, :]
+                        binary = torch.stack(
+                            [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
+                        )
+                        loss_sum = F.cross_entropy(
+                            binary, labels_bin, reduction="sum"
+                        )
+                        n_examples = int(labels_bin.numel())
+                        loss = loss_sum / float(max(1, n_examples))
+                else:
+                    input_ids, attention, labels_bin = _collate_verifier_batch(
+                        batch_rows, pad_id=pad_id, device=device
+                    )
+                    if input_ids.shape[1] > max_seq_len:
+                        input_ids = input_ids[:, -max_seq_len:]
+                        attention = attention[:, -max_seq_len:]
+                    with torch.autocast(
+                        device_type="cuda",
+                        dtype=ctx["dtype"],
+                        enabled=use_cuda,
+                    ):
+                        out = adapter(
+                            input_ids=input_ids,
+                            attention_mask=attention,
+                            use_cache=False,
+                            fresh_cache=True,
+                            num_loops=int(args.num_loops),
+                            logits_to_keep=0,
+                        )
+                        # Keep verifier binary logit extraction + CE strictly float32.
+                        logits_tensor = out.logits.float()
+                        last_idx = attention.sum(dim=-1).long() - 1
+                        row_idx = torch.arange(logits_tensor.shape[0], device=logits_tensor.device)
+                        last_logits = logits_tensor[row_idx, last_idx, :]
+                        binary = torch.stack(
+                            [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
+                        )
+                        loss_sum = F.cross_entropy(
+                            binary, labels_bin, reduction="sum"
+                        )
+                        n_examples = int(labels_bin.numel())
+                        loss = loss_sum / float(max(1, n_examples))
+                last_binary_stats = _tensor_stats(binary)
+            debug_nf_steps = ctx.get("debug_force_nonfinite_loss_steps")
+            if debug_nf_steps and int(step + 1) in {int(x) for x in debug_nf_steps}:
+                loss = loss * float("nan")
+                loss_sum = loss_sum * float("nan")
+            loss_is_finite = bool(
+                loss is not None
+                and loss_sum is not None
+                and bool(torch.isfinite(loss).item())
+                and bool(torch.isfinite(loss_sum).item())
+            )
+            if not loss_is_finite:
+                logits_stats = _tensor_stats(logits_tensor)
+                last_stats = _tensor_stats(last_logits) if role == "inverse_verifier" else None
+                event = {
+                    "step": int(step + 1),
+                    "micro_in_window": int(micro_since_step + 1),
+                    "row_ids": row_ids,
+                    "seq_lens": batch_seq_lens,
+                    "logits_min": logits_stats.get("min"),
+                    "logits_max": logits_stats.get("max"),
+                    "logits_absmax": logits_stats.get("absmax"),
+                    "logits_nonfinite": int(logits_stats.get("nonfinite", 0)),
+                    "labels": diag_labels,
+                    "loss": str(float(loss.detach().cpu().item())) if loss is not None else None,
+                    "loss_sum": str(float(loss_sum.detach().cpu().item())) if loss_sum is not None else None,
+                    "last_logits": last_stats,
+                    "last_logits_binary": copy.deepcopy(last_binary_stats)
+                    if role == "inverse_verifier"
+                    else None,
+                }
+                nonfinite_loss_events.append(event)
+                _save_json(
+                    artifacts_dir / f"exp007_dory2_nonfinite_loss_{role}.json",
+                    {
+                        "schema": "onb.folio_exp007_dory2_nonfinite_loss.v1",
+                        "role": role,
+                        "events": nonfinite_loss_events,
+                    },
                 )
-                if input_ids.shape[1] > max_seq_len:
-                    input_ids = input_ids[:, :max_seq_len]
-                    attention = attention[:, :max_seq_len]
-                    labels_t = labels_t[:, :max_seq_len]
-                with torch.autocast(
-                    device_type="cuda",
-                    dtype=ctx["dtype"],
-                    enabled=use_cuda,
-                ):
-                    out = adapter(
-                        input_ids=input_ids,
-                        attention_mask=attention,
-                        use_cache=False,
-                        fresh_cache=True,
-                        num_loops=int(args.num_loops),
-                        logits_to_keep=0,
-                    )
-                    logits = out.logits.float()[:, :-1, :]
-                    target = labels_t[:, 1:].reshape(-1)
-                    loss_sum = F.cross_entropy(
-                        logits.reshape(-1, logits.shape[-1]),
-                        target,
-                        ignore_index=-100,
-                        reduction="sum",
-                    )
-                    n_examples = max(0, int((target != -100).sum().item()))
-                    loss = loss_sum / float(max(1, n_examples))
-            backward_loss = loss_sum / float(max(1, window_weight))
-            if scaler is not None and scaler.is_enabled():
-                scaler.scale(backward_loss).backward()
-            else:
-                backward_loss.backward()
-            pending_loss_sum += float(loss_sum.detach().cpu().item())
-            pending_examples += int(n_examples)
-        else:
-            if h_cache is not None:
-                h_rows = h_cache.get_rows(batch_idxs)
-                input_ids, attention, labels_bin, h_core_batch = (
-                    _collate_cached_verifier_batch(
-                        batch_rows,
-                        h_rows,
-                        pad_id=pad_id,
-                        device=device,
-                        model_dtype=ctx["dtype"],
-                    )
+                logger.log(
+                    f"train[{role}]: non-finite forward loss diagnostics "
+                    + json.dumps(event, sort_keys=True)
                 )
-                with torch.autocast(
-                    device_type="cuda",
-                    dtype=ctx["dtype"],
-                    enabled=use_cuda,
-                ):
-                    logits = adapter.vanilla_model.forward_from_h_core(
-                        h_core_batch,
-                        attention,
-                        num_loops=int(args.num_loops),
-                        logits_to_keep=0,
-                    ).logits.float()
-                    last_idx = attention.sum(dim=-1).long() - 1
-                    row_idx = torch.arange(logits.shape[0], device=logits.device)
-                    last_logits = logits[row_idx, last_idx, :]
-                    binary = torch.stack(
-                        [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
-                    )
-                    loss_sum = F.cross_entropy(
-                        binary, labels_bin, reduction="sum"
-                    )
-                    n_examples = int(labels_bin.numel())
-                    loss = loss_sum / float(max(1, n_examples))
+                window_nonfinite = True
+                skip_remaining_window = True
+                # Discard any partial accumulation grads from this window.
+                try:
+                    optimizer.zero_grad(set_to_none=True)
+                except Exception:
+                    adapter.model.zero_grad(set_to_none=True)
             else:
-                input_ids, attention, labels_bin = _collate_verifier_batch(
-                    batch_rows, pad_id=pad_id, device=device
-                )
-                if input_ids.shape[1] > max_seq_len:
-                    input_ids = input_ids[:, -max_seq_len:]
-                    attention = attention[:, -max_seq_len:]
-                with torch.autocast(
-                    device_type="cuda",
-                    dtype=ctx["dtype"],
-                    enabled=use_cuda,
-                ):
-                    out = adapter(
-                        input_ids=input_ids,
-                        attention_mask=attention,
-                        use_cache=False,
-                        fresh_cache=True,
-                        num_loops=int(args.num_loops),
-                        logits_to_keep=0,
+                backward_loss = loss_sum / float(max(1, window_weight))
+                if not bool(torch.isfinite(backward_loss).item()):
+                    event = {
+                        "step": int(step + 1),
+                        "micro_in_window": int(micro_since_step + 1),
+                        "row_ids": row_ids,
+                        "seq_lens": batch_seq_lens,
+                        "logits_min": _tensor_stats(logits_tensor).get("min"),
+                        "logits_max": _tensor_stats(logits_tensor).get("max"),
+                        "logits_absmax": _tensor_stats(logits_tensor).get("absmax"),
+                        "labels": diag_labels,
+                        "loss": str(float(loss.detach().cpu().item())),
+                        "loss_sum": str(float(loss_sum.detach().cpu().item())),
+                        "backward_loss": str(float(backward_loss.detach().cpu().item())),
+                    }
+                    nonfinite_loss_events.append(event)
+                    logger.log(
+                        f"train[{role}]: non-finite backward loss diagnostics "
+                        + json.dumps(event, sort_keys=True)
                     )
-                    logits = out.logits.float()
-                    last_idx = attention.sum(dim=-1).long() - 1
-                    row_idx = torch.arange(logits.shape[0], device=logits.device)
-                    last_logits = logits[row_idx, last_idx, :]
-                    binary = torch.stack(
-                        [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
-                    )
-                    loss_sum = F.cross_entropy(
-                        binary, labels_bin, reduction="sum"
-                    )
-                    n_examples = int(labels_bin.numel())
-                    loss = loss_sum / float(max(1, n_examples))
-            backward_loss = loss_sum / float(max(1, window_weight))
-            if scaler is not None and scaler.is_enabled():
-                scaler.scale(backward_loss).backward()
-            else:
-                backward_loss.backward()
-            pending_loss_sum += float(loss_sum.detach().cpu().item())
-            pending_examples += int(n_examples)
+                    window_nonfinite = True
+                    skip_remaining_window = True
+                    try:
+                        optimizer.zero_grad(set_to_none=True)
+                    except Exception:
+                        adapter.model.zero_grad(set_to_none=True)
+                else:
+                    if scaler is not None and scaler.is_enabled():
+                        scaler.scale(backward_loss).backward()
+                    else:
+                        backward_loss.backward()
+                    pending_loss_sum += float(loss_sum.detach().cpu().item())
+                    pending_examples += int(n_examples)
         micro_since_step += 1
         qi += 1
         if int(item["end"]) >= int(item["epoch_rows"]):
@@ -4067,44 +4648,137 @@ def _train_role(
         else:
             epoch = int(item["epoch"])
             cursor = int(item["end"])
-        t_epoch += 1
         at_end = bool(qi >= num_queue)
         if micro_since_step >= grad_accum or at_end:
             use_scaler = bool(scaler is not None and scaler.is_enabled())
-            if use_scaler:
-                scaler.unscale_(optimizer)
-            grads_finite = True
-            for p in trainable:
-                if p.grad is not None and not bool(torch.isfinite(p.grad).all()):
-                    grads_finite = False
-                    break
-            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
-            if use_scaler:
-                scaler.step(optimizer)
-                scaler.update()
-            else:
-                optimizer.step()
-            if not grads_finite:
-                amp_skipped_steps += 1
-                logger.log(
-                    f"train[{role}]: AMP GradScaler skipped non-finite grads at "
-                    f"step={step + 1} (amp_skips={amp_skipped_steps})"
+            scale_before = float(scaler.get_scale()) if use_scaler else 1.0
+            mean_window_loss = (
+                float(pending_loss_sum) / float(pending_examples)
+                if pending_examples > 0
+                else None
+            )
+            applied = False
+            skip_reason: Optional[str] = None
+            step_info: Dict[str, Any] = {}
+            if use_scaler and (
+                not math.isfinite(scale_before) or scale_before < min_scale
+            ):
+                _write_failure_diagnostics(
+                    "grad_scale_below_min_scale",
+                    extra={"scale_before": scale_before},
                 )
-            optimizer.zero_grad(set_to_none=True)
-            step += 1
-            losses.append(pending_loss_sum / float(max(1, pending_examples)))
-            total_supervised_tokens += int(pending_examples)
+                raise AmpFailFast(
+                    f"train[{role}]: GradScaler scale {scale_before} below min_scale {min_scale}"
+                )
+            if window_nonfinite:
+                skip_reason = "nonfinite_forward_or_backward_loss"
+                if use_scaler:
+                    base_scale = (
+                        scale_before
+                        if (math.isfinite(scale_before) and scale_before > 0.0)
+                        else min_scale
+                    )
+                    new_scale = max(float(min_scale), float(base_scale) * 0.5)
+                    try:
+                        scaler.update(new_scale=float(new_scale))
+                    except Exception:
+                        pass
+                optimizer.zero_grad(set_to_none=True)
+                amp_skipped_steps += 1
+                consecutive_skips += 1
+            else:
+                step_info = _apply_optimizer_step_guarded(
+                    optimizer, trainable, scaler, min_scale=min_scale
+                )
+                if step_info.get("applied"):
+                    applied = True
+                    consecutive_skips = 0
+                    non_skipped_steps += 1
+                    adamw_step += 1
+                    pre_clip_grad_norm_last = step_info.get("pre_clip_grad_norm")
+                else:
+                    skip_reason = str(step_info.get("reason", "guarded_skip"))
+                    amp_skipped_steps += 1
+                    consecutive_skips += 1
+                if (
+                    not window_nonfinite
+                    and mean_window_loss is not None
+                    and math.isfinite(mean_window_loss)
+                ):
+                    losses.append(float(mean_window_loss))
+                    total_supervised_tokens += int(pending_examples)
             pending_loss_sum = 0.0
             pending_examples = 0
+            optimizer.zero_grad(set_to_none=True)
             micro_since_step = 0
+            window_nonfinite = False
+            skip_remaining_window = False
             adapter.reset_cache()
-            if step % ckpt_every == 0:
-                _save_checkpoint(completed_flag=False, tag=f"step_{step}")
-            if t_epoch % 50 == 0:
+            step += 1
+            if not applied:
+                skip_payload = _step_log_payload(
+                    reason=skip_reason,
+                    applied=False,
+                    extra={
+                        "amp_skips": int(amp_skipped_steps),
+                        "consecutive_skips": int(consecutive_skips),
+                        "scale_before": (
+                            float(step_info.get("scale_before", scale_before))
+                            if step_info
+                            else float(scale_before)
+                        ),
+                        "scale_after": (
+                            float(step_info.get("scale_after"))
+                            if step_info.get("scale_after") is not None
+                            else (
+                                float(scaler.get_scale())
+                                if scaler is not None
+                                and getattr(scaler, "is_enabled", lambda: False)()
+                                else 1.0
+                            )
+                        ),
+                        "grads_finite": step_info.get("grads_finite"),
+                        "scale_ok": step_info.get("scale_ok"),
+                    },
+                )
                 logger.log(
-                    f"train[{role}]: step={step} epoch={epoch} cursor={cursor} "
-                    f"loss={losses[-1] if losses else None} "
-                    f"amp_skips={amp_skipped_steps}"
+                    f"train[{role}]: skip " + json.dumps(skip_payload, sort_keys=True)
+                )
+            if use_scaler:
+                try:
+                    scale_now = float(scaler.get_scale())
+                except Exception:
+                    scale_now = float("nan")
+                if not math.isfinite(scale_now) or scale_now < min_scale:
+                    _write_failure_diagnostics(
+                        "grad_scale_below_min_scale",
+                        extra={"scale_now": scale_now},
+                    )
+                    raise AmpFailFast(
+                        f"train[{role}]: GradScaler scale {scale_now} below min_scale {min_scale}"
+                    )
+            if not applied and consecutive_skips >= max_consecutive_skips:
+                _write_failure_diagnostics(
+                    "consecutive_amp_skips_exceeded",
+                    extra={
+                        "consecutive_amp_skips_limit": int(max_consecutive_skips),
+                        "last_skip_reason": skip_reason,
+                        "last_skip_info": step_info,
+                    },
+                )
+                raise AmpFailFast(
+                    f"train[{role}]: {consecutive_skips} consecutive AMP skips at step {step} "
+                    f"(limit {max_consecutive_skips}); diagnostics written"
+                )
+            if applied and step % ckpt_every == 0:
+                _save_checkpoint(completed_flag=False, tag=f"step_{step}")
+            if step % 25 == 0:
+                logger.log(
+                    f"train[{role}]: step_metrics "
+                    + json.dumps(
+                        _step_log_payload(applied=applied),
+                        sort_keys=True,
+                    )
                 )
             if max_steps_limit is not None and step >= max_steps_limit:
                 limit_reached = True
@@ -4115,15 +4789,25 @@ def _train_role(
         _save_checkpoint(completed_flag=True, tag="final")
     elif not (state_path.is_file() and int((_load_json(state_path, {}) or {}).get("step", -1)) == int(step)):
         _save_checkpoint(completed_flag=False, tag="limit_or_partial")
-    if not dry_run and torch.cuda.is_available():
-        try:
-            torch.cuda.empty_cache()
-        except Exception:
-            pass
+    _release_role_memory(
+        adapter=adapter,
+        base=base,
+        optimizer=optimizer,
+        trainable=trainable,
+        h_cache=h_cache,
+        logger=logger,
+        role=role,
+        dry_run=dry_run,
+    )
     del adapter
     del base
+    optimizer = None
+    trainable = []
+    h_cache = None
+    gc.collect()
     if not dry_run and torch.cuda.is_available():
         try:
+            torch.cuda.synchronize()
             torch.cuda.empty_cache()
         except Exception:
             pass
@@ -4734,6 +5418,143 @@ def _shared_triton_cache_env(logger: Any) -> Dict[str, str]:
     return env
 
 
+def _role_is_completed(work_dir: Path, role: str) -> bool:
+    state = _load_json(work_dir / "checkpoints" / f"{role}_train_state.json", default={}) or {}
+    adapter = work_dir / "adapters" / role / "adapter_model.safetensors"
+    return bool(state.get("completed") and adapter.is_file())
+
+
+def _needed_train_roles(work_dir: Path) -> List[str]:
+    return [
+        role
+        for role in ("formalizer_a", "formalizer_b", "inverse_verifier")
+        if not _role_is_completed(work_dir, role)
+    ]
+
+
+def _stage_reused_formalizer_a(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
+    """Stage a downloaded completed Formalizer A adapter/state into work_dir.
+
+    Accepts either the Formalizer A role directory itself (containing
+    ``adapter_model.safetensors``) or a parent bundle with
+    ``adapters/formalizer_a/`` and ``checkpoints/formalizer_a_train_state.json``
+    (e.g. a mounted Kaggle dataset or a downloaded EXP-007 output tree).
+    """
+    src_raw = str(getattr(args, "reuse_formalizer_a_dir", "") or "").strip()
+    if not src_raw:
+        return {"used": False}
+    src = Path(src_raw)
+    if not src.exists():
+        raise FileNotFoundError(f"--reuse-formalizer-a-dir not found: {src}")
+    adapter_candidates = [
+        src,
+        src / "formalizer_a",
+        src / "adapters" / "formalizer_a",
+        src / "exp007_dory2" / "adapters" / "formalizer_a",
+    ]
+    adapter_src: Optional[Path] = None
+    for cand in adapter_candidates:
+        if (cand / "adapter_model.safetensors").is_file():
+            adapter_src = cand
+            break
+    if adapter_src is None:
+        raise FileNotFoundError(
+            f"no formalizer_a adapter_model.safetensors under {src}"
+        )
+    state_candidates = [
+        src / "formalizer_a_train_state.json",
+        src / "checkpoints" / "formalizer_a_train_state.json",
+        src / "exp007_dory2" / "checkpoints" / "formalizer_a_train_state.json",
+        adapter_src.parent.parent / "checkpoints" / "formalizer_a_train_state.json",
+        adapter_src.parent / "formalizer_a_train_state.json",
+    ]
+    state_src: Optional[Path] = None
+    for cand in state_candidates:
+        if cand.is_file():
+            state_src = cand
+            break
+    manifest_src = adapter_src / "training_manifest.json"
+    manifest = _load_json(manifest_src, default={}) or {}
+    state = _load_json(state_src, default={}) if state_src is not None else {}
+    state_completed = bool(state.get("completed"))
+    manifest_completed = bool(manifest.get("completed"))
+    if not (state_completed or manifest_completed):
+        raise RuntimeError(
+            f"reused formalizer_a source is not completed: state_completed={state_completed} "
+            f"manifest_completed={manifest_completed} src={src}"
+        )
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    checkpoints_dir: Path = ctx["checkpoints_dir"]
+    dest_adapter = work_dir / "adapters" / "formalizer_a"
+    dest_adapter.mkdir(parents=True, exist_ok=True)
+    copied = []
+
+    def _copy(src_file: Path, dst_file: Path) -> None:
+        if not src_file.is_file():
+            return
+        dst_file.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if src_file.resolve() == dst_file.resolve():
+                return
+        except Exception:
+            pass
+        shutil.copy2(str(src_file), str(dst_file))
+        copied.append(str(dst_file))
+
+    _copy(adapter_src / "adapter_model.safetensors", dest_adapter / "adapter_model.safetensors")
+    _copy(adapter_src / "adapter_config.json", dest_adapter / "adapter_config.json")
+    step = int(state.get("step", manifest.get("step", 0)) or 0)
+    if not manifest:
+        manifest = {
+            "schema": "onb.folio_exp007_dory2_adapter_manifest.v1",
+            "exp": EXP_ID,
+            "role": "formalizer_a",
+            "completed": True,
+            "step": step,
+            "resumed_from_checkpoint": False,
+        }
+    manifest["completed"] = True
+    if int(manifest.get("step", step) or 0) != step:
+        manifest["step"] = step
+    dest_manifest = dest_adapter / "training_manifest.json"
+    _save_json(dest_manifest, manifest)
+    copied.append(str(dest_manifest))
+    if not state:
+        state = {
+            "schema": "onb.folio_exp007_dory2_train_state.v1",
+            "role": "formalizer_a",
+            "step": step,
+            "epoch": int(manifest.get("epochs", 1) or 1),
+            "cursor": 0,
+            "completed": True,
+            "limit_reached": bool(manifest.get("limit_reached", False)),
+            "losses": [],
+            "amp_skipped_steps": int(manifest.get("amp_skipped_steps", 0) or 0),
+            "total_supervised_tokens": int(manifest.get("total_supervised_tokens", 0) or 0),
+            "updated_utc": _utc(),
+            "tag": "reused_completed",
+        }
+    state["completed"] = True
+    dest_state = checkpoints_dir / "formalizer_a_train_state.json"
+    _save_json(dest_state, state)
+    copied.append(str(dest_state))
+    info = {
+        "used": True,
+        "source": str(src),
+        "adapter_src": str(adapter_src),
+        "state_src": str(state_src) if state_src is not None else None,
+        "step": step,
+        "completed": True,
+        "copied": copied,
+    }
+    ctx["logger"].log(
+        "reuse formalizer_a: staged completed adapter/state "
+        f"step={step} from {adapter_src} -> {dest_adapter} (no retraining)"
+    )
+    return info
+
+
 def _launch_parallel_dual_gpu_train(
     args: argparse.Namespace,
     ctx: Dict[str, Any],
@@ -4756,26 +5577,42 @@ def _launch_parallel_dual_gpu_train(
     base_argv = list(sys.argv[1:])
     base_clean = _strip_cli_args(
         base_argv,
-        flags_with_value=["--gpu-index", "--train-roles", "--log-suffix", "--stage"],
+        flags_with_value=[
+            "--gpu-index",
+            "--train-roles",
+            "--log-suffix",
+            "--stage",
+            "--reuse-formalizer-a-dir",
+        ],
         switch_flags=["--parallel-dual-gpu", "--gates-only"],
     )
-    workers = [
-        {
-            "name": "cuda0_formalizer_ab",
-            "roles": "formalizer_a,formalizer_b",
-            "gpu_index": 0,
-            "suffix": "cuda0",
-        },
-        {
-            "name": "cuda1_verifier",
-            "roles": "inverse_verifier",
-            "gpu_index": 1,
-            "suffix": "cuda1",
-        },
-    ]
+    declared_roles = ["formalizer_a", "formalizer_b", "inverse_verifier"]
+    needed_roles = _needed_train_roles(work_dir)
+    reused_completed = [r for r in declared_roles if r not in needed_roles]
+    if not needed_roles:
+        logger.log("parallel: all roles already completed; skipping worker launches")
+        role_manifests = {}
+        for role in declared_roles:
+            man = _load_json(
+                work_dir / "adapters" / role / "training_manifest.json", default={}
+            ) or {}
+            role_manifests[role] = {
+                **man,
+                "resumed_from_checkpoint": bool(man.get("resumed_from_checkpoint")),
+            }
+        return {
+            "enabled": True,
+            "workers": [],
+            "reused_completed_roles": reused_completed,
+            "role_manifests": role_manifests,
+        }
+    gpu0_roles = [r for r in needed_roles if r in ("formalizer_a", "formalizer_b")]
+    gpu1_roles = [r for r in needed_roles if r == "inverse_verifier"]
+    workers_meta: List[Dict[str, Any]] = []
     procs: List[Tuple[Dict[str, Any], subprocess.Popen, Path]] = []
-    for w in workers:
-        log_path = artifacts_dir / f"exp007_dory2_train_worker_{w['suffix']}.log"
+
+    def _spawn(role: str, gpu_index: int, suffix: str) -> Tuple[Dict[str, Any], subprocess.Popen, Path]:
+        log_path = artifacts_dir / f"exp007_dory2_train_worker_{suffix}.log"
         cmd = [
             sys.executable,
             str(script),
@@ -4783,15 +5620,15 @@ def _launch_parallel_dual_gpu_train(
             "--stage",
             "train",
             "--gpu-index",
-            str(w["gpu_index"]),
+            str(gpu_index),
             "--train-roles",
-            w["roles"],
+            role,
             "--log-suffix",
-            w["suffix"],
+            suffix,
         ]
         logger.log(
-            f"parallel: launching {w['name']} gpu_index={w['gpu_index']} "
-            f"roles={w['roles']} log={log_path}"
+            f"parallel: launching {suffix} gpu_index={gpu_index} roles={role} "
+            f"log={log_path}"
         )
         with log_path.open("w", encoding="utf-8") as fh:
             proc = subprocess.Popen(
@@ -4801,20 +5638,81 @@ def _launch_parallel_dual_gpu_train(
                 stdout=fh,
                 stderr=subprocess.STDOUT,
             )
-        procs.append((w, proc, log_path))
-    failed = []
-    for w, proc, log_path in procs:
+        info = {
+            "name": suffix,
+            "roles": role,
+            "gpu_index": int(gpu_index),
+            "log": str(log_path),
+        }
+        return info, proc, log_path
+
+    def _terminate(proc: subprocess.Popen) -> None:
+        try:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=15)
+                except Exception:
+                    proc.kill()
+                    proc.wait(timeout=5)
+        except Exception:
+            pass
+
+    verifier_tuple: Optional[Tuple[Dict[str, Any], subprocess.Popen, Path]] = None
+    if gpu1_roles:
+        verifier_tuple = _spawn("inverse_verifier", 1, "cuda1_inverse_verifier")
+        workers_meta.append(verifier_tuple[0])
+        procs.append(verifier_tuple)
+    failed: List[Tuple[Dict[str, Any], int, Path]] = []
+    # Formalizer roles run sequentially on cuda:0, each in a fresh subprocess
+    # so OS process exit guarantees full CUDA memory release (belt-and-suspenders).
+    pending_gpu0 = list(gpu0_roles)
+    gpu0_index = 0
+    while pending_gpu0:
+        role = pending_gpu0.pop(0)
+        gpu0_index += 1
+        suffix = f"cuda0_{role}"
+        info, proc, log_path = _spawn(role, 0, suffix)
+        workers_meta.append(info)
+        procs.append((info, proc, log_path))
+        while proc.poll() is None:
+            if verifier_tuple is not None:
+                vinfo, vproc, vlog = verifier_tuple
+                vrc = vproc.poll()
+                if vrc is not None and vrc != 0:
+                    logger.log(
+                        f"parallel: verifier exited early rc={vrc}; terminating active formalizer role {role}"
+                    )
+                    _terminate(proc)
+                    break
+            time.sleep(5)
         rc = proc.wait()
-        logger.log(f"parallel: worker {w['name']} exited rc={rc} log={log_path}")
+        logger.log(f"parallel: worker {info['name']} exited rc={rc} log={log_path}")
         if rc != 0:
-            failed.append((w, rc, log_path))
+            failed.append((info, rc, log_path))
+            if verifier_tuple is not None:
+                _terminate(verifier_tuple[1])
+                logger.log("parallel: terminated verifier after formalizer worker failure")
+            break
+    if verifier_tuple is not None:
+        vinfo, vproc, vlog = verifier_tuple
+        if vproc.poll() is None and failed:
+            _terminate(vproc)
+        if vproc.poll() is None:
+            vrc = vproc.wait()
+        else:
+            vrc = int(vproc.returncode)
+        if not any(f[0]["name"] == vinfo["name"] for f in failed):
+            logger.log(f"parallel: worker {vinfo['name']} exited rc={vrc} log={vlog}")
+            if vrc != 0:
+                failed.append((vinfo, vrc, vlog))
     if failed:
         raise RuntimeError(
             "parallel dual-GPU training worker failure: "
-            + ", ".join(f"{w['name']}:rc={rc}:{log}" for w, rc, log in failed)
+            + ", ".join(f"{info['name']}:rc={rc}:{log}" for info, rc, log in failed)
         )
     role_manifests = {}
-    for role in ("formalizer_a", "formalizer_b", "inverse_verifier"):
+    for role in declared_roles:
         man = _load_json(
             work_dir / "adapters" / role / "training_manifest.json", default={}
         ) or {}
@@ -4824,10 +5722,8 @@ def _launch_parallel_dual_gpu_train(
         }
     return {
         "enabled": True,
-        "workers": [
-            {"name": w["name"], "roles": w["roles"], "gpu_index": w["gpu_index"]}
-            for w in workers
-        ],
+        "workers": workers_meta,
+        "reused_completed_roles": reused_completed,
         "role_manifests": role_manifests,
     }
 
@@ -4840,7 +5736,10 @@ def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     logger.log(
         f"train: start dry_run={args.dry_run} work_dir={work_dir} "
         f"microbatch={args.microbatch_size} parallel_dual_gpu={bool(args.parallel_dual_gpu)} "
-        f"cache_h_core={bool(args.cache_h_core)} train_roles={args.train_roles!r}"
+        f"cache_h_core={bool(args.cache_h_core)} train_roles={args.train_roles!r} "
+        f"reuse_formalizer_a_dir={getattr(args, 'reuse_formalizer_a_dir', '')!r} "
+        f"verifier_lr={getattr(args, 'lr_verifier', VERIFIER_LR_DEFAULT)} "
+        f"verifier_grad_accum={getattr(args, 'verifier_grad_accum', VERIFIER_GRAD_ACCUM_DEFAULT)}"
     )
 
     # Gate on Stage 0 smoke having passed before any long GPU run.
@@ -4858,6 +5757,9 @@ def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         raise SmokeFailure("Stage 0 smoke gate failed; refusing to spend Kaggle GPU time")
 
     data_paths = _train_data_paths(args, ctx)
+    reuse_info = _stage_reused_formalizer_a(args, ctx)
+    if reuse_info.get("used"):
+        logger.log("train: reuse formalizer_a active " + json.dumps(reuse_info, sort_keys=True))
 
     # Training device: keep the 4B host on cuda:0 inside 16 GB T4.
     if args.dry_run:
@@ -6742,11 +7644,41 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="",
         help="suffix for the runner log file (worker isolation)",
     )
+    p.add_argument(
+        "--reuse-formalizer-a-dir",
+        default="",
+        help="path to completed Formalizer A adapter/state to stage into work_dir (no retrain)",
+    )
     p.add_argument("--epochs-formalizer-a", type=int, default=1)
     p.add_argument("--epochs-formalizer-b", type=int, default=1)
     p.add_argument("--epochs-verifier", type=int, default=1)
     p.add_argument("--lr-formalizer", type=float, default=3e-4)
-    p.add_argument("--lr-verifier", type=float, default=8e-4)
+    p.add_argument(
+        "--verifier-lr",
+        "--lr-verifier",
+        dest="lr_verifier",
+        type=float,
+        default=VERIFIER_LR_DEFAULT,
+        help="inverse Verifier learning rate (default 1e-4; 5%% warmup + cosine)",
+    )
+    p.add_argument(
+        "--verifier-grad-accum",
+        type=int,
+        default=VERIFIER_GRAD_ACCUM_DEFAULT,
+        help="inverse Verifier accumulation window in micro-batches (default 4)",
+    )
+    p.add_argument(
+        "--grad-scaler-min-scale",
+        type=float,
+        default=GRAD_SCALER_MIN_SCALE,
+        help="minimum safe GradScaler scale; below this abort fail-fast (default 1.0)",
+    )
+    p.add_argument(
+        "--max-consecutive-amp-skips",
+        type=int,
+        default=MAX_CONSECUTIVE_AMP_SKIPS,
+        help="fail-fast after this many consecutive AMP-skipped steps (default 15)",
+    )
     p.add_argument("--max-seq-len", type=int, default=1024)
     p.add_argument("--seed", type=int, default=TRAIN_SEED)
     p.add_argument("--max-steps-per-role", type=int, default=None)

@@ -116,6 +116,37 @@ single-GPU / dual-T4 training ETA projections.
     --work-dir /kaggle/working/exp007_dory2
 ```
 
+### Verifier stabilization + fail-fast + Formalizer A reuse (EXP-007 retry)
+
+- Verifier defaults are now `--verifier-lr 1e-4` (`--lr-verifier` remains an
+  alias) with 5% linear warmup + cosine decay, `--verifier-grad-accum 4`
+  (micro-batches; `8` rows/step at `--microbatch-size 2`), and exact-length
+  random mixing so label-blocked JSONL no longer creates pure-label buckets.
+  Formalizer training remains constant-LR and keeps its original bucketing.
+- AMP guards reject non-finite forward/backward losses before backward, never
+  call `scaler.step()` when scale `< --grad-scaler-min-scale` (default `1.0`)
+  or grads are non-finite, persist `pre_clip_grad_norm`, write
+  `artifacts/failure_diagnostics.json` and abort after
+  `--max-consecutive-amp-skips 15` consecutive skips. Checkpoints are only
+  overwritten after trainable params/optimizer state are verified finite
+  (`checkpoints/<role>_last_good.json` tracks the rolling last-good step).
+- Formalizer roles run in fresh subprocesses on `cuda:0`; the gradient-checkpoint
+  bound-method cycle is broken (`gc.collect()` + `empty_cache()`), preventing
+  the Formalizer A -> B OOM on 16 GB T4.
+- Reuse a completed downloaded Formalizer A without retraining:
+  `--reuse-formalizer-a-dir <path>` (path to the downloaded output tree or the
+  `formalizer_a` adapter dir). With `--parallel-dual-gpu` only Formalizer B
+  runs on `cuda:0` and Verifier on `cuda:1`; the parent then runs dev gates on
+  all three adapters.
+
+```python
+# Reuse downloaded Formalizer A + retrain only Formalizer B (cuda:0) and Verifier (cuda:1).
+!python scripts/kaggle_dory2_folio.py --stage train --parallel-dual-gpu \
+    --reuse-formalizer-a-dir /kaggle/input/exp007-formalizer-a \
+    --microbatch-size 2 --verifier-grad-accum 4 \
+    --work-dir /kaggle/working/exp007_dory2
+```
+
 ### Copy-paste Cell 3 — Stage 1: train coda LoRAs + hard `dev_val` gates
 
 ```python

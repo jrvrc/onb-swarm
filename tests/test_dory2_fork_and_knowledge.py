@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import copy
+import gc
 import glob
 import json
+import math
 import os
 import subprocess
 import sys
 import tarfile
 import time
+import weakref
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -771,6 +774,361 @@ def test_microbatch_config_length_grouping_and_exact_window_weighting():
         start_cursor=cursor,
     )
     assert sum(len(item["indices"]) for item in resumed) == len(rows) - cursor
+
+
+def _dry_run_runner_ctx(tmp_path, extra_args):
+    from scripts import kaggle_dory2_folio as runner
+
+    args = runner.build_arg_parser().parse_args(
+        [
+            "--dry-run",
+            "--stage",
+            "train",
+            "--work-dir",
+            str(tmp_path / "exp007_dory2"),
+            *list(extra_args),
+        ]
+    )
+    ctx = runner._setup_context(args)
+    ctx["train_device"] = "cpu"
+    ctx["dtype"] = torch.float32
+    ctx["dtype_name"] = "float32"
+    ctx["kernel"] = "torch"
+    return runner, args, ctx
+
+
+def _verifier_train_kwargs(runner, args, ctx, *, limit=2):
+    role_spec = {s[0]: s for s in runner._role_specs(args)}["inverse_verifier"]
+    _, data_key, rank, alpha, dropout, seed, epochs, lr = role_spec
+    return {
+        "rank": rank,
+        "alpha": alpha,
+        "dropout": dropout,
+        "seed": seed,
+        "epochs": epochs,
+        "lr": lr,
+        "data_path": Path(ctx["mock_data"]["paths"][data_key]),
+        "limit": limit,
+    }
+
+
+def test_verifier_batch_override_and_length_mixing():
+    from scripts import kaggle_dory2_folio as runner
+
+    args = SimpleNamespace(
+        microbatch_size=2, batch_size=1, grad_accum=4, verifier_grad_accum=4
+    )
+    cfg_v = runner._effective_batch_config(args, dry_run=False, role="inverse_verifier")
+    assert cfg_v["microbatch_size"] == 2
+    assert cfg_v["grad_accum"] == 4
+    assert cfg_v["effective_batch_rows"] == 8
+    assert cfg_v.get("verifier_grad_accum_override") is True
+    cfg_f = runner._effective_batch_config(args, dry_run=False, role="formalizer_b")
+    assert cfg_f["microbatch_size"] == 2
+    assert cfg_f["grad_accum"] == 2
+    assert cfg_f["effective_batch_rows"] == 4
+
+    # Synthetic label-blocked, length-grouped rows: stable tie-break pairs same
+    # labels; shuffling within exact lengths restores near-random label mixing.
+    lengths = [100] * 40 + [140] * 40
+    labels = ["YES"] * 20 + ["NO"] * 20 + ["YES"] * 20 + ["NO"] * 20
+    unmixed = runner._epoch_length_plan(
+        lengths, 2, seed=7, epoch=0, mix_within_lengths=False
+    )
+    mixed = runner._epoch_length_plan(
+        lengths, 2, seed=7, epoch=0, mix_within_lengths=True
+    )
+    pure_unmixed = sum(1 for g in unmixed if len({labels[i] for i in g}) == 1)
+    pure_mixed = sum(1 for g in mixed if len({labels[i] for i in g}) == 1)
+    assert pure_unmixed == len(unmixed)
+    assert pure_mixed < int(0.75 * len(mixed))
+    assert max(
+        max(lengths[i] for i in g) - min(lengths[i] for i in g) for g in mixed
+    ) == 0
+
+    lr_base = 1e-4
+    total_steps = 100
+    lr0 = runner._verifier_lr_at_step(0, total_steps, lr_base)
+    lr_mid_warmup = runner._verifier_lr_at_step(2, total_steps, lr_base)
+    lr_peak = runner._verifier_lr_at_step(4, total_steps, lr_base)
+    lr_late = runner._verifier_lr_at_step(99, total_steps, lr_base)
+    assert 0.0 < lr0 < lr_mid_warmup < lr_peak
+    assert math.isclose(lr_peak, lr_base, rel_tol=1e-9)
+    assert lr_late < lr_peak * 0.2
+
+
+def test_amp_guard_rejects_subnormal_scale_and_nonfinite_grads():
+    from scripts import kaggle_dory2_folio as runner
+
+    class _FakeScaler:
+        def __init__(self, scale):
+            self.scale = float(scale)
+            self.step_calls = 0
+            self.unscale_calls = 0
+            self.update_calls = []
+
+        def is_enabled(self):
+            return True
+
+        def get_scale(self):
+            return self.scale
+
+        def unscale_(self, optimizer):
+            self.unscale_calls += 1
+            inv = 1.0 / self.scale
+            for group in optimizer.param_groups:
+                for p in group["params"]:
+                    if p.grad is not None:
+                        p.grad.mul_(inv)
+
+        def step(self, optimizer):
+            self.step_calls += 1
+            optimizer.step()
+
+        def update(self, new_scale=None):
+            self.update_calls.append(new_scale)
+            if new_scale is not None:
+                self.scale = float(new_scale)
+
+    assert runner._grad_scale_is_safe(2.0 ** -128, 1.0) is False
+    assert runner._grad_scale_is_safe(1.0, 1.0) is True
+    assert runner._grad_scale_is_safe(128.0, 1.0) is True
+
+    # 2**-128 makes GradScaler inv_scale inf in float32; never step/unscale.
+    p1 = torch.nn.Parameter(torch.ones(2, dtype=torch.float32))
+    opt1 = torch.optim.AdamW([p1], lr=0.1)
+    p1.grad = torch.zeros_like(p1)
+    sc1 = _FakeScaler(2.0 ** -128)
+    info1 = runner._apply_optimizer_step_guarded(opt1, [p1], sc1, min_scale=1.0)
+    assert info1["applied"] is False
+    assert info1["reason"] == "invalid_grad_scale"
+    assert info1["scale_ok"] is False
+    assert sc1.step_calls == 0
+    assert sc1.unscale_calls == 0
+    assert torch.equal(p1.detach(), torch.ones_like(p1))
+    assert not opt1.state
+    assert bool(torch.isfinite(p1).all())
+    assert sc1.update_calls and sc1.update_calls[-1] >= 1.0
+
+    # Non-finite grads at a safe scale must never trigger optimizer.step().
+    p2 = torch.nn.Parameter(torch.ones(2, dtype=torch.float32))
+    opt2 = torch.optim.AdamW([p2], lr=0.1)
+    p2.grad = torch.tensor([float("nan"), 1.0])
+    sc2 = _FakeScaler(8.0)
+    info2 = runner._apply_optimizer_step_guarded(opt2, [p2], sc2, min_scale=1.0)
+    assert info2["applied"] is False
+    assert info2["reason"] == "nonfinite_grads"
+    assert sc2.unscale_calls == 1
+    assert sc2.step_calls == 0
+    assert torch.equal(p2.detach(), torch.ones_like(p2))
+    assert not opt2.state
+    assert p2.grad is None
+    assert bool(torch.isfinite(p2).all())
+    assert math.isclose(sc2.scale, 4.0)
+
+
+def test_train_role_releases_inner_model_memory_and_breaks_cycle(tmp_path, monkeypatch):
+    from scripts import kaggle_dory2_folio as runner
+
+    runner_mod, args, ctx = _dry_run_runner_ctx(
+        tmp_path,
+        ["--microbatch-size", "1", "--checkpoint-every", "1", "--max-steps-per-role", "1"],
+    )
+    refs = []
+    orig_build = runner_mod.build_tiny_model
+
+    def _wrapped_build(*a, **kw):
+        model = orig_build(*a, **kw)
+        refs.append(weakref.ref(model.model))
+        return model
+
+    monkeypatch.setattr(runner_mod, "build_tiny_model", _wrapped_build)
+    kwargs_ = _verifier_train_kwargs(runner_mod, args, ctx, limit=2)
+    man = runner_mod._train_role("inverse_verifier", args, ctx, **kwargs_)
+    assert man["step"] == 1
+    gc.collect()
+    assert refs and all(ref() is None for ref in refs)
+    assert "memory cleanup" in (
+        ctx["artifacts_dir"] / "exp007_dory2_train_inverse_verifier.log"
+    ).read_text(encoding="utf-8")
+
+
+def test_nonfinite_forward_loss_skips_backward_and_records_diagnostics(tmp_path, monkeypatch):
+    from scripts import kaggle_dory2_folio as runner
+    from safetensors.torch import load_file
+
+    runner_mod, args, ctx = _dry_run_runner_ctx(
+        tmp_path,
+        ["--microbatch-size", "1", "--checkpoint-every", "1", "--max-steps-per-role", "2"],
+    )
+    ctx["debug_force_nonfinite_loss_steps"] = [1]
+    kwargs_ = _verifier_train_kwargs(runner_mod, args, ctx, limit=2)
+    man = runner_mod._train_role("inverse_verifier", args, ctx, **kwargs_)
+    assert man["step"] == 2
+    assert man["amp_skipped_steps"] == 1
+    assert man["non_skipped_steps"] == 1
+    assert man["adamw_step"] == 1
+    assert man["loss_mean"] is not None and math.isfinite(float(man["loss_mean"]))
+    events = json.loads(
+        (
+            ctx["artifacts_dir"]
+            / "exp007_dory2_nonfinite_loss_inverse_verifier.json"
+        ).read_text(encoding="utf-8")
+    )["events"]
+    assert len(events) == 1
+    event = events[0]
+    assert event["step"] == 1
+    for key in (
+        "row_ids",
+        "seq_lens",
+        "logits_min",
+        "logits_max",
+        "logits_absmax",
+        "labels",
+    ):
+        assert key in event
+    assert event["row_ids"] and event["seq_lens"]
+    assert event["loss"] == "nan" and event["loss_sum"] == "nan"
+    log_text = (
+        ctx["artifacts_dir"] / "exp007_dory2_train_inverse_verifier.log"
+    ).read_text(encoding="utf-8")
+    assert "non-finite forward loss diagnostics" in log_text
+    assert "train[inverse_verifier]: skip " in log_text
+    state = json.loads(
+        (ctx["checkpoints_dir"] / "inverse_verifier_train_state.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert state["amp_skipped_steps"] == 1
+    assert len(state["losses"]) == 1 and math.isfinite(float(state["losses"][0]))
+    adapter_sd = load_file(
+        str(ctx["work_dir"] / "adapters" / "inverse_verifier" / "adapter_model.safetensors")
+    )
+    assert all(bool(torch.isfinite(v).all()) for v in adapter_sd.values())
+    opt_state = torch.load(
+        str(ctx["checkpoints_dir"] / "inverse_verifier_optimizer.pt"),
+        map_location="cpu",
+        weights_only=False,
+    )["optimizer"]["state"]
+    for state_entry in opt_state.values():
+        for val in state_entry.values():
+            if torch.is_tensor(val) and val.is_floating_point():
+                assert bool(torch.isfinite(val).all())
+
+
+def test_consecutive_amp_skips_abort_preserves_last_finite_checkpoint(tmp_path, monkeypatch):
+    from scripts import kaggle_dory2_folio as runner
+    from safetensors.torch import load_file
+
+    runner_mod, args, ctx = _dry_run_runner_ctx(
+        tmp_path,
+        ["--microbatch-size", "1", "--checkpoint-every", "1", "--max-steps-per-role", "32"],
+    )
+    ctx["debug_force_nonfinite_loss_steps"] = list(range(2, 17))
+    rows = runner._verifier_rows_for(Path(ctx["mock_data"]["paths"]["verifier_train"]))
+    repeated = [rows[i % len(rows)] for i in range(32)]
+    monkeypatch.setattr(runner_mod, "_verifier_rows_for", lambda path, limit=None: repeated)
+    monkeypatch.setattr(runner_mod, "DRY_RUN_STEPS_DEFAULT", 32)
+    kwargs_ = _verifier_train_kwargs(runner_mod, args, ctx, limit=None)
+    with pytest.raises(runner.AmpFailFast):
+        runner_mod._train_role("inverse_verifier", args, ctx, **kwargs_)
+    diag = json.loads(
+        (ctx["artifacts_dir"] / "failure_diagnostics.json").read_text(encoding="utf-8")
+    )
+    assert diag["reason"] == "consecutive_amp_skips_exceeded"
+    assert diag["consecutive_skips"] == 15
+    assert diag["last_good"]["step"] == 1
+    state = json.loads(
+        (ctx["checkpoints_dir"] / "inverse_verifier_train_state.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert state["step"] == 1
+    assert state["last_good"]["step"] == 1
+    man = json.loads(
+        (ctx["work_dir"] / "adapters" / "inverse_verifier" / "training_manifest.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert man["step"] == 1
+    adapter_sd = load_file(
+        str(ctx["work_dir"] / "adapters" / "inverse_verifier" / "adapter_model.safetensors")
+    )
+    assert all(bool(torch.isfinite(v).all()) for v in adapter_sd.values())
+    opt_state = torch.load(
+        str(ctx["checkpoints_dir"] / "inverse_verifier_optimizer.pt"),
+        map_location="cpu",
+        weights_only=False,
+    )["optimizer"]["state"]
+    for state_entry in opt_state.values():
+        for val in state_entry.values():
+            if torch.is_tensor(val) and val.is_floating_point():
+                assert bool(torch.isfinite(val).all())
+    gc.collect()
+
+
+def test_reuse_formalizer_a_staging_skips_completed_role(tmp_path):
+    from scripts import kaggle_dory2_folio as runner
+
+    src = tmp_path / "source_download"
+    adapter_src = src / "adapters" / "formalizer_a"
+    adapter_src.mkdir(parents=True)
+    (adapter_src / "adapter_model.safetensors").write_bytes(b"formalizer-a-bytes")
+    (adapter_src / "adapter_config.json").write_text("{}", encoding="utf-8")
+    (adapter_src / "training_manifest.json").write_text(
+        json.dumps(
+            {
+                "schema": "onb.folio_exp007_dory2_adapter_manifest.v1",
+                "role": "formalizer_a",
+                "completed": True,
+                "step": 405,
+                "epochs": 1,
+            }
+        ),
+        encoding="utf-8",
+    )
+    ckpt_src = src / "checkpoints"
+    ckpt_src.mkdir(parents=True)
+    (ckpt_src / "formalizer_a_train_state.json").write_text(
+        json.dumps(
+            {
+                "schema": "onb.folio_exp007_dory2_train_state.v1",
+                "role": "formalizer_a",
+                "completed": True,
+                "step": 405,
+                "epoch": 1,
+                "cursor": 0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    work = tmp_path / "work"
+    (work / "artifacts").mkdir(parents=True)
+    (work / "checkpoints").mkdir(parents=True)
+    ctx = {
+        "work_dir": work,
+        "artifacts_dir": work / "artifacts",
+        "checkpoints_dir": work / "checkpoints",
+        "logger": runner.RunLogger(work / "artifacts" / "run.log"),
+    }
+    args = SimpleNamespace(reuse_formalizer_a_dir=str(src))
+    info = runner._stage_reused_formalizer_a(args, ctx)
+    assert info["used"] is True
+    assert info["step"] == 405
+    assert runner._role_is_completed(work, "formalizer_a") is True
+    assert runner._needed_train_roles(work) == ["formalizer_b", "inverse_verifier"]
+    assert (
+        work / "adapters" / "formalizer_a" / "adapter_model.safetensors"
+    ).read_bytes() == b"formalizer-a-bytes"
+    staged_state = json.loads(
+        (work / "checkpoints" / "formalizer_a_train_state.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert staged_state["completed"] is True and staged_state["step"] == 405
+    # Idempotent re-staging.
+    info2 = runner._stage_reused_formalizer_a(args, ctx)
+    assert info2["used"] is True and info2["step"] == 405
 
 
 def test_tiny_dory2_chat_template_and_xgrammar_schema_valid_json():
