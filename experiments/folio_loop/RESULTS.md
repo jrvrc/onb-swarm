@@ -207,3 +207,84 @@
 - **Arm 1 accuracy still below frozen Direct:** `72/203 (35.5%)` vs `92/203 (45.3%)` (Macro F1 `0.300` vs `0.402`; McNemar `p=0.0953`). Formalizer completion improved to `95.7%` on validation, but the remaining 25 truncated items plus wrong/over-constrained Z3 outcomes keep `Uncertain` predictions high (`143/203`).
 
 **Artifacts:** `experiments/folio_loop/artifacts/exp004_{formalizer_cap,train_result,train_summary,gates,verifier_onb_dev_scores,train_checkpoint,train.log,eval_report,eval_result,mcnemar,arm1,arm1_raw_items,vocab_extraction,arm0_reference,eval_checkpoint,eval.log,modal_spend}.json`, `exp004_adapters/inverse_verifier/`, scripts `exp004_{formalizer_cap_modal,train_verifier_modal,eval_arm1_modal,report_local}.py`; EXP-002/003 raw artifacts preserved.
+
+
+---
+
+# EXP-005 — Dory2.0-4B BF16 zero-shot latent recurrence (`k=2` vs `k=4`) on FOLIO `validation`
+
+**STATUS: COMPLETED — zero-shot latent-recurrence comparison; CoT arm cap-truncated and not a valid reasoning evaluation.**
+
+**Date:** 2026-12-25
+**Branch:** `exp/folio-dory2` **Commit:** `cb1c1cd`
+**Model:** `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (`4,116,202,816` parameters; vocab `131,072`; hidden `3,072`; 52 layers = 14 input + 24 recurrent + 14 output; default recurrence loops `4`). Standalone BF16 inference on Modal NVIDIA L4 using FLA Triton kernels with torch GDP CPU fallback; fresh cache per batch and per loop count, with a loop-count mismatch guard rejecting cache reuse across `k`.
+**License attribution:** Dory2.0 model weights are licensed **`OpenMDW-1.1`**, distinct from the repository core code's Apache-2.0/MIT. The standalone inference wrapper is adapted from NVIDIA NeMo Automodel (Apache-2.0).
+**Benchmark:** held-out `tasksource/folio` `validation`: 203 rows / 73 stories; label balance `True 72 / False 62 / Uncertain 69`. Labels used only for scoring and deterministic CoT subset stratification, never as model input or tuning signal.
+**Protocol:** zero LoRA training; greedy decoding (`temperature=0.0`); ChatML with `enable_thinking=False` for Vocab Extractor / Direct / Formalizer and `enable_thinking=True` only for CoT. Formalizer reuses `fol_compiler.py` (`atom1`/`atom2` arity-split + quantifier-scoped XGrammar + Z3 3-way entailment via `solve_fol` with explicit policy SQLite path).
+
+## Verified results — 203 rows / 73 stories
+
+| Arm | Correct | Accuracy | Macro F1 | Generated tokens | Wall |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Direct `k=2` | 121/203 | **59.6%** | 0.5893 | 310 | 22.73 s |
+| Direct `k=4` | 121/203 | **59.6%** | 0.5920 | 298 | 36.88 s |
+| Formalizer + Z3 `k=2` | 69/203 | 34.0% | 0.2220 | 38,741 | 251.05 s (solve 0.59 s) |
+| Formalizer + Z3 `k=4` | 74/203 | 36.5% | 0.2655 | 36,476 | 493.13 s batch decode across 2 apps (solve 0.62 s) |
+| CoT `k=2` (50-row subset) | 17/50 | 34.0% — **invalid/cap-truncated** | 0.1692 | 4,400 | 19.13 s |
+| CoT `k=4` (50-row subset) | 16/50 | 32.0% — **invalid/cap-truncated** | 0.1880 | 4,400 | 30.87 s |
+
+- **Direct vs EXP-004 `Qwen2.5-1.5B` Direct (`92/203`, 45.3%, Macro F1 `0.402`):** Dory2 Direct `k=4` is **+29 rows / +14.3 pts**, discordant `83` (`56` fixed / `27` regressed), exact two-sided `p = 0.001931`; `k=2` is also `+29` rows, discordant `87` (`58` fixed / `29` regressed), `p = 0.002479`.
+- **Latent-loop comparison `k=2` vs `k=4`:** Direct accuracy identical (`121` vs `121`, discordant `20` = 10/10, `p = 1.0`); Formalizer `k=4` improves `+5` correct rows over `k=2` (`74` vs `69`, discordant `19`; `k=4` fixed 12 / regressed 7, `p = 0.3593`, not significant); CoT is cap-truncated and cannot be interpreted as a capability difference (`17` vs `16`, `p = 1.0`).
+- **Formalizer vs controls:** Dory2 Formalizer `k=4` `74/203` is `+2` rows vs EXP-004 Qwen Arm 1 `72/203` (discordant `50` = 26/24, `p = 0.8877`) and `-47` rows vs Dory2 Direct `k=4` (discordant `89` = 21/68, `p = 5.99e-07`); `k=2` is `-3` rows vs Qwen Arm 1 (discordant `43` = 20/23, `p = 0.7608`).
+
+### Confusion matrices (rows = gold `True / False / Uncertain`; columns = predicted `T/F/U`)
+
+| Arm | Gold → pred `True / False / Uncertain` | Correct |
+| :--- | :--- | ---: |
+| Direct `k=2` | `True`: 44/4/24; `False`: 6/25/31; `Uncertain`: 11/6/52 | 121/203 |
+| Direct `k=4` | `True`: 48/4/20; `False`: 6/27/29; `Uncertain`: 12/11/46 | 121/203 |
+| Formalizer `k=2` | `True`: 5/1/66; `False`: 4/2/56; `Uncertain`: 5/2/62 | 69/203 |
+| Formalizer `k=4` | `True`: 8/2/62; `False`: 8/4/50; `Uncertain`: 5/2/62 | 74/203 |
+| CoT `k=2` (50) | `True`: 0/0/18; `False`: 0/0/15; `Uncertain`: 0/0/17 (all Uncertain) | 17/50 |
+| CoT `k=4` (50) | `True`: 1/0/17; `False`: 0/0/15; `Uncertain`: 2/0/15 | 16/50 |
+
+### Vocab Extractor, Formalizer, Z3 & truncation details
+
+- **Vocab Extractor (73 stories):** fallback **`0/73`** at both loop counts; `k=2` `3,571` generated tokens in `90.39 s`; `k=4` `2,598` generated tokens in `49.046 s`; `finished_false=0` both.
+- **Formalizer `k=2` (580 items, cap 96, batch 37):** parse+sanity gate pass **`410/580` (70.7%)**; all `170` failures are truncated JSON (`json_parse_error:JSONDecodeError`, `finished=False` at cap). Solver outcomes: `consistent 28`, `inconsistent_premises 13`, `sanity_rejected 162`, `solver_unknown 0`. Among rows where Z3 emitted `True` (14 calls), precision was `5/14` (**35.7%**); for `False` (5 calls), `2/5` (**40.0%**). Generated tokens `38,741`; prompt tokens `126,570`; decode wall `251.05 s`; Z3 solve wall `0.59 s`.
+- **Formalizer `k=4` (580 items, cap 96, batch 48):** parse+sanity gate pass **`437/580` (75.3%)**; `143` truncated JSON (`finished=False` at cap). Solver outcomes: `consistent 37`, `inconsistent_premises 22`, `sanity_rejected 144`, `solver_unknown 0`. Z3 `True` precision `8/21` (**38.1%**); `False` precision `4/8` (**50.0%**). Generated tokens `36,476`; prompt tokens `121,534`; batch decode wall `493.13 s` across 13 batches (first app completed 576/580 items and persisted batch progress, resume app completed the last 4 items with `86.67 s` elapsed; two-app total wall `566.7 s`); Z3 solve wall `0.62 s`.
+- **CoT (deterministic 50-row label-stratified subset, seed `20261225`: `18 True / 17 Uncertain / 15 False`):** full-203 projection exceeded the approved budget so the subset was used. All `50/50` rows at both `k=2` and `k=4` hit `max_new_tokens=88` (`finished_false=50`) before emitting a genuine final answer; the parser matched prompt-echoed instruction text. These numbers are therefore a truncation/parser artifact, **not** a fair CoT reasoning evaluation. `k=2` used `4,400` generated tokens (`prompt 9,097`) in `19.133 s`; `k=4` used `4,400` generated tokens (`prompt 9,097`) in `30.868 s`. On the same 50-row subset, EXP-004 Qwen CoT scored `24/50`: Dory2 CoT `k=4` net `-8` (`p = 0.2430`), `k=2` net `-7` (`p = 0.3105`); CoT `k=4` vs Direct `k=4` same subset (`34/50`) net `-18` (`p = 0.000912`).
+
+### Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`)
+
+| Comparison (A vs B) | Correct A vs B | Discordant (A-fixed / B-fixed) | Net | Exact two-sided p |
+| :--- | :---: | :---: | ---: | ---: |
+| Direct `k=2` vs Direct `k=4` | 121 vs 121 | 20 (10 / 10) | 0 | 1.0 |
+| Direct `k=2` vs Qwen Direct | 121 vs 92 | 87 (58 / 29) | +29 | 0.002479 |
+| Direct `k=4` vs Qwen Direct | 121 vs 92 | 83 (56 / 27) | +29 | **0.001931** |
+| Formalizer `k=2` vs Formalizer `k=4` | 69 vs 74 | 19 (7 / 12) | -5 | 0.359283 |
+| Formalizer `k=2` vs Qwen Arm 1 | 69 vs 72 | 43 (20 / 23) | -3 | 0.760792 |
+| Formalizer `k=4` vs Qwen Arm 1 | 74 vs 72 | 50 (26 / 24) | +2 | 0.887725 |
+| Formalizer `k=4` vs Dory2 Direct `k=4` | 74 vs 121 | 89 (21 / 68) | -47 | 5.9867e-07 |
+| Formalizer `k=4` vs Dory2 Direct `k=2` | 74 vs 121 | 81 (17 / 64) | -47 | 1.4266e-07 |
+| CoT `k=4` vs Qwen CoT (50 subset) | 16 vs 24 | 36 (14 / 22) | -8 | 0.242985 |
+| CoT `k=2` vs Qwen CoT (50 subset) | 17 vs 24 | 35 (14 / 21) | -7 | 0.310505 |
+| CoT `k=4` vs Direct `k=4` (same 50) | 16 vs 34 | 28 (5 / 23) | -18 | 0.000912 |
+| CoT `k=2` vs Direct `k=2` (same 50) | 17 vs 34 | 23 (2 / 21) | -19 | 6.604e-05 |
+| CoT `k=2` vs CoT `k=4` (same 50) | 17 vs 16 | 3 (2 / 1) | +1 | 1.0 |
+
+## Honest compute parity
+
+- Zero LoRA training and no verifier roles; all arms are zero-shot inference on the same frozen Dory2 host, differing only in prompt/arm and recurrence loop count (`k=2` vs `k=4`).
+- More loops do not uniformly reduce tokens: Direct `310 -> 298` (`-3.9%`) with unchanged accuracy `121/203` but wall `22.73 -> 36.88 s`; Vocab `3,571 -> 2,598` (`-27.3%`) with wall `90.39 -> 49.05 s`; Formalizer `38,741 -> 36,476` (`-5.8%`) with parse+sanity `410 -> 437` items (`+27`), accuracy `69 -> 74` rows (`+5`), and batch decode wall `251.05 -> 493.13 s` (slower per token at `k=4`); CoT uses the same 4,400-token cap but wall `19.13 -> 30.87 s` (`+61%`).
+- Full-203 CoT was not run; only the deterministic 50-row subset was run and every CoT row is cap-truncated, so no cost-matched CoT capability claim is made.
+
+## Failed / rejected attempts, recovery & actual Modal spend
+
+- **Original single eval app** (`ap-BVfzQoDdXwwWNZKVagn4iK`, stopped) completed Vocab `k=2/k=4`, Direct `k=2/k=4`, and Formalizer `k=2`, then hit its internal `840 s` deadline during Formalizer `k=4` (`TimeoutError: dory2 constrained decode deadline`); completed artifacts and checkpoints were preserved.
+- **CoT early-stop bug:** the first recovery run's early-stop regex fired on the prompt-echoed phrase `"Final answer: True"`, stopping generation immediately. Those invalid artifacts are preserved as `exp005_dory2_cot_earlystop_bad_k{2,4}.json` and `exp005_dory2_cot_earlystop_bad_summary.json`. The regex was fixed to require a start-of-line marker, and CoT was rerun with `early_stop_final_answer=False`; all 50 rows still hit the 88-token cap before finishing.
+- **Formalizer `k=4` recovery:** an intermediate recovery app (`ap-gMROE005j7dqiP0HsnpJxK`, stopped) still hit its reserved decode deadline with no `k=4` rows. A batch-level run (`ap-pvy7UNr0tfWiXFGPGDYjXN`, stopped) completed 576/580 items and persisted per-item progress on the explicit Volume; the resume app (`ap-XrIUZACfwiV1V3MhoI77z0`, stopped) finished the final 4 items. All checkpoints/artifacts live under explicit `/out/folio_loop/exp005/...` paths (never `/tmp`).
+- **Actual Modal spend (2026-12-25 per-app billing report):** probe `$0.01602653` + smoke `$0.06286266` + main eval `$0.24886421` + CoT recovery `$0.03611992` + finish recovery `$0.12687804` + Formalizer `k=4` 576/580 `$0.14274502` + Formalizer `k=4` resume `$0.02006349` = **`$0.65355987`**.
+- **Budget note:** original cap `$0.35`; the user approved recovery extensions (~`+$0.15` to ~`$0.50`, then ~`+$0.11` to finish Formalizer `k=4`, ~`$0.60–$0.61` target). Actual spend is `$0.30355987` over the original cap and `$0.04355987` over the rounded `$0.61` extension target. Prior available balance `$1.13556842`; remaining balance after EXP-005 **`$0.48200855`**. All Modal apps stopped.
+- **Local tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **22 passed**.
+- **Artifacts:** `experiments/folio_loop/exp005_dory2_{eval,scored,spend,cot_summary,formalizer_k4_summary,smoke_modal}.json`, `exp005_dory2_{vocab,direct,cot}_k{2,4}.json`, `exp005_dory2_formalizer_{items_k{2,4}.jsonl,rows_k{2,4}}.json`, preserved invalid `exp005_dory2_cot_earlystop_bad_{k2,k4}.json` / `..._bad_summary.json`, checkpoints `exp005_{eval,cot,finish,formalizer_k4}_checkpoint.json`, modules `dory2_{model,eval,folio}.py`, scripts `scripts/exp005_dory2_*_modal.py` and `scripts/exp005_report_local.py`; raw Modal logs at `/out/folio_loop/exp005/eval/`.
