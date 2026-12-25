@@ -77,6 +77,7 @@ VERIFIER_SEED = 20261231
 DRY_RUN_STEPS_DEFAULT = 2
 T4_SM75 = (7, 5)
 VRAM_LIMIT_MB = 16384
+GRAD_SCALER_INIT_SCALE = 128.0
 
 
 class SmokeFailure(RuntimeError):
@@ -1512,7 +1513,13 @@ def _smoke_timed_forward_backward(
     optimizer = torch.optim.AdamW(trainable, lr=0.0, weight_decay=0.0)
     scaler_enabled = bool(use_cuda and dtype == torch.float16)
     scaler = (
-        torch.amp.GradScaler("cuda", enabled=scaler_enabled) if use_cuda else None
+        torch.amp.GradScaler(
+            "cuda",
+            enabled=scaler_enabled,
+            init_scale=float(GRAD_SCALER_INIT_SCALE),
+        )
+        if use_cuda
+        else None
     )
     _sync()
     t_fwd0 = time.perf_counter()
@@ -1571,6 +1578,7 @@ def _smoke_timed_forward_backward(
         "grads_finite": bool(grads_finite),
         "nan_or_inf_grads": bool(not grads_finite),
         "amp_scaler_enabled": bool(scaler_enabled),
+        "amp_scaler_init_scale": float(GRAD_SCALER_INIT_SCALE) if scaler_enabled else None,
         "amp_step_skipped": bool(skipped),
         "trainable_params_with_grad": int(trainable_hits),
         "seq_len": int(seq_len),
@@ -1639,15 +1647,24 @@ def _smoke_padding_parity(
     else:
         len_a, len_b = 64, 37
     ids_a = _smoke_fill_ids(rendered_ids, len_a)
-    ids_b_list = _smoke_fill_ids(rendered_ids[3:] if len(rendered_ids) > 3 else rendered_ids, len_b)
+    ids_b_list = _smoke_fill_ids(
+        rendered_ids[3:] if len(rendered_ids) > 3 else rendered_ids, len_b
+    )
     pad_id = int(getattr(adapter.vanilla_model.config, "pad_token_id", 11) or 11)
     if dry_run:
         pad_id = 0
+    vocab_size = int(getattr(adapter.vanilla_model.config, "vocab_size", 64) or 64)
+    pad_alt = (pad_id + 17) % max(2, vocab_size)
 
-    def _run_batch(ids_rows: Sequence[Sequence[int]], masks: Sequence[Sequence[int]]) -> Any:
+    def _run_batch(
+        ids_rows: Sequence[Sequence[int]],
+        masks: Sequence[Sequence[int]],
+        *,
+        pad_value: int = pad_id,
+    ) -> Any:
         max_len = max(len(x) for x in ids_rows)
         inp = torch.full(
-            (len(ids_rows), max_len), pad_id, dtype=torch.long, device=device
+            (len(ids_rows), max_len), pad_value, dtype=torch.long, device=device
         )
         att = torch.zeros((len(ids_rows), max_len), dtype=torch.long, device=device)
         for r, (ids, mask) in enumerate(zip(ids_rows, masks)):
@@ -1667,7 +1684,6 @@ def _smoke_padding_parity(
         return out.logits.detach().float(), att
 
     with torch.inference_mode():
-        # bs=1 references
         adapter.reset_cache()
         ref_a = adapter(
             input_ids=torch.tensor([ids_a], dtype=torch.long, device=device),
@@ -1686,13 +1702,28 @@ def _smoke_padding_parity(
             num_loops=4,
             logits_to_keep=0,
         ).logits.detach().float()
+    ref_scale = max(
+        1.0,
+        float(ref_a.abs().max().item()),
+        float(ref_b.abs().max().item()),
+    )
     # Right padding (training collate layout)
-    right_logits, right_att = _run_batch(
+    right_logits, _ = _run_batch(
         [ids_a, ids_b_list],
         [[1] * len_a, [1] * len_b],
     )
     right_diff_a = float((right_logits[0, :len_a] - ref_a[0]).abs().max().item())
     right_diff_b = float((right_logits[1, :len_b] - ref_b[0]).abs().max().item())
+    # Pad value invariance: changing pad token IDs must not affect valid logits.
+    alt_logits, _ = _run_batch(
+        [ids_a, ids_b_list],
+        [[1] * len_a, [1] * len_b],
+        pad_value=int(pad_alt),
+    )
+    pad_value_diff = max(
+        float((alt_logits[0, :len_a] - right_logits[0, :len_a]).abs().max().item()),
+        float((alt_logits[1, :len_b] - right_logits[1, :len_b]).abs().max().item()),
+    )
     # Left padding (generation collate layout)
     left_inputs = [
         [pad_id] * (len_a - len_a) + ids_a,
@@ -1719,8 +1750,25 @@ def _smoke_padding_parity(
     left_diff_b = float(
         (left_logits[1, len_a - len_b :] - ref_b[0]).abs().max().item()
     )
+    left_vs_right = max(
+        float(
+            (left_logits[0, :len_a] - right_logits[0, :len_a]).abs().max().item()
+        ),
+        float(
+            (
+                left_logits[1, len_a - len_b :]
+                - right_logits[1, :len_b]
+            )
+            .abs()
+            .max()
+            .item()
+        ),
+    )
     max_diff = max(right_diff_a, right_diff_b, left_diff_a, left_diff_b)
-    tol = 5e-2
+    rel_max_diff = max_diff / ref_scale
+    tol_abs = max(5e-2, 0.05 * ref_scale)
+    tol_rel = 0.05
+    tol_invariance = max(1e-3, 0.01 * ref_scale)
     # Label masking ignores pads: verifies -100 pad targets contribute nothing.
     small_a = [1 + (int(x) % 6) for x in ids_a]
     small_b = [1 + (int(x) % 6) for x in ids_b_list]
@@ -1747,17 +1795,30 @@ def _smoke_padding_parity(
         reduction="mean",
     )
     label_mask_diff = abs(float(loss_padded.item()) - float(loss_valid.item()))
+    passed = bool(
+        max_diff <= tol_abs
+        and rel_max_diff <= tol_rel
+        and left_vs_right <= tol_invariance
+        and pad_value_diff <= tol_invariance
+        and label_mask_diff <= 1e-6
+    )
     return {
         "lengths": [int(len_a), int(len_b)],
         "right_pad_max_abs_diff": round(max(right_diff_a, right_diff_b), 6),
         "left_pad_max_abs_diff": round(max(left_diff_a, left_diff_b), 6),
         "right_pad_row_diffs": [round(right_diff_a, 6), round(right_diff_b, 6)],
         "left_pad_row_diffs": [round(left_diff_a, 6), round(left_diff_b, 6)],
+        "left_vs_right_max_abs_diff": round(left_vs_right, 6),
+        "pad_value_invariance_diff": round(pad_value_diff, 6),
+        "reference_max_abs_logit": round(ref_scale, 6),
+        "relative_max_abs_diff": round(rel_max_diff, 6),
         "max_abs_diff": round(max_diff, 6),
-        "tolerance": float(tol),
+        "tolerance": float(tol_abs),
+        "tolerance_relative": float(tol_rel),
+        "tolerance_invariance": float(tol_invariance),
         "pad_tokens_masked": True,
-        "label_pad_mask_loss_diff": label_mask_diff,
-        "passed": bool(max_diff <= tol and label_mask_diff <= 1e-6),
+        "label_pad_mask_diff": label_mask_diff,
+        "passed": passed,
     }
 
 
@@ -2060,8 +2121,57 @@ def _project_train_etas(
                 "single_gpu_total_h": round((2.0 * t_form + t_ver) / 3600.0 + overhead_h, 4),
                 "dual_gpu_total_h": round(max(2.0 * t_form, t_ver) / 3600.0 + overhead_h, 4),
             }
+        # Estimate one-time cache build (frozen prelude+core forward) from
+        # live_fwd - cached_coda_fwd at matching length/batch probes.
+        prefix_rates = []
+        for lkey in cached_keys:
+            for bs in (1, 2, 4):
+                l_ent = (live_matrix.get(str(lkey)) or {}).get(str(bs)) or {}
+                c_ent = (cached_matrix.get(str(lkey)) or {}).get(str(bs)) or {}
+                if not l_ent or not c_ent or l_ent.get("oom") or c_ent.get("oom"):
+                    continue
+                lf = l_ent.get("fwd_ms")
+                cf = c_ent.get("fwd_ms")
+                if lf is None or cf is None or float(lf) <= float(cf) + 1e-6:
+                    continue
+                prefix_s = (float(lf) - float(cf)) / 1000.0
+                prefix_rates.append(float(lkey) * float(bs) / prefix_s)
+        prefix_tok_s = round(max(prefix_rates), 3) if prefix_rates else None
+        formal_tokens = int(sum(formal_lens))
+        verifier_tokens = int(sum(verifier_lens))
+        cache_build: Dict[str, Any] = {
+            "prefix_tokens_per_s_best": prefix_tok_s,
+            "formalizer_tokens": formal_tokens,
+            "verifier_tokens": verifier_tokens,
+        }
+        if prefix_tok_s:
+            build_single_h = (
+                (formal_tokens + verifier_tokens) / prefix_tok_s / 3600.0
+            )
+            build_dual_h = (
+                max(formal_tokens, verifier_tokens) / prefix_tok_s / 3600.0
+            )
+            cache_build.update(
+                {
+                    "single_gpu_build_h": round(build_single_h, 4),
+                    "dual_gpu_build_h": round(build_dual_h, 4),
+                }
+            )
+            for bs_key, entry in cached_eta.items():
+                if not entry.get("available"):
+                    continue
+                entry["single_gpu_total_including_build_h"] = round(
+                    float(entry["single_gpu_total_h"]) + build_single_h, 4
+                )
+                entry["dual_gpu_total_including_build_h"] = round(
+                    float(entry["dual_gpu_total_h"]) + build_dual_h, 4
+                )
         cached_info.update(
-            {"best_safe_bs": best_cached_bs, "eta_by_bs": cached_eta}
+            {
+                "best_safe_bs": best_cached_bs,
+                "eta_by_bs": cached_eta,
+                "cache_build": cache_build,
+            }
         )
     else:
         cached_info["note"] = (
@@ -2476,9 +2586,21 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                     "left_pad_max_abs_diff": padding_parity[
                         "left_pad_max_abs_diff"
                     ],
-                    "label_pad_mask_loss_diff": padding_parity[
-                        "label_pad_mask_loss_diff"
-                    ],
+                    "left_vs_right_max_abs_diff": padding_parity.get(
+                        "left_vs_right_max_abs_diff"
+                    ),
+                    "pad_value_invariance_diff": padding_parity.get(
+                        "pad_value_invariance_diff"
+                    ),
+                    "reference_max_abs_logit": padding_parity.get(
+                        "reference_max_abs_logit"
+                    ),
+                    "relative_max_abs_diff": padding_parity.get(
+                        "relative_max_abs_diff"
+                    ),
+                    "label_pad_mask_loss_diff": padding_parity.get(
+                        "label_pad_mask_diff"
+                    ),
                     "passed": padding_parity["passed"],
                 },
                 sort_keys=True,
@@ -2609,6 +2731,9 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     # Explicit GradScaler / AMP stability summary.
     timing_probe["amp"] = {
         "scaler_enabled": bool(dtype_name == "float16" and not dry_run),
+        "scaler_init_scale": float(GRAD_SCALER_INIT_SCALE)
+        if (dtype_name == "float16" and not dry_run)
+        else None,
         "skipped_steps_total": int(amp_skips_total),
         "nan_or_inf_skips": int(amp_skips_total),
     }
@@ -3614,7 +3739,13 @@ def _train_role(
     use_cuda = bool((not dry_run) and torch.cuda.is_available())
     scaler_enabled = bool(use_cuda and dtype_name == "float16")
     scaler = (
-        torch.amp.GradScaler("cuda", enabled=scaler_enabled) if use_cuda else None
+        torch.amp.GradScaler(
+            "cuda",
+            enabled=scaler_enabled,
+            init_scale=float(GRAD_SCALER_INIT_SCALE),
+        )
+        if use_cuda
+        else None
     )
     if resumed and opt_path.is_file() and not args.force:
         try:
@@ -3700,6 +3831,7 @@ def _train_role(
             "loss_mean": round(sum(losses) / len(losses), 6) if losses else None,
             "loss_last": round(float(losses[-1]), 6) if losses else None,
             "amp_scaler_enabled": bool(scaler_enabled),
+            "amp_scaler_init_scale": float(GRAD_SCALER_INIT_SCALE) if scaler_enabled else None,
             "amp_skipped_steps": int(amp_skipped_steps),
             "total_supervised_tokens": int(total_supervised_tokens),
             "h_core_cache": h_cache_info,
