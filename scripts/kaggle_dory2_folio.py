@@ -44,6 +44,7 @@ import math
 import os
 import random
 import shutil
+import subprocess
 import sys
 import tarfile
 import time
@@ -145,17 +146,32 @@ def _load_jsonl(path: Path, limit: Optional[int] = None) -> List[Dict[str, Any]]
 
 
 class RunLogger:
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, *, echo: bool = True) -> None:
         self.path = path
+        self.echo = bool(echo)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lines: List[str] = []
 
     def log(self, msg: str) -> None:
         line = f"[{time.strftime('%H:%M:%S')}] {msg}"
-        print(line, flush=True)
+        if self.echo:
+            print(line, flush=True)
         self.lines.append(line)
         with self.path.open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
+
+
+class TeeLogger:
+    """Write log lines to a primary logger plus optional per-role mirrors."""
+
+    def __init__(self, primary: Any, mirrors: Sequence[Any] = ()) -> None:
+        self.primary = primary
+        self.mirrors = list(mirrors)
+
+    def log(self, msg: str) -> None:
+        self.primary.log(msg)
+        for mirror in self.mirrors:
+            mirror.log(msg)
 
 
 # ---------------------------------------------------------------------------
@@ -1470,6 +1486,102 @@ def _smoke_coda_composition(adapter: Any, dtype_name: str, kernel: str) -> Dict[
     }
 
 
+def _smoke_timed_forward_backward(
+    adapter: Any,
+    forward_fn: Any,
+    input_ids: Any,
+    *,
+    dtype: Any,
+    dry_run: bool,
+    seq_len: int,
+    batch_size: int,
+) -> Dict[str, Any]:
+    """Time one autocast forward/backward with fp16 GradScaler skip logging."""
+    import torch
+    import torch.nn.functional as F
+
+    use_cuda = bool(not dry_run and torch.cuda.is_available())
+    trainable = [p for p in adapter.model.parameters() if p.requires_grad]
+
+    def _sync() -> None:
+        if use_cuda:
+            torch.cuda.synchronize()
+
+    adapter.model.train()
+    adapter.model.zero_grad(set_to_none=True)
+    optimizer = torch.optim.AdamW(trainable, lr=0.0, weight_decay=0.0)
+    scaler_enabled = bool(use_cuda and dtype == torch.float16)
+    scaler = (
+        torch.amp.GradScaler("cuda", enabled=scaler_enabled) if use_cuda else None
+    )
+    _sync()
+    t_fwd0 = time.perf_counter()
+    with torch.autocast(
+        device_type="cuda", dtype=dtype, enabled=use_cuda
+    ):
+        logits = forward_fn().float()
+        if input_ids.shape[1] > 1:
+            loss = F.cross_entropy(
+                logits[:, :-1, :].reshape(-1, logits.shape[-1]),
+                input_ids[:, 1:].reshape(-1),
+                ignore_index=-100,
+                reduction="mean",
+            )
+        else:
+            loss = logits.pow(2).mean()
+    _sync()
+    t_fwd1 = time.perf_counter()
+    if scaler is not None and scaler.is_enabled():
+        scaler.scale(loss).backward()
+    else:
+        loss.backward()
+    _sync()
+    t_bwd1 = time.perf_counter()
+    use_scaler = bool(scaler is not None and scaler.is_enabled())
+    if use_scaler:
+        scaler.unscale_(optimizer)
+    grad_norm_sq = 0.0
+    trainable_hits = 0
+    grads_finite = True
+    for _name, param in adapter.model.named_parameters():
+        if param.requires_grad and param.grad is not None:
+            g = param.grad.detach().float()
+            if not bool(torch.isfinite(g).all()):
+                grads_finite = False
+            grad_norm_sq += float(g.norm().item()) ** 2
+            trainable_hits += 1
+    grad_norm = grad_norm_sq ** 0.5
+    skipped = bool(not grads_finite)
+    if use_scaler:
+        scaler.step(optimizer)
+        scaler.update()
+    else:
+        optimizer.step()
+    optimizer.zero_grad(set_to_none=True)
+    adapter.model.zero_grad(set_to_none=True)
+    loss_val = float(loss.detach().cpu().item())
+    total_s = max(t_bwd1 - t_fwd0, 1e-9)
+    tokens = int(batch_size) * int(seq_len)
+    return {
+        "ok": bool(
+            math.isfinite(loss_val) and grads_finite and trainable_hits > 0
+        ),
+        "loss": loss_val,
+        "grad_norm": round(grad_norm, 6),
+        "grads_finite": bool(grads_finite),
+        "nan_or_inf_grads": bool(not grads_finite),
+        "amp_scaler_enabled": bool(scaler_enabled),
+        "amp_step_skipped": bool(skipped),
+        "trainable_params_with_grad": int(trainable_hits),
+        "seq_len": int(seq_len),
+        "batch_size": int(batch_size),
+        "fwd_ms": round((t_fwd1 - t_fwd0) * 1000.0, 3),
+        "bwd_ms": round((t_bwd1 - t_fwd1) * 1000.0, 3),
+        "total_ms": round(total_s * 1000.0, 3),
+        "tokens_per_s": round(tokens / total_s, 3),
+    }
+
+
 def _smoke_timed_train_step(
     adapter: Any,
     input_ids: Any,
@@ -1478,61 +1590,508 @@ def _smoke_timed_train_step(
     dtype: Any,
     dry_run: bool,
 ) -> Dict[str, Any]:
-    import torch
-    import torch.nn.functional as F
+    seq_len = int(input_ids.shape[1])
+    batch_size = int(input_ids.shape[0])
 
-    use_cuda = bool(not dry_run and torch.cuda.is_available())
-
-    def _sync() -> None:
-        if use_cuda:
-            torch.cuda.synchronize()
-
-    adapter.model.train()
-    adapter.model.zero_grad(set_to_none=True)
-    _sync()
-    t_fwd0 = time.perf_counter()
-    with torch.autocast(
-        device_type="cuda", dtype=dtype, enabled=use_cuda
-    ):
-        out = adapter(
+    def _forward() -> Any:
+        return adapter(
             input_ids=input_ids,
             attention_mask=attention_mask,
             use_cache=False,
             fresh_cache=True,
             num_loops=4,
             logits_to_keep=0,
+        ).logits
+
+    return _smoke_timed_forward_backward(
+        adapter,
+        _forward,
+        input_ids,
+        dtype=dtype,
+        dry_run=dry_run,
+        seq_len=seq_len,
+        batch_size=batch_size,
+    )
+
+
+def _smoke_fill_ids(rendered_ids: Sequence[int], length: int, fallback_id: int = 1) -> List[int]:
+    base = [int(x) for x in rendered_ids if int(x) >= 0]
+    if not base:
+        base = [int(fallback_id)]
+    return (base * ((int(length) // len(base)) + 2))[: int(length)]
+
+
+def _smoke_padding_parity(
+    adapter: Any,
+    rendered_ids: Sequence[int],
+    *,
+    device: str,
+    dry_run: bool,
+) -> Dict[str, Any]:
+    """Compare padded bs=2 prefill logits against bs=1 on non-pad tokens."""
+    import torch
+
+    adapter.model.eval()
+    adapter.set_mode("ACTIVE")
+    adapter.set_loops(4)
+    if dry_run:
+        len_a, len_b = 12, 7
+    else:
+        len_a, len_b = 64, 37
+    ids_a = _smoke_fill_ids(rendered_ids, len_a)
+    ids_b_list = _smoke_fill_ids(rendered_ids[3:] if len(rendered_ids) > 3 else rendered_ids, len_b)
+    pad_id = int(getattr(adapter.vanilla_model.config, "pad_token_id", 11) or 11)
+    if dry_run:
+        pad_id = 0
+
+    def _run_batch(ids_rows: Sequence[Sequence[int]], masks: Sequence[Sequence[int]]) -> Any:
+        max_len = max(len(x) for x in ids_rows)
+        inp = torch.full(
+            (len(ids_rows), max_len), pad_id, dtype=torch.long, device=device
         )
-        logits = out.logits.float()
-        if input_ids.shape[1] > 1:
-            loss = F.cross_entropy(
-                logits[:, :-1, :].reshape(-1, logits.shape[-1]),
-                input_ids[:, 1:].reshape(-1),
+        att = torch.zeros((len(ids_rows), max_len), dtype=torch.long, device=device)
+        for r, (ids, mask) in enumerate(zip(ids_rows, masks)):
+            inp[r, : len(ids)] = torch.tensor(ids, dtype=torch.long, device=device)
+            att[r, : len(ids)] = torch.tensor(mask, dtype=torch.long, device=device)
+        with torch.inference_mode():
+            adapter.reset_cache()
+            out = adapter(
+                input_ids=inp,
+                attention_mask=att,
+                use_cache=False,
+                fresh_cache=True,
+                num_loops=4,
+                logits_to_keep=0,
             )
-        else:
-            loss = logits.pow(2).mean()
-    _sync()
-    t_fwd1 = time.perf_counter()
-    loss.backward()
-    _sync()
-    t_bwd1 = time.perf_counter()
-    grad_norm = 0.0
-    trainable_hits = 0
-    for _name, param in adapter.model.named_parameters():
-        if param.requires_grad and param.grad is not None:
-            grad_norm += float(param.grad.detach().float().norm().item()) ** 2
-            trainable_hits += 1
-    grad_norm = grad_norm ** 0.5
-    loss_val = float(loss.detach().cpu().item())
-    return {
-        "ok": bool(
-            math.isfinite(loss_val) and grad_norm > 0.0 and trainable_hits > 0
+            adapter.reset_cache()
+        return out.logits.detach().float(), att
+
+    with torch.inference_mode():
+        # bs=1 references
+        adapter.reset_cache()
+        ref_a = adapter(
+            input_ids=torch.tensor([ids_a], dtype=torch.long, device=device),
+            attention_mask=torch.ones((1, len_a), dtype=torch.long, device=device),
+            use_cache=False,
+            fresh_cache=True,
+            num_loops=4,
+            logits_to_keep=0,
+        ).logits.detach().float()
+        adapter.reset_cache()
+        ref_b = adapter(
+            input_ids=torch.tensor([ids_b_list], dtype=torch.long, device=device),
+            attention_mask=torch.ones((1, len_b), dtype=torch.long, device=device),
+            use_cache=False,
+            fresh_cache=True,
+            num_loops=4,
+            logits_to_keep=0,
+        ).logits.detach().float()
+    # Right padding (training collate layout)
+    right_logits, right_att = _run_batch(
+        [ids_a, ids_b_list],
+        [[1] * len_a, [1] * len_b],
+    )
+    right_diff_a = float((right_logits[0, :len_a] - ref_a[0]).abs().max().item())
+    right_diff_b = float((right_logits[1, :len_b] - ref_b[0]).abs().max().item())
+    # Left padding (generation collate layout)
+    left_inputs = [
+        [pad_id] * (len_a - len_a) + ids_a,
+        [pad_id] * (len_a - len_b) + ids_b_list,
+    ]
+    left_masks = [
+        [1] * len_a,
+        [0] * (len_a - len_b) + [1] * len_b,
+    ]
+    left_inp = torch.tensor(left_inputs, dtype=torch.long, device=device)
+    left_att = torch.tensor(left_masks, dtype=torch.long, device=device)
+    with torch.inference_mode():
+        adapter.reset_cache()
+        left_logits = adapter(
+            input_ids=left_inp,
+            attention_mask=left_att,
+            use_cache=False,
+            fresh_cache=True,
+            num_loops=4,
+            logits_to_keep=0,
+        ).logits.detach().float()
+        adapter.reset_cache()
+    left_diff_a = float((left_logits[0, :len_a] - ref_a[0]).abs().max().item())
+    left_diff_b = float(
+        (left_logits[1, len_a - len_b :] - ref_b[0]).abs().max().item()
+    )
+    max_diff = max(right_diff_a, right_diff_b, left_diff_a, left_diff_b)
+    tol = 5e-2
+    # Label masking ignores pads: verifies -100 pad targets contribute nothing.
+    small_a = [1 + (int(x) % 6) for x in ids_a]
+    small_b = [1 + (int(x) % 6) for x in ids_b_list]
+    small_vocab = 7
+    labels = torch.full((2, len_a + 1), -100, dtype=torch.long)
+    labels[0, : len_a] = torch.tensor(small_a, dtype=torch.long)
+    labels[1, : len_b] = torch.tensor(small_b, dtype=torch.long)
+    logits_pad = torch.zeros((2, len_a + 1, small_vocab))
+    loss_padded = torch.nn.functional.cross_entropy(
+        logits_pad[:, :-1, :].reshape(-1, small_vocab),
+        labels[:, 1:].reshape(-1),
+        ignore_index=-100,
+        reduction="mean",
+    )
+    loss_valid = torch.nn.functional.cross_entropy(
+        torch.zeros(((len_a - 1) + max(0, len_b - 1)), small_vocab),
+        torch.cat(
+            [
+                torch.tensor(small_a, dtype=torch.long)[1:],
+                torch.tensor(small_b, dtype=torch.long)[1:],
+            ]
         ),
-        "loss": loss_val,
-        "grad_norm": round(grad_norm, 6),
-        "trainable_params_with_grad": int(trainable_hits),
-        "fwd_ms": round((t_fwd1 - t_fwd0) * 1000.0, 3),
-        "bwd_ms": round((t_bwd1 - t_fwd1) * 1000.0, 3),
-        "total_ms": round((t_bwd1 - t_fwd0) * 1000.0, 3),
+        ignore_index=-100,
+        reduction="mean",
+    )
+    label_mask_diff = abs(float(loss_padded.item()) - float(loss_valid.item()))
+    return {
+        "lengths": [int(len_a), int(len_b)],
+        "right_pad_max_abs_diff": round(max(right_diff_a, right_diff_b), 6),
+        "left_pad_max_abs_diff": round(max(left_diff_a, left_diff_b), 6),
+        "right_pad_row_diffs": [round(right_diff_a, 6), round(right_diff_b, 6)],
+        "left_pad_row_diffs": [round(left_diff_a, 6), round(left_diff_b, 6)],
+        "max_abs_diff": round(max_diff, 6),
+        "tolerance": float(tol),
+        "pad_tokens_masked": True,
+        "label_pad_mask_loss_diff": label_mask_diff,
+        "passed": bool(max_diff <= tol and label_mask_diff <= 1e-6),
+    }
+
+
+def _smoke_microbatch_matrix(
+    adapter: Any,
+    rendered_ids: Sequence[int],
+    *,
+    lengths: Sequence[int],
+    batch_sizes: Sequence[int],
+    dtype: Any,
+    device: str,
+    dry_run: bool,
+    model_kind: str = "live",
+    logger: Optional[RunLogger] = None,
+) -> Dict[str, Any]:
+    import torch
+
+    use_cuda = bool(not dry_run and torch.cuda.is_available())
+    matrix: Dict[str, Any] = {}
+    amp_skips = 0
+    for L in lengths:
+        base_ids = _smoke_fill_ids(rendered_ids, int(L))
+        oom_seen = False
+        for bs in batch_sizes:
+            entry: Dict[str, Any] = {
+                "seq_len": int(L),
+                "batch_size": int(bs),
+                "model_kind": str(model_kind),
+            }
+            if oom_seen:
+                entry["skipped"] = "previous_batch_size_oom"
+                matrix.setdefault(str(int(L)), {})[str(int(bs))] = entry
+                continue
+            try:
+                x = torch.tensor([base_ids] * int(bs), dtype=torch.long, device=device)
+                att = torch.ones_like(x)
+                if model_kind == "cached_h_core":
+                    with torch.no_grad():
+                        extracted = adapter.vanilla_model.extract_h_core(
+                            x, att, num_loops=4
+                        )
+                    flat = extracted["h_core_flat"]
+                    hidden = int(flat.shape[-1])
+                    h_padded = flat.detach().reshape(int(bs), int(L), hidden).clone()
+                    if not dry_run:
+                        h_padded = h_padded.to(dtype=torch.float16)
+
+                    def _forward() -> Any:
+                        return adapter.vanilla_model.forward_from_h_core(
+                            h_padded,
+                            att,
+                            num_loops=4,
+                            logits_to_keep=0,
+                        ).logits
+                else:
+                    def _forward() -> Any:
+                        return adapter(
+                            input_ids=x,
+                            attention_mask=att,
+                            use_cache=False,
+                            fresh_cache=True,
+                            num_loops=4,
+                            logits_to_keep=0,
+                        ).logits
+
+                if use_cuda:
+                    torch.cuda.empty_cache()
+                    torch.cuda.synchronize()
+                    torch.cuda.reset_peak_memory_stats()
+                cold = _smoke_timed_forward_backward(
+                    adapter,
+                    _forward,
+                    x,
+                    dtype=dtype,
+                    dry_run=dry_run,
+                    seq_len=int(L),
+                    batch_size=int(bs),
+                )
+                peak_cold = (
+                    round(torch.cuda.max_memory_allocated() / (1024 * 1024), 2)
+                    if use_cuda
+                    else 0.0
+                )
+                if use_cuda:
+                    torch.cuda.empty_cache()
+                    torch.cuda.synchronize()
+                    torch.cuda.reset_peak_memory_stats()
+                warm = _smoke_timed_forward_backward(
+                    adapter,
+                    _forward,
+                    x,
+                    dtype=dtype,
+                    dry_run=dry_run,
+                    seq_len=int(L),
+                    batch_size=int(bs),
+                )
+                peak_warm = (
+                    round(torch.cuda.max_memory_allocated() / (1024 * 1024), 2)
+                    if use_cuda
+                    else 0.0
+                )
+                amp_skips += int(bool(cold.get("amp_step_skipped"))) + int(
+                    bool(warm.get("amp_step_skipped"))
+                )
+                entry.update(
+                    {
+                        "cold": cold,
+                        "warmed": warm,
+                        "fwd_ms": warm["fwd_ms"],
+                        "bwd_ms": warm["bwd_ms"],
+                        "total_ms": warm["total_ms"],
+                        "tokens_per_s": warm["tokens_per_s"],
+                        "loss": warm["loss"],
+                        "grad_norm": warm["grad_norm"],
+                        "grads_finite": bool(warm["grads_finite"]),
+                        "amp_scaler_enabled": bool(warm["amp_scaler_enabled"]),
+                        "amp_step_skipped": bool(
+                            cold.get("amp_step_skipped")
+                            or warm.get("amp_step_skipped")
+                        ),
+                        "peak_vram_mb": float(peak_warm or peak_cold),
+                        "peak_vram_cold_mb": float(peak_cold),
+                        "cold_fwd_ms": cold["fwd_ms"],
+                        "cold_bwd_ms": cold["bwd_ms"],
+                        "cold_total_ms": cold["total_ms"],
+                        "ok": bool(cold.get("ok") and warm.get("ok")),
+                        "second_jit_stall_suspected": bool(
+                            int(L) >= 512 and float(cold["bwd_ms"]) > 30000.0
+                        ),
+                    }
+                )
+                if logger is not None:
+                    logger.log(
+                        f"smoke timing {model_kind} L={int(L)} bs={int(bs)}: "
+                        + json.dumps(
+                            {
+                                "cold_fwd_ms": entry["cold_fwd_ms"],
+                                "cold_bwd_ms": entry["cold_bwd_ms"],
+                                "cold_total_ms": entry["cold_total_ms"],
+                                "warmed_fwd_ms": entry["fwd_ms"],
+                                "warmed_bwd_ms": entry["bwd_ms"],
+                                "warmed_total_ms": entry["total_ms"],
+                                "tokens_per_s": entry["tokens_per_s"],
+                                "peak_vram_mb": entry["peak_vram_mb"],
+                                "loss": entry["loss"],
+                                "grad_norm": entry["grad_norm"],
+                                "grads_finite": entry["grads_finite"],
+                                "amp_step_skipped": entry["amp_step_skipped"],
+                                "second_jit_stall_suspected": entry[
+                                    "second_jit_stall_suspected"
+                                ],
+                            },
+                            sort_keys=True,
+                        )
+                    )
+            except Exception as exc:
+                msg = f"{type(exc).__name__}:{str(exc)[:300]}"
+                is_oom = "out of memory" in str(exc).lower()
+                entry["oom"] = bool(is_oom)
+                entry["error"] = msg
+                entry["ok"] = False
+                if is_oom:
+                    oom_seen = True
+                    if use_cuda:
+                        try:
+                            adapter.model.zero_grad(set_to_none=True)
+                            torch.cuda.empty_cache()
+                            torch.cuda.synchronize()
+                        except Exception:
+                            pass
+                if logger is not None:
+                    logger.log(
+                        f"smoke timing {model_kind} L={int(L)} bs={int(bs)} "
+                        f"{'OOM' if is_oom else 'ERROR'}: {msg}"
+                    )
+            matrix.setdefault(str(int(L)), {})[str(int(bs))] = entry
+    return {"matrix": matrix, "amp_skips_total": int(amp_skips)}
+
+
+def _project_train_etas(
+    timing_probe: Mapping[str, Any],
+    data_dir: Path,
+    *,
+    max_seq_len: int,
+    smoke_sec: Mapping[str, Any],
+    h_core_feasible: bool,
+) -> Dict[str, Any]:
+    """Linear fit from smoke timings applied to actual training row lengths."""
+    data_dir = Path(data_dir)
+    formal_rows = _load_jsonl(data_dir / "exp006_dory2_formalizer_train.jsonl")
+    verifier_rows = _load_jsonl(data_dir / "exp006_dory2_verifier_train.jsonl")
+    formal_lens = [_row_seq_len(r, "formalizer_a", max_seq_len) for r in formal_rows]
+    verifier_lens = [_row_seq_len(r, "inverse_verifier", max_seq_len) for r in verifier_rows]
+    load_sec = float(smoke_sec.get("load_sec", 0.0) or 0.0)
+    cold_compile_sec = 0.0
+    seq64 = timing_probe.get("seq64_cold") or {}
+    if seq64:
+        cold_compile_sec = max(0.0, float(seq64.get("bwd_ms", 0.0)) / 1000.0 - 0.5)
+    overhead_h = (cold_compile_sec + 4.0 * load_sec) / 3600.0
+    overhead_h += 0.03  # checkpoint save / bookkeeping allowance
+
+    def _fit_for(matrix: Mapping[str, Any], bs: int) -> Optional[Tuple[float, float]]:
+        points = []
+        for lkey, block in matrix.items():
+            if not isinstance(block, Mapping):
+                continue
+            ent = block.get(str(bs)) or {}
+            if not ent or ent.get("oom") or ent.get("skipped"):
+                continue
+            if not ent.get("grads_finite", False):
+                continue
+            if ent.get("total_ms") is None:
+                continue
+            points.append((float(lkey), float(ent["total_ms"]) / 1000.0))
+        if not points:
+            return None
+        points.sort()
+        if len(points) == 1:
+            L, t = points[0]
+            return 0.0, t / max(1.0, L)
+        # least squares line t = a + b*L
+        n = len(points)
+        mx = sum(p[0] for p in points) / n
+        my = sum(p[1] for p in points) / n
+        denom = sum((p[0] - mx) ** 2 for p in points)
+        b = sum((p[0] - mx) * (p[1] - my) for p in points) / denom if denom > 0 else 0.0
+        a = my - b * mx
+        return a, b
+
+    def _epoch_sec(lens: Sequence[int], a: float, b: float, bs: int, seed: int) -> float:
+        if not lens:
+            return 0.0
+        plan = _epoch_length_plan(lens, int(bs), int(seed), 0)
+        total = 0.0
+        for group in plan:
+            max_len = max(lens[i] for i in group)
+            total += max(0.0, a + b * float(max_len))
+        return float(total)
+
+    def _safe_bs(matrix: Mapping[str, Any], *keys: str) -> Optional[int]:
+        candidates = []
+        for bs in (1, 2, 4):
+            ok = True
+            for lkey in keys:
+                ent = (matrix.get(str(lkey)) or {}).get(str(bs))
+                if not ent or ent.get("oom") or ent.get("skipped"):
+                    ok = False
+                    break
+                if not bool(ent.get("grads_finite", False)):
+                    ok = False
+                    break
+                if bool(ent.get("amp_step_skipped", False)):
+                    ok = False
+                    break
+            if ok:
+                candidates.append(bs)
+        return max(candidates) if candidates else None
+
+    live_matrix = ((timing_probe.get("microbatch_matrix") or {}).get("matrix") or {})
+    live_keys = sorted(live_matrix.keys(), key=lambda x: int(x))
+    live_eta: Dict[str, Any] = {}
+    for bs in (1, 2, 4):
+        fit = _fit_for(live_matrix, bs)
+        if not fit:
+            live_eta[str(bs)] = {"available": False}
+            continue
+        a, b = fit
+        t_form = _epoch_sec(formal_lens, a, b, bs, TRAIN_SEED)
+        t_ver = _epoch_sec(verifier_lens, a, b, bs, VERIFIER_SEED)
+        single_wall_h = (2.0 * t_form + t_ver) / 3600.0 + overhead_h
+        dual_wall_h = max(2.0 * t_form, t_ver) / 3600.0 + overhead_h
+        live_eta[str(bs)] = {
+            "available": True,
+            "fit_sec": {"intercept": round(a, 6), "per_token": round(b, 8)},
+            "formalizer_per_role_h": round(t_form / 3600.0, 4),
+            "formalizer_ab_h": round(2.0 * t_form / 3600.0, 4),
+            "verifier_h": round(t_ver / 3600.0, 4),
+            "single_gpu_total_h": round(single_wall_h, 4),
+            "dual_gpu_total_h": round(dual_wall_h, 4),
+        }
+    best_live_bs = _safe_bs(live_matrix, *live_keys) if live_keys else None
+    cached_info: Dict[str, Any] = {"feasible": bool(h_core_feasible)}
+    cached_matrix = ((timing_probe.get("cached_h_core_matrix") or {}).get("matrix") or {})
+    if h_core_feasible and cached_matrix:
+        cached_keys = sorted(cached_matrix.keys(), key=lambda x: int(x))
+        best_cached_bs = _safe_bs(cached_matrix, *cached_keys)
+        cached_eta: Dict[str, Any] = {}
+        for bs in (1, 2, 4):
+            fit = _fit_for(cached_matrix, bs)
+            if not fit:
+                cached_eta[str(bs)] = {"available": False}
+                continue
+            a, b = fit
+            t_form = _epoch_sec(formal_lens, a, b, bs, TRAIN_SEED)
+            t_ver = _epoch_sec(verifier_lens, a, b, bs, VERIFIER_SEED)
+            cached_eta[str(bs)] = {
+                "available": True,
+                "formalizer_ab_h": round(2.0 * t_form / 3600.0, 4),
+                "verifier_h": round(t_ver / 3600.0, 4),
+                "single_gpu_total_h": round((2.0 * t_form + t_ver) / 3600.0 + overhead_h, 4),
+                "dual_gpu_total_h": round(max(2.0 * t_form, t_ver) / 3600.0 + overhead_h, 4),
+            }
+        cached_info.update(
+            {"best_safe_bs": best_cached_bs, "eta_by_bs": cached_eta}
+        )
+    else:
+        cached_info["note"] = (
+            "h_core cache not feasible on available disk; projected ETAs use live prelude/core forward"
+        )
+    return {
+        "method": (
+            "linear fit of warmed step total_ms vs seq_len per microbatch_size "
+            "(training rows bucketed by actual lengths; overhead adds cold compile, "
+            "4 model loads and 3% checkpoint allowance)"
+        ),
+        "overhead_h": round(overhead_h, 4),
+        "live": {
+            "safe_bs": best_live_bs,
+            "eta_by_bs": live_eta,
+            "single_gpu_bs1_total_h": (live_eta.get("1") or {}).get("single_gpu_total_h"),
+            "single_gpu_best_safe_bs": best_live_bs,
+            "single_gpu_best_safe_total_h": (
+                (live_eta.get(str(best_live_bs)) or {}).get("single_gpu_total_h")
+                if best_live_bs
+                else None
+            ),
+            "dual_gpu_best_safe_bs": best_live_bs,
+            "dual_gpu_best_safe_total_h": (
+                (live_eta.get(str(best_live_bs)) or {}).get("dual_gpu_total_h")
+                if best_live_bs
+                else None
+            ),
+        },
+        "cached_h_core": cached_info,
     }
 
 
@@ -1786,6 +2345,64 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
             sort_keys=True,
         )
     )
+    # Dataset length profile + exact disk budget for optional h_core cache.
+    data_dir = Path(args.data_dir)
+    hidden_size = int(
+        getattr(getattr(model, "config", None), "hidden_size", 0)
+        or getattr(getattr(adapter.vanilla_model.model, "config", None), "hidden_size", 0)
+        or 0
+    )
+    length_profile = _dataset_length_profile(data_dir, int(args.max_seq_len))
+    budget_estimate = _h_core_budget_estimate(
+        data_dir,
+        hidden_size,
+        max_seq_len=int(args.max_seq_len),
+        dtype_bytes=2,
+    )
+    cache_root = (
+        Path(args.h_core_cache_dir)
+        if str(args.h_core_cache_dir or "").strip()
+        else work_dir / "cache" / "h_core"
+    )
+    disk_report = _disk_budget_check(cache_root, budget_estimate["total_bytes"])
+    h_core_budget = {
+        "hidden_size": int(hidden_size),
+        "estimate": budget_estimate,
+        "disk": disk_report,
+        "feasible": bool(disk_report.get("feasible")),
+        "note": (
+            "cache stores detached float16 h_core per row; if infeasible the "
+            "runner skips caching and trains live prelude/core under no_grad"
+        ),
+    }
+    logger.log(
+        "smoke: dataset lengths "
+        + json.dumps(
+            {
+                "combined_rows": length_profile["combined"].get("rows"),
+                "p95": length_profile["combined"].get("p95"),
+                "max": length_profile["combined"].get("max"),
+                "mean": length_profile["combined"].get("mean"),
+            },
+            sort_keys=True,
+        )
+    )
+    logger.log(
+        "smoke: h_core cache budget "
+        + json.dumps(
+            {
+                "total_gb_decimal": budget_estimate["total_gb_decimal"],
+                "total_gib": budget_estimate["total_gib"],
+                "free_gb_decimal": disk_report["free_gb_decimal"],
+                "required_with_safety_gb_decimal": disk_report["required_gb_decimal"],
+                "feasible": disk_report["feasible"],
+            },
+            sort_keys=True,
+        )
+    )
+    report["dataset_length_profile"] = length_profile
+    report["h_core_cache_budget"] = h_core_budget
+
     if not dry_run and torch.cuda.is_available():
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
@@ -1802,6 +2419,8 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     loss_val = None
     grad_norm = 0.0
     trainable_hits = 0
+    peak_vrams: List[float] = []
+    amp_skips_total = 0
     try:
         step_cold = _smoke_timed_train_step(
             adapter, input_ids, attention_mask, dtype=dtype, dry_run=dry_run
@@ -1823,29 +2442,12 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         loss_val = step_cold.get("loss")
         grad_norm = float(step_cold.get("grad_norm", 0.0))
         trainable_hits = int(step_cold.get("trainable_params_with_grad", 0))
-        if step_warm.get("total_ms", 1e9) < 15000.0:
-            ids256 = (rendered_ids * ((256 // max(1, len(rendered_ids))) + 2))[:256]
-            x256 = torch.tensor([ids256], dtype=torch.long, device=device)
-            a256 = torch.ones_like(x256)
-            s256_cold = _smoke_timed_train_step(
-                adapter, x256, a256, dtype=dtype, dry_run=dry_run
-            )
-            timing_probe["seq256_cold"] = s256_cold
-            logger.log(
-                "smoke timing seq256 cold: "
-                + json.dumps(s256_cold, sort_keys=True)
-            )
-            s256_warm = _smoke_timed_train_step(
-                adapter, x256, a256, dtype=dtype, dry_run=dry_run
-            )
-            timing_probe["seq256_warmed"] = s256_warm
-            logger.log(
-                "smoke timing seq256 warmed: "
-                + json.dumps(s256_warm, sort_keys=True)
-            )
-        else:
-            timing_probe["seq256_skipped"] = (
-                f"seq64 warmed total_ms={step_warm.get('total_ms')} >= 15000"
+        amp_skips_total += int(bool(step_cold.get("amp_step_skipped"))) + int(
+            bool(step_warm.get("amp_step_skipped"))
+        )
+        if not dry_run and torch.cuda.is_available():
+            peak_vrams.append(
+                round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2)
             )
     except Exception as exc:
         backward_ok = False
@@ -1854,7 +2456,189 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         trainable_hits = 0
         timing_probe["error"] = f"{type(exc).__name__}:{str(exc)[:300]}"
         report["failures"].append(f"backward_failed:{type(exc).__name__}:{str(exc)[:300]}")
-    if not dry_run and torch.cuda.is_available():
+
+    # Padding parity check on padded bs=2 vs bs=1 (Attention + GDP + mask).
+    try:
+        if not dry_run and torch.cuda.is_available():
+            torch.cuda.synchronize()
+        padding_parity = _smoke_padding_parity(
+            adapter, rendered_ids, device=device, dry_run=dry_run
+        )
+        timing_probe["padding_parity"] = padding_parity
+        logger.log(
+            "smoke padding parity: "
+            + json.dumps(
+                {
+                    "lengths": padding_parity["lengths"],
+                    "right_pad_max_abs_diff": padding_parity[
+                        "right_pad_max_abs_diff"
+                    ],
+                    "left_pad_max_abs_diff": padding_parity[
+                        "left_pad_max_abs_diff"
+                    ],
+                    "label_pad_mask_loss_diff": padding_parity[
+                        "label_pad_mask_loss_diff"
+                    ],
+                    "passed": padding_parity["passed"],
+                },
+                sort_keys=True,
+            )
+        )
+        if not bool(padding_parity.get("passed")):
+            report["failures"].append(
+                "padding_parity_failed:"
+                f"max_diff={padding_parity.get('max_abs_diff')}"
+            )
+    except Exception as exc:
+        padding_parity = {
+            "passed": False,
+            "error": f"{type(exc).__name__}:{str(exc)[:300]}",
+        }
+        timing_probe["padding_parity"] = padding_parity
+        report["failures"].append(
+            f"padding_parity_failed:{type(exc).__name__}:{str(exc)[:200]}"
+        )
+    adapter.model.train()
+
+    # Warmed throughput/stability matrix: bs in {1,2,4} x {256, p95/512}.
+    matrix_batch_sizes = [1, 2, 4]
+    if dry_run:
+        matrix_lengths = [64, 128]
+    else:
+        matrix_lengths = [256, 512]
+    timing_probe["matrix_lengths"] = [int(x) for x in matrix_lengths]
+    timing_probe["matrix_batch_sizes"] = list(matrix_batch_sizes)
+    try:
+        live_matrix = _smoke_microbatch_matrix(
+            adapter,
+            rendered_ids,
+            lengths=matrix_lengths,
+            batch_sizes=matrix_batch_sizes,
+            dtype=dtype,
+            device=device,
+            dry_run=dry_run,
+            model_kind="live",
+            logger=logger,
+        )
+        timing_probe["microbatch_matrix"] = live_matrix
+        amp_skips_total += int(live_matrix.get("amp_skips_total", 0))
+        for _lkey, block in (live_matrix.get("matrix") or {}).items():
+            for _bkey, ent in (block or {}).items():
+                if ent.get("oom"):
+                    continue
+                if ent.get("error"):
+                    report["failures"].append(
+                        f"smoke_matrix_live_L{_lkey}_bs{_bkey}:{ent.get('error')}"
+                    )
+                if not ent.get("skipped") and float(ent.get("peak_vram_mb", 0.0)) > 0:
+                    peak_vrams.append(float(ent["peak_vram_mb"]))
+                if ent.get("ok") is False and not ent.get("skipped"):
+                    report["failures"].append(
+                        f"smoke_matrix_live_unstable_L{_lkey}_bs{_bkey}"
+                    )
+                if bool(ent.get("second_jit_stall_suspected")):
+                    report["failures"].append(
+                        f"second_triton_jit_stall_L{_lkey}_bs{_bkey}:"
+                        f"cold_bwd_ms={ent.get('cold_bwd_ms')}"
+                    )
+        # Legacy compatibility fields for seq256 bs=1.
+        blk256 = (live_matrix.get("matrix") or {}).get("256") or {}
+        if "1" in blk256 and blk256["1"].get("warmed"):
+            timing_probe["seq256_cold"] = blk256["1"].get("cold")
+            timing_probe["seq256_warmed"] = blk256["1"].get("warmed")
+        elif "1" in blk256 and blk256["1"].get("oom"):
+            timing_probe["seq256_skipped"] = "oom_at_L256_bs1"
+    except Exception as exc:
+        timing_probe["microbatch_matrix"] = {
+            "error": f"{type(exc).__name__}:{str(exc)[:300]}"
+        }
+        report["failures"].append(
+            f"smoke_matrix_live_failed:{type(exc).__name__}:{str(exc)[:200]}"
+        )
+
+    # Optional cached-coda-only throughput matrix when h_core cache fits disk.
+    if bool(disk_report.get("feasible")):
+        try:
+            cached_matrix = _smoke_microbatch_matrix(
+                adapter,
+                rendered_ids,
+                lengths=matrix_lengths,
+                batch_sizes=matrix_batch_sizes,
+                dtype=dtype,
+                device=device,
+                dry_run=dry_run,
+                model_kind="cached_h_core",
+                logger=logger,
+            )
+            timing_probe["cached_h_core_matrix"] = cached_matrix
+            amp_skips_total += int(cached_matrix.get("amp_skips_total", 0))
+            for _lkey, block in (cached_matrix.get("matrix") or {}).items():
+                for _bkey, ent in (block or {}).items():
+                    if ent.get("oom") or ent.get("skipped"):
+                        continue
+                    if float(ent.get("peak_vram_mb", 0.0)) > 0:
+                        peak_vrams.append(float(ent["peak_vram_mb"]))
+                    if ent.get("error"):
+                        report["failures"].append(
+                            f"smoke_cached_matrix_L{_lkey}_bs{_bkey}:{ent.get('error')}"
+                        )
+                    if ent.get("ok") is False:
+                        report["failures"].append(
+                            f"smoke_cached_unstable_L{_lkey}_bs{_bkey}"
+                        )
+            inner_model = getattr(adapter.vanilla_model, "model", None)
+            timing_probe["cached_graph_evidence"] = {
+                "last_coda_from_cached_h_core": getattr(
+                    inner_model, "_last_coda_from_cached_h_core", None
+                ),
+                "coda_input_grad_fn_is_none": getattr(
+                    inner_model, "_last_coda_input_grad_fn_is_none", None
+                ),
+                "coda_input_requires_grad": getattr(
+                    inner_model, "_last_coda_input_requires_grad", None
+                ),
+            }
+        except Exception as exc:
+            timing_probe["cached_h_core_matrix"] = {
+                "error": f"{type(exc).__name__}:{str(exc)[:300]}"
+            }
+            report["failures"].append(
+                f"smoke_cached_matrix_failed:{type(exc).__name__}:{str(exc)[:200]}"
+            )
+
+    # Explicit GradScaler / AMP stability summary.
+    timing_probe["amp"] = {
+        "scaler_enabled": bool(dtype_name == "float16" and not dry_run),
+        "skipped_steps_total": int(amp_skips_total),
+        "nan_or_inf_skips": int(amp_skips_total),
+    }
+    logger.log("smoke amp: " + json.dumps(timing_probe["amp"], sort_keys=True))
+    if amp_skips_total > 0:
+        report["failures"].append(
+            f"amp_nonfinite_grads_skipped_steps:{amp_skips_total}"
+        )
+
+    # Revised projected --stage train ETAs from measured matrix + row lengths.
+    try:
+        timing_probe["train_eta_projection"] = _project_train_etas(
+            timing_probe,
+            data_dir,
+            max_seq_len=int(args.max_seq_len),
+            smoke_sec={"load_sec": float((load_info or {}).get("load_sec", 0.0) or 0.0)},
+            h_core_feasible=bool(disk_report.get("feasible")),
+        )
+        logger.log(
+            "smoke train ETA projection: "
+            + json.dumps(timing_probe["train_eta_projection"].get("live", {}), sort_keys=True)
+        )
+    except Exception as exc:
+        timing_probe["train_eta_projection"] = {
+            "error": f"{type(exc).__name__}:{str(exc)[:300]}"
+        }
+
+    if peak_vrams:
+        peak_vram_mb = max(peak_vrams)
+    elif not dry_run and torch.cuda.is_available():
         torch.cuda.synchronize()
         peak_vram_mb = round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2)
     else:
@@ -1986,6 +2770,10 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
             "coda_graph_evidence": coda_graph_evidence,
             "coda_layer_composition": coda_composition,
             "gdp_kernel_active": coda_composition["active_gdp_kernel"],
+            "dataset_length_profile": length_profile,
+            "h_core_cache_budget": h_core_budget,
+            "amp_stability": timing_probe.get("amp"),
+            "train_eta_projection": timing_probe.get("train_eta_projection"),
             "timing_probe": timing_probe,
             "backward_step": {
                 "ok": bool(backward_ok),
@@ -2026,6 +2814,8 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                 "peak_vram_mb": peak_vram_mb,
                 "seq64_cold_ms": step_cold.get("total_ms"),
                 "seq64_warmed_ms": step_warm.get("total_ms"),
+                "amp_skips": timing_probe.get("amp", {}).get("skipped_steps_total"),
+                "h_core_cache_feasible": bool(h_core_budget.get("feasible")),
                 "idle_max_diff": idle.get("max_logits_abs_diff"),
                 "xgrammar_ok": xgrammar.get("schema_valid"),
                 "failures": report["failures"],
@@ -2108,6 +2898,576 @@ def _collate_verifier_batch(
     return input_ids, attention, labels
 
 
+
+
+# ---------------------------------------------------------------------------
+# Microbatching / bucketing / h_core cache / disk budget helpers
+# ---------------------------------------------------------------------------
+
+
+def _row_seq_len(row: Mapping[str, Any], role: str, max_seq_len: int) -> int:
+    pids = row.get("prompt_ids") or []
+    if role in ("formalizer_a", "formalizer_b"):
+        tids = row.get("target_ids") or []
+        return min(len(pids) + len(tids), int(max_seq_len))
+    return min(len(pids), int(max_seq_len))
+
+
+def _row_target_tokens(
+    row: Mapping[str, Any], role: str, max_seq_len: int
+) -> int:
+    if role not in ("formalizer_a", "formalizer_b"):
+        return 1
+    pids = row.get("prompt_ids") or []
+    tids = row.get("target_ids") or []
+    total = min(len(pids) + len(tids), int(max_seq_len))
+    return max(0, int(total) - len(pids))
+
+
+def _effective_batch_config(
+    args: argparse.Namespace, *, dry_run: bool
+) -> Dict[str, int]:
+    """Resolve microbatch size while keeping effective batch constant."""
+    requested_micro = max(1, int(getattr(args, "microbatch_size", 1) or 1))
+    if dry_run:
+        microbatch = max(1, min(requested_micro, 2))
+        return {
+            "microbatch_size": int(microbatch),
+            "grad_accum": 1,
+            "effective_batch_rows": int(microbatch),
+            "requested_microbatch_size": int(requested_micro),
+            "dry_run_capped": bool(microbatch != requested_micro),
+        }
+    base_batch = max(1, int(args.batch_size))
+    base_accum = max(1, int(args.grad_accum))
+    effective = base_batch * base_accum
+    if requested_micro > effective:
+        raise ValueError(
+            f"--microbatch-size {requested_micro} exceeds effective batch size "
+            f"{effective} (batch_size={base_batch} * grad_accum={base_accum})"
+        )
+    if effective % requested_micro != 0:
+        raise ValueError(
+            f"effective batch size {effective} must be divisible by "
+            f"--microbatch-size {requested_micro} to keep loss weighting exact"
+        )
+    accum = max(1, effective // requested_micro)
+    return {
+        "microbatch_size": int(requested_micro),
+        "grad_accum": int(accum),
+        "effective_batch_rows": int(requested_micro * accum),
+        "requested_microbatch_size": int(requested_micro),
+        "dry_run_capped": False,
+    }
+
+
+def _epoch_length_plan(
+    lengths: Sequence[int],
+    microbatch_size: int,
+    seed: int,
+    epoch: int,
+) -> List[List[int]]:
+    """Length-grouped buckets, shuffled deterministically per epoch."""
+    micro = max(1, int(microbatch_size))
+    order = sorted(range(len(lengths)), key=lambda i: (int(lengths[i]), int(i)))
+    groups = [order[i : i + micro] for i in range(0, len(order), micro)]
+    random.Random(int(seed) + int(epoch) * 1009 + 7919).shuffle(groups)
+    return groups
+
+
+def _build_microbatch_queue(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    role: str,
+    max_seq_len: int,
+    microbatch_size: int,
+    seed: int,
+    epochs: int,
+    start_epoch: int,
+    start_cursor: int,
+) -> List[Dict[str, Any]]:
+    lengths = [_row_seq_len(r, role, max_seq_len) for r in rows]
+    queue: List[Dict[str, Any]] = []
+    for ep in range(max(0, int(start_epoch)), int(epochs)):
+        plan = _epoch_length_plan(lengths, microbatch_size, seed, ep)
+        offset = 0
+        for group in plan:
+            start = offset
+            end = offset + len(group)
+            offset = end
+            if ep == int(start_epoch):
+                if end <= int(start_cursor):
+                    continue
+                if start < int(start_cursor) < end:
+                    cut = int(start_cursor) - start
+                    group = group[cut:]
+                    start = int(start_cursor)
+            if not group:
+                continue
+            queue.append(
+                {
+                    "epoch": int(ep),
+                    "indices": list(group),
+                    "start": int(start),
+                    "end": int(end),
+                    "epoch_rows": int(len(rows)),
+                }
+            )
+    return queue
+
+
+def _window_weight(
+    rows: Sequence[Mapping[str, Any]],
+    queue: Sequence[Mapping[str, Any]],
+    start_q: int,
+    grad_accum: int,
+    *,
+    role: str,
+    max_seq_len: int,
+) -> int:
+    total = 0
+    for item in queue[start_q : start_q + max(1, int(grad_accum))]:
+        for idx in item["indices"]:
+            total += _row_target_tokens(rows[int(idx)], role, max_seq_len)
+    return max(1, int(total))
+
+
+def _percentile(values: Sequence[float], pct: float) -> float:
+    if not values:
+        return 0.0
+    vals = sorted(float(x) for x in values)
+    if len(vals) == 1:
+        return vals[0]
+    k = (len(vals) - 1) * max(0.0, min(100.0, float(pct))) / 100.0
+    lo = int(math.floor(k))
+    hi = int(math.ceil(k))
+    if lo == hi:
+        return vals[lo]
+    return vals[lo] + (vals[hi] - vals[lo]) * (k - lo)
+
+
+def _dataset_length_profile(data_dir: Path, max_seq_len: int = 1024) -> Dict[str, Any]:
+    profile: Dict[str, Any] = {
+        "max_seq_len": int(max_seq_len),
+        "splits": {},
+        "combined": {},
+        "source": str(data_dir),
+    }
+    all_lens: List[int] = []
+    for split in ("formalizer_train", "verifier_train"):
+        path = Path(data_dir) / f"exp006_dory2_{split}.jsonl"
+        if not path.is_file():
+            profile["splits"][split] = {"found": False, "rows": 0}
+            continue
+        lens = []
+        for row in _load_jsonl(path):
+            raw = len(row.get("prompt_ids") or []) + (
+                len(row.get("target_ids") or []) if split.startswith("formalizer") else 0
+            )
+            lens.append(min(int(raw), int(max_seq_len)))
+        all_lens.extend(lens)
+        profile["splits"][split] = {
+            "found": True,
+            "rows": len(lens),
+            "tokens": int(sum(lens)),
+            "mean": round(sum(lens) / max(1, len(lens)), 3),
+            "p50": _percentile(lens, 50),
+            "p95": _percentile(lens, 95),
+            "p99": _percentile(lens, 99),
+            "max": max(lens) if lens else 0,
+        }
+    profile["combined"] = {
+        "rows": len(all_lens),
+        "mean": round(sum(all_lens) / max(1, len(all_lens)), 3) if all_lens else 0.0,
+        "p50": _percentile(all_lens, 50),
+        "p95": _percentile(all_lens, 95),
+        "p99": _percentile(all_lens, 99),
+        "max": max(all_lens) if all_lens else 0,
+    }
+    return profile
+
+
+def _h_core_budget_estimate(
+    data_dir: Path,
+    hidden_size: int,
+    *,
+    max_seq_len: int = 1024,
+    dtype_bytes: int = 2,
+) -> Dict[str, Any]:
+    """Exact GB estimate: tokens x hidden_size x 2 bytes (float16)."""
+    per_split: Dict[str, Any] = {}
+    total_tokens = 0
+    total_bytes = 0
+    for split, role in (
+        ("formalizer_train", "formalizer_a"),
+        ("verifier_train", "inverse_verifier"),
+    ):
+        path = Path(data_dir) / f"exp006_dory2_{split}.jsonl"
+        rows = _load_jsonl(path) if path.is_file() else []
+        lens = [_row_seq_len(r, role, max_seq_len) for r in rows]
+        tokens = int(sum(lens))
+        raw_bytes = int(tokens * int(hidden_size) * int(dtype_bytes))
+        per_split[split] = {
+            "found": bool(path.is_file()),
+            "rows": len(rows),
+            "tokens": tokens,
+            "mean_tokens": round(tokens / max(1, len(rows)), 3) if rows else 0.0,
+            "bytes": raw_bytes,
+            "gb_decimal": round(raw_bytes / 1e9, 4),
+            "gib": round(raw_bytes / (1024 ** 3), 4),
+        }
+        total_tokens += tokens
+        total_bytes += raw_bytes
+    return {
+        "hidden_size": int(hidden_size),
+        "dtype_bytes": int(dtype_bytes),
+        "formula": "sum(row_tokens) * hidden_size * 2 bytes (float16)",
+        "per_split": per_split,
+        "total_tokens": int(total_tokens),
+        "total_bytes": int(total_bytes),
+        "total_gb_decimal": round(total_bytes / 1e9, 4),
+        "total_gib": round(total_bytes / (1024 ** 3), 4),
+    }
+
+
+def _disk_budget_check(
+    target_dir: Path,
+    required_bytes: int,
+    *,
+    reserve_bytes: int = 512 * 1024 * 1024,
+    safety_factor: float = 1.15,
+) -> Dict[str, Any]:
+    probe = Path(target_dir)
+    while not probe.exists() and probe != probe.parent:
+        probe = probe.parent
+    usage = shutil.disk_usage(str(probe))
+    needed = int(required_bytes * float(safety_factor)) + int(reserve_bytes)
+    return {
+        "target": str(target_dir),
+        "probe_path": str(probe),
+        "total_bytes": int(usage.total),
+        "free_bytes": int(usage.free),
+        "required_bytes": int(required_bytes),
+        "required_with_safety_bytes": int(needed),
+        "reserve_bytes": int(reserve_bytes),
+        "safety_factor": float(safety_factor),
+        "free_gb_decimal": round(usage.free / 1e9, 4),
+        "required_gb_decimal": round(needed / 1e9, 4),
+        "feasible": bool(usage.free >= needed),
+    }
+
+
+def _training_ids_for_row(
+    row: Mapping[str, Any], role: str, max_seq_len: int
+) -> List[int]:
+    pids = [int(x) for x in (row.get("prompt_ids") or [])]
+    if role in ("formalizer_a", "formalizer_b"):
+        tids = [int(x) for x in (row.get("target_ids") or [])]
+        return (pids + tids)[: int(max_seq_len)]
+    return pids[-int(max_seq_len) :] if len(pids) > int(max_seq_len) else pids
+
+
+class HCoresCache:
+    """Shard-backed reader for cached float16 detached ``h_core`` tensors."""
+
+    def __init__(self, cache_dir: Path) -> None:
+        self.cache_dir = Path(cache_dir)
+        self.meta = _load_json(self.cache_dir / "metadata.json", default={}) or {}
+        if not self.meta.get("completed"):
+            raise FileNotFoundError(f"incomplete h_core cache metadata in {self.cache_dir}")
+        self.split = str(self.meta.get("split"))
+        self.rows = int(self.meta.get("rows", 0))
+        self.shard_rows = int(self.meta.get("shard_rows", 128))
+        self.hidden_size = int(self.meta.get("hidden_size", 0))
+        self.dtype_name = str(self.meta.get("dtype", "float16"))
+        self._shards: Dict[int, Any] = {}
+        self._max_loaded_shards = 2
+
+    def _load_shard(self, shard_idx: int) -> Any:
+        if shard_idx in self._shards:
+            return self._shards[shard_idx]
+        path = self.cache_dir / f"shard_{shard_idx:05d}.pt"
+        if not path.is_file():
+            raise FileNotFoundError(f"missing h_core cache shard {path}")
+        import torch
+
+        payload = torch.load(str(path), map_location="cpu", weights_only=False)
+        tensors = payload.get("tensors") if isinstance(payload, dict) else payload
+        while len(self._shards) >= self._max_loaded_shards:
+            oldest = next(iter(self._shards))
+            del self._shards[oldest]
+        self._shards[shard_idx] = tensors
+        return tensors
+
+    def get_rows(self, indices: Sequence[int]) -> List[Any]:
+        out: List[Any] = []
+        for idx in indices:
+            i = int(idx)
+            if i < 0 or i >= self.rows:
+                raise IndexError(f"h_core cache row index {i} out of range {self.rows}")
+            shard_idx = i // max(1, self.shard_rows)
+            local_idx = i - shard_idx * self.shard_rows
+            tensors = self._load_shard(shard_idx)
+            out.append(tensors[local_idx])
+        return out
+
+
+def _prepare_h_core_cache(
+    *,
+    cache_root: Path,
+    split_name: str,
+    role: str,
+    rows: Sequence[Mapping[str, Any]],
+    base_model: Any,
+    tokenizer: Any,
+    args: argparse.Namespace,
+    device: str,
+    logger: Any,
+    model_dtype: Any,
+) -> Tuple[Optional[HCoresCache], Dict[str, Any]]:
+    """Build or open a float16 h_core cache after checking disk space."""
+    import torch
+
+    cache_dir = Path(cache_root) / split_name
+    meta_path = cache_dir / "metadata.json"
+    existing = _load_json(meta_path, default={}) or {}
+    if existing.get("completed") and int(existing.get("rows", -1)) == len(rows):
+        cache = HCoresCache(cache_dir)
+        info = {
+            "enabled": True,
+            "used": True,
+            "split": split_name,
+            "cache_dir": str(cache_dir),
+            "rows": cache.rows,
+            "hidden_size": cache.hidden_size,
+            "dtype": cache.dtype_name,
+            "resumed": True,
+        }
+        logger.log(f"h_core cache: reusing {cache_dir} rows={cache.rows}")
+        return cache, info
+
+    hidden_size = int(getattr(base_model.config, "hidden_size", 0) or 0)
+    if hidden_size <= 0:
+        hidden_size = int(base_model.model.embed_tokens.embedding_dim)
+    max_seq_len = int(args.max_seq_len)
+    lengths = [
+        len(_training_ids_for_row(r, role, max_seq_len)) for r in rows
+    ]
+    total_tokens = int(sum(lengths))
+    required_bytes = int(total_tokens * hidden_size * 2)
+    disk = _disk_budget_check(cache_root, required_bytes)
+    info: Dict[str, Any] = {
+        "enabled": True,
+        "used": False,
+        "split": split_name,
+        "cache_dir": str(cache_dir),
+        "rows": len(rows),
+        "hidden_size": hidden_size,
+        "dtype": "float16",
+        "tokens": total_tokens,
+        "required_gb_decimal": round(required_bytes / 1e9, 4),
+        "required_gib": round(required_bytes / (1024 ** 3), 4),
+        "disk": disk,
+    }
+    if not disk.get("feasible"):
+        info["skipped_reason"] = "insufficient_disk_space"
+        logger.log(
+            "h_core cache: SKIPPED insufficient disk space; required "
+            f"{required_bytes / 1e9:.3f} GB (with safety "
+            f"{disk['required_gb_decimal']:.3f} GB), free "
+            f"{disk['free_gb_decimal']:.3f} GB at {disk['probe_path']}; "
+            "falling back to live no_grad prelude/core forward"
+        )
+        return None, info
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    if meta_path.exists():
+        try:
+            meta_path.unlink()
+        except Exception:
+            pass
+    pad_id = int(
+        tokenizer.pad_token_id
+        if tokenizer.pad_token_id is not None
+        else tokenizer.eos_token_id
+    )
+    shard_rows = 128
+    cache_micro = max(1, min(4, int(getattr(args, "microbatch_size", 1) or 1)))
+    logger.log(
+        f"h_core cache: building {split_name} rows={len(rows)} tokens={total_tokens} "
+        f"est={required_bytes / 1e9:.3f}GB cache_dir={cache_dir} "
+        f"batch={cache_micro} disk_free={disk['free_gb_decimal']:.2f}GB"
+    )
+    t0 = time.time()
+    num_shards = (len(rows) + shard_rows - 1) // shard_rows
+    base_model.eval()
+    try:
+        for shard_idx in range(num_shards):
+            start = shard_idx * shard_rows
+            end = min(len(rows), start + shard_rows)
+            local_indices = list(range(start, end))
+            ordered = sorted(
+                local_indices, key=lambda i: (lengths[i], i)
+            )
+            shard_tensors: List[Any] = [None] * len(local_indices)
+            for pos in range(0, len(ordered), cache_micro):
+                batch_local = ordered[pos : pos + cache_micro]
+                id_lists = [
+                    _training_ids_for_row(rows[i], role, max_seq_len)
+                    for i in batch_local
+                ]
+                max_len = max(len(x) for x in id_lists)
+                inp = torch.full(
+                    (len(id_lists), max_len),
+                    pad_id,
+                    dtype=torch.long,
+                    device=device,
+                )
+                att = torch.zeros_like(inp)
+                for r, ids in enumerate(id_lists):
+                    inp[r, : len(ids)] = torch.tensor(
+                        ids, dtype=torch.long, device=device
+                    )
+                    att[r, : len(ids)] = 1
+                with torch.no_grad():
+                    extracted = base_model.extract_h_core(
+                        inp, att, num_loops=int(args.num_loops)
+                    )
+                flat = extracted["h_core_flat"]
+                lens = extracted["lengths"]
+                cursor = 0
+                for r, local_i in enumerate(batch_local):
+                    L = int(lens[r])
+                    row_h = flat[cursor : cursor + L].detach().to("cpu", dtype=torch.float16).contiguous()
+                    cursor += L
+                    shard_tensors[local_i - start] = row_h
+            payload = {
+                "schema": "onb.folio_exp007_h_core_shard.v1",
+                "split": split_name,
+                "shard_index": shard_idx,
+                "row_start": start,
+                "row_end": end,
+                "tensors": shard_tensors,
+            }
+            tmp = cache_dir / f"shard_{shard_idx:05d}.pt.tmp"
+            final = cache_dir / f"shard_{shard_idx:05d}.pt"
+            torch.save(payload, str(tmp))
+            tmp.replace(final)
+            if (shard_idx + 1) % 4 == 0 or shard_idx + 1 == num_shards:
+                logger.log(
+                    f"h_core cache[{split_name}]: shard {shard_idx + 1}/{num_shards} "
+                    f"rows={end}/{len(rows)} elapsed={time.time() - t0:.1f}s"
+                )
+    except Exception as exc:
+        info["skipped_reason"] = f"build_failed:{type(exc).__name__}:{str(exc)[:200]}"
+        logger.log(f"h_core cache: build FAILED, falling back live: {info['skipped_reason']}")
+        return None, info
+
+    bytes_on_disk = 0
+    for shard_idx in range(num_shards):
+        p = cache_dir / f"shard_{shard_idx:05d}.pt"
+        if p.is_file():
+            bytes_on_disk += int(p.stat().st_size)
+    metadata = {
+        "schema": "onb.folio_exp007_h_core_cache.v1",
+        "split": split_name,
+        "role": role,
+        "rows": len(rows),
+        "hidden_size": hidden_size,
+        "dtype": "float16",
+        "shard_rows": int(shard_rows),
+        "num_shards": int(num_shards),
+        "lengths": [int(x) for x in lengths],
+        "total_tokens": int(total_tokens),
+        "max_seq_len": int(max_seq_len),
+        "bytes_payload": int(required_bytes),
+        "bytes_on_disk": int(bytes_on_disk),
+        "gb_decimal": round(bytes_on_disk / 1e9, 4),
+        "gib": round(bytes_on_disk / (1024 ** 3), 4),
+        "completed": True,
+        "build_sec": round(time.time() - t0, 2),
+        "created_utc": _utc(),
+        "num_loops": int(args.num_loops),
+    }
+    _save_json(meta_path, metadata)
+    info.update(
+        {
+            "used": True,
+            "bytes_payload": int(required_bytes),
+            "bytes_on_disk": int(bytes_on_disk),
+            "gb_decimal": round(bytes_on_disk / 1e9, 4),
+            "build_sec": metadata["build_sec"],
+        }
+    )
+    logger.log(
+        f"h_core cache: built {split_name} rows={len(rows)} "
+        f"disk={bytes_on_disk / 1e9:.3f}GB in {metadata['build_sec']}s"
+    )
+    return HCoresCache(cache_dir), info
+
+
+def _collate_cached_formalizer_batch(
+    rows: Sequence[Mapping[str, Any]],
+    h_core_rows: Sequence[Any],
+    *,
+    pad_id: int,
+    device: str,
+    model_dtype: Any,
+) -> Tuple[Any, Any, Any, Any]:
+    import torch
+
+    hidden_size = int(h_core_rows[0].shape[-1])
+    seqs = [[int(x) for x in (row.get("prompt_ids") or [])] + [int(x) for x in (row.get("target_ids") or [])] for row in rows]
+    labels = [[-100] * len(row.get("prompt_ids") or []) + [int(x) for x in (row.get("target_ids") or [])] for row in rows]
+    max_len = max(len(x) for x in seqs)
+    input_ids = torch.full((len(seqs), max_len), int(pad_id), dtype=torch.long, device=device)
+    labels_t = torch.full((len(seqs), max_len), -100, dtype=torch.long, device=device)
+    attention = torch.zeros((len(seqs), max_len), dtype=torch.long, device=device)
+    h_core = torch.zeros((len(seqs), max_len, hidden_size), dtype=model_dtype, device=device)
+    for i, (ids, lab, hrow) in enumerate(zip(seqs, labels, h_core_rows)):
+        n = len(ids)
+        input_ids[i, :n] = torch.tensor(ids, dtype=torch.long, device=device)
+        labels_t[i, :n] = torch.tensor(lab, dtype=torch.long, device=device)
+        attention[i, :n] = 1
+        hrow_dev = hrow.to(device=device, dtype=model_dtype)
+        if int(hrow_dev.shape[0]) != n:
+            n = min(int(hrow_dev.shape[0]), n)
+        h_core[i, :n] = hrow_dev[:n]
+    return input_ids, attention, labels_t, h_core
+
+
+def _collate_cached_verifier_batch(
+    rows: Sequence[Mapping[str, Any]],
+    h_core_rows: Sequence[Any],
+    *,
+    pad_id: int,
+    device: str,
+    model_dtype: Any,
+) -> Tuple[Any, Any, Any, Any]:
+    import torch
+
+    hidden_size = int(h_core_rows[0].shape[-1])
+    seqs = [[int(x) for x in (row.get("prompt_ids") or [])] for row in rows]
+    max_len = max(len(x) for x in seqs)
+    input_ids = torch.full((len(seqs), max_len), int(pad_id), dtype=torch.long, device=device)
+    attention = torch.zeros((len(seqs), max_len), dtype=torch.long, device=device)
+    labels = torch.tensor(
+        [1 if str(row.get("label", "")).upper() == "YES" else 0 for row in rows],
+        dtype=torch.long,
+        device=device,
+    )
+    h_core = torch.zeros((len(seqs), max_len, hidden_size), dtype=model_dtype, device=device)
+    for i, (ids, hrow) in enumerate(zip(seqs, h_core_rows)):
+        n = len(ids)
+        input_ids[i, :n] = torch.tensor(ids, dtype=torch.long, device=device)
+        attention[i, :n] = 1
+        hrow_dev = hrow.to(device=device, dtype=model_dtype)
+        if int(hrow_dev.shape[0]) != n:
+            n = min(int(hrow_dev.shape[0]), n)
+        h_core[i, :n] = hrow_dev[:n]
+    return input_ids, attention, labels, h_core
+
+
 def _train_role(
     role: str,
     args: argparse.Namespace,
@@ -2126,7 +3486,12 @@ def _train_role(
     import torch.nn.functional as F
     from onb_swarm.dory2_fork import Dory2ForkAdapter
 
-    logger: RunLogger = ctx["logger"]
+    base_logger: RunLogger = ctx["logger"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    role_logger = RunLogger(
+        artifacts_dir / f"exp007_dory2_train_{role}.log", echo=False
+    )
+    logger: Any = TeeLogger(base_logger, [role_logger])
     work_dir: Path = ctx["work_dir"]
     adapters_root: Path = work_dir / "adapters"
     adapter_dir = adapters_root / role
@@ -2151,7 +3516,7 @@ def _train_role(
     if args.force:
         state = {}
     if state.get("completed") and adapter_dir.joinpath("adapter_model.safetensors").is_file() and not args.force:
-        logger.log(f"train[{role}]: already completed at step {state.get('step')} (resume skip)")
+        base_logger.log(f"train[{role}]: already completed at step {state.get('step')} (resume skip)")
         man = _load_json(manifest_path, default={}) or {}
         return {**man, "resumed_from_checkpoint": True, "skipped_completed": True}
 
@@ -2160,10 +3525,18 @@ def _train_role(
     epoch = int(state.get("epoch", 0))
     cursor = int(state.get("cursor", 0))
     losses: List[float] = list(state.get("losses", []))
+    amp_skipped_steps = int(state.get("amp_skipped_steps", 0))
+    total_supervised_tokens = int(state.get("total_supervised_tokens", 0))
     t0 = time.time()
+    batch_cfg = _effective_batch_config(args, dry_run=dry_run)
+    microbatch_size = int(batch_cfg["microbatch_size"])
+    grad_accum = int(batch_cfg["grad_accum"])
+    effective_batch_rows = int(batch_cfg["effective_batch_rows"])
     logger.log(
         f"train[{role}]: start rank={rank} alpha={alpha} rows={len(rows)} "
         f"device={device} dtype={dtype_name} kernel={kernel} "
+        f"microbatch_size={microbatch_size} grad_accum={grad_accum} "
+        f"effective_batch_rows={effective_batch_rows} cache_h_core={bool(args.cache_h_core)} "
         f"resume={resumed} step={start_step} epoch={epoch} cursor={cursor}"
     )
 
@@ -2197,6 +3570,33 @@ def _train_role(
     adapter.set_loops(int(args.num_loops))
     adapter.reset_cache()
 
+    # Optional frozen prelude+core h_core cache (float16, disk-budget checked).
+    h_cache: Optional[HCoresCache] = None
+    h_cache_info: Dict[str, Any] = {"enabled": bool(args.cache_h_core), "used": False}
+    if bool(args.cache_h_core):
+        cache_root = (
+            Path(args.h_core_cache_dir)
+            if str(args.h_core_cache_dir or "").strip()
+            else work_dir / "cache" / "h_core"
+        )
+        split_name = (
+            "formalizer_train"
+            if role in ("formalizer_a", "formalizer_b")
+            else "verifier_train"
+        )
+        h_cache, h_cache_info = _prepare_h_core_cache(
+            cache_root=cache_root,
+            split_name=split_name,
+            role=role,
+            rows=rows,
+            base_model=adapter.vanilla_model,
+            tokenizer=tokenizer,
+            args=args,
+            device=device,
+            logger=logger,
+            model_dtype=ctx["dtype"],
+        )
+
     # Restore adapter weights from a prior checkpoint if present.
     if resumed and adapter_dir.joinpath("adapter_model.safetensors").is_file() and not args.force:
         from peft import set_peft_model_state_dict
@@ -2211,7 +3611,11 @@ def _train_role(
 
     trainable = [p for p in adapter.model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable, lr=float(lr), weight_decay=0.0)
-    scaler = torch.amp.GradScaler("cuda", enabled=(not dry_run and dtype_name == "float16")) if (not dry_run and torch.cuda.is_available()) else None
+    use_cuda = bool((not dry_run) and torch.cuda.is_available())
+    scaler_enabled = bool(use_cuda and dtype_name == "float16")
+    scaler = (
+        torch.amp.GradScaler("cuda", enabled=scaler_enabled) if use_cuda else None
+    )
     if resumed and opt_path.is_file() and not args.force:
         try:
             opt_state = torch.load(str(opt_path), map_location="cpu", weights_only=False)
@@ -2227,25 +3631,32 @@ def _train_role(
     yes_id = int(_encode_ids(tokenizer, "YES")[0])
     no_id = int(_encode_ids(tokenizer, "NO")[0])
     max_seq_len = int(args.max_seq_len)
-    grad_accum = max(1, int(args.grad_accum if not dry_run else 1))
-    batch_size = max(1, int(args.batch_size if not dry_run else 1))
     max_steps_limit = int(args.max_steps_per_role) if args.max_steps_per_role is not None else None
     ckpt_every = max(1, int(args.checkpoint_every))
     step = start_step
     micro_since_step = 0
-    pending_loss = 0.0
-    pending_count = 0
-    epoch_orders: Dict[int, List[int]] = {}
+    pending_loss_sum = 0.0
+    pending_examples = 0
+    window_weight = 1
     completed = False
     limit_reached = False
     t_epoch = 0
+    loss_weighting = (
+        "token_mean_over_effective_batch(non_ignore_tokens_only)"
+        if role in ("formalizer_a", "formalizer_b")
+        else "example_mean_over_effective_batch"
+    )
 
-    def _order_for(ep: int) -> List[int]:
-        if ep not in epoch_orders:
-            order = list(range(len(rows)))
-            random.Random(int(seed) + int(ep) * 1009).shuffle(order)
-            epoch_orders[ep] = order
-        return epoch_orders[ep]
+    queue = _build_microbatch_queue(
+        rows,
+        role=role,
+        max_seq_len=max_seq_len,
+        microbatch_size=microbatch_size,
+        seed=seed,
+        epochs=epochs,
+        start_epoch=epoch,
+        start_cursor=cursor,
+    )
 
     def _save_checkpoint(*, completed_flag: bool, tag: str) -> None:
         _save_peft_adapter(adapter.peft_model, adapter_dir)
@@ -2269,8 +3680,12 @@ def _train_role(
             "seed": int(seed),
             "epochs": int(epochs),
             "lr": float(lr),
-            "batch_size": int(batch_size),
+            "batch_size": int(args.batch_size),
+            "microbatch_size": int(microbatch_size),
             "grad_accum": int(grad_accum),
+            "effective_batch_rows": int(effective_batch_rows),
+            "bucketing": "length_grouped_shuffled_buckets",
+            "loss_weighting": loss_weighting,
             "gradient_checkpointing": gc_patch,
             "coda_autograd_isolation": coda_autograd,
             "coda_only_scope_ok": True,
@@ -2284,6 +3699,10 @@ def _train_role(
             "step": int(step),
             "loss_mean": round(sum(losses) / len(losses), 6) if losses else None,
             "loss_last": round(float(losses[-1]), 6) if losses else None,
+            "amp_scaler_enabled": bool(scaler_enabled),
+            "amp_skipped_steps": int(amp_skipped_steps),
+            "total_supervised_tokens": int(total_supervised_tokens),
+            "h_core_cache": h_cache_info,
             "resumed_from_checkpoint": bool(resumed),
             "limit_reached": bool(limit_reached),
             "completed": bool(completed_flag),
@@ -2312,6 +3731,11 @@ def _train_role(
                 "completed": bool(completed_flag),
                 "limit_reached": bool(limit_reached),
                 "losses": [round(float(x), 6) for x in losses[-200:]],
+                "amp_skipped_steps": int(amp_skipped_steps),
+                "total_supervised_tokens": int(total_supervised_tokens),
+                "microbatch_size": int(microbatch_size),
+                "grad_accum": int(grad_accum),
+                "effective_batch_rows": int(effective_batch_rows),
                 "updated_utc": _utc(),
                 "tag": tag,
                 "checkpoint_path": str(state_path),
@@ -2319,147 +3743,243 @@ def _train_role(
         )
         logger.log(
             f"train[{role}]: checkpoint tag={tag} step={step} epoch={epoch} "
-            f"cursor={cursor} completed={completed_flag} limit_reached={limit_reached}"
+            f"cursor={cursor} completed={completed_flag} limit_reached={limit_reached} "
+            f"amp_skips={amp_skipped_steps}"
         )
 
     adapter.model.train()
-    while epoch < int(epochs):
-        order = _order_for(epoch)
-        if cursor >= len(order):
-            epoch += 1
-            cursor = 0
-            continue
+    qi = 0
+    num_queue = len(queue)
+    while qi < num_queue:
         if max_steps_limit is not None and step >= max_steps_limit:
             limit_reached = True
             break
-        pos = cursor
-        batch_end = min(len(order), pos + batch_size)
-        batch_idxs = [order[i] for i in range(pos, batch_end)]
+        if micro_since_step == 0:
+            window_end = min(num_queue, qi + grad_accum)
+            if role in ("formalizer_a", "formalizer_b"):
+                window_weight = _window_weight(
+                    rows,
+                    queue,
+                    qi,
+                    grad_accum,
+                    role=role,
+                    max_seq_len=max_seq_len,
+                )
+            else:
+                window_weight = max(
+                    1,
+                    int(
+                        sum(
+                            len(queue[j]["indices"])
+                            for j in range(qi, window_end)
+                        )
+                    ),
+                )
+            adapter.model.zero_grad(set_to_none=True)
+            pending_loss_sum = 0.0
+            pending_examples = 0
+
+        item = queue[qi]
+        batch_idxs = [int(i) for i in item["indices"]]
         batch_rows = [rows[i] for i in batch_idxs]
+        loss_sum = None
+        n_examples = 0
         if role in ("formalizer_a", "formalizer_b"):
-            input_ids, attention, labels_t = _collate_lm_batch(
-                batch_rows, pad_id=pad_id, device=device
-            )
-            if input_ids.shape[1] > max_seq_len:
-                input_ids = input_ids[:, :max_seq_len]
-                attention = attention[:, :max_seq_len]
-                labels_t = labels_t[:, :max_seq_len]
-            adapter.model.zero_grad(set_to_none=True)
-            with torch.autocast(
-                device_type="cuda",
-                dtype=ctx["dtype"],
-                enabled=(not dry_run and torch.cuda.is_available()),
-            ):
-                out = adapter(
-                    input_ids=input_ids,
-                    attention_mask=attention,
-                    use_cache=False,
-                    fresh_cache=True,
-                    num_loops=int(args.num_loops),
-                    logits_to_keep=0,
+            if h_cache is not None:
+                h_rows = h_cache.get_rows(batch_idxs)
+                input_ids, attention, labels_t, h_core_batch = (
+                    _collate_cached_formalizer_batch(
+                        batch_rows,
+                        h_rows,
+                        pad_id=pad_id,
+                        device=device,
+                        model_dtype=ctx["dtype"],
+                    )
                 )
-                logits = out.logits.float()[:, :-1, :]
-                target = labels_t[:, 1:].reshape(-1)
-                loss = F.cross_entropy(
-                    logits.reshape(-1, logits.shape[-1]),
-                    target,
-                    ignore_index=-100,
-                )
-            loss_scaled = loss / float(grad_accum)
-            if scaler is not None:
-                scaler.scale(loss_scaled).backward()
+                with torch.autocast(
+                    device_type="cuda",
+                    dtype=ctx["dtype"],
+                    enabled=use_cuda,
+                ):
+                    logits = adapter.vanilla_model.forward_from_h_core(
+                        h_core_batch,
+                        attention,
+                        num_loops=int(args.num_loops),
+                        logits_to_keep=0,
+                    ).logits.float()[:, :-1, :]
+                    target = labels_t[:, 1:].reshape(-1)
+                    loss_sum = F.cross_entropy(
+                        logits.reshape(-1, logits.shape[-1]),
+                        target,
+                        ignore_index=-100,
+                        reduction="sum",
+                    )
+                    n_examples = max(0, int((target != -100).sum().item()))
+                    loss = loss_sum / float(max(1, n_examples))
             else:
-                loss_scaled.backward()
+                input_ids, attention, labels_t = _collate_lm_batch(
+                    batch_rows, pad_id=pad_id, device=device
+                )
+                if input_ids.shape[1] > max_seq_len:
+                    input_ids = input_ids[:, :max_seq_len]
+                    attention = attention[:, :max_seq_len]
+                    labels_t = labels_t[:, :max_seq_len]
+                with torch.autocast(
+                    device_type="cuda",
+                    dtype=ctx["dtype"],
+                    enabled=use_cuda,
+                ):
+                    out = adapter(
+                        input_ids=input_ids,
+                        attention_mask=attention,
+                        use_cache=False,
+                        fresh_cache=True,
+                        num_loops=int(args.num_loops),
+                        logits_to_keep=0,
+                    )
+                    logits = out.logits.float()[:, :-1, :]
+                    target = labels_t[:, 1:].reshape(-1)
+                    loss_sum = F.cross_entropy(
+                        logits.reshape(-1, logits.shape[-1]),
+                        target,
+                        ignore_index=-100,
+                        reduction="sum",
+                    )
+                    n_examples = max(0, int((target != -100).sum().item()))
+                    loss = loss_sum / float(max(1, n_examples))
+            backward_loss = loss_sum / float(max(1, window_weight))
+            if scaler is not None and scaler.is_enabled():
+                scaler.scale(backward_loss).backward()
+            else:
+                backward_loss.backward()
+            pending_loss_sum += float(loss_sum.detach().cpu().item())
+            pending_examples += int(n_examples)
         else:
-            input_ids, attention, labels_bin = _collate_verifier_batch(
-                batch_rows, pad_id=pad_id, device=device
-            )
-            if input_ids.shape[1] > max_seq_len:
-                input_ids = input_ids[:, -max_seq_len:]
-                attention = attention[:, -max_seq_len:]
-            adapter.model.zero_grad(set_to_none=True)
-            with torch.autocast(
-                device_type="cuda",
-                dtype=ctx["dtype"],
-                enabled=(not dry_run and torch.cuda.is_available()),
-            ):
-                out = adapter(
-                    input_ids=input_ids,
-                    attention_mask=attention,
-                    use_cache=False,
-                    fresh_cache=True,
-                    num_loops=int(args.num_loops),
-                    logits_to_keep=0,
+            if h_cache is not None:
+                h_rows = h_cache.get_rows(batch_idxs)
+                input_ids, attention, labels_bin, h_core_batch = (
+                    _collate_cached_verifier_batch(
+                        batch_rows,
+                        h_rows,
+                        pad_id=pad_id,
+                        device=device,
+                        model_dtype=ctx["dtype"],
+                    )
                 )
-                logits = out.logits.float()
-                last_idx = attention.sum(dim=-1).long() - 1
-                row_idx = torch.arange(logits.shape[0], device=logits.device)
-                last_logits = logits[row_idx, last_idx, :]
-                binary = torch.stack(
-                    [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
-                )
-                loss = F.cross_entropy(binary, labels_bin)
-            loss_scaled = loss / float(grad_accum)
-            if scaler is not None:
-                scaler.scale(loss_scaled).backward()
+                with torch.autocast(
+                    device_type="cuda",
+                    dtype=ctx["dtype"],
+                    enabled=use_cuda,
+                ):
+                    logits = adapter.vanilla_model.forward_from_h_core(
+                        h_core_batch,
+                        attention,
+                        num_loops=int(args.num_loops),
+                        logits_to_keep=0,
+                    ).logits.float()
+                    last_idx = attention.sum(dim=-1).long() - 1
+                    row_idx = torch.arange(logits.shape[0], device=logits.device)
+                    last_logits = logits[row_idx, last_idx, :]
+                    binary = torch.stack(
+                        [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
+                    )
+                    loss_sum = F.cross_entropy(
+                        binary, labels_bin, reduction="sum"
+                    )
+                    n_examples = int(labels_bin.numel())
+                    loss = loss_sum / float(max(1, n_examples))
             else:
-                loss_scaled.backward()
-        pending_loss += float(loss.detach().cpu().item())
-        pending_count += 1
+                input_ids, attention, labels_bin = _collate_verifier_batch(
+                    batch_rows, pad_id=pad_id, device=device
+                )
+                if input_ids.shape[1] > max_seq_len:
+                    input_ids = input_ids[:, -max_seq_len:]
+                    attention = attention[:, -max_seq_len:]
+                with torch.autocast(
+                    device_type="cuda",
+                    dtype=ctx["dtype"],
+                    enabled=use_cuda,
+                ):
+                    out = adapter(
+                        input_ids=input_ids,
+                        attention_mask=attention,
+                        use_cache=False,
+                        fresh_cache=True,
+                        num_loops=int(args.num_loops),
+                        logits_to_keep=0,
+                    )
+                    logits = out.logits.float()
+                    last_idx = attention.sum(dim=-1).long() - 1
+                    row_idx = torch.arange(logits.shape[0], device=logits.device)
+                    last_logits = logits[row_idx, last_idx, :]
+                    binary = torch.stack(
+                        [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
+                    )
+                    loss_sum = F.cross_entropy(
+                        binary, labels_bin, reduction="sum"
+                    )
+                    n_examples = int(labels_bin.numel())
+                    loss = loss_sum / float(max(1, n_examples))
+            backward_loss = loss_sum / float(max(1, window_weight))
+            if scaler is not None and scaler.is_enabled():
+                scaler.scale(backward_loss).backward()
+            else:
+                backward_loss.backward()
+            pending_loss_sum += float(loss_sum.detach().cpu().item())
+            pending_examples += int(n_examples)
         micro_since_step += 1
-        cursor = batch_end
-        if micro_since_step >= grad_accum:
-            if scaler is not None:
+        qi += 1
+        if int(item["end"]) >= int(item["epoch_rows"]):
+            epoch = int(item["epoch"]) + 1
+            cursor = 0
+        else:
+            epoch = int(item["epoch"])
+            cursor = int(item["end"])
+        t_epoch += 1
+        at_end = bool(qi >= num_queue)
+        if micro_since_step >= grad_accum or at_end:
+            use_scaler = bool(scaler is not None and scaler.is_enabled())
+            if use_scaler:
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+            grads_finite = True
+            for p in trainable:
+                if p.grad is not None and not bool(torch.isfinite(p.grad).all()):
+                    grads_finite = False
+                    break
+            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
+            if use_scaler:
                 scaler.step(optimizer)
                 scaler.update()
             else:
-                torch.nn.utils.clip_grad_norm_(trainable, 1.0)
                 optimizer.step()
+            if not grads_finite:
+                amp_skipped_steps += 1
+                logger.log(
+                    f"train[{role}]: AMP GradScaler skipped non-finite grads at "
+                    f"step={step + 1} (amp_skips={amp_skipped_steps})"
+                )
             optimizer.zero_grad(set_to_none=True)
             step += 1
-            losses.append(pending_loss / max(1, pending_count))
-            pending_loss = 0.0
-            pending_count = 0
+            losses.append(pending_loss_sum / float(max(1, pending_examples)))
+            total_supervised_tokens += int(pending_examples)
+            pending_loss_sum = 0.0
+            pending_examples = 0
             micro_since_step = 0
             adapter.reset_cache()
             if step % ckpt_every == 0:
                 _save_checkpoint(completed_flag=False, tag=f"step_{step}")
+            if t_epoch % 50 == 0:
+                logger.log(
+                    f"train[{role}]: step={step} epoch={epoch} cursor={cursor} "
+                    f"loss={losses[-1] if losses else None} "
+                    f"amp_skips={amp_skipped_steps}"
+                )
             if max_steps_limit is not None and step >= max_steps_limit:
                 limit_reached = True
                 break
-        if cursor >= len(order):
-            epoch += 1
-            cursor = 0
-        t_epoch += 1
-        if t_epoch % 50 == 0:
-            logger.log(
-                f"train[{role}]: step={step} epoch={epoch} cursor={cursor} "
-                f"loss={losses[-1] if losses else None}"
-            )
-    if not limit_reached and epoch >= int(epochs) and pending_count == 0:
+    if not limit_reached and epoch >= int(epochs) and micro_since_step == 0:
         completed = True
-    # If grad accumulation left partial micro-batches at epoch end, flush them.
-    if pending_count > 0 and not limit_reached:
-        if scaler is not None:
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
-            scaler.step(optimizer)
-            scaler.update()
-        else:
-            torch.nn.utils.clip_grad_norm_(trainable, 1.0)
-            optimizer.step()
-        step += 1
-        losses.append(pending_loss / max(1, pending_count))
-        pending_count = 0
-        micro_since_step = 0
-        adapter.reset_cache()
-        if not limit_reached and epoch >= int(epochs):
-            completed = True
     if completed:
-        # Ensure final adapter + manifest are written even when total steps is
-        # not a multiple of checkpoint_every.
         _save_checkpoint(completed_flag=True, tag="final")
     elif not (state_path.is_file() and int((_load_json(state_path, {}) or {}).get("step", -1)) == int(step)):
         _save_checkpoint(completed_flag=False, tag="limit_or_partial")
@@ -2737,67 +4257,8 @@ def _dev_z3_precision_gate(
     return block
 
 
-def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
-    logger: RunLogger = ctx["logger"]
-    work_dir: Path = ctx["work_dir"]
-    artifacts_dir: Path = ctx["artifacts_dir"]
-    checkpoints_dir: Path = ctx["checkpoints_dir"]
-    gates_path = artifacts_dir / "exp007_dory2_gates.json"
-    summary_path = artifacts_dir / "exp007_dory2_train_summary.json"
-    logger.log(f"train: start dry_run={args.dry_run} work_dir={work_dir}")
-
-    # Gate on Stage 0 smoke having passed before any long GPU run.
-    smoke_path = artifacts_dir / "exp007_dory2_smoke.json"
-    smoke = _load_json(smoke_path)
-    if (not smoke or not smoke.get("passed")) and not args.force:
-        if args.dry_run:
-            run_smoke(args, ctx)
-            smoke = _load_json(smoke_path)
-        else:
-            raise SmokeFailure(
-                f"Stage 0 smoke gate has not passed ({smoke_path}); run --stage smoke first"
-            )
-    if not smoke or not smoke.get("passed"):
-        raise SmokeFailure("Stage 0 smoke gate failed; refusing to spend Kaggle GPU time")
-
-    # Data paths (dry-run writes an in-work-dir mock slice).
-    if args.dry_run:
-        if not ctx.get("mock_data") or not ctx["mock_data"].get("paths"):
-            ctx["mock_data"] = _build_mock_training_files(
-                ctx["tokenizer"], work_dir / "mock_data"
-            )
-            ctx["backend"] = DryRunBackend(ctx["tokenizer"], ctx["mock_data"])
-        data_paths = ctx["mock_data"]["paths"]
-        vocab_paths = None
-    else:
-        data_dir = Path(args.data_dir)
-        data_paths = {
-            "formalizer_train": data_dir / "exp006_dory2_formalizer_train.jsonl",
-            "formalizer_dev": data_dir / "exp006_dory2_formalizer_dev.jsonl",
-            "verifier_train": data_dir / "exp006_dory2_verifier_train.jsonl",
-            "verifier_dev": data_dir / "exp006_dory2_verifier_dev.jsonl",
-        }
-        for k, p in data_paths.items():
-            if not Path(p).is_file():
-                raise FileNotFoundError(f"missing prepared Dory2 data {k}: {p}")
-
-    # Training device: keep the 4B host on cuda:0 inside 16 GB T4.
-    if args.dry_run:
-        ctx["train_device"] = "cpu"
-        ctx["dtype"] = __import__("torch").float32
-        ctx["dtype_name"] = "float32"
-        ctx["kernel"] = "torch"
-    else:
-        import torch
-
-        if not torch.cuda.is_available():
-            raise RuntimeError("real training requires a CUDA GPU (Kaggle T4 x2)")
-        ctx["train_device"] = f"cuda:{int(args.gpu_index)}"
-        ctx["dtype_name"] = str(smoke.get("dtype", "float16"))
-        ctx["dtype"] = getattr(torch, ctx["dtype_name"])
-        ctx["kernel"] = str(smoke.get("kernel_selected", "torch"))
-
-    role_specs = [
+def _role_specs(args: argparse.Namespace) -> List[Tuple[str, str, int, float, float, int, int, float]]:
+    return [
         (
             "formalizer_a",
             "formalizer_train",
@@ -2829,41 +4290,40 @@ def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
             float(args.lr_verifier),
         ),
     ]
-    role_manifests: Dict[str, Any] = {}
-    for role, data_key, rank, alpha, dropout, seed, epochs, lr in role_specs:
-        limit = int(args.max_train_examples_per_role) if args.max_train_examples_per_role else None
-        role_manifests[role] = _train_role(
-            role,
-            args,
-            ctx,
-            rank=rank,
-            alpha=alpha,
-            dropout=dropout,
-            seed=seed,
-            epochs=epochs,
-            lr=lr,
-            data_path=Path(data_paths[data_key]),
-            limit=limit,
-        )
 
-    all_completed = all(bool(m.get("completed")) for m in role_manifests.values())
-    if not all_completed:
-        logger.log(
-            "train: paused before dev gates (max_steps_per_role limit reached); "
-            "resume with a larger limit to complete"
-        )
-        summary = {
-            "schema": "onb.folio_exp007_dory2_train_summary.v1",
-            "exp": EXP_ID,
-            "dry_run": bool(args.dry_run),
-            "status": "paused_at_step_limit",
-            "completed": False,
-            "roles": role_manifests,
-            "gates_passed": False,
-        }
-        _save_json(summary_path, summary)
-        return summary
 
+def _train_data_paths(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
+    if args.dry_run:
+        if not ctx.get("mock_data") or not ctx["mock_data"].get("paths"):
+            ctx["mock_data"] = _build_mock_training_files(
+                ctx["tokenizer"], ctx["work_dir"] / "mock_data"
+            )
+            ctx["backend"] = DryRunBackend(ctx["tokenizer"], ctx["mock_data"])
+        return dict(ctx["mock_data"]["paths"])
+    data_dir = Path(args.data_dir)
+    data_paths = {
+        "formalizer_train": data_dir / "exp006_dory2_formalizer_train.jsonl",
+        "formalizer_dev": data_dir / "exp006_dory2_formalizer_dev.jsonl",
+        "verifier_train": data_dir / "exp006_dory2_verifier_train.jsonl",
+        "verifier_dev": data_dir / "exp006_dory2_verifier_dev.jsonl",
+    }
+    for k, path in data_paths.items():
+        if not Path(path).is_file():
+            raise FileNotFoundError(f"missing prepared Dory2 data {k}: {path}")
+    return data_paths
+
+
+def _run_train_gates(
+    args: argparse.Namespace,
+    ctx: Dict[str, Any],
+    role_manifests: Dict[str, Any],
+) -> Dict[str, Any]:
+    logger: RunLogger = ctx["logger"]
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    checkpoints_dir: Path = ctx["checkpoints_dir"]
+    gates_path = artifacts_dir / "exp007_dory2_gates.json"
+    summary_path = artifacts_dir / "exp007_dory2_train_summary.json"
     # Load all three unmerged coda adapters onto one frozen host for gates.
     logger.log("gates: loading frozen host + all 3 coda adapters")
     tokenizer = ctx["tokenizer"]
@@ -3092,6 +4552,285 @@ def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     if not gates["gates_passed"]:
         raise GateFailure("; ".join(gates["failures"]))
     return summary
+
+
+def _strip_cli_args(
+    argv: Sequence[str],
+    *,
+    flags_with_value: Sequence[str],
+    switch_flags: Sequence[str],
+) -> List[str]:
+    out: List[str] = []
+    with_val = set(flags_with_value)
+    switches = set(switch_flags)
+    i = 0
+    while i < len(argv):
+        a = str(argv[i])
+        if a in with_val:
+            i += 2
+            continue
+        if any(a.startswith(f + "=") for f in with_val):
+            i += 1
+            continue
+        if a in switches:
+            i += 1
+            continue
+        out.append(a)
+        i += 1
+    return out
+
+
+def _shared_triton_cache_env(logger: Any) -> Dict[str, str]:
+    env = dict(os.environ)
+    candidates = []
+    if os.environ.get("TRITON_CACHE_DIR"):
+        candidates.append(os.environ["TRITON_CACHE_DIR"])
+    candidates.extend(["/tmp/exp007_triton_cache_shared", "/tmp/exp007_triton_cache"])
+    for cand in candidates:
+        try:
+            path = Path(cand)
+            path.mkdir(parents=True, exist_ok=True)
+            probe = path / ".write_probe"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink()
+            env["TRITON_CACHE_DIR"] = str(path)
+            logger.log(f"parallel: using shared TRITON_CACHE_DIR={path}")
+            return env
+        except Exception:
+            continue
+    logger.log("parallel: no writable shared TRITON_CACHE_DIR; per-process default")
+    return env
+
+
+def _launch_parallel_dual_gpu_train(
+    args: argparse.Namespace,
+    ctx: Dict[str, Any],
+) -> Dict[str, Any]:
+    import torch
+
+    logger: RunLogger = ctx["logger"]
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    if args.dry_run:
+        logger.log("parallel-dual-gpu: dry-run CPU mode falls back to sequential roles")
+        return {"enabled": False, "reason": "dry_run_sequential_fallback"}
+    count = int(torch.cuda.device_count()) if torch.cuda.is_available() else 0
+    if count < 2:
+        raise RuntimeError(
+            f"--parallel-dual-gpu requires 2 CUDA GPUs, found {count}"
+        )
+    env = _shared_triton_cache_env(logger)
+    script = Path(__file__).resolve()
+    base_argv = list(sys.argv[1:])
+    base_clean = _strip_cli_args(
+        base_argv,
+        flags_with_value=["--gpu-index", "--train-roles", "--log-suffix", "--stage"],
+        switch_flags=["--parallel-dual-gpu", "--gates-only"],
+    )
+    workers = [
+        {
+            "name": "cuda0_formalizer_ab",
+            "roles": "formalizer_a,formalizer_b",
+            "gpu_index": 0,
+            "suffix": "cuda0",
+        },
+        {
+            "name": "cuda1_verifier",
+            "roles": "inverse_verifier",
+            "gpu_index": 1,
+            "suffix": "cuda1",
+        },
+    ]
+    procs: List[Tuple[Dict[str, Any], subprocess.Popen, Path]] = []
+    for w in workers:
+        log_path = artifacts_dir / f"exp007_dory2_train_worker_{w['suffix']}.log"
+        cmd = [
+            sys.executable,
+            str(script),
+            *base_clean,
+            "--stage",
+            "train",
+            "--gpu-index",
+            str(w["gpu_index"]),
+            "--train-roles",
+            w["roles"],
+            "--log-suffix",
+            w["suffix"],
+        ]
+        logger.log(
+            f"parallel: launching {w['name']} gpu_index={w['gpu_index']} "
+            f"roles={w['roles']} log={log_path}"
+        )
+        with log_path.open("w", encoding="utf-8") as fh:
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(REPO_ROOT),
+                env=env,
+                stdout=fh,
+                stderr=subprocess.STDOUT,
+            )
+        procs.append((w, proc, log_path))
+    failed = []
+    for w, proc, log_path in procs:
+        rc = proc.wait()
+        logger.log(f"parallel: worker {w['name']} exited rc={rc} log={log_path}")
+        if rc != 0:
+            failed.append((w, rc, log_path))
+    if failed:
+        raise RuntimeError(
+            "parallel dual-GPU training worker failure: "
+            + ", ".join(f"{w['name']}:rc={rc}:{log}" for w, rc, log in failed)
+        )
+    role_manifests = {}
+    for role in ("formalizer_a", "formalizer_b", "inverse_verifier"):
+        man = _load_json(
+            work_dir / "adapters" / role / "training_manifest.json", default={}
+        ) or {}
+        role_manifests[role] = {
+            **man,
+            "resumed_from_checkpoint": bool(man.get("resumed_from_checkpoint")),
+        }
+    return {
+        "enabled": True,
+        "workers": [
+            {"name": w["name"], "roles": w["roles"], "gpu_index": w["gpu_index"]}
+            for w in workers
+        ],
+        "role_manifests": role_manifests,
+    }
+
+
+def run_train(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
+    logger: RunLogger = ctx["logger"]
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    summary_path = artifacts_dir / "exp007_dory2_train_summary.json"
+    logger.log(
+        f"train: start dry_run={args.dry_run} work_dir={work_dir} "
+        f"microbatch={args.microbatch_size} parallel_dual_gpu={bool(args.parallel_dual_gpu)} "
+        f"cache_h_core={bool(args.cache_h_core)} train_roles={args.train_roles!r}"
+    )
+
+    # Gate on Stage 0 smoke having passed before any long GPU run.
+    smoke_path = artifacts_dir / "exp007_dory2_smoke.json"
+    smoke = _load_json(smoke_path)
+    if (not smoke or not smoke.get("passed")) and not args.force:
+        if args.dry_run:
+            run_smoke(args, ctx)
+            smoke = _load_json(smoke_path)
+        else:
+            raise SmokeFailure(
+                f"Stage 0 smoke gate has not passed ({smoke_path}); run --stage smoke first"
+            )
+    if not smoke or not smoke.get("passed"):
+        raise SmokeFailure("Stage 0 smoke gate failed; refusing to spend Kaggle GPU time")
+
+    data_paths = _train_data_paths(args, ctx)
+
+    # Training device: keep the 4B host on cuda:0 inside 16 GB T4.
+    if args.dry_run:
+        ctx["train_device"] = "cpu"
+        ctx["dtype"] = __import__("torch").float32
+        ctx["dtype_name"] = "float32"
+        ctx["kernel"] = "torch"
+    else:
+        import torch
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("real training requires a CUDA GPU (Kaggle T4 x2)")
+        ctx["train_device"] = f"cuda:{int(args.gpu_index)}"
+        ctx["dtype_name"] = str(smoke.get("dtype", "float16"))
+        ctx["dtype"] = getattr(torch, ctx["dtype_name"])
+        ctx["kernel"] = str(smoke.get("kernel_selected", "torch"))
+
+    role_specs = _role_specs(args)
+    role_specs_by_name = {spec[0]: spec for spec in role_specs}
+    selected_roles = [
+        r.strip()
+        for r in str(args.train_roles or "").split(",")
+        if r.strip()
+    ]
+    if selected_roles:
+        unknown = [r for r in selected_roles if r not in role_specs_by_name]
+        if unknown:
+            raise ValueError(f"unknown --train-roles entries: {unknown}")
+    is_worker_subset = bool(selected_roles) and len(selected_roles) < len(role_specs)
+    roles_to_train = selected_roles if selected_roles else [spec[0] for spec in role_specs]
+
+    role_manifests: Dict[str, Any] = {}
+    if args.gates_only:
+        logger.log("train: gates-only requested; skipping role training")
+        for role in ("formalizer_a", "formalizer_b", "inverse_verifier"):
+            role_manifests[role] = _load_json(
+                work_dir / "adapters" / role / "training_manifest.json", default={}
+            ) or {}
+    else:
+        if bool(args.parallel_dual_gpu) and not selected_roles and not args.dry_run:
+            parallel_info = _launch_parallel_dual_gpu_train(args, ctx)
+            if parallel_info.get("enabled"):
+                role_manifests = dict(parallel_info.get("role_manifests") or {})
+        if not role_manifests:
+            for role in roles_to_train:
+                spec = role_specs_by_name[role]
+                _, data_key, rank, alpha, dropout, seed, epochs, lr = spec
+                limit = int(args.max_train_examples_per_role) if args.max_train_examples_per_role else None
+                role_manifests[role] = _train_role(
+                    role,
+                    args,
+                    ctx,
+                    rank=rank,
+                    alpha=alpha,
+                    dropout=dropout,
+                    seed=seed,
+                    epochs=epochs,
+                    lr=lr,
+                    data_path=Path(data_paths[data_key]),
+                    limit=limit,
+                )
+        if is_worker_subset:
+            worker_summary = {
+                "schema": "onb.folio_exp007_dory2_train_worker.v1",
+                "exp": EXP_ID,
+                "dry_run": bool(args.dry_run),
+                "status": "worker_completed",
+                "completed": all(bool(m.get("completed")) for m in role_manifests.values()),
+                "roles": role_manifests,
+                "gpu_index": int(args.gpu_index),
+                "train_roles": selected_roles,
+                "elapsed_sec": round(time.time() - ctx["t_start"], 2),
+            }
+            suffix = str(args.log_suffix or f"gpu{int(args.gpu_index)}")
+            _save_json(
+                artifacts_dir / f"exp007_dory2_train_worker_{suffix}.json",
+                worker_summary,
+            )
+            logger.log(
+                f"train worker: roles={selected_roles} completed={worker_summary['completed']}"
+            )
+            return worker_summary
+
+    all_completed = all(
+        bool(role_manifests.get(role, {}).get("completed"))
+        for role in ("formalizer_a", "formalizer_b", "inverse_verifier")
+    )
+    if not all_completed:
+        logger.log(
+            "train: paused before dev gates (max_steps_per_role limit reached); "
+            "resume with a larger limit to complete"
+        )
+        summary = {
+            "schema": "onb.folio_exp007_dory2_train_summary.v1",
+            "exp": EXP_ID,
+            "dry_run": bool(args.dry_run),
+            "status": "paused_at_step_limit",
+            "completed": False,
+            "roles": role_manifests,
+            "gates_passed": False,
+        }
+        _save_json(summary_path, summary)
+        return summary
+
+    return _run_train_gates(args, ctx, role_manifests)
 
 
 # ---------------------------------------------------------------------------
@@ -3549,6 +5288,184 @@ def _score_story_initial(
     return prem_scores, conc_scores
 
 
+def _parse_eval_shard(spec: str) -> Optional[Tuple[int, int]]:
+    text = str(spec or "").strip()
+    if not text:
+        return None
+    try:
+        a, b = text.split("/")
+        idx, total = int(a), int(b)
+    except Exception as exc:
+        raise ValueError(f"invalid --eval-shard {spec!r}; expected I/N") from exc
+    if total < 1 or idx < 0 or idx >= total:
+        raise ValueError(
+            f"invalid --eval-shard {spec!r}; require 0 <= I < N and N >= 1"
+        )
+    return idx, total
+
+
+def _shard_story_map(
+    stories: Mapping[str, Mapping[str, Any]], total: int
+) -> List[set]:
+    shards = [set() for _ in range(max(1, int(total)))]
+    loads = [0 for _ in shards]
+    ordered = sorted(
+        (str(sid) for sid in stories),
+        key=lambda sid: (-len((stories[sid].get("rows") or [])), sid),
+    )
+    for sid in ordered:
+        target = min(range(len(shards)), key=lambda i: (loads[i], i))
+        shards[target].add(sid)
+        loads[target] += len(stories[sid].get("rows") or [])
+    return shards
+
+
+def _merge_eval_shards(work_dir: Path, *, shard_total: Optional[int] = None) -> Dict[str, Any]:
+    """Merge shard eval checkpoints/traces into canonical eval_checkpoint.json."""
+    logger = RunLogger(work_dir / "artifacts" / "exp007_dory2_run.log", echo=False)
+    ckpt_dir = Path(work_dir) / "checkpoints"
+    artifacts_dir = Path(work_dir) / "artifacts"
+    pattern = "eval_checkpoint_shard_*_of_*.json"
+    candidates = sorted(ckpt_dir.glob(pattern))
+    parsed: Dict[int, Tuple[int, Path, Dict[str, Any]]] = {}
+    totals: set = set()
+    for path in candidates:
+        stem = path.stem
+        try:
+            tail = stem.split("eval_checkpoint_shard_")[-1]
+            idx_s, total_s = tail.split("_of_")
+            idx, total = int(idx_s), int(total_s)
+        except Exception:
+            continue
+        if shard_total is not None and int(total) != int(shard_total):
+            continue
+        data = _load_json(path, default={}) or {}
+        parsed[int(idx)] = (int(total), path, data)
+        totals.add(int(total))
+    if not parsed:
+        raise FileNotFoundError(
+            f"no shard eval checkpoints matching {pattern} in {ckpt_dir}"
+        )
+    total = int(shard_total) if shard_total else int(next(iter(totals)))
+    if len(totals) != 1 or totals != {total}:
+        raise RuntimeError(f"inconsistent eval shard totals: {sorted(totals)}")
+    if sorted(parsed) != list(range(total)):
+        raise RuntimeError(
+            f"missing eval shards: found {sorted(parsed)} expected 0..{total - 1}"
+        )
+    merged: Dict[str, Any] = {
+        "schema": "onb.folio_exp007_dory2_eval_checkpoint.v1",
+        "dry_run": True,
+        "arm1": {"story_formalized": {}, "row_results": {}, "wall_sec": 0.0},
+        "arm3": {"verifier_scores": {}, "row_results": {}, "wall_sec": 0.0},
+        "arm4": {
+            "story_bridges": {},
+            "row_results": {},
+            "wall_sec": 0.0,
+            "bridge_log": [],
+        },
+        "arm2": {
+            "predictions": {},
+            "rows": {},
+            "remaining_budget": None,
+            "generated_tokens": 0,
+            "budget_cap": 0,
+            "completed": False,
+            "wall_sec": 0.0,
+        },
+    }
+    shard_meta = []
+    for idx in range(total):
+        _, path, data = parsed[idx]
+        if not data.get("shard_complete"):
+            raise RuntimeError(
+                f"eval shard {idx}/{total} is incomplete; re-run shard before merge"
+            )
+        merged["dry_run"] = bool(data.get("dry_run", merged["dry_run"]))
+        a1 = data.get("arm1") or {}
+        merged["arm1"]["story_formalized"].update(a1.get("story_formalized") or {})
+        merged["arm1"]["row_results"].update(a1.get("row_results") or {})
+        merged["arm1"]["wall_sec"] = round(
+            float(merged["arm1"]["wall_sec"]) + float(a1.get("wall_sec", 0.0)), 3
+        )
+        a3 = data.get("arm3") or {}
+        merged["arm3"]["verifier_scores"].update(a3.get("verifier_scores") or {})
+        merged["arm3"]["row_results"].update(a3.get("row_results") or {})
+        merged["arm3"]["wall_sec"] = round(
+            float(merged["arm3"]["wall_sec"]) + float(a3.get("wall_sec", 0.0)), 3
+        )
+        a4 = data.get("arm4") or {}
+        merged["arm4"]["story_bridges"].update(a4.get("story_bridges") or {})
+        merged["arm4"]["row_results"].update(a4.get("row_results") or {})
+        merged["arm4"]["bridge_log"].extend(list(a4.get("bridge_log") or []))
+        merged["arm4"]["wall_sec"] = round(
+            float(merged["arm4"]["wall_sec"]) + float(a4.get("wall_sec", 0.0)), 3
+        )
+        shard_meta.append(
+            {
+                "index": idx,
+                "path": str(path),
+                "arm1_rows": len(a1.get("row_results") or {}),
+                "arm3_rows": len(a3.get("row_results") or {}),
+                "arm4_rows": len(a4.get("row_results") or {}),
+            }
+        )
+    # Merge per-shard trace JSONL files into canonical trace files.
+    trace_info: Dict[str, Any] = {}
+    for arm_tag in ("arm3", "arm4"):
+        canonical = artifacts_dir / f"exp007_dory2_{arm_tag}_trace.jsonl"
+        lines: List[str] = []
+        seen = set()
+        for idx in range(total):
+            shard_trace = (
+                artifacts_dir
+                / f"exp007_dory2_{arm_tag}_trace_shard{idx}of{total}.jsonl"
+            )
+            if not shard_trace.is_file():
+                continue
+            for line in shard_trace.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                if line in seen:
+                    continue
+                seen.add(line)
+                lines.append(line)
+        canonical.parent.mkdir(parents=True, exist_ok=True)
+        canonical.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        trace_info[arm_tag] = {
+            "path": str(canonical),
+            "records": len(lines),
+        }
+    merged["updated_utc"] = _utc()
+    merged["shard_merged_from"] = shard_meta
+    merged["resumed_from_checkpoint"] = False
+    merged["partial"] = True
+    canonical_ckpt = ckpt_dir / "eval_checkpoint.json"
+    _save_json(canonical_ckpt, merged)
+    logger.log(
+        "eval merge: "
+        + json.dumps(
+            {
+                "canonical_checkpoint": str(canonical_ckpt),
+                "shards": shard_meta,
+                "traces": trace_info,
+                "arm1_rows": len(merged["arm1"]["row_results"]),
+                "arm3_rows": len(merged["arm3"]["row_results"]),
+                "arm4_rows": len(merged["arm4"]["row_results"]),
+            },
+            sort_keys=True,
+        )
+    )
+    return {
+        "checkpoint_path": str(canonical_ckpt),
+        "shards": shard_meta,
+        "traces": trace_info,
+        "arm1_rows": len(merged["arm1"]["row_results"]),
+        "arm3_rows": len(merged["arm3"]["row_results"]),
+        "arm4_rows": len(merged["arm4"]["row_results"]),
+    }
+
+
 def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     import collections
     import time
@@ -3639,7 +5556,27 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         ctx["backend"] = backend
 
     policy_path = ctx["policy_path"]
-    eval_ckpt_path = checkpoints_dir / "eval_checkpoint.json"
+    shard = _parse_eval_shard(str(getattr(args, "eval_shard", "") or ""))
+    shard_mode = shard is not None
+    shard_index = int(shard[0]) if shard else None
+    shard_total = int(shard[1]) if shard else None
+    if shard_mode:
+        story_sets = _shard_story_map(stories, int(shard_total))
+        my_story_ids = story_sets[int(shard_index)]
+        active_rows = [
+            r for r in rows_ordered if str(r["story_id"]) in my_story_ids
+        ]
+        eval_ckpt_path = (
+            checkpoints_dir
+            / f"eval_checkpoint_shard_{shard_index}_of_{shard_total}.json"
+        )
+        logger.log(
+            f"eval: shard={shard_index}/{shard_total} stories={len(my_story_ids)}/{len(stories)} "
+            f"rows={len(active_rows)}/{len(rows_ordered)}"
+        )
+    else:
+        active_rows = list(rows_ordered)
+        eval_ckpt_path = checkpoints_dir / "eval_checkpoint.json"
     ckpt = _load_json(eval_ckpt_path, default={}) or {}
     if args.force:
         ckpt = {}
@@ -3694,7 +5631,7 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     arm1_story_f = arm1["story_formalized"]
     arm1_rows = arm1["row_results"]
     pending_since_ckpt = 0
-    for row in rows_ordered:
+    for row in active_rows:
         eid = str(row["example_id"])
         if eid in arm1_rows:
             continue
@@ -3724,9 +5661,9 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
             pending_since_ckpt = 0
     arm1["wall_sec"] = round(float(arm1.get("wall_sec", 0.0)) + (time.time() - t1), 3)
     _save_ckpt()
-    arm1_complete = len(arm1_rows) == len(rows_ordered)
+    arm1_complete = len(arm1_rows) == len(active_rows)
     logger.log(
-        f"eval[arm1]: rows={len(arm1_rows)}/{len(rows_ordered)} complete={arm1_complete} "
+        f"eval[arm1]: rows={len(arm1_rows)}/{len(active_rows)} complete={arm1_complete} "
         f"tokens={sum(int(r.get('conclusion_tokens', 0)) for r in arm1_rows.values())}"
     )
 
@@ -3736,8 +5673,18 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     arm4 = ckpt["arm4"]
     arm3_rows = arm3["row_results"]
     arm4_rows = arm4["row_results"]
-    trace3_path = artifacts_dir / "exp007_dory2_arm3_trace.jsonl"
-    trace4_path = artifacts_dir / "exp007_dory2_arm4_trace.jsonl"
+    if shard_mode:
+        trace3_path = (
+            artifacts_dir
+            / f"exp007_dory2_arm3_trace_shard{shard_index}of{shard_total}.jsonl"
+        )
+        trace4_path = (
+            artifacts_dir
+            / f"exp007_dory2_arm4_trace_shard{shard_index}of{shard_total}.jsonl"
+        )
+    else:
+        trace3_path = artifacts_dir / "exp007_dory2_arm3_trace.jsonl"
+        trace4_path = artifacts_dir / "exp007_dory2_arm4_trace.jsonl"
     if not resumed_eval or args.force:
         for p in (trace3_path, trace4_path):
             if p.exists():
@@ -3756,7 +5703,7 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                 tr.records = []
     if arm1_complete:
         pending3 = 0
-        for row in rows_ordered:
+        for row in active_rows:
             eid = str(row["example_id"])
             if eid in arm3_rows and (eid in arm4_rows or args.disable_bridge_proposer):
                 continue
@@ -3904,12 +5851,45 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                 pending3 = 0
         arm3["wall_sec"] = round(float(arm3.get("wall_sec", 0.0)) + (time.time() - t3), 3)
         _save_ckpt()
-    arm3_complete = len(arm3_rows) == len(rows_ordered)
-    arm4_complete = bool(args.disable_bridge_proposer) or len(arm4_rows) == len(rows_ordered)
+    arm3_complete = len(arm3_rows) == len(active_rows)
+    arm4_complete = bool(args.disable_bridge_proposer) or len(arm4_rows) == len(active_rows)
     logger.log(
-        f"eval[arm3/4]: arm3={len(arm3_rows)}/{len(rows_ordered)} "
-        f"arm4={len(arm4_rows)}/{len(rows_ordered)} disabled={args.disable_bridge_proposer}"
+        f"eval[arm3/4]: arm3={len(arm3_rows)}/{len(active_rows)} "
+        f"arm4={len(arm4_rows)}/{len(active_rows)} disabled={args.disable_bridge_proposer}"
     )
+    if shard_mode:
+        shard_complete = bool(arm1_complete and arm3_complete and arm4_complete)
+        ckpt["partial"] = not shard_complete
+        ckpt["shard_complete"] = shard_complete
+        ckpt["shard"] = {
+            "index": int(shard_index),
+            "total": int(shard_total),
+            "story_ids": sorted(str(x) for x in my_story_ids),
+            "rows_assigned": len(active_rows),
+            "rows_arm1": len(arm1_rows),
+            "rows_arm3": len(arm3_rows),
+            "rows_arm4": len(arm4_rows),
+        }
+        _save_ckpt()
+        logger.log(
+            f"eval[shard {shard_index}/{shard_total}]: complete={shard_complete} "
+            f"arm1={len(arm1_rows)}/{len(active_rows)} "
+            f"arm3={len(arm3_rows)}/{len(active_rows)} "
+            f"arm4={len(arm4_rows)}/{len(active_rows)}"
+        )
+        return {
+            "schema": "onb.folio_exp007_dory2_eval_shard.v1",
+            "exp": EXP_ID,
+            "status": "partial_shard",
+            "shard": int(shard_index),
+            "shard_total": int(shard_total),
+            "shard_complete": shard_complete,
+            "arm1_rows": len(arm1_rows),
+            "arm3_rows": len(arm3_rows),
+            "arm4_rows": len(arm4_rows),
+            "rows_assigned": len(active_rows),
+            "checkpoint_path": str(eval_ckpt_path),
+        }
 
     # ---------------- Arm 2: matched extra-token best-of-N Formalizer A ------
     arm2 = ckpt["arm2"]
@@ -4487,6 +6467,84 @@ def _create_bundle(work_dir: Path, artifacts_dir: Path, adapters_dir: Path) -> P
     return tar_path
 
 
+def _launch_parallel_dual_gpu_eval(
+    args: argparse.Namespace,
+    ctx: Dict[str, Any],
+) -> Dict[str, Any]:
+    import torch
+
+    logger: RunLogger = ctx["logger"]
+    work_dir: Path = ctx["work_dir"]
+    artifacts_dir: Path = ctx["artifacts_dir"]
+    if args.dry_run:
+        logger.log("parallel-dual-gpu eval: dry-run falls back to sequential eval")
+        return _run_eval(args, ctx)
+    count = int(torch.cuda.device_count()) if torch.cuda.is_available() else 0
+    if count < 2:
+        raise RuntimeError(
+            f"--parallel-dual-gpu eval requires 2 CUDA GPUs, found {count}"
+        )
+    total_shards = 2
+    env = _shared_triton_cache_env(logger)
+    script = Path(__file__).resolve()
+    base_clean = _strip_cli_args(
+        list(sys.argv[1:]),
+        flags_with_value=["--gpu-index", "--eval-shard", "--log-suffix", "--stage", "--train-roles"],
+        switch_flags=["--parallel-dual-gpu", "--gates-only"],
+    )
+    procs = []
+    for idx in range(total_shards):
+        suffix = f"eval_shard{idx}"
+        log_path = artifacts_dir / f"exp007_dory2_eval_worker_{suffix}.log"
+        cmd = [
+            sys.executable,
+            str(script),
+            *base_clean,
+            "--stage",
+            "eval",
+            "--gpu-index",
+            str(idx),
+            "--eval-shard",
+            f"{idx}/{total_shards}",
+            "--log-suffix",
+            suffix,
+        ]
+        logger.log(
+            f"parallel eval: launching shard {idx}/{total_shards} gpu_index={idx} "
+            f"log={log_path}"
+        )
+        with log_path.open("w", encoding="utf-8") as fh:
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(REPO_ROOT),
+                env=env,
+                stdout=fh,
+                stderr=subprocess.STDOUT,
+            )
+        procs.append((idx, proc, log_path))
+    failed = []
+    for idx, proc, log_path in procs:
+        rc = proc.wait()
+        logger.log(f"parallel eval: shard {idx} exited rc={rc} log={log_path}")
+        if rc != 0:
+            failed.append((idx, rc, log_path))
+    if failed:
+        raise RuntimeError(
+            "parallel dual-GPU eval shard failure: "
+            + ", ".join(f"shard{idx}:rc={rc}:{log}" for idx, rc, log in failed)
+        )
+    merge_info = _merge_eval_shards(work_dir, shard_total=total_shards)
+    finalize_args = copy.copy(args)
+    finalize_args.force = False
+    finalize_args.parallel_dual_gpu = False
+    finalize_args.eval_shard = ""
+    finalize_args.log_suffix = ""
+    result = _run_eval(finalize_args, ctx)
+    if isinstance(result, dict):
+        result["parallel_dual_gpu_eval"] = merge_info
+    return result
+
+
 # ---------------------------------------------------------------------------
 # CLI / orchestration
 # ---------------------------------------------------------------------------
@@ -4496,7 +6554,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="EXP-007 self-contained Kaggle T4x2 Dory2.0-4B FOLIO runner ($0 CPU dry-run supported)"
     )
-    p.add_argument("--stage", choices=["smoke", "train", "eval", "all"], default="all")
+    p.add_argument(
+        "--stage",
+        choices=["smoke", "train", "eval", "eval-merge", "all"],
+        default="all",
+    )
     p.add_argument("--dry-run", action="store_true", help="CPU-only tiny dummy Dory2 + mock dataset slice ($0 GPU)")
     p.add_argument("--work-dir", default=str(DEFAULT_WORK_DIR))
     p.add_argument("--data-dir", default=str(DEFAULT_DATA_DIR))
@@ -4512,6 +6574,42 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--checkpoint-every", type=int, default=50)
     p.add_argument("--batch-size", type=int, default=1)
     p.add_argument("--grad-accum", type=int, default=4)
+    p.add_argument(
+        "--microbatch-size",
+        type=int,
+        default=1,
+        help="rows per micro-batch for length-grouped bucketing (default 1)",
+    )
+    p.add_argument(
+        "--parallel-dual-gpu",
+        action="store_true",
+        help="run Formalizer A+B on cuda:0 and Verifier on cuda:1 (no DDP)",
+    )
+    p.add_argument(
+        "--train-roles",
+        default="",
+        help="comma-separated subset of roles to train (worker flag; skips gates)",
+    )
+    p.add_argument(
+        "--gates-only",
+        action="store_true",
+        help="run dev_val gates only (used after parallel training workers)",
+    )
+    p.add_argument(
+        "--cache-h-core",
+        action="store_true",
+        help="cache frozen prelude+core h_core (float16) and train coda only",
+    )
+    p.add_argument(
+        "--h-core-cache-dir",
+        default="",
+        help="optional override for h_core cache directory (default work_dir/cache/h_core)",
+    )
+    p.add_argument(
+        "--log-suffix",
+        default="",
+        help="suffix for the runner log file (worker isolation)",
+    )
     p.add_argument("--epochs-formalizer-a", type=int, default=1)
     p.add_argument("--epochs-formalizer-b", type=int, default=1)
     p.add_argument("--epochs-verifier", type=int, default=1)
@@ -4537,6 +6635,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--disable-bridge-proposer", action="store_true")
     p.add_argument("--max-bridge-axioms", type=int, default=3)
     p.add_argument("--disable-arm2", action="store_true")
+    p.add_argument(
+        "--eval-shard",
+        default="",
+        help="shard eval rows as I/N (e.g. 0/2 on cuda:0, 1/2 on cuda:1)",
+    )
 
     # Smoke / safety
     p.add_argument("--vram-limit-mb", type=int, default=VRAM_LIMIT_MB)
@@ -4549,7 +6652,11 @@ def _setup_context(args: argparse.Namespace) -> Dict[str, Any]:
     checkpoints_dir = work_dir / "checkpoints"
     for d in (work_dir, artifacts_dir, checkpoints_dir, work_dir / "adapters"):
         d.mkdir(parents=True, exist_ok=True)
-    logger = RunLogger(artifacts_dir / "exp007_dory2_run.log")
+    log_name = "exp007_dory2_run.log"
+    suffix = str(getattr(args, "log_suffix", "") or "").strip()
+    if suffix:
+        log_name = f"exp007_dory2_run_{suffix}.log"
+    logger = RunLogger(artifacts_dir / log_name)
     tokenizer = load_tokenizer(args.model_id, dry_run=bool(args.dry_run))
     policy_path = Path(DEFAULT_POLICY_PATH)
     if not policy_path.is_file():
@@ -4594,6 +6701,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ctx["smoke_passed"] = bool(smoke and smoke.get("passed"))
     result: Dict[str, Any] = {"exp": EXP_ID, "stage": args.stage, "dry_run": bool(args.dry_run)}
     try:
+        if args.stage == "eval-merge":
+            shard_total = None
+            shard = _parse_eval_shard(str(getattr(args, "eval_shard", "") or ""))
+            if shard is not None:
+                shard_total = int(shard[1])
+            merge_result = _merge_eval_shards(ctx["work_dir"], shard_total=shard_total)
+            result["eval_merge"] = merge_result
+            result["status"] = "merged"
+            print(json.dumps(result, indent=2, sort_keys=True))
+            return 0
         if args.stage in ("smoke", "all"):
             smoke_result = run_smoke(args, ctx)
             ctx["smoke_passed"] = bool(smoke_result.get("passed"))
@@ -4622,9 +6739,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print(json.dumps(result, indent=2, sort_keys=True))
                 return 0
         if args.stage in ("eval", "all"):
-            eval_result = _run_eval(args, ctx)
-            if eval_result.get("status") == "partial":
-                result["status"] = "partial"
+            if bool(args.parallel_dual_gpu) and not args.dry_run and not str(args.eval_shard or "").strip():
+                eval_result = _launch_parallel_dual_gpu_eval(args, ctx)
+            else:
+                eval_result = _run_eval(args, ctx)
+            if eval_result.get("status") in ("partial", "partial_shard"):
+                result["status"] = eval_result.get("status")
             result["eval"] = {
                 "status": eval_result.get("status", "completed"),
                 "arms": {

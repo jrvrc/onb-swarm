@@ -84,6 +84,38 @@ Checks and records in `/kaggle/working/exp007_dory2/artifacts/exp007_dory2_smoke
 If the smoke gate fails, the script exits with code `2` and prints failures;
 do not run `--stage train` until it passes.
 
+The expanded smoke gate also logs/records: right/left padding parity (`bs=2`
+padded vs `bs=1`), warmed throughput and peak VRAM for `microbatch_size` in
+`{1, 2, 4}` at `L=256` and `L=512` (OOMs at higher batch sizes are marked and
+skipped safely), `float16` GradScaler skip counts, an optional cached-`h_core`
+coda-only matrix, the exact float16 `h_core` disk budget, and revised
+single-GPU / dual-T4 training ETA projections.
+
+### Optional speedups (all `$0.00` Modal; still Kaggle T4 only)
+
+```python
+# Dual-T4 train: cuda:0 = Formalizer A+B, cuda:1 = Verifier (no DDP);
+# parent runs the dev gates on cuda:0 after both workers exit. Per-role logs
+# and checkpoints are kept under artifacts/ and checkpoints/.
+!python scripts/kaggle_dory2_folio.py --stage train --parallel-dual-gpu \
+    --microbatch-size 4 --work-dir /kaggle/working/exp007_dory2
+
+# Optional frozen prelude+core h_core cache (float16); runner checks free disk
+# and falls back to live no_grad forward with a clear log if space is short.
+!python scripts/kaggle_dory2_folio.py --stage train --parallel-dual-gpu \
+    --microbatch-size 4 --cache-h-core --work-dir /kaggle/working/exp007_dory2
+
+# Sharded dual-T4 eval: shards 0/2 and 1/2 run in parallel, then merge and
+# finalize (Arm 2 + safety + McNemar + bundle) on cuda:0.
+!python scripts/kaggle_dory2_folio.py --stage eval --parallel-dual-gpu \
+    --work-dir /kaggle/working/exp007_dory2
+# Standalone shard / merge steps:
+!python scripts/kaggle_dory2_folio.py --stage eval --eval-shard 0/2 \
+    --gpu-index 0 --work-dir /kaggle/working/exp007_dory2
+!python scripts/kaggle_dory2_folio.py --stage eval-merge \
+    --work-dir /kaggle/working/exp007_dory2
+```
+
 ### Copy-paste Cell 3 — Stage 1: train coda LoRAs + hard `dev_val` gates
 
 ```python

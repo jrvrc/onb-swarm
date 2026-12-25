@@ -509,6 +509,270 @@ def test_tiny_dory2_loop_switcher_and_cache_isolation():
         )
 
 
+def test_padded_bs2_forward_matches_bs1_and_label_mask_ignores_pads():
+    """EXP-007: padded bs=2 (right & left) matches bs=1 logits/loss on valid tokens."""
+    import torch.nn.functional as F
+
+    torch.manual_seed(3)
+    model = _tiny_model(seed=3)
+    model.eval()
+    x = torch.randint(0, 64, (1, 7))
+    y = torch.randint(0, 64, (1, 4))
+    with torch.no_grad():
+        logits_x = model(
+            input_ids=x,
+            attention_mask=torch.ones_like(x),
+            use_cache=False,
+            num_loops=2,
+            logits_to_keep=0,
+        ).logits
+        logits_y = model(
+            input_ids=y,
+            attention_mask=torch.ones_like(y),
+            use_cache=False,
+            num_loops=2,
+            logits_to_keep=0,
+        ).logits
+    # Right padding (training collate layout).
+    inp_r = torch.full((2, 7), 2, dtype=torch.long)
+    att_r = torch.zeros((2, 7), dtype=torch.long)
+    inp_r[0, :7] = x[0]
+    inp_r[1, :4] = y[0]
+    att_r[0, :7] = 1
+    att_r[1, :4] = 1
+    with torch.no_grad():
+        out_r = model(
+            input_ids=inp_r,
+            attention_mask=att_r,
+            use_cache=False,
+            num_loops=2,
+            logits_to_keep=0,
+        ).logits
+    assert torch.allclose(out_r[0, :7], logits_x[0], atol=2e-5, rtol=1e-4)
+    assert torch.allclose(out_r[1, :4], logits_y[0], atol=2e-5, rtol=1e-4)
+    # Left padding (generation collate layout).
+    inp_l = torch.full((2, 7), 2, dtype=torch.long)
+    att_l = torch.zeros((2, 7), dtype=torch.long)
+    inp_l[0, :7] = x[0]
+    inp_l[1, 3:] = y[0]
+    att_l[0, :7] = 1
+    att_l[1, 3:] = 1
+    with torch.no_grad():
+        out_l = model(
+            input_ids=inp_l,
+            attention_mask=att_l,
+            use_cache=False,
+            num_loops=2,
+            logits_to_keep=0,
+        ).logits
+    assert torch.allclose(out_l[0, :7], logits_x[0], atol=2e-5, rtol=1e-4)
+    assert torch.allclose(out_l[1, 3:], logits_y[0], atol=2e-5, rtol=1e-4)
+
+    # Label masking: pads use -100 and must not change token-mean loss.
+    lab_x = torch.tensor([[-100, -100] + [int(t) for t in x[0, 2:]]], dtype=torch.long)
+    lab_y = torch.tensor([[-100] + [int(t) for t in y[0, 1:]]], dtype=torch.long)
+    labels = torch.full((2, 7), -100, dtype=torch.long)
+    labels[0, :7] = lab_x[0]
+    labels[1, :4] = lab_y[0]
+    loss_padded = F.cross_entropy(
+        out_r[:, :-1, :].reshape(-1, 64),
+        labels[:, 1:].reshape(-1),
+        ignore_index=-100,
+        reduction="mean",
+    )
+    loss_x_sum = F.cross_entropy(
+        logits_x[:, :-1, :].reshape(-1, 64),
+        lab_x[:, 1:].reshape(-1),
+        ignore_index=-100,
+        reduction="sum",
+    )
+    loss_y_sum = F.cross_entropy(
+        logits_y[:, :-1, :].reshape(-1, 64),
+        lab_y[:, 1:].reshape(-1),
+        ignore_index=-100,
+        reduction="sum",
+    )
+    n_valid = int(((labels[:, 1:] != -100)).sum().item())
+    expected = (loss_x_sum + loss_y_sum) / float(n_valid)
+    assert abs(float(loss_padded.item()) - float(expected.item())) < 1e-5
+
+
+def test_cached_h_core_gradients_match_live_with_float16_roundtrip():
+    """EXP-007: cached coda-only gradients match live no_grad prelude/core."""
+    import torch.nn.functional as F
+
+    torch.manual_seed(5)
+    model = _tiny_model(seed=5)
+    adapter = Dory2ForkAdapter(
+        model,
+        mount_coda_lora=True,
+        lora_r=2,
+        lora_alpha=4,
+        k_idle=4,
+        k_active=4,
+    )
+    with torch.no_grad():
+        for name, param in adapter.model.named_parameters():
+            if "lora_B" in name:
+                param.normal_(0.0, 0.2)
+    adapter.enable_coda_only_training(True)
+    adapter.set_mode("ACTIVE")
+    adapter.set_loops(2)
+    inp = torch.randint(0, 64, (2, 7))
+    mask = torch.ones_like(inp)
+    mask[1, 5:] = 0
+    labels = inp.clone()
+    labels[mask == 0] = -100
+
+    adapter.reset_cache()
+    out_live = adapter(
+        input_ids=inp,
+        attention_mask=mask,
+        use_cache=False,
+        fresh_cache=True,
+        num_loops=2,
+        logits_to_keep=0,
+    )
+    loss_live = F.cross_entropy(
+        out_live.logits.float()[:, :-1, :].reshape(-1, 64),
+        labels[:, 1:].reshape(-1),
+        ignore_index=-100,
+    )
+    loss_live.backward()
+    grads_live = {
+        n: p.grad.detach().clone()
+        for n, p in adapter.model.named_parameters()
+        if p.requires_grad and p.grad is not None
+    }
+    adapter.model.zero_grad(set_to_none=True)
+
+    # Extract frozen h_core and simulate the disk cache float16 roundtrip.
+    with torch.no_grad():
+        extracted = adapter.vanilla_model.extract_h_core(inp, mask, num_loops=2)
+    lens = extracted["lengths"]
+    assert lens == [7, 5]
+    flat = extracted["h_core_flat"]
+    rows = []
+    cursor = 0
+    for L in lens:
+        row = flat[cursor : cursor + L]
+        rows.append(row.to(torch.float16).to(torch.float32))
+        cursor += L
+    padded = torch.zeros(2, 7, flat.shape[-1])
+    padded[0, :7] = rows[0]
+    padded[1, :5] = rows[1]
+    out_cached = adapter.vanilla_model.forward_from_h_core(
+        padded, mask, num_loops=2, logits_to_keep=0
+    )
+    loss_cached = F.cross_entropy(
+        out_cached.logits.float()[:, :-1, :].reshape(-1, 64),
+        labels[:, 1:].reshape(-1),
+        ignore_index=-100,
+    )
+    loss_cached.backward()
+    grads_cached = {
+        n: p.grad.detach().clone()
+        for n, p in adapter.model.named_parameters()
+        if p.requires_grad and p.grad is not None
+    }
+    assert set(grads_live) == set(grads_cached)
+    assert abs(float(loss_live.item()) - float(loss_cached.item())) < 2e-2
+    max_grad_diff = max(
+        float((grads_live[n] - grads_cached[n]).abs().max().item())
+        for n in grads_live
+    )
+    max_grad_ref = max(float(grads_live[n].abs().max().item()) for n in grads_live)
+    assert max_grad_diff <= max(5e-2, 5e-2 * max_grad_ref)
+    inner = adapter.vanilla_model.model
+    assert inner._last_coda_from_cached_h_core is True
+    assert inner._last_coda_input_grad_fn_is_none is True
+    # Frozen prelude/core parameters remain gradient-free.
+    for idx in list(adapter.layout.prelude_range) + list(adapter.layout.core_range):
+        for p in inner.layers[idx].parameters():
+            assert p.grad is None
+
+
+def test_microbatch_config_length_grouping_and_exact_window_weighting():
+    """EXP-007: --microbatch-size preserves effective batch + exact token weight."""
+    from types import SimpleNamespace
+    from scripts import kaggle_dory2_folio as runner
+
+    args = SimpleNamespace(microbatch_size=1, batch_size=1, grad_accum=4)
+    cfg1 = runner._effective_batch_config(args, dry_run=False)
+    assert cfg1["microbatch_size"] == 1
+    assert cfg1["grad_accum"] == 4
+    assert cfg1["effective_batch_rows"] == 4
+    args.microbatch_size = 2
+    cfg2 = runner._effective_batch_config(args, dry_run=False)
+    assert cfg2["microbatch_size"] == 2
+    assert cfg2["grad_accum"] == 2
+    assert cfg2["effective_batch_rows"] == 4
+    args.microbatch_size = 4
+    cfg4 = runner._effective_batch_config(args, dry_run=False)
+    assert cfg4["microbatch_size"] == 4
+    assert cfg4["grad_accum"] == 1
+    assert cfg4["effective_batch_rows"] == 4
+    args.microbatch_size = 3
+    with pytest.raises(ValueError):
+        runner._effective_batch_config(args, dry_run=False)
+    args.microbatch_size = 8
+    with pytest.raises(ValueError):
+        runner._effective_batch_config(args, dry_run=False)
+
+    lengths = [7, 4, 9, 5, 6, 8, 3, 10]
+    plan = runner._epoch_length_plan(lengths, 2, seed=123, epoch=0)
+    flat = [i for group in plan for i in group]
+    assert sorted(flat) == list(range(len(lengths)))
+    assert all(1 <= len(group) <= 2 for group in plan)
+    # Consecutive length-sorted rows are bucketed together (small spread).
+    spreads = [max(lengths[i] for i in g) - min(lengths[i] for i in g) for g in plan]
+    assert max(spreads) <= 2
+    # Deterministic for the same seed+epoch.
+    assert plan == runner._epoch_length_plan(lengths, 2, seed=123, epoch=0)
+
+    rows = []
+    for L in lengths:
+        rows.append(
+            {
+                "prompt_ids": list(range(1, 4)),
+                "target_ids": list(range(10, 10 + L - 3)),
+            }
+        )
+    queue = runner._build_microbatch_queue(
+        rows,
+        role="formalizer_a",
+        max_seq_len=64,
+        microbatch_size=2,
+        seed=123,
+        epochs=1,
+        start_epoch=0,
+        start_cursor=0,
+    )
+    assert sum(len(item["indices"]) for item in queue) == len(rows)
+    # Window weight over next 2 micro-batches equals exact sum of target tokens.
+    first_two = queue[:2]
+    expected_tokens = sum(
+        len(rows[i]["target_ids"]) for item in first_two for i in item["indices"]
+    )
+    got_weight = runner._window_weight(
+        rows, queue, 0, 2, role="formalizer_a", max_seq_len=64
+    )
+    assert got_weight == expected_tokens
+    # Resume queue from mid-epoch cursor skips completed rows exactly.
+    cursor = sum(len(item["indices"]) for item in queue[:2])
+    resumed = runner._build_microbatch_queue(
+        rows,
+        role="formalizer_a",
+        max_seq_len=64,
+        microbatch_size=2,
+        seed=123,
+        epochs=1,
+        start_epoch=0,
+        start_cursor=cursor,
+    )
+    assert sum(len(item["indices"]) for item in resumed) == len(rows) - cursor
+
+
 def test_tiny_dory2_chat_template_and_xgrammar_schema_valid_json():
     snapshots = sorted(
         glob.glob(
@@ -631,7 +895,21 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert probe["seq64_cold"]["fwd_ms"] >= 0.0
     assert probe["seq64_cold"]["bwd_ms"] >= 0.0
     assert probe["seq64_warmed"]["total_ms"] >= 0.0
-    assert "seq256_skipped" in probe or "seq256_warmed" in probe
+    assert probe["padding_parity"]["passed"] is True
+    assert probe["padding_parity"]["max_abs_diff"] <= probe["padding_parity"]["tolerance"]
+    assert "microbatch_matrix" in probe
+    matrix = probe["microbatch_matrix"]["matrix"]
+    assert len(matrix) == 2
+    for lkey in matrix:
+        assert set(matrix[lkey]) == {"1", "2", "4"}
+        for bkey, ent in matrix[lkey].items():
+            assert "oom" in ent or "warmed" in ent
+    assert "cached_h_core_matrix" in probe
+    assert probe["amp"]["skipped_steps_total"] == 0
+    assert smoke["h_core_cache_budget"]["hidden_size"] == 16
+    assert "feasible" in smoke["h_core_cache_budget"]
+    assert "live" in probe["train_eta_projection"]
+    assert "single_gpu_bs1_total_h" in probe["train_eta_projection"]["live"]
     prefill = probe["prefill_250_decode"]
     assert prefill["tokens"] == 250
     assert prefill["prefill_warm_ms"] >= 0.0
@@ -666,7 +944,7 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
         assert st["completed"] is False
         assert (work / "adapters" / role / "adapter_model.safetensors").is_file()
 
-    _run(["--stage", "train", "--checkpoint-every", "1"])
+    _run(["--stage", "train", "--checkpoint-every", "1", "--cache-h-core"])
     trained = json.loads(
         (work / "artifacts" / "exp007_dory2_train_summary.json").read_text(
             encoding="utf-8"
@@ -698,6 +976,10 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert man_a["core_trainable_params"] == 0
     assert man_a["coda_autograd_isolation"]["enabled"] is True
     assert man_a["gradient_checkpointing"]["coda_only"] is True
+    assert man_a["h_core_cache"]["enabled"] is True
+    assert man_a["h_core_cache"]["used"] is True
+    assert (work / "cache" / "h_core" / "formalizer_train" / "metadata.json").is_file()
+    assert (work / "cache" / "h_core" / "verifier_train" / "metadata.json").is_file()
 
     # Stage 2 — partial eval checkpoint (1 row), then resume all 203-style rows.
     _run(
@@ -716,6 +998,36 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert part["partial"] is True
     assert len(part["arm1"]["row_results"]) == 1
     assert len(part["arm3"]["row_results"]) == 0
+
+    # Parallel-eval shard workers + merge step, then finalize (arm2/safety/report).
+    for shard_idx in (0, 1):
+        _run(
+            [
+                "--stage",
+                "eval",
+                "--eval-shard",
+                f"{shard_idx}/2",
+                "--eval-checkpoint-every",
+                "1",
+            ]
+        )
+        shard_ckpt = json.loads(
+            (
+                work
+                / "checkpoints"
+                / f"eval_checkpoint_shard_{shard_idx}_of_2.json"
+            ).read_text(encoding="utf-8")
+        )
+        assert shard_ckpt["shard_complete"] is True
+        assert shard_ckpt["shard"]["index"] == shard_idx
+    _run(["--stage", "eval-merge"])
+    merged_ckpt = json.loads(
+        (work / "checkpoints" / "eval_checkpoint.json").read_text(encoding="utf-8")
+    )
+    assert len(merged_ckpt["shard_merged_from"]) == 2
+    assert len(merged_ckpt["arm1"]["row_results"]) == 3
+    assert len(merged_ckpt["arm3"]["row_results"]) == 3
+    assert (work / "artifacts" / "exp007_dory2_arm3_trace.jsonl").is_file()
 
     _run(["--stage", "eval", "--eval-checkpoint-every", "1"])
     ev = json.loads(
