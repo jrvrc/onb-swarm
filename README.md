@@ -1,3 +1,5 @@
+![Open Neural Bus architecture diagram](docs/architecture.svg)
+
 # onb-swarm
 
 **Emergent & stigmergic multi-role swarm lab built on [`open-neural-bus>=1.1.0`](https://github.com/jrvrc/open-neural-bus).**
