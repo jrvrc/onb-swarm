@@ -1,177 +1,227 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 660" width="1440" height="660" role="img" aria-label="Open Neural Bus — Three Execution Topologies">
   <defs>
-    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 24px; font-weight: 800; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-size: 13px; font-weight: 500; fill: #475569; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#2563EB"/>
     </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#4F46E5"/>
     </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#D97706"/>
     </marker>
-    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#6366F1"/>
     </marker>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="0" y="0" width="1280" height="820" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <!-- Background -->
+  <rect x="0" y="0" width="1440" height="660" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="1408" height="628" rx="18" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="36" y="42" font-size="22" font-weight="750" fill="#0f172a">Open Neural Bus (ONB) — Role Loop vs. Decentralized Swarm</text>
-  <text x="36" y="66" font-size="12.5" fill="#475569">Both patterns keep 1 frozen LLM in memory per host with 0.000000% idle drift — differing in control topology and state isolation</text>
+  <text x="40" y="54" class="font title">Open Neural Bus — Three Execution Topologies</text>
+  <text x="40" y="78" class="font subtitle">Same frozen-trunk &amp; rollback primitives — differing in depth (roles), scale (tiers), and distribution (peers)</text>
 
-  <!-- Top-Right Badge -->
-  <rect x="1010" y="22" width="234" height="36" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
-  <circle cx="1032" cy="40" r="5" fill="#10b981"/>
-  <text x="1046" y="45" font-size="13" font-weight="700" fill="#065f46">1 Frozen LLM · 0% Drift</text>
+  <!-- Status Pill -->
+  <rect x="1156" y="34" width="244" height="36" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <circle cx="1180" cy="52" r="5" fill="#10B981"/>
+  <text x="1195" y="57" class="font" font-size="13" font-weight="700" fill="#047857">1 Frozen LLM · 0% Drift</text>
 
-  <line x1="36" y1="82" x2="1244" y2="82" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- ===================================================== -->
+  <!-- PANEL 1: 1. Role Loop (Depth)                         -->
+  <!-- ===================================================== -->
+  <rect x="40" y="108" width="436" height="490" rx="16" fill="#FFFFFF" stroke="#6366F1" stroke-width="2"/>
 
-  <!-- Summary Strip -->
-  <rect x="36" y="92" width="1208" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="640" y="111" text-anchor="middle" font-size="11.5" fill="#334155">
-    <tspan font-weight="700" fill="#4338ca">Left (Role Loop):</tspan> Bounded verify-repair loop inside 1 node (ZebraLogic, FOLIO)
-    <tspan font-weight="700" fill="#0f766e">   ·   Right (Swarm):</tspan> N isolated peer nodes over onb.sync.v1 (Byzantine Immune, ROS 2, Games)
+  <!-- Title Box -->
+  <rect x="60" y="126" width="396" height="52" rx="10" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <text x="258" y="149" text-anchor="middle" class="font" font-size="14.5" font-weight="700" fill="#3730A3">1. Role Loop</text>
+  <text x="258" y="168" text-anchor="middle" class="font" font-size="11" font-weight="500" fill="#4F46E5">Single node · depth via swappable roles</text>
+
+  <!-- Frozen Host Box -->
+  <rect x="84" y="198" width="372" height="114" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="270" y="224" text-anchor="middle" class="font" font-size="13.5" font-weight="700" fill="#FFFFFF">Frozen Base LLM</text>
+  <text x="270" y="242" text-anchor="middle" class="font" font-size="10" font-weight="600" fill="#34D399">Shared trunk (0 → L_fork) · 0% idle drift</text>
+
+  <!-- 3 Role Chips -->
+  <rect x="96" y="257" width="108" height="38" rx="7" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.3"/>
+  <text x="150" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#3730A3">Adapters</text>
+
+  <rect x="216" y="257" width="108" height="38" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="270" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#92400E">Verifier</text>
+
+  <rect x="336" y="257" width="108" height="38" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+  <text x="390" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#065F46">Base / .nmod</text>
+
+  <!-- Arrow: Host -> Grounding (exact center x=270) -->
+  <line x1="270" y1="312" x2="270" y2="339" stroke="#2563EB" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Grounding Box -->
+  <rect x="84" y="342" width="372" height="52" rx="10" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="270" y="364" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#1D4ED8">Grounding &amp; Constraints</text>
+  <text x="270" y="382" text-anchor="middle" class="font" font-size="10.5" font-weight="500" fill="#2563EB">Constrained decode · sanity checks</text>
+
+  <!-- Arrow: Grounding -> Group (exact center x=270) -->
+  <line x1="270" y1="394" x2="270" y2="421" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Outer Group: Oracle + Blackboard -->
+  <rect x="84" y="424" width="372" height="76" rx="12" fill="#F7FEFC" stroke="#0D9488" stroke-width="1.6"/>
+
+  <rect x="94" y="436" width="162" height="52" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="175" y="458" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F766E">Tool Oracle</text>
+  <text x="175" y="475" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#0D9488">Deterministic check</text>
+
+  <line x1="260" y1="462" x2="280" y2="462" stroke="#0D9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+
+  <rect x="284" y="436" width="162" height="52" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4"/>
+  <text x="365" y="458" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F766E">Blackboard</text>
+  <text x="365" y="475" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#0D9488">Rollback &amp; guard</text>
+
+  <!-- Loop-Back Arrow -->
+  <path d="M 84 462 L 64 462 L 64 255 L 81 255" fill="none" stroke="#6366F1" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+  <text x="52" y="358" text-anchor="middle" transform="rotate(-90 52 358)" class="font" font-size="10" font-weight="700" fill="#4F46E5">next round</text>
+
+  <!-- Arrow: Group -> Result (exact center x=270) -->
+  <line x1="270" y1="500" x2="270" y2="525" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Result Box -->
+  <rect x="84" y="528" width="372" height="48" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="270" y="557" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#047857">Verified Output + Trace</text>
+
+  <!-- ===================================================== -->
+  <!-- PANEL 2: 2. Tiered Escalation (N Tiers)               -->
+  <!-- ===================================================== -->
+  <rect x="502" y="108" width="436" height="490" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+
+  <!-- Title Box -->
+  <rect x="522" y="126" width="396" height="52" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="720" y="149" text-anchor="middle" class="font" font-size="14.5" font-weight="700" fill="#92400E">2. Tiered Escalation</text>
+  <text x="720" y="168" text-anchor="middle" class="font" font-size="11" font-weight="500" fill="#B45309">Any number of tiers · route only hard items up</text>
+
+  <!-- Tier 0 Box -->
+  <rect x="522" y="198" width="396" height="62" rx="12" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="720" y="223" text-anchor="middle" class="font" font-size="13" font-weight="700" fill="#FFFFFF">Tier 0: Fast Local Host</text>
+  <text x="720" y="242" text-anchor="middle" class="font" font-size="10" font-weight="600" fill="#34D399">Handles routine items · single pass or Role Loop</text>
+
+  <!-- Split Arrows from Tier 0 -->
+  <line x1="615" y1="260" x2="615" y2="281" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="825" y1="260" x2="825" y2="281" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Left Branch: Fast Exit -->
+  <rect x="522" y="284" width="186" height="46" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="615" y="305" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#047857">✓ Verified · Done</text>
+  <text x="615" y="321" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#059669">Exit at current tier</text>
+
+  <!-- Right Branch: Escalation Trigger -->
+  <rect x="732" y="284" width="186" height="46" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="825" y="305" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#92400E">Stuck / Blamed</text>
+  <text x="825" y="321" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#B45309">Escalate failed subset</text>
+
+  <!-- Arrow: Trigger -> Escalation Ladder -->
+  <line x1="825" y1="330" x2="825" y2="351" stroke="#D97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- N-Tier Escalation Ladder (Stacked Cards) -->
+  <rect x="522" y="354" width="396" height="84" rx="12" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Ghost Cards (representing arbitrary Tier 2..K) -->
+  <rect x="554" y="361" width="348" height="42" rx="9" fill="#475569" opacity="0.45"/>
+  <rect x="546" y="367" width="348" height="42" rx="9" fill="#1E293B" opacity="0.78"/>
+  <!-- Front Card -->
+  <rect x="538" y="373" width="348" height="42" rx="9" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="712" y="391" text-anchor="middle" class="font" font-size="12.2" font-weight="700" fill="#FFFFFF">Tier 1 → … → Tier K Specialists</text>
+  <text x="712" y="406" text-anchor="middle" class="font" font-size="9.8" font-weight="600" fill="#FCD34D">Each tier proposes targeted patches</text>
+  <!-- Bottom Stop Rule -->
+  <text x="720" y="430" text-anchor="middle" class="font" font-size="9.8" font-weight="700" fill="#92400E">Stop once verified or budget reached</text>
+
+  <!-- Arrow: Ladder -> Governor -->
+  <line x1="720" y1="438" x2="720" y2="457" stroke="#0D9488" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+  <!-- Rollback Governor -->
+  <rect x="522" y="460" width="396" height="44" rx="10" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="720" y="479" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F766E">Tool Oracle + Rollback Governor</text>
+  <text x="720" y="495" text-anchor="middle" class="font" font-size="9.8" font-weight="500" fill="#0D9488">Accept strictly better · else keep best prior tier</text>
+
+  <!-- Arrow: Governor -> Result -->
+  <line x1="720" y1="504" x2="720" y2="525" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)"/>
+
+  <!-- Result Box -->
+  <rect x="522" y="528" width="396" height="48" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <text x="720" y="557" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#047857">Verified Output + Cost Savings</text>
+
+  <!-- ===================================================== -->
+  <!-- PANEL 3: 3. Decentralized Swarm (Distribution)        -->
+  <!-- ===================================================== -->
+  <rect x="964" y="108" width="436" height="490" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+
+  <!-- Title Box -->
+  <rect x="984" y="126" width="396" height="52" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="1182" y="149" text-anchor="middle" class="font" font-size="14.5" font-weight="700" fill="#0F766E">3. Decentralized Swarm</text>
+  <text x="1182" y="168" text-anchor="middle" class="font" font-size="11" font-weight="500" fill="#0D9488">Multi-node · isolated peers · no orchestrator</text>
+
+  <!-- Peer A -->
+  <rect x="984" y="198" width="182" height="82" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <text x="1075" y="224" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#0F172A">Peer A</text>
+  <text x="1075" y="243" text-anchor="middle" class="font" font-size="10" font-weight="600" fill="#0F766E">Local state · signed ID</text>
+  <text x="1075" y="260" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#64748B">Local safety &amp; rollback</text>
+
+  <!-- Horizontal Sync -->
+  <line x1="1170" y1="239" x2="1194" y2="239" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="4,3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+
+  <!-- Peer B -->
+  <rect x="1198" y="198" width="182" height="82" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+  <text x="1289" y="224" text-anchor="middle" class="font" font-size="12.5" font-weight="700" fill="#0F172A">Peer B</text>
+  <text x="1289" y="243" text-anchor="middle" class="font" font-size="10" font-weight="600" fill="#0F766E">Local state · signed ID</text>
+  <text x="1289" y="260" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#64748B">Local safety &amp; rollback</text>
+
+  <!-- Bi-dir Vertical Arrows: Peers <-> Sync Bus -->
+  <line x1="1075" y1="283" x2="1075" y2="309" stroke="#0D9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+  <line x1="1289" y1="283" x2="1289" y2="309" stroke="#0D9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+
+  <!-- Sync Bus -->
+  <rect x="984" y="312" width="396" height="46" rx="10" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>
+  <text x="1182" y="333" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F766E">Signed State-Delta Sync Bus</text>
+  <text x="1182" y="349" text-anchor="middle" class="font" font-size="10" font-weight="500" fill="#0D9488">Peer verification · quarantine bad deltas</text>
+
+  <!-- Bi-dir Vertical Arrow: Sync Bus <-> Untrusted Peer -->
+  <line x1="1182" y1="361" x2="1182" y2="385" stroke="#0D9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+
+  <!-- Untrusted / Faulty Peer -->
+  <rect x="1042" y="388" width="280" height="56" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+  <text x="1182" y="412" text-anchor="middle" class="font" font-size="12" font-weight="700" fill="#0F172A">Untrusted / Faulty Peer</text>
+  <text x="1182" y="430" text-anchor="middle" class="font" font-size="10" font-weight="700" fill="#DC2626">Invalid deltas rejected by peers</text>
+
+  <!-- Stateless Connector -->
+  <line x1="1182" y1="444" x2="1182" y2="460" stroke="#818CF8" stroke-width="1.8"/>
+  <rect x="1052" y="460" width="260" height="24" rx="12" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.4"/>
+  <text x="1182" y="476" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#4338CA">stateless calls · no shared KV</text>
+  <line x1="1182" y1="484" x2="1182" y2="505" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+
+  <!-- Deployment Footprint -->
+  <rect x="984" y="508" width="396" height="68" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="994" y="518" width="182" height="48" rx="8" fill="#0F172A" stroke="#1E293B" stroke-width="1.3"/>
+  <text x="1085" y="539" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#2DD4BF">Shared Hub</text>
+  <text x="1085" y="556" text-anchor="middle" class="font" font-size="9.8" font-weight="500" fill="#CBD5E1">1 LLM serves many peers</text>
+
+  <rect x="1188" y="518" width="182" height="48" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="1279" y="539" text-anchor="middle" class="font" font-size="11.5" font-weight="700" fill="#0F766E">Edge Fleet</text>
+  <text x="1279" y="556" text-anchor="middle" class="font" font-size="9.8" font-weight="500" fill="#475569">1 LLM per device</text>
+
+  <!-- Footer -->
+  <text x="720" y="628" text-anchor="middle" class="font" font-size="11.5" font-weight="500" fill="#475569">
+    <tspan font-weight="700" fill="#0F172A">Composable:</tspan> a Swarm peer can run a Role Loop locally and escalate stuck items across any number of Tiers.
   </text>
-
-  <!-- ====================================================================== -->
-  <!-- LEFT PANEL: STIGMERGIC ROLE LOOP (SINGLE NODE)                         -->
-  <!-- ====================================================================== -->
-  <rect x="36" y="138" width="584" height="656" rx="16" fill="#fcfdff" stroke="#6366f1" stroke-width="2"/>
-
-  <rect x="56" y="154" width="544" height="46" rx="10" fill="#eef2ff" stroke="#818cf8" stroke-width="1.2"/>
-  <text x="328" y="174" text-anchor="middle" font-size="14.5" font-weight="750" fill="#312e81">1. Stigmergic Role Loop (Single Node)</text>
-  <text x="328" y="192" text-anchor="middle" font-size="11.5" fill="#4338ca">Deterministic verify-repair loop · 1 shared task state · R ≤ 3 rounds</text>
-
-  <!-- L1: 1 Frozen Host + 4 Role Adapters -->
-  <rect x="84" y="220" width="516" height="116" rx="14" fill="#162032"/>
-  <text x="342" y="244" text-anchor="middle" font-size="14" font-weight="750" fill="#ffffff">1 Frozen 1.5B Host (~3 GB VRAM)</text>
-  <text x="342" y="263" text-anchor="middle" font-size="11" fill="#34d399" font-weight="600">0 → L_fork frozen (KV[0..L_fork] shared · h[L] safety probe · 0% idle drift)</text>
-
-  <!-- 4 Role Pills -->
-  <rect x="98" y="276" width="114" height="46" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
-  <text x="155" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">Parser A</text>
-  <text x="155" y="313" text-anchor="middle" font-size="10" fill="#4338ca">LoRA 1.7 MB</text>
-
-  <rect x="222" y="276" width="114" height="46" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
-  <text x="279" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Verifier</text>
-  <text x="279" y="313" text-anchor="middle" font-size="10" fill="#b45309">LoRA OFF prefill</text>
-
-  <rect x="346" y="276" width="114" height="46" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
-  <text x="403" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Rewriter</text>
-  <text x="403" y="313" text-anchor="middle" font-size="10" fill="#047857">Frozen Base (0 MB)</text>
-
-  <rect x="470" y="276" width="116" height="46" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
-  <text x="528" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Parser B</text>
-  <text x="528" y="313" text-anchor="middle" font-size="10" fill="#2563eb">LoRA 1.7 MB</text>
-
-  <!-- L2: Grounding + XGrammar -->
-  <rect x="84" y="366" width="516" height="70" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-  <text x="342" y="392" text-anchor="middle" font-size="13" font-weight="750" fill="#1e40af">onb.grounding.v1 + onb.schema.v2 (sort_keys=False)</text>
-  <text x="342" y="413" text-anchor="middle" font-size="11" fill="#1d4ed8">Scatter [M] micro-tasks · candidate vocab · post-decode sanity_gate()</text>
-
-  <!-- L3: Tool + Shared SQLite Blackboard -->
-  <rect x="84" y="468" width="516" height="120" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
-  <rect x="98" y="486" width="212" height="84" rx="10" fill="#ffffff" stroke="#14b8a6" stroke-width="1.5"/>
-  <text x="204" y="510" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">onb.tool.v1 Oracle</text>
-  <text x="204" y="530" text-anchor="middle" font-size="11" fill="#0f766e">Z3 SMT · CAD · Sanity</text>
-  <text x="204" y="549" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0d9488">unique_sat / unsat_core</text>
-
-  <line x1="314" y1="528" x2="332" y2="528" stroke="#0d9488" stroke-width="2.2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-
-  <rect x="336" y="486" width="250" height="84" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
-  <text x="461" y="510" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">1 Shared SQLite Blackboard</text>
-  <text x="461" y="530" text-anchor="middle" font-size="11" fill="#0f766e">Pheromones · decay ρ · dedup</text>
-  <text x="461" y="549" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488">rollback_on_regress · unique_sat guard</text>
-
-  <!-- L4: Verified Output & Proven Stats -->
-  <rect x="84" y="618" width="516" height="156" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
-  <text x="342" y="646" text-anchor="middle" font-size="13.5" font-weight="750" fill="#0f172a">Verified Answer + onb.trace.v2 Audit</text>
-  <rect x="132" y="660" width="420" height="26" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
-  <text x="342" y="677" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">Single global controller · 1 shared task state</text>
-  <text x="342" y="710" text-anchor="middle" font-size="11.5" fill="#334155">• ZebraLogic: 88.6% single → 89.8% best-of-N → <tspan font-weight="700" fill="#0f172a">91.7%</tspan></text>
-  <text x="342" y="732" text-anchor="middle" font-size="11.5" fill="#334155">• X-Large: <tspan font-weight="700" fill="#065f46">14 fixed / 0 regressed</tspan> vs best-of-N (p = 0.000122)</text>
-  <text x="342" y="754" text-anchor="middle" font-size="11.5" fill="#334155">• Total extra LoRA weights: <tspan font-weight="700" fill="#4338ca">3.4 MB</tspan> (0.000000% idle drift)</text>
-
-  <!-- Left Panel Vertical Flow + Role Loop Return Rail -->
-  <line x1="342" y1="336" x2="342" y2="360" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)"/>
-  <line x1="342" y1="436" x2="342" y2="462" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrow-teal)"/>
-  <line x1="342" y1="588" x2="342" y2="612" stroke="#334155" stroke-width="2.4" marker-end="url(#arrow-dark)"/>
-
-  <polyline points="84,528 64,528 64,278 78,278" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
-  <text x="51" y="403" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4338ca" transform="rotate(-90 51 403)">next role hop (R ≤ 3)</text>
-
-  <!-- ====================================================================== -->
-  <!-- RIGHT PANEL: DECENTRALIZED MULTI-NODE SWARM (onb.sync.v1)              -->
-  <!-- ====================================================================== -->
-  <rect x="660" y="138" width="584" height="656" rx="16" fill="#fafffe" stroke="#0d9488" stroke-width="2"/>
-
-  <rect x="680" y="154" width="544" height="46" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.2"/>
-  <text x="952" y="174" text-anchor="middle" font-size="14.5" font-weight="750" fill="#115e59">2. Decentralized Multi-Node Swarm (onb.sync.v1)</text>
-  <text x="952" y="192" text-anchor="middle" font-size="11.5" fill="#0f766e">N autonomous peer nodes · partial local views · no central orchestrator</text>
-
-  <!-- Peer Node 1 -->
-  <rect x="682" y="220" width="246" height="112" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-  <text x="805" y="244" text-anchor="middle" font-size="12.5" font-weight="750" fill="#0f172a">Node 1 (Autonomous Peer)</text>
-  <text x="805" y="264" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">node_1.db SQLite · Ed25519 key</text>
-  <text x="805" y="283" text-anchor="middle" font-size="10.5" fill="#475569">Partial view + local h[L] probe</text>
-  <text x="805" y="302" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">Role: Scout / Prover (.nmod/LoRA)</text>
-  <text x="805" y="319" text-anchor="middle" font-size="10" fill="#059669">Local sanity_gate() &amp; rollback</text>
-
-  <!-- Peer Node 2 -->
-  <rect x="976" y="220" width="246" height="112" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
-  <text x="1099" y="244" text-anchor="middle" font-size="12.5" font-weight="750" fill="#0f172a">Node 2 (Autonomous Peer)</text>
-  <text x="1099" y="264" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">node_2.db SQLite · Ed25519 key</text>
-  <text x="1099" y="283" text-anchor="middle" font-size="10.5" fill="#475569">Partial view + local h[L] probe</text>
-  <text x="1099" y="302" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">Role: Worker / Skeptic (.nmod/LoRA)</text>
-  <text x="1099" y="319" text-anchor="middle" font-size="10" fill="#059669">Local sanity_gate() &amp; rollback</text>
-
-  <!-- Direct P2P link between Node 1 and Node 2 -->
-  <line x1="932" y1="276" x2="972" y2="276" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,3" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-
-  <!-- onb.sync.v1 Mesh Bar -->
-  <rect x="682" y="358" width="540" height="36" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
-  <text x="952" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">
-    onb.sync.v1 (ROS 2 DDS · Zenoh · HTTP) — Signed JSON deltas · Peer quarantine
-  </text>
-
-  <!-- Peer Node N -->
-  <rect x="822" y="420" width="260" height="96" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
-  <text x="952" y="443" text-anchor="middle" font-size="12.5" font-weight="750" fill="#0f172a">Node N (Peer / Faulty Test Node)</text>
-  <text x="952" y="462" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">node_N.db SQLite · Isolated state</text>
-  <text x="952" y="481" text-anchor="middle" font-size="10.5" fill="#475569">Own h[L] SECURITY_OVERRIDE gate</text>
-  <text x="952" y="499" text-anchor="middle" font-size="10.5" font-weight="600" fill="#dc2626">Poisoned deltas rejected by peers</text>
-
-  <!-- Sync arrows -->
-  <line x1="805" y1="336" x2="805" y2="354" stroke="#0d9488" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-  <line x1="1099" y1="336" x2="1099" y2="354" stroke="#0d9488" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-  <line x1="952" y1="398" x2="952" y2="416" stroke="#0d9488" stroke-width="2" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
-
-  <!-- Arrow down to LLM Hosting Box -->
-  <line x1="952" y1="516" x2="952" y2="552" stroke="#4f46e5" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrow-purple)"/>
-  <rect x="802" y="523" width="300" height="22" rx="11" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
-  <text x="952" y="538" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730a3">stateless inference calls (no cross-node KV!)</text>
-
-  <!-- Deployment / Memory Container -->
-  <rect x="682" y="558" width="540" height="216" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
-  <text x="952" y="582" text-anchor="middle" font-size="13.5" font-weight="750" fill="#0f172a">Memory Footprint: Still 1 LLM per Host!</text>
-
-  <!-- Option A: Simulated / LAN Hub -->
-  <rect x="698" y="596" width="248" height="162" rx="10" fill="#162032"/>
-  <text x="822" y="619" text-anchor="middle" font-size="11.5" font-weight="700" fill="#34d399">Option A: Simulated / LAN Hub</text>
-  <text x="822" y="640" text-anchor="middle" font-size="12.5" font-weight="750" fill="#ffffff">1 Shared Frozen LLM Total</text>
-  <text x="822" y="666" text-anchor="middle" font-size="10.5" fill="#cbd5e1">• 16–64 isolated node_i.db peers</text>
-  <text x="822" y="688" text-anchor="middle" font-size="10.5" fill="#cbd5e1">• 1 stateless onb serve / vLLM GPU</text>
-  <text x="822" y="710" text-anchor="middle" font-size="10.5" fill="#93c5fd">• Per-node .nmod / LoRA[>L_fork]</text>
-  <text x="822" y="732" text-anchor="middle" font-size="10.5" font-weight="600" fill="#34d399">• Zero cross-node KV leakage</text>
-
-  <!-- Option B: Offline Physical Robots -->
-  <rect x="958" y="596" width="248" height="162" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-  <text x="1082" y="619" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">Option B: Offline Physical Fleet</text>
-  <text x="1082" y="640" text-anchor="middle" font-size="12.5" font-weight="750" fill="#0f172a">1 Frozen LLM per Robot</text>
-  <text x="1082" y="666" text-anchor="middle" font-size="10.5" fill="#475569">• Each robot runs 1.5B locally</text>
-  <text x="1082" y="688" text-anchor="middle" font-size="10.5" fill="#475569">• Local h[L] safety early-exit</text>
-  <text x="1082" y="710" text-anchor="middle" font-size="10.5" fill="#475569">• Works if Wi-Fi / DDS drops</text>
-  <text x="1082" y="732" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">• OTA updates = tiny MB adapters</text>
 </svg>
