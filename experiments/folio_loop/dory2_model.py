@@ -652,6 +652,12 @@ class Dory2Model(nn.Module):
         self.loop_conditioner = Dory2LoopConditioner(config.loop_conditioning_hidden_size)
         self.loop_seam = Dory2LoopSeam(config)
         self.state_update = Dory2StateUpdate(config)
+        # When True, training runs the frozen prelude + core x k propagation
+        # strictly under torch.no_grad() and detaches the coda input before the
+        # 14 coda layers, keeping autograd/checkpointing on coda-only LoRA.
+        self.coda_autograd_only = False
+        self._last_coda_input_grad_fn_is_none = None
+        self._last_coda_input_requires_grad = None
 
     def loop_conditions(self, num_loops: int) -> torch.Tensor:
         max_loops = self.config.loop_conditioning_max_loops
@@ -664,18 +670,15 @@ class Dory2Model(nn.Module):
         budget = torch.full_like(progress, min(num_loops, max_loops) / max_loops)
         return self.loop_conditioner(progress, budget)
 
-    def forward(
+    def _forward_prefix(
         self,
         inputs_embeds: torch.Tensor,
         stream: _Stream,
-        num_loops: Optional[int] = None,
+        conds: torch.Tensor,
+        num_loops: int,
     ) -> torch.Tensor:
         c = self.config
-        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
-        if num_loops < 1:
-            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
         n_in, n_rec = c.n_input_layers, c.n_recurrent_layers
-        conds = self.loop_conditions(num_loops)
         h = self._run_segment(self.layers[:n_in], inputs_embeds, stream, None, 0)
         input_h, state = h, h
         for loop in range(num_loops):
@@ -690,9 +693,42 @@ class Dory2Model(nn.Module):
             )
             new_state = self.state_update(state, x, loop_input)
             state = self.loop_seam.exit(state, new_state, conds[loop], loop)
-        h = self._run_segment(
-            self.layers[n_in + n_rec :], state, stream, conds[num_loops], 0
-        )
+        return state
+
+    def forward(
+        self,
+        inputs_embeds: torch.Tensor,
+        stream: _Stream,
+        num_loops: Optional[int] = None,
+    ) -> torch.Tensor:
+        c = self.config
+        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
+        if num_loops < 1:
+            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
+        n_in, n_rec = c.n_input_layers, c.n_recurrent_layers
+        isolate_coda = bool(getattr(self, "coda_autograd_only", False))
+        if isolate_coda and torch.is_grad_enabled():
+            with torch.no_grad():
+                conds = self.loop_conditions(num_loops)
+                state = self._forward_prefix(inputs_embeds, stream, conds, num_loops)
+            h_core = state.detach()
+            if not h_core.requires_grad:
+                h_core.requires_grad_(True)
+            self._last_coda_input_grad_fn_is_none = bool(h_core.grad_fn is None)
+            self._last_coda_input_requires_grad = bool(h_core.requires_grad)
+            h = self._run_segment(
+                self.layers[n_in + n_rec :],
+                h_core,
+                stream,
+                conds[num_loops],
+                0,
+            )
+        else:
+            conds = self.loop_conditions(num_loops)
+            state = self._forward_prefix(inputs_embeds, stream, conds, num_loops)
+            h = self._run_segment(
+                self.layers[n_in + n_rec :], state, stream, conds[num_loops], 0
+            )
         return self.norm_f(h)
 
     def _run_segment(

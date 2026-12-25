@@ -46,6 +46,10 @@ if not REPO.exists():
 !python -m pip install -q "flash-linear-attention>=0.3" || true
 !python -m pip install -q "open-neural-bus @ git+https://github.com/jrvrc/open-neural-bus.git@v1.1.0"
 !python -m pip install -q --no-deps -e .
+# Kaggle ships an old torchao (0.10) that makes PEFT 0.21/0.22 LoRA injection
+# raise `Found an incompatible version of torchao`; this runs standard LoRA
+# without torchao quantization, so remove the unused old wheel.
+!python -m pip uninstall -y torchao || true
 
 # Optional CPU-only sanity check of the full orchestration (no model download).
 !python scripts/kaggle_dory2_folio.py --dry-run --stage all \

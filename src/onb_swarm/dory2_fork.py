@@ -854,6 +854,37 @@ class Dory2ForkAdapter:
             return {"lora_attached": False}
         return dict(self.lora_scope)
 
+    def enable_coda_only_training(self, enabled: bool = True) -> Dict[str, Any]:
+        """Run frozen prelude/core x k under no_grad and detach before coda.
+
+        This keeps autograd (and gradient checkpointing) on the coda-only LoRA
+        graph instead of propagating through the 14 frozen prelude + 24*k
+        core layer executions.
+        """
+        base, layout, _layers, _prefix = _get_layout_and_layers(self.model)
+        inner = getattr(base, "model", None)
+        if inner is None:
+            return {
+                "enabled": False,
+                "reason": "model does not expose inner Dory2Model",
+            }
+        inner.coda_autograd_only = bool(enabled)
+        return {
+            "enabled": bool(enabled),
+            "prelude_core_no_grad": bool(enabled),
+            "coda_input_detach": bool(enabled),
+            "coda_input_requires_grad": bool(enabled),
+            "prelude_layer_count": len(list(layout.prelude_range)),
+            "core_layer_count": len(list(layout.core_range)),
+            "coda_layer_count": len(list(layout.coda_range)),
+            "prelude_layers": [int(x) for x in layout.prelude_range],
+            "core_layers": [int(x) for x in layout.core_range],
+            "coda_layers": [int(x) for x in layout.coda_range],
+            "inner_flag_verified": bool(
+                getattr(inner, "coda_autograd_only", False) is bool(enabled)
+            ),
+        }
+
     # --------------------------------------------------------------- caches
     def get_cache(self, mode: Optional[str] = None, k: Optional[int] = None) -> Any:
         target_mode = self.mode if mode is None else str(mode).upper()

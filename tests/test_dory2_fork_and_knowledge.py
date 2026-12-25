@@ -336,6 +336,105 @@ def test_tiny_dory2_coda_lora_scope_and_idle_zero_drift():
     assert idle["lora_scope_ok"] is True
 
 
+def test_coda_only_training_no_grad_prelude_core_and_detached_coda_input():
+    """EXP-007: prelude + core x k run under no_grad; coda input is detached."""
+    model = _tiny_model(seed=2)
+    adapter = Dory2ForkAdapter(
+        model,
+        mount_coda_lora=True,
+        lora_r=2,
+        lora_alpha=4,
+        k_idle=4,
+        k_active=4,
+    )
+    with torch.no_grad():
+        for name, param in adapter.model.named_parameters():
+            if "lora_B" in name:
+                param.normal_(0.0, 0.25)
+    iso = adapter.enable_coda_only_training(True)
+    assert iso["enabled"] is True
+    assert iso["prelude_core_no_grad"] is True
+    assert iso["coda_input_detach"] is True
+    assert iso["inner_flag_verified"] is True
+    assert iso["prelude_layer_count"] == 2
+    assert iso["core_layer_count"] == 2
+    assert iso["coda_layer_count"] == 2
+
+    inner = adapter.vanilla_model.model
+    prelude_core_ids = list(adapter.layout.prelude_range) + list(adapter.layout.core_range)
+    grads_enabled_in_prelude_core = []
+    core_output_grad_fns = []
+    coda_input_meta = []
+    handles = []
+    for idx in prelude_core_ids:
+        layer = inner.layers[idx]
+
+        def _pre_hook(_mod, _args, _idx=idx):
+            grads_enabled_in_prelude_core.append((_idx, torch.is_grad_enabled()))
+
+        def _post_hook(_mod, _args, output, _idx=idx):
+            if _idx in adapter.layout.core_range:
+                core_output_grad_fns.append(output.grad_fn is None)
+
+        handles.append(layer.register_forward_pre_hook(_pre_hook))
+        handles.append(layer.register_forward_hook(_post_hook))
+
+    first_coda_idx = min(adapter.layout.coda_range)
+    first_coda = inner.layers[first_coda_idx]
+
+    def _coda_pre_hook(_mod, args):
+        x = args[0]
+        coda_input_meta.append(
+            {
+                "grad_fn_is_none": x.grad_fn is None,
+                "is_leaf": bool(x.is_leaf),
+                "requires_grad": bool(x.requires_grad),
+            }
+        )
+
+    handles.append(first_coda.register_forward_pre_hook(_coda_pre_hook))
+    adapter.set_mode("ACTIVE")
+    adapter.set_loops(2)
+    adapter.reset_cache()
+    x = torch.randint(0, 64, (2, 5))
+    out = adapter(
+        input_ids=x,
+        use_cache=False,
+        fresh_cache=True,
+        num_loops=2,
+        logits_to_keep=0,
+    )
+    assert inner._last_coda_input_grad_fn_is_none is True
+    assert inner._last_coda_input_requires_grad is True
+    loss = out.logits.float().pow(2).mean()
+    loss.backward()
+    for handle in handles:
+        handle.remove()
+
+    assert grads_enabled_in_prelude_core
+    assert all(flag is False for _idx, flag in grads_enabled_in_prelude_core)
+    assert core_output_grad_fns and all(core_output_grad_fns)
+    assert coda_input_meta
+    assert all(
+        m["grad_fn_is_none"] and m["is_leaf"] and m["requires_grad"]
+        for m in coda_input_meta
+    )
+    # Frozen prelude/core base parameters got no gradients and no autograd graph.
+    for idx in prelude_core_ids:
+        for p in inner.layers[idx].parameters():
+            assert p.grad is None
+    coda_lora_grads = [
+        p.grad
+        for name, p in adapter.model.named_parameters()
+        if "lora_" in name and p.requires_grad
+    ]
+    assert coda_lora_grads
+    assert any(
+        g is not None and bool(torch.isfinite(g).all()) and float(g.abs().max()) > 0.0
+        for g in coda_lora_grads
+    )
+
+
 def test_tiny_dory2_loop_switcher_and_cache_isolation():
     model = _tiny_model(seed=1)
     adapter = Dory2ForkAdapter(
@@ -520,6 +619,24 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert smoke["backward_step"]["ok"] is True
     assert smoke["backward_step"]["fits_16gb"] is True
     assert smoke["gradient_checkpointing"]["enabled"] is True
+    assert smoke["gradient_checkpointing"]["coda_only"] is True
+    assert smoke["coda_autograd_isolation"]["enabled"] is True
+    assert smoke["coda_autograd_isolation"]["prelude_core_no_grad"] is True
+    assert smoke["coda_graph_evidence"]["coda_input_grad_fn_is_none"] is True
+    assert smoke["coda_graph_evidence"]["coda_input_requires_grad"] is True
+    assert smoke["coda_layer_composition"]["coda_total_layers"] == 2
+    assert smoke["coda_layer_composition"]["active_dtype"] == "float32"
+    assert smoke["gdp_kernel_active"] == "torch"
+    probe = smoke["timing_probe"]
+    assert probe["seq64_cold"]["fwd_ms"] >= 0.0
+    assert probe["seq64_cold"]["bwd_ms"] >= 0.0
+    assert probe["seq64_warmed"]["total_ms"] >= 0.0
+    assert "seq256_skipped" in probe or "seq256_warmed" in probe
+    prefill = probe["prefill_250_decode"]
+    assert prefill["tokens"] == 250
+    assert prefill["prefill_warm_ms"] >= 0.0
+    assert prefill["decode_steps"] == 3
+    assert prefill["decode_tokens_per_s"] > 0.0
 
     # Stage 1 — train one step per role, then resume to completion + gates.
     _run(
@@ -579,6 +696,8 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert man_a["coda_only_scope_ok"] is True
     assert man_a["prelude_trainable_params"] == 0
     assert man_a["core_trainable_params"] == 0
+    assert man_a["coda_autograd_isolation"]["enabled"] is True
+    assert man_a["gradient_checkpointing"]["coda_only"] is True
 
     # Stage 2 — partial eval checkpoint (1 row), then resume all 203-style rows.
     _run(

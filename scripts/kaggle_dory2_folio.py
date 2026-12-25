@@ -40,6 +40,7 @@ import copy
 import glob
 import hashlib
 import json
+import math
 import os
 import random
 import shutil
@@ -304,6 +305,7 @@ def _probe_fla_gdp(dtype_name: str, device: str) -> Dict[str, Any]:
 
     out: Dict[str, Any] = {"dtype": dtype_name, "kernel": "fla", "ok": False}
     dtype = getattr(torch, dtype_name)
+    t_probe = time.perf_counter()
     try:
         from experiments.folio_loop.dory2_model import _gdp_prefill_fla, _gdp_step_fla
     except Exception as exc:
@@ -336,12 +338,14 @@ def _probe_fla_gdp(dtype_name: str, device: str) -> Dict[str, Any]:
         out["ok"] = bool(torch.isfinite(y).all() and torch.isfinite(y2).all())
         out["prefill_shape"] = [int(x) for x in y.shape]
         out["step_shape"] = [int(x) for x in y2.shape]
+        out["elapsed_ms"] = round((time.perf_counter() - t_probe) * 1000.0, 3)
     except Exception as exc:
         out["error"] = f"{type(exc).__name__}:{str(exc)[:300]}"
         try:
             torch.cuda.synchronize()
         except Exception:
             pass
+        out["elapsed_ms"] = round((time.perf_counter() - t_probe) * 1000.0, 3)
     return out
 
 
@@ -467,7 +471,12 @@ def _load_real_base_model(
 
 
 def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
-    """Activate gradient checkpointing on the standalone Dory2 decoder layers."""
+    """Activate coda-only gradient checkpointing on the Dory2 decoder layers.
+
+    Frozen prelude + core x k layers are run under ``torch.no_grad()`` inside
+    ``Dory2Model.forward``; the hidden state is detached before the 14 coda
+    layers, so checkpointing only wraps coda layers (14 instead of 124).
+    """
     import torch
     import torch.utils.checkpoint as cp
     from onb_swarm.dory2_fork import unwrap_dory2_base_model
@@ -476,6 +485,16 @@ def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
     inner = getattr(base, "model", None)
     if inner is None or not hasattr(inner, "_run_segment"):
         return {"enabled": False, "reason": "model does not expose Dory2Model._run_segment"}
+    config = getattr(inner, "config", None)
+    try:
+        n_in = int(getattr(config, "n_input_layers", 14))
+        n_rec = int(getattr(config, "n_recurrent_layers", 24))
+        n_total = int(getattr(config, "num_hidden_layers", n_in + n_rec + 14))
+    except Exception:
+        n_in, n_rec, n_total = 14, 24, 52
+    coda_start = n_in + n_rec
+    if getattr(inner, "coda_autograd_only", False) is not True:
+        inner.coda_autograd_only = True
 
     def _checkpointed_run_segment(
         self_inner: Any,
@@ -485,9 +504,17 @@ def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
         cond: Any,
         slot_offset: int,
     ) -> Any:
+        is_coda_segment = bool(
+            layers
+            and all(int(getattr(layer, "layer_idx", -1)) >= coda_start for layer in layers)
+        )
+        if not is_coda_segment or not torch.is_grad_enabled():
+            for layer in layers:
+                h = layer(h, stream, cond, layer.layer_idx + slot_offset)
+            return h
         for layer in layers:
             trainable = any(p.requires_grad for p in layer.parameters())
-            if torch.is_grad_enabled() and (trainable or bool(h.requires_grad)):
+            if trainable or bool(h.requires_grad):
                 def _call(_h: Any, _layer: Any = layer) -> Any:
                     return _layer(_h, stream, cond, _layer.layer_idx + slot_offset)
 
@@ -498,7 +525,16 @@ def _enable_gradient_checkpointing(base_model: Any) -> Dict[str, Any]:
 
     inner._run_segment = _checkpointed_run_segment.__get__(inner, type(inner))
     inner._exp007_gradient_checkpointing = True
-    return {"enabled": True, "mode": "torch.utils.checkpoint.use_reentrant=False"}
+    return {
+        "enabled": True,
+        "mode": "torch.utils.checkpoint.use_reentrant=False",
+        "coda_only": True,
+        "checkpointed_layer_start": int(coda_start),
+        "checkpointed_layer_end": int(n_total),
+        "checkpointed_layer_count": int(max(0, n_total - coda_start)),
+        "prelude_core_autograd_disabled": True,
+        "coda_input_detached": True,
+    }
 
 
 def _save_peft_adapter(peft_model: Any, out_dir: Path) -> Dict[str, Any]:
@@ -1406,6 +1442,184 @@ def _smoke_xgrammar_decode(adapter: Any, tokenizer: Any, *, device: str, vocab: 
     }
 
 
+
+def _smoke_coda_composition(adapter: Any, dtype_name: str, kernel: str) -> Dict[str, Any]:
+    """Describe the active dtype/GDP kernel and the 14-layer coda composition."""
+    layout = adapter.layout
+    info = layout.to_dict()
+    inner = getattr(adapter.vanilla_model, "model", None)
+    model_kernel = str(
+        getattr(inner, "kernel", getattr(adapter.vanilla_model, "kernel", kernel))
+    )
+    active_kernel = model_kernel if model_kernel in ("fla", "torch") else str(kernel)
+    return {
+        "active_dtype": str(dtype_name),
+        "selected_kernel": str(kernel),
+        "model_kernel_attr": model_kernel,
+        "active_gdp_kernel": active_kernel,
+        "gdp_kernel_is_fla_triton": bool(active_kernel == "fla"),
+        "gdp_kernel_is_torch_reference": bool(active_kernel == "torch"),
+        "coda_layers": [int(x) for x in layout.coda_range],
+        "coda_attention_layers": list(info.get("coda_attention_layers", [])),
+        "coda_gdp_layers": list(info.get("coda_gdp_layers", [])),
+        "coda_mlp_layers": list(info.get("coda_mlp_layers", [])),
+        "coda_attention_count": len(info.get("coda_attention_layers", [])),
+        "coda_gdp_count": len(info.get("coda_gdp_layers", [])),
+        "coda_mlp_count": len(info.get("coda_mlp_layers", [])),
+        "coda_total_layers": len(list(layout.coda_range)),
+    }
+
+
+def _smoke_timed_train_step(
+    adapter: Any,
+    input_ids: Any,
+    attention_mask: Any,
+    *,
+    dtype: Any,
+    dry_run: bool,
+) -> Dict[str, Any]:
+    import torch
+    import torch.nn.functional as F
+
+    use_cuda = bool(not dry_run and torch.cuda.is_available())
+
+    def _sync() -> None:
+        if use_cuda:
+            torch.cuda.synchronize()
+
+    adapter.model.train()
+    adapter.model.zero_grad(set_to_none=True)
+    _sync()
+    t_fwd0 = time.perf_counter()
+    with torch.autocast(
+        device_type="cuda", dtype=dtype, enabled=use_cuda
+    ):
+        out = adapter(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            use_cache=False,
+            fresh_cache=True,
+            num_loops=4,
+            logits_to_keep=0,
+        )
+        logits = out.logits.float()
+        if input_ids.shape[1] > 1:
+            loss = F.cross_entropy(
+                logits[:, :-1, :].reshape(-1, logits.shape[-1]),
+                input_ids[:, 1:].reshape(-1),
+            )
+        else:
+            loss = logits.pow(2).mean()
+    _sync()
+    t_fwd1 = time.perf_counter()
+    loss.backward()
+    _sync()
+    t_bwd1 = time.perf_counter()
+    grad_norm = 0.0
+    trainable_hits = 0
+    for _name, param in adapter.model.named_parameters():
+        if param.requires_grad and param.grad is not None:
+            grad_norm += float(param.grad.detach().float().norm().item()) ** 2
+            trainable_hits += 1
+    grad_norm = grad_norm ** 0.5
+    loss_val = float(loss.detach().cpu().item())
+    return {
+        "ok": bool(
+            math.isfinite(loss_val) and grad_norm > 0.0 and trainable_hits > 0
+        ),
+        "loss": loss_val,
+        "grad_norm": round(grad_norm, 6),
+        "trainable_params_with_grad": int(trainable_hits),
+        "fwd_ms": round((t_fwd1 - t_fwd0) * 1000.0, 3),
+        "bwd_ms": round((t_bwd1 - t_fwd1) * 1000.0, 3),
+        "total_ms": round((t_bwd1 - t_fwd0) * 1000.0, 3),
+    }
+
+
+def _smoke_prefill_decode_timing(
+    adapter: Any,
+    rendered_ids: Sequence[int],
+    *,
+    device: str,
+    dry_run: bool,
+) -> Dict[str, Any]:
+    import torch
+    from experiments.folio_loop.dory2_model import Dory2Cache
+
+    use_cuda = bool(not dry_run and torch.cuda.is_available())
+    tokens = 250
+    base = list(rendered_ids)
+    if not base:
+        base = [1]
+    pref_ids = (base * ((tokens // len(base)) + 2))[:tokens]
+    p_ids = torch.tensor([pref_ids], dtype=torch.long, device=device)
+    p_att = torch.ones_like(p_ids)
+    adapter.model.eval()
+    adapter.set_mode("ACTIVE")
+    adapter.set_loops(4)
+
+    def _sync() -> None:
+        if use_cuda:
+            torch.cuda.synchronize()
+
+    prefill_ms: List[float] = []
+    out = None
+    with torch.inference_mode():
+        for _ in range(2):
+            adapter.reset_cache()
+            _sync()
+            t0 = time.perf_counter()
+            cache = Dory2Cache()
+            out = adapter(
+                input_ids=p_ids,
+                attention_mask=p_att,
+                past_key_values=cache,
+                use_cache=True,
+                fresh_cache=True,
+                num_loops=4,
+                logits_to_keep=1,
+            )
+            _sync()
+            prefill_ms.append((time.perf_counter() - t0) * 1000.0)
+        cur_mask = torch.cat(
+            [p_att, torch.ones((1, 1), dtype=torch.long, device=device)], dim=1
+        )
+        next_id = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
+        decode_step_ms: List[float] = []
+        for _ in range(3):
+            _sync()
+            t0 = time.perf_counter()
+            out = adapter(
+                input_ids=next_id,
+                attention_mask=cur_mask,
+                past_key_values=out.past_key_values,
+                use_cache=True,
+                fresh_cache=False,
+                num_loops=4,
+                logits_to_keep=1,
+            )
+            _sync()
+            decode_step_ms.append((time.perf_counter() - t0) * 1000.0)
+            cur_mask = torch.cat(
+                [cur_mask, torch.ones((1, 1), dtype=torch.long, device=device)], dim=1
+            )
+            next_id = out.logits[:, -1, :].argmax(dim=-1, keepdim=True)
+    warm_ms = max(prefill_ms[-1], 1e-9)
+    decode_total_ms = max(sum(decode_step_ms), 1e-9)
+    return {
+        "tokens": int(tokens),
+        "prefill_cold_ms": round(prefill_ms[0], 3),
+        "prefill_warm_ms": round(prefill_ms[-1], 3),
+        "prefill_warmed_tokens_per_s": round(tokens / (warm_ms / 1000.0), 3),
+        "decode_steps": int(len(decode_step_ms)),
+        "decode_step_ms": [round(x, 3) for x in decode_step_ms],
+        "decode_mean_step_ms": round(decode_total_ms / max(1, len(decode_step_ms)), 3),
+        "decode_tokens_per_s": round(
+            len(decode_step_ms) / (decode_total_ms / 1000.0), 3
+        ),
+    }
+
+
 def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
     import torch
     import torch.nn.functional as F
@@ -1552,50 +1766,94 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         for name, param in adapter.model.named_parameters():
             if "lora_B" in name:
                 param.normal_(0.0, 0.02)
+    coda_autograd = adapter.enable_coda_only_training(True)
     gc_patch = _enable_gradient_checkpointing(adapter.vanilla_model)
     adapter.set_mode("ACTIVE")
     adapter.set_loops(4)
     adapter.reset_cache()
+    coda_composition = _smoke_coda_composition(adapter, dtype_name, kernel)
+    logger.log(
+        "smoke: active "
+        + json.dumps(
+            {
+                "dtype": dtype_name,
+                "gdp_kernel": coda_composition["active_gdp_kernel"],
+                "coda_attention_count": coda_composition["coda_attention_count"],
+                "coda_gdp_count": coda_composition["coda_gdp_count"],
+                "coda_mlp_count": coda_composition["coda_mlp_count"],
+                "coda_total_layers": coda_composition["coda_total_layers"],
+            },
+            sort_keys=True,
+        )
+    )
     if not dry_run and torch.cuda.is_available():
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
     adapter.model.train()
+    timing_probe: Dict[str, Any] = {
+        "seq": 64,
+        "dtype": dtype_name,
+        "gdp_kernel": coda_composition["active_gdp_kernel"],
+        "coda_autograd_isolation": coda_autograd,
+    }
+    step_cold: Dict[str, Any] = {}
+    step_warm: Dict[str, Any] = {}
+    backward_ok = False
+    loss_val = None
+    grad_norm = 0.0
+    trainable_hits = 0
     try:
-        adapter.model.zero_grad(set_to_none=True)
-        out = adapter(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            use_cache=False,
-            fresh_cache=True,
-            num_loops=4,
-            logits_to_keep=0,
+        step_cold = _smoke_timed_train_step(
+            adapter, input_ids, attention_mask, dtype=dtype, dry_run=dry_run
         )
-        logits = out.logits.float()
-        if input_ids.shape[1] > 1:
-            loss = F.cross_entropy(
-                logits[:, :-1, :].reshape(-1, logits.shape[-1]),
-                input_ids[:, 1:].reshape(-1),
+        timing_probe["seq64_cold"] = step_cold
+        logger.log(
+            "smoke timing seq64 cold: "
+            + json.dumps(step_cold, sort_keys=True)
+        )
+        step_warm = _smoke_timed_train_step(
+            adapter, input_ids, attention_mask, dtype=dtype, dry_run=dry_run
+        )
+        timing_probe["seq64_warmed"] = step_warm
+        logger.log(
+            "smoke timing seq64 warmed: "
+            + json.dumps(step_warm, sort_keys=True)
+        )
+        backward_ok = bool(step_cold.get("ok") and step_warm.get("ok"))
+        loss_val = step_cold.get("loss")
+        grad_norm = float(step_cold.get("grad_norm", 0.0))
+        trainable_hits = int(step_cold.get("trainable_params_with_grad", 0))
+        if step_warm.get("total_ms", 1e9) < 15000.0:
+            ids256 = (rendered_ids * ((256 // max(1, len(rendered_ids))) + 2))[:256]
+            x256 = torch.tensor([ids256], dtype=torch.long, device=device)
+            a256 = torch.ones_like(x256)
+            s256_cold = _smoke_timed_train_step(
+                adapter, x256, a256, dtype=dtype, dry_run=dry_run
+            )
+            timing_probe["seq256_cold"] = s256_cold
+            logger.log(
+                "smoke timing seq256 cold: "
+                + json.dumps(s256_cold, sort_keys=True)
+            )
+            s256_warm = _smoke_timed_train_step(
+                adapter, x256, a256, dtype=dtype, dry_run=dry_run
+            )
+            timing_probe["seq256_warmed"] = s256_warm
+            logger.log(
+                "smoke timing seq256 warmed: "
+                + json.dumps(s256_warm, sort_keys=True)
             )
         else:
-            loss = logits.pow(2).mean()
-        loss.backward()
-        grad_norm = 0.0
-        trainable_hits = 0
-        for name, param in adapter.model.named_parameters():
-            if param.requires_grad:
-                if param.grad is not None:
-                    grad_norm += float(param.grad.detach().float().norm().item()) ** 2
-                    trainable_hits += 1
-        grad_norm = grad_norm ** 0.5
-        backward_ok = bool(torch.isfinite(loss).item() and grad_norm > 0.0 and trainable_hits > 0)
-        loss_val = float(loss.detach().cpu().item())
+            timing_probe["seq256_skipped"] = (
+                f"seq64 warmed total_ms={step_warm.get('total_ms')} >= 15000"
+            )
     except Exception as exc:
         backward_ok = False
         loss_val = None
         grad_norm = 0.0
         trainable_hits = 0
+        timing_probe["error"] = f"{type(exc).__name__}:{str(exc)[:300]}"
         report["failures"].append(f"backward_failed:{type(exc).__name__}:{str(exc)[:300]}")
-        loss_val = None
     if not dry_run and torch.cuda.is_available():
         torch.cuda.synchronize()
         peak_vram_mb = round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2)
@@ -1612,6 +1870,45 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         report["failures"].append("coda lora backward step produced no finite grads")
     if not bool(gc_patch.get("enabled")):
         report["failures"].append("gradient_checkpointing not enabled")
+    if not bool(coda_autograd.get("enabled")):
+        report["failures"].append("coda_autograd_isolation not enabled")
+    inner_model = getattr(adapter.vanilla_model, "model", None)
+    coda_graph_evidence = {
+        "coda_input_grad_fn_is_none": getattr(
+            inner_model, "_last_coda_input_grad_fn_is_none", None
+        ),
+        "coda_input_requires_grad": getattr(
+            inner_model, "_last_coda_input_requires_grad", None
+        ),
+        "coda_autograd_only_flag": bool(
+            getattr(inner_model, "coda_autograd_only", False)
+        ),
+    }
+    if coda_graph_evidence["coda_input_grad_fn_is_none"] is False:
+        report["failures"].append("coda input was not detached from prelude/core graph")
+
+    # Warm 250-token prefill + incremental decode throughput timing.
+    try:
+        prefill_decode = _smoke_prefill_decode_timing(
+            adapter, rendered_ids, device=device, dry_run=dry_run
+        )
+        timing_probe["prefill_250_decode"] = prefill_decode
+        logger.log(
+            "smoke timing prefill/decode: "
+            + json.dumps(prefill_decode, sort_keys=True)
+        )
+    except Exception as exc:
+        prefill_decode = {"error": f"{type(exc).__name__}:{str(exc)[:300]}"}
+        timing_probe["prefill_250_decode"] = prefill_decode
+        report["failures"].append(
+            f"prefill_decode_timing_failed:{type(exc).__name__}:{str(exc)[:200]}"
+        )
+    try:
+        adapter.model.zero_grad(set_to_none=True)
+    except Exception:
+        pass
+    if not dry_run and torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     # IDLE bypass check: 0.0 logits drift with LoRA mounted but disabled.
     adapter.model.eval()
@@ -1685,6 +1982,11 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         {
             "lora_scope": scope,
             "gradient_checkpointing": gc_patch,
+            "coda_autograd_isolation": coda_autograd,
+            "coda_graph_evidence": coda_graph_evidence,
+            "coda_layer_composition": coda_composition,
+            "gdp_kernel_active": coda_composition["active_gdp_kernel"],
+            "timing_probe": timing_probe,
             "backward_step": {
                 "ok": bool(backward_ok),
                 "loss": loss_val,
@@ -1696,6 +1998,10 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                 "base_params_frozen": bool(scope.get("base_params_frozen")),
                 "peak_vram_mb": peak_vram_mb,
                 "fits_16gb": fits_16gb,
+                "seq64_cold_fwd_ms": step_cold.get("fwd_ms"),
+                "seq64_cold_bwd_ms": step_cold.get("bwd_ms"),
+                "seq64_warmed_fwd_ms": step_warm.get("fwd_ms"),
+                "seq64_warmed_bwd_ms": step_warm.get("bwd_ms"),
             },
             "idle_bypass": idle,
             "xgrammar_decode": xgrammar,
@@ -1714,7 +2020,12 @@ def run_smoke(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
                 "passed": report["passed"],
                 "dtype": dtype_name,
                 "kernel": kernel,
+                "gdp_kernel_active": coda_composition["active_gdp_kernel"],
+                "coda_attention_count": coda_composition["coda_attention_count"],
+                "coda_gdp_count": coda_composition["coda_gdp_count"],
                 "peak_vram_mb": peak_vram_mb,
+                "seq64_cold_ms": step_cold.get("total_ms"),
+                "seq64_warmed_ms": step_warm.get("total_ms"),
                 "idle_max_diff": idle.get("max_logits_abs_diff"),
                 "xgrammar_ok": xgrammar.get("schema_valid"),
                 "failures": report["failures"],
@@ -1880,6 +2191,7 @@ def _train_role(
     scope = adapter.lora_scope_report()
     if not bool(scope.get("scope_ok")) or not _coda_scope_only(adapter):
         raise RuntimeError(f"coda-only scope failed during training {role}: {scope}")
+    coda_autograd = adapter.enable_coda_only_training(True)
     gc_patch = _enable_gradient_checkpointing(adapter.vanilla_model)
     adapter.set_mode("ACTIVE")
     adapter.set_loops(int(args.num_loops))
@@ -1960,6 +2272,7 @@ def _train_role(
             "batch_size": int(batch_size),
             "grad_accum": int(grad_accum),
             "gradient_checkpointing": gc_patch,
+            "coda_autograd_isolation": coda_autograd,
             "coda_only_scope_ok": True,
             "prelude_trainable_params": int(scope.get("prelude_trainable_params", 0)),
             "core_trainable_params": int(scope.get("core_trainable_params", 0)),
