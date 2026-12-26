@@ -1,6 +1,6 @@
 # onb-swarm
 
-**Why it's cheap to try:** the swarm loads a single model and keeps each role's state in SQLite, so extra agents reuse the same weights rather than requiring their own machine. That makes multi-agent experiments affordable for small teams. Tested on NVIDIA T4 and L4; a 16 GB GPU such as an RTX 3090 should be enough to reproduce the runs.
+**Why it's cheap to try:** the swarm loads a single model and keeps each role's state in SQLite, so extra agents reuse the same weights rather than requiring their own machine. That makes multi-agent experiments affordable for small teams. Tested on NVIDIA T4 and L4; a 16 GB GPU such as an RTX 3090 should be enough to reproduce the runs. For the headline 1.5B swarm, a 12 GB RTX 3060 should be sufficient as well; 16 GB leaves headroom for the larger Dory2.0-4B experiments.
 
 ![Open Neural Bus architecture diagram](docs/architecture.svg)
 
