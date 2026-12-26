@@ -58,6 +58,19 @@ from .escalation import (
     monotonic_rank_validator,
     run_escalation,
 )
+from .cpp_backend import (
+    CppServerBackend,
+    CppServerError,
+    CppServerHTTPError,
+    CppServerTimeout,
+)
+from .gbnf import (
+    build_zebralogic_gbnf,
+    build_zebralogic_single_clue_gbnf,
+    gbnf_escape,
+    gbnf_json_string_literal,
+    gbnf_literal,
+)
 from .grounding import ClueGroundingAdapter
 from .mcnemar import (
     PAIR_DEFINITIONS,
@@ -133,6 +146,15 @@ def __getattr__(name: str):
 __all__ = [
     "ClueGroundingAdapter",
     "CluePheromoneBoard",
+    "CppServerBackend",
+    "CppServerError",
+    "CppServerHTTPError",
+    "CppServerTimeout",
+    "build_zebralogic_gbnf",
+    "build_zebralogic_single_clue_gbnf",
+    "gbnf_escape",
+    "gbnf_json_string_literal",
+    "gbnf_literal",
     "CallableSolverTool",
     "DEFAULT_MAX_ROUNDS",
     "DEFAULT_REWRITER_MAX_TOKENS",
