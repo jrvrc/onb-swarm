@@ -107,6 +107,8 @@ CANONICAL_TO_TRANSLATION = {
 }
 VERIFIER_GBNF = 'root ::= "YES" | "NO"\n'
 VERIFIER_TAU_FLAG = 0.679178699175393
+VERIFIER_YES_TOKEN_ID = 14004
+VERIFIER_NO_TOKEN_ID = 8996
 
 
 def render_chat_prompt(prompt: str) -> str:
@@ -680,6 +682,57 @@ def build_verifier_prompt(
     ])
 
 
+def verifier_scores_from_logprobs(
+    vres: Mapping[str, Any],
+    generated_text: str,
+) -> Optional[Dict[str, Any]]:
+    """Extract calibrated YES/NO log-odds from onb-server first-token logprobs."""
+    first = vres.get("first_token_logprobs")
+    if not isinstance(first, Mapping):
+        return None
+    targets = first.get("target_logprobs")
+    if not isinstance(targets, list):
+        return None
+    by_id: Dict[int, Mapping[str, Any]] = {}
+    for item in targets:
+        if isinstance(item, Mapping) and item.get("token_id") is not None:
+            try:
+                by_id[int(item["token_id"])] = item
+            except Exception:
+                continue
+    yes_entry = by_id.get(VERIFIER_YES_TOKEN_ID)
+    no_entry = by_id.get(VERIFIER_NO_TOKEN_ID)
+    if yes_entry is None or no_entry is None:
+        return None
+    try:
+        logit_yes = float(yes_entry["logit"])
+        logit_no = float(no_entry["logit"])
+        logp_yes = float(yes_entry["logprob"])
+        logp_no = float(no_entry["logprob"])
+    except Exception:
+        return None
+    if not all(math.isfinite(x) for x in (logit_yes, logit_no, logp_yes, logp_no)):
+        return None
+    log_odds = logp_yes - logp_no
+    if log_odds >= 0.0:
+        p_yes = 1.0 / (1.0 + math.exp(-log_odds))
+    else:
+        z = math.exp(log_odds)
+        p_yes = z / (1.0 + z)
+    return {
+        "p_yes": p_yes,
+        "entailment_log_odds": log_odds,
+        "logit_yes": logit_yes,
+        "logit_no": logit_no,
+        "logprob_yes": logp_yes,
+        "logprob_no": logp_no,
+        "label": "YES" if log_odds >= 0.0 else "NO",
+        "generated_text": generated_text,
+        "log_softmax_logsumexp": first.get("log_softmax_logsumexp"),
+        "source": "server_calibrated_yes_no_logprobs",
+    }
+
+
 def build_rewriter_prompt(header: ZebraHeader, clue: str) -> str:
     cats = "; ".join(
         f"{cat.display_name}: {', '.join(cat.values)}" for cat in header.categories
@@ -1072,12 +1125,27 @@ class CallTracker:
 
 def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
     records, source_info = load_records(args.split_json)
-    selected, selection_rule = select_records(
-        records,
-        limit=int(args.limit),
-        selection=str(args.selection),
-        seed=int(args.seed),
-    )
+    puzzle_ids_arg = getattr(args, "puzzle_ids", None)
+    if puzzle_ids_arg:
+        wanted = [part.strip() for part in str(puzzle_ids_arg).split(",") if part.strip()]
+        if not wanted:
+            raise ValueError("--puzzle-ids must contain at least one puzzle id")
+        by_id = {
+            str(r.get("puzzle_id") or r.get("id")): r
+            for r in records
+        }
+        missing = [pid for pid in wanted if pid not in by_id]
+        if missing:
+            raise FileNotFoundError(f"unknown --puzzle-ids: {missing}")
+        selected = [by_id[pid] for pid in wanted]
+        selection_rule = f"explicit --puzzle-ids ({len(wanted)} ids)"
+    else:
+        selected, selection_rule = select_records(
+            records,
+            limit=int(args.limit),
+            selection=str(args.selection),
+            seed=int(args.seed),
+        )
     puzzles = [_record_to_zebra(rec) for rec in selected]
     record_by_id = {str(r.get("puzzle_id") or r.get("id")): r for r in selected}
     puzzle_ids = [p.puzzle_id for p in puzzles]
@@ -1323,6 +1391,8 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                             max_tokens=1,
                             temperature=0.0,
                             seed=42,
+                            top_logprobs=5,
+                            target_token_ids=[VERIFIER_YES_TOKEN_ID, VERIFIER_NO_TOKEN_ID],
                         )
                         tracker.add("verifier", vres, wall_sec=time.perf_counter() - t_call)
                     except Exception as exc:
@@ -1343,17 +1413,17 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                             "cid": cid,
                             "error": f"invalid_verifier_label:{vtext!r}",
                         })
-                    p_yes = 0.99 if yes else 0.01
-                    log_odds = 1.0 if yes else -1.0
-                    initial_scores[int(cid)] = {
-                        "p_yes": p_yes,
-                        "entailment_log_odds": log_odds,
-                        "logit_yes": 1.0 if yes else 0.0,
-                        "logit_no": 0.0 if yes else 1.0,
-                        "label": "YES" if yes else ("NO" if no else "UNKNOWN"),
-                        "source": "server_binary_yes_no_proxy_no_logprobs",
-                        "tokens_generated": int(vres.get("tokens_generated", 0) or 0),
-                    }
+                    score = verifier_scores_from_logprobs(vres, vtext)
+                    if score is None:
+                        tracker.errors.append({
+                            "role": "verifier",
+                            "puzzle_id": pid,
+                            "cid": cid,
+                            "error": "missing_or_nonfinite_verifier_logprobs",
+                        })
+                        continue
+                    score["tokens_generated"] = int(vres.get("tokens_generated", 0) or 0)
+                    initial_scores[int(cid)] = score
 
                 puzzle_spec = PuzzleSpec(
                     clues=header.clues,
@@ -1387,6 +1457,8 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                                 max_tokens=1,
                                 temperature=0.0,
                                 seed=42,
+                                top_logprobs=5,
+                                target_token_ids=[VERIFIER_YES_TOKEN_ID, VERIFIER_NO_TOKEN_ID],
                             )
                             tracker.add(
                                 "verifier", vres, wall_sec=time.perf_counter() - t_call
@@ -1400,7 +1472,7 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                             })
                             out_scores.append({
                                 "p_yes": 0.01,
-                                "entailment_log_odds": -1.0,
+                                "entailment_log_odds": -4.59511985013459,
                                 "logit_yes": 0.0,
                                 "logit_no": 1.0,
                                 "label": "ERROR",
@@ -1417,14 +1489,24 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                                 "cid": int(cid),
                                 "error": f"invalid_verifier_label:{vtext!r}",
                             })
-                        out_scores.append({
-                            "p_yes": 0.99 if yes else 0.01,
-                            "entailment_log_odds": 1.0 if yes else -1.0,
-                            "logit_yes": 1.0 if yes else 0.0,
-                            "logit_no": 0.0 if yes else 1.0,
-                            "label": "YES" if yes else ("NO" if no else "UNKNOWN"),
-                            "source": "server_binary_yes_no_proxy_no_logprobs",
-                        })
+                        score = verifier_scores_from_logprobs(vres, vtext)
+                        if score is None:
+                            tracker.errors.append({
+                                "role": "verifier",
+                                "puzzle_id": pid,
+                                "cid": int(cid),
+                                "error": "missing_or_nonfinite_verifier_logprobs",
+                            })
+                            out_scores.append({
+                                "p_yes": 0.01,
+                                "entailment_log_odds": -4.59511985013459,
+                                "logit_yes": 0.0,
+                                "logit_no": 1.0,
+                                "label": "ERROR",
+                                "source": "verifier_logprobs_missing",
+                            })
+                            continue
+                        out_scores.append(score)
                     return out_scores
 
                 def _rewriter_batch_fn(spec: PuzzleSpec, cids):
@@ -1589,6 +1671,20 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                     and rollback_rounds > 0
                     and final_correct
                 )
+                history = list(swarm_res.get("history") or [])
+                rollback_reasons = [
+                    str(h.get("reason"))
+                    for h in history
+                    if isinstance(h, Mapping) and h.get("rollback")
+                ]
+                verifier_vetoes = sum(
+                    1 for reason in rollback_reasons if reason == "rollback_on_regress"
+                )
+                initial_flagged = sum(
+                    1
+                    for score in initial_scores.values()
+                    if float(score.get("p_yes", 1.0)) < float(tau_flag)
+                )
                 full_rows.append({
                     "puzzle_id": pid,
                     "size": header.size_label(),
@@ -1601,6 +1697,10 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                     "rolled_back": rollback_rounds > 0,
                     "rollback_rounds": int(rollback_rounds),
                     "rollback_save": rollback_save,
+                    "rollback_reasons": rollback_reasons,
+                    "verifier_vetoes": int(verifier_vetoes),
+                    "verifier_flagged_initial": int(initial_flagged),
+                    "verifier_calls_initial": int(len(initial_scores)),
                     "clue_exact": int(final_clue_correct),
                     "clue_total": int(final_clue_total),
                     "rewriter_tokens": int(swarm_res.get("rewriter_generated_tokens", 0) or 0),
@@ -1664,6 +1764,24 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
             "rollback_rounds": int(sum(r["rollback_rounds"] for r in full_rows)),
             "rollback_saves": int(sum(1 for r in full_rows if r["rollback_save"])),
             "puzzles_with_rollback": int(sum(1 for r in full_rows if r["rolled_back"])),
+            "verifier_vetoes": int(sum(r["verifier_vetoes"] for r in full_rows)),
+            "verifier_flagged_initial": int(
+                sum(r["verifier_flagged_initial"] for r in full_rows)
+            ),
+            "verifier_calls_initial": int(
+                sum(r["verifier_calls_initial"] for r in full_rows)
+            ),
+            "rollback_reason_counts": {
+                reason: sum(
+                    1
+                    for r in full_rows
+                    for x in r["rollback_reasons"]
+                    if x == reason
+                )
+                for reason in sorted({
+                    x for r in full_rows for x in r["rollback_reasons"]
+                })
+            },
             "extra_decode_tokens": int(sum(r["extra_decode_tokens"] for r in full_rows)),
             "wall_sec_per_puzzle": _summary([r["wall_sec"] for r in full_rows]),
             "status_counts": {
@@ -1671,9 +1789,9 @@ def run_smoke(args: argparse.Namespace) -> Dict[str, Any]:
                 for s in sorted({r["status"] for r in full_rows})
             },
             "verifier_note": (
-                "onb-server exposes no token logprobs/logits; the Verifier is run as "
-                "greedy 1-token YES/NO with p_yes=0.99/0.01 and log_odds=+1/-1 proxy "
-                "for orchestration/rollback smoke (not calibrated log-odds parity)."
+                "Calibrated YES/NO log-odds from onb-server first_token_logprobs "
+                "(target token ids 14004='YES', 8996='NO'): "
+                "log_odds = logp_yes - logp_no, p_yes = sigmoid(log_odds)."
             ),
             "rows": full_rows,
         }
@@ -1706,6 +1824,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--cartridges-dir", default="/tmp/opencode/onb_carts")
     parser.add_argument("--out-json", required=True)
     parser.add_argument("--split-json", default=None)
+    parser.add_argument(
+        "--puzzle-ids",
+        default=None,
+        help="Optional comma-separated explicit puzzle ids (overrides --limit/--selection)",
+    )
     parser.add_argument(
         "--selection",
         choices=["stratified", "first"],

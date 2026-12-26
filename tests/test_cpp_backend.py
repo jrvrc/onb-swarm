@@ -189,6 +189,78 @@ def test_idle_round_trip_and_payload_shape(mock_server):
     assert request["body"]["max_tokens"] == 8
     assert request["body"]["temperature"] == 0.0
     assert request["body"]["seed"] == 7
+    assert "top_logprobs" not in request["body"]
+    assert "target_token_ids" not in request["body"]
+    assert "target_tokens" not in request["body"]
+
+
+def test_logprobs_forwarding_and_result_passthrough(mock_server):
+    base_url, state = mock_server
+    state.next_response = {
+        "mode": "active",
+        "status": "ok",
+        "text": "NO",
+        "tokens_generated": 1,
+        "token_ids": [8996],
+        "first_token_logprobs": {
+            "log_softmax_logsumexp": 26.5,
+            "argmax_token_id": 8996,
+            "top_logprobs": [
+                {
+                    "token_id": 8996,
+                    "token": "NO",
+                    "logit": 12.4,
+                    "logprob": -14.1,
+                    "probability": 7e-7,
+                }
+            ],
+            "target_logprobs": [
+                {
+                    "token_id": 14004,
+                    "token": "YES",
+                    "logit": 16.2,
+                    "logprob": -10.3,
+                    "probability": 3e-5,
+                },
+                {
+                    "token_id": 8996,
+                    "token": "NO",
+                    "logit": 12.4,
+                    "logprob": -14.1,
+                    "probability": 7e-7,
+                },
+            ],
+        },
+    }
+    backend = CppServerBackend(
+        base_url,
+        timeout=5.0,
+        top_logprobs=5,
+        target_token_ids=[14004, 8996],
+        target_tokens=["YES", "NO"],
+    )
+    result = backend.active(
+        "Verify clue",
+        cartridge="verifier",
+        gbnf='root ::= "YES" | "NO"',
+        max_tokens=1,
+        top_logprobs=7,
+        target_token_ids=[14004],
+        target_tokens=["YES"],
+    )
+    body = state.requests[-1]["body"]
+    assert body["top_logprobs"] == 7
+    assert body["target_token_ids"] == [14004]
+    assert body["target_tokens"] == ["YES"]
+    assert result["first_token_logprobs"]["target_logprobs"][0]["token"] == "YES"
+    assert result["first_token_logprobs"]["target_logprobs"][1]["logprob"] == pytest.approx(-14.1)
+
+    # Constructor defaults are forwarded when per-call kwargs are omitted.
+    backend.generate("Verify again")
+    body2 = state.requests[-1]["body"]
+    assert body2["top_logprobs"] == 5
+    assert body2["target_token_ids"] == [14004, 8996]
+    assert body2["target_tokens"] == ["YES", "NO"]
 
 
 def test_active_round_trip_and_gbnf_forwarding(mock_server):

@@ -94,6 +94,9 @@ class CppServerBackend:
         max_tokens: int = 64,
         temperature: float = 0.0,
         seed: int = 42,
+        top_logprobs: Optional[int] = None,
+        target_token_ids: Optional[Sequence[int]] = None,
+        target_tokens: Optional[Sequence[str]] = None,
         headers: Optional[Mapping[str, str]] = None,
         name: str = "cpp_server",
         # Optional managed subprocess configuration.
@@ -147,6 +150,13 @@ class CppServerBackend:
         self.max_tokens = int(max_tokens)
         self.temperature = float(temperature)
         self.seed = int(seed)
+        self.top_logprobs = None if top_logprobs is None else int(top_logprobs)
+        self.target_token_ids = (
+            None if target_token_ids is None else [int(t) for t in target_token_ids]
+        )
+        self.target_tokens = (
+            None if target_tokens is None else [str(t) for t in target_tokens]
+        )
         self.headers = dict(headers or {})
         self.name = str(name)
 
@@ -305,9 +315,16 @@ class CppServerBackend:
         max_tokens: Optional[int] = None,
         temperature: Optional[float] = None,
         seed: Optional[int] = None,
+        top_logprobs: Optional[int] = None,
+        target_token_ids: Optional[Sequence[int]] = None,
+        target_tokens: Optional[Sequence[str]] = None,
         timeout: Optional[float] = None,
     ) -> Dict[str, Any]:
         """Call ``POST /v1/onb/generate`` and return the structured result.
+
+        Optional ``top_logprobs`` / ``target_token_ids`` / ``target_tokens``
+        are forwarded to ``onb-server``; the response's
+        ``first_token_logprobs`` object is returned unchanged in the result.
 
         ``status == "security_override"`` is a normal 200 response carrying
         ``tokens_generated == 0`` and metadata; it is returned (never raised).
@@ -324,6 +341,19 @@ class CppServerBackend:
             self.temperature if temperature is None else float(temperature)
         )
         selected_seed = self.seed if seed is None else int(seed)
+        selected_top_logprobs = (
+            self.top_logprobs if top_logprobs is None else int(top_logprobs)
+        )
+        selected_target_token_ids = (
+            self.target_token_ids
+            if target_token_ids is None
+            else [int(t) for t in target_token_ids]
+        )
+        selected_target_tokens = (
+            self.target_tokens
+            if target_tokens is None
+            else [str(t) for t in target_tokens]
+        )
 
         body: Dict[str, Any] = {
             "prompt": prompt,
@@ -338,6 +368,12 @@ class CppServerBackend:
             body["gbnf"] = str(selected_gbnf)
         if gbnf_path is not None:
             body["gbnf_path"] = str(gbnf_path)
+        if selected_top_logprobs is not None:
+            body["top_logprobs"] = selected_top_logprobs
+        if selected_target_token_ids is not None:
+            body["target_token_ids"] = selected_target_token_ids
+        if selected_target_tokens is not None:
+            body["target_tokens"] = selected_target_tokens
 
         result = self._request_json(
             "POST", "/v1/onb/generate", body=body, timeout=timeout
@@ -420,7 +456,9 @@ class CppServerBackend:
             stderr_target = self._log_fh
             stdout_target = self._log_fh
         else:
-            stderr_target = subprocess.DEVNULL
+            # onb-server is quiet by default (only ONB startup/error lines);
+            # keep stderr inherited so real failures stay visible.
+            stderr_target = None
             stdout_target = subprocess.DEVNULL
         self._proc = subprocess.Popen(
             cmd,
