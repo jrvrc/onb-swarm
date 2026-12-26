@@ -62,7 +62,18 @@ src/onb_swarm/
   sync.py           blackboard replication over onb.sync.v1
   fol_compiler.py   safe FOL JSON-AST compiler + Z3 3-way entailment + gold parser
   fol_loop.py       4-role FOLIO verification loop over onb.blackboard.v1
+  escalation.py     N-tier stage-batched EscalationPolicy + pluggable TierBackend
+                    (local / stage-batched / remote HTTP stub) + matched-rate
+                    random_escalation control
+  oracle.py         tiny Oracle protocol / Verdict / onb.tool.v1 adapter
+  schema_repair.py  self-contained non-puzzle JSON policy-rule config repair oracle
+  bench_stats.py    CPU Single vs best-of-N vs Swarm summary helper + CLI
+  trace_replay.py   zero-dependency static HTML trace replay loader/renderer
+  byzantine_demo.py simulated CPU poisoned-peer demo core
 scripts/analyze_mcnemar.py
+scripts/demo_byzantine.py
+scripts/replay_trace.py
+examples/schema_repair_demo.py
 experiments/zebralogic_swarm/
   artifacts/        certified 1,000-puzzle report/cases/McNemar/adapters summary
   adapters/         swarm_verifier_lora/ (1.7 MB) + swarm_parser_b_lora/ (1.7 MB)
@@ -86,6 +97,15 @@ pip install "open-neural-bus @ git+https://github.com/jrvrc/open-neural-bus.git@
 pip install -e ".[dev]"          # or ".[eval]" / ".[train]" for GPU roles
 pytest -q
 python experiments/zebralogic_swarm/scripts/reproduce_metrics.py
+```
+
+CPU-only demos / helpers (zero GPU, zero paid API calls):
+
+```bash
+python examples/schema_repair_demo.py
+python scripts/demo_byzantine.py                 # simulated 4-peer CPU demo
+python scripts/replay_trace.py --sample --out /tmp/onb_replay_sample.html
+python -m onb_swarm.bench_stats                  # ZebraLogic 886 / 898 / 917
 ```
 
 Minimal usage of the public package:
@@ -116,6 +136,14 @@ result = run_swarm_puzzle(
 ## Post-certification `unique_sat`-only replacement guard
 
 The certified `917/1,000` run exposed one initially-solved regression (`lgp-test-2x5-9`: an accepted alternative changed `unique_sat → unsat` despite mean verifier log-odds rising `3.15 → 4.075`). `strict_entailment_validator` now requires `candidate.status == "unique_sat"` before replacing any committed `unique_sat` solution, in addition to strictly higher mean entailment log-odds. The guard was added **after** certification with **zero GPU re-spend**; the certified JSON/cases artifacts were not modified and still report `917/1,000`. Future runs will roll back that class of regression (covered by `tests/test_onb_swarm.py::test_unique_sat_replacement_guard_rejects_unsat_with_higher_logodds`).
+
+## Status & honesty matrix
+
+| Status | Scope | Evidence / claim boundary |
+| :--- | :--- | :--- |
+| **Certified on real benchmarks** | ZebraLogicBench `grid_mode` (1,000 puzzles, frozen `Qwen2.5-1.5B-Instruct`) | 886 → 898 → 917 correct (88.6% → 89.8% → 91.7%); overall Arm 3 vs Arm 1 exact McNemar `p = 7.84157e-07`; X-Large Arm 3 vs Arm 2 `14 / 0` fixed/regressed, `p = 0.00012207`; saved artifacts recomputed by `reproduce_metrics.py` and `bench_stats`. |
+| **Bounded / honest negative** | FOLIO held-out validation with the same 1.5B frozen-host stack | EXP-002 36.9% vs frozen Direct 45.3% (no reliable gain over Arm 1, `p = 0.5078`); EXP-004 Arm 1-only negative (`35.5%`, verifier below branch); see `EXPERIMENTS.md`. The EXP-007 Dory2 continuation is in progress on a separate branch; no new EXP-007 result is claimed on this branch. |
+| **CPU-verified / simulated demos** | New `EscalationPolicy`, JSON policy repair oracle (`schema_repair_demo.py`), CPU-only simulated `demo_byzantine.py`, static `replay_trace.py`, `bench_stats` helper | Deterministic CPU unit tests and simulated demos only; `demo_byzantine.py` is explicitly a **simulated CPU fault-tolerance demo** (no GPU model and no benchmark metric claimed). No paid APIs or GPU spend. |
 
 ## Next experiments
 

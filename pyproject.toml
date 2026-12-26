@@ -33,10 +33,12 @@ train = [
 dev = [
     "pytest>=7.4.0",
     "z3-solver>=4.12",
+    "cryptography>=41.0.0",
 ]
 
 [project.scripts]
 onb-swarm-mcnemar = "onb_swarm.mcnemar:main"
+onb-swarm-bench-stats = "onb_swarm.bench_stats:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -44,6 +44,20 @@ from .fol_loop import (
     fol_facts_from_state,
     run_fol_swarm_corpus,
 )
+from .escalation import (
+    ESCALATION_REASONS,
+    EscalationItem,
+    EscalationPolicy,
+    LocalTierBackend,
+    RemoteHttpTierBackend,
+    StageBatchedBackend,
+    TierBackend,
+    TierProposal,
+    list_escalation_rows,
+    matched_random_control,
+    monotonic_rank_validator,
+    run_escalation,
+)
 from .grounding import ClueGroundingAdapter
 from .mcnemar import (
     PAIR_DEFINITIONS,
@@ -80,16 +94,38 @@ from .pheromone import (
     sigmoid,
     strict_entailment_validator,
 )
+from .oracle import Oracle, OracleTool, Verdict, proposal_from_oracle
 from .safety import (
     IdlePassthroughBackend,
     assert_idle_zero_drift,
     idle_backend_decision,
     validate_swarm_fork_contract,
 )
+from .schema_repair import (
+    DEFAULT_BROKEN_POLICY,
+    DEFAULT_POLICY_RULES,
+    DEFAULT_VALID_POLICY,
+    PolicyRepairOracle,
+    PolicyRule,
+)
 from .sync import export_board_packet, import_board_packet, replicate_board
 from .tool import CallableSolverTool
 
 __version__ = "0.1.0"
+
+_BENCH_STATS_EXPORTS = frozenset(
+    {"format_bench_stats", "summarize_escalation_runs", "summarize_zebralogic"}
+)
+
+
+def __getattr__(name: str):
+    # Lazy import keeps ``python -m onb_swarm.bench_stats`` warning-free.
+    if name in _BENCH_STATS_EXPORTS:
+        from . import bench_stats
+
+        return getattr(bench_stats, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = [
     "ClueGroundingAdapter",
@@ -158,4 +194,29 @@ __all__ = [
     "fol_consistency_validator",
     "fol_facts_from_state",
     "run_fol_swarm_corpus",
+    # CPU upgrades: escalation / oracle / bench stats
+    "ESCALATION_REASONS",
+    "EscalationItem",
+    "EscalationPolicy",
+    "LocalTierBackend",
+    "RemoteHttpTierBackend",
+    "StageBatchedBackend",
+    "TierBackend",
+    "TierProposal",
+    "list_escalation_rows",
+    "matched_random_control",
+    "monotonic_rank_validator",
+    "run_escalation",
+    "Oracle",
+    "OracleTool",
+    "Verdict",
+    "proposal_from_oracle",
+    "DEFAULT_BROKEN_POLICY",
+    "DEFAULT_POLICY_RULES",
+    "DEFAULT_VALID_POLICY",
+    "PolicyRepairOracle",
+    "PolicyRule",
+    "format_bench_stats",
+    "summarize_escalation_runs",
+    "summarize_zebralogic",
 ]

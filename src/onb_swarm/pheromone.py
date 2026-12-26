@@ -170,12 +170,15 @@ class CluePheromoneBoard:
         initial_values: Optional[Mapping[int, float]] = None,
         payload: Optional[Mapping[str, Any]] = None,
         kind: str = "zebra_swarm",
+        max_hops: Optional[int] = None,
     ) -> None:
         self.governor.begin_job(
             str(job_id),
             kind=str(kind),
             payload=dict(payload or {}),
-            max_hops=int(self.governor.config.max_hops),
+            max_hops=int(
+                self.governor.config.max_hops if max_hops is None else max_hops
+            ),
         )
         rows = []
         for cid in cids:
