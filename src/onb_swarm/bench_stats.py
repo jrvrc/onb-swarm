@@ -5,9 +5,21 @@ Compares the saved ZebraLogic artifacts as:
 ``Single`` (Arm 1) vs ``Matched-Token best-of-N`` (Arm 2) vs ``Swarm`` (Arm 3)
 
 with exact McNemar two-sided p-values, fixed/regressed discordant counts,
-rollback saves, and mean tokens/item.  Also provides an optional
-``Escalation`` vs ``Random Escalation`` comparison helper for JSONL ablation
-runs.  The helper only reads artifacts; it never modifies them.
+rollback saves, and explicitly scoped token accounting.  Token columns never
+mix incremental/subset numerators with an unrelated item denominator:
+
+* ``full_run_tokens_per_item`` — saved full-run generated tokens per item
+  (Arm 1 includes initial Parser-A + v7.1 repair; Arms 2/3 reconstructed as
+  saved initial Parser-A base + incremental extra decode tokens when the
+  report provides the base split);
+* ``extra_tokens_per_item`` — incremental Arm 2/3 decode tokens divided by all
+  items in the same scope (untouched rows contribute zero);
+* ``extra_tokens_per_spending_item`` — same incremental tokens divided only by
+  rows that actually spent extra tokens (``extra_spending_items_n``).
+
+Also provides an optional ``Escalation`` vs ``Random Escalation`` comparison
+helper for JSONL ablation runs.  The helper only reads artifacts; it never
+modifies them.
 """
 
 from __future__ import annotations
@@ -118,7 +130,9 @@ def arm_summary(
         "n": int(n),
         "correct": int(n_correct),
         "accuracy": (n_correct / n) if n else 0.0,
+        "token_scope": "total_tokens_all_items",
         "total_tokens": total_tokens,
+        "total_tokens_per_item": (total_tokens / n) if n else 0.0,
         "mean_tokens_per_item": (total_tokens / n) if n else 0.0,
         "rollback_saves": (
             int(rollback_saves) if rollback_saves is not None else None
@@ -140,6 +154,68 @@ def compare_arms(
     out["regressed"] = int(stats["regressed_by_A"])
     out["p_value"] = float(stats["exact_two_sided_p"])
     return out
+
+
+def _zebra_token_fields(
+    arm: str,
+    token_values: Sequence[float],
+    n: int,
+    *,
+    base_initial_total: Optional[float],
+) -> Dict[str, Any]:
+    """Build explicit token accounting fields for one arm and one scope.
+
+    ``base_initial_total`` is the saved initial Parser-A base token total for
+    the *same scope*.  It is only available for the overall n=1000 scope from
+    the saved report (saved_generated_tokens_total - saved_repair_tokens);
+    per-bucket base splits are not present in the artifact, so subset full-run
+    totals stay ``None`` instead of being fabricated.
+    """
+    total = float(sum(float(v) for v in token_values))
+    spending = [float(v) for v in token_values if float(v) > 0.0]
+    spending_n = len(spending)
+    if arm == "single":
+        return {
+            "token_metric": "saved_full_run_generated_tokens_total",
+            "token_source_field": "arm1_v7_1_baseline.generated_tokens_total (initial Parser-A + v7.1 repair)",
+            "full_run_tokens_total": total,
+            "full_run_tokens_per_item": (total / n) if n else 0.0,
+            "full_run_denominator_n": int(n),
+            "full_run_basis": "saved v7.1 generated_tokens_total = initial Parser-A + repair",
+            "extra_tokens_total": None,
+            "extra_tokens_per_item": None,
+            "extra_denominator_n": None,
+            "extra_spending_items_n": None,
+            "extra_tokens_per_spending_item": None,
+        }
+    if arm == "matched_best_of_n":
+        source = "spent_tokens / extra_decode_tokens (Artifact: arm2_matched_parser_a_best_of_n)"
+    else:
+        source = "extra_decode_tokens = rewriter_generated_tokens + parser_b_generated_tokens (Artifact: arm3_stigmergic_swarm)"
+    fields: Dict[str, Any] = {
+        "token_metric": "incremental_extra_decode_tokens_over_saved_parser_a_base",
+        "token_source_field": source,
+        "full_run_tokens_total": None,
+        "full_run_tokens_per_item": None,
+        "full_run_denominator_n": None,
+        "full_run_basis": "unavailable: per-bucket saved initial-base token split not present in artifact",
+        "extra_tokens_total": total,
+        "extra_tokens_per_item": (total / n) if n else 0.0,
+        "extra_denominator_n": int(n),
+        "extra_spending_items_n": int(spending_n),
+        "extra_tokens_per_spending_item": (
+            total / spending_n if spending_n else 0.0
+        ),
+    }
+    if base_initial_total is not None and n:
+        reconstructed = float(base_initial_total) + total
+        fields["full_run_tokens_total"] = reconstructed
+        fields["full_run_tokens_per_item"] = reconstructed / n
+        fields["full_run_denominator_n"] = int(n)
+        fields["full_run_basis"] = (
+            "reconstructed: saved initial Parser-A base total + incremental extra decode tokens total"
+        )
+    return fields
 
 
 def summarize_zebralogic(
@@ -182,7 +258,34 @@ def summarize_zebralogic(
         else int(rollback_rounds_from_cases)
     )
 
-    def build(selected: Sequence[Mapping[str, Any]]) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    # Read the saved Arm 1 accounting fields from the report; do not hardcode.
+    arm1_report: Mapping[str, Any] = {}
+    if isinstance(report, Mapping):
+        arms_report = report.get("arms")
+        if isinstance(arms_report, Mapping):
+            arm1_report = arms_report.get("arm1_single_cartridge_v7_1") or {}
+    saved_generated_total = (
+        arm1_report.get("saved_generated_tokens_total")
+        if isinstance(arm1_report, Mapping)
+        else None
+    )
+    saved_repair_tokens = (
+        arm1_report.get("saved_repair_generated_tokens")
+        if isinstance(arm1_report, Mapping)
+        else None
+    )
+    base_initial_total: Optional[float] = None
+    if saved_generated_total is not None and saved_repair_tokens is not None:
+        base_initial_total = _number(saved_generated_total) - _number(
+            saved_repair_tokens
+        )
+
+    def build(
+        selected: Sequence[Mapping[str, Any]],
+        *,
+        is_overall: bool,
+    ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        n = len(selected)
         correctness: Dict[str, List[bool]] = {}
         tokens: Dict[str, List[float]] = {}
         for arm in ("single", "matched_best_of_n", "swarm"):
@@ -190,17 +293,39 @@ def summarize_zebralogic(
                 _is_correct(_row_arm(row, _ARM_KEYS[arm])) for row in selected
             ]
             tokens[arm] = [_token_value(row, arm) for row in selected]
+        selected_rollback_rounds = sum(
+            _rollback_rounds_from_case(row) for row in selected
+        )
         arms: Dict[str, Any] = {}
         for arm in ("single", "matched_best_of_n", "swarm"):
-            arms[arm] = {
+            correct_n = sum(1 for value in correctness[arm] if bool(value))
+            arm_entry: Dict[str, Any] = {
                 "label": _LABELS[arm],
-                **arm_summary(
-                    correctness[arm],
+                "n": int(n),
+                "correct": int(correct_n),
+                "accuracy": (correct_n / n) if n else 0.0,
+                "rollback_saves": (
+                    rollback_saves if (is_overall and arm == "swarm") else None
+                ),
+                "rollback_rounds": (
+                    rollback_rounds
+                    if (is_overall and arm == "swarm")
+                    else (
+                        int(selected_rollback_rounds)
+                        if arm == "swarm"
+                        else None
+                    )
+                ),
+                **_zebra_token_fields(
+                    arm,
                     tokens[arm],
-                    rollback_saves=rollback_saves if arm == "swarm" else None,
-                    rollback_rounds=rollback_rounds if arm == "swarm" else None,
+                    n,
+                    base_initial_total=(
+                        base_initial_total if is_overall else None
+                    ),
                 ),
             }
+            arms[arm] = arm_entry
         comparisons: Dict[str, Any] = {}
         for name, a_arm, b_arm in (
             ("best_of_n_vs_single", "matched_best_of_n", "single"),
@@ -210,18 +335,24 @@ def summarize_zebralogic(
             comp = compare_arms(correctness[a_arm], correctness[b_arm])
             comp["arm_A"] = _LABELS[a_arm]
             comp["arm_B"] = _LABELS[b_arm]
-            comp["mean_tokens_per_item_A"] = (
-                sum(tokens[a_arm]) / len(tokens[a_arm]) if tokens[a_arm] else 0.0
-            )
-            comp["mean_tokens_per_item_B"] = (
-                sum(tokens[b_arm]) / len(tokens[b_arm]) if tokens[b_arm] else 0.0
+            comp["full_run_tokens_per_item_A"] = arms[a_arm][
+                "full_run_tokens_per_item"
+            ]
+            comp["full_run_tokens_per_item_B"] = arms[b_arm][
+                "full_run_tokens_per_item"
+            ]
+            comp["extra_tokens_per_item_A"] = arms[a_arm]["extra_tokens_per_item"]
+            comp["extra_tokens_per_item_B"] = arms[b_arm]["extra_tokens_per_item"]
+            comp["token_comparison_note"] = (
+                "full_run_tokens_per_item_A/B only populated when both arms have same-scope full-run totals; "
+                "extra_tokens_per_item_A/B are Arm 2/3 incremental metrics"
             )
             comparisons[name] = comp
         return arms, comparisons
 
-    overall_arms, overall_comparisons = build(rows)
+    overall_arms, overall_comparisons = build(rows, is_overall=True)
     subset = [row for row in rows if row.get("complexity_bucket") == size_bucket]
-    subset_arms, subset_comparisons = build(subset)
+    subset_arms, subset_comparisons = build(subset, is_overall=False)
 
     return {
         "schema": BENCH_STATS_SCHEMA,
@@ -238,10 +369,39 @@ def summarize_zebralogic(
         },
         "rollback_saves": rollback_saves,
         "rollback_rounds": rollback_rounds,
+        "token_accounting": {
+            "saved_generated_tokens_total": (
+                _number(saved_generated_total)
+                if saved_generated_total is not None
+                else None
+            ),
+            "saved_repair_generated_tokens": (
+                _number(saved_repair_tokens)
+                if saved_repair_tokens is not None
+                else None
+            ),
+            "saved_initial_parser_a_base_tokens_total": base_initial_total,
+            "full_run_reconstruction_formula": (
+                "saved_initial_parser_a_base_tokens_total + extra_tokens_total"
+            ),
+            "single_scope": (
+                "full saved v7.1 generated_tokens_total = initial Parser-A + repair tokens per puzzle; denominator n in scope"
+            ),
+            "arm2_scope": (
+                "incremental best-of-N extra decode tokens over saved initial Parser-A base; zero on untouched unique_sat rows"
+            ),
+            "arm3_scope": (
+                "incremental swarm extra decode tokens (rewriter + parser_b) over saved initial Parser-A base; zero on skipped rows"
+            ),
+            "subset_note": (
+                "per-bucket saved initial-base/repair token split is not present in artifact, so Arm 2/3 subset full_run totals are None; use extra_tokens_per_item with matching denominator_n or extra_tokens_per_spending_item with extra_spending_items_n"
+            ),
+        },
         "artifact_fields": {
-            "single_tokens": "generated_tokens_total saved per puzzle",
-            "best_of_n_tokens": "spent_tokens (matched extra decode tokens)",
-            "swarm_tokens": "extra_decode_tokens (rewriter + parser_b)",
+            "single_tokens": "arm1_v7_1_baseline.generated_tokens_total = saved initial Parser-A + v7.1 repair generated tokens per puzzle (full saved run)",
+            "best_of_n_tokens": "arm2_matched_parser_a_best_of_n.spent_tokens / extra_decode_tokens = incremental decode tokens over saved Parser-A base (0 on 891 untouched unique_sat rows)",
+            "swarm_tokens": "arm3_stigmergic_swarm.extra_decode_tokens = rewriter_generated_tokens + parser_b_generated_tokens incremental over saved Parser-A base (0 on 789 skipped rows)",
+            "base_initial_tokens_total": "report arms.arm1_single_cartridge_v7_1.saved_generated_tokens_total - saved_repair_generated_tokens",
         },
     }
 
@@ -316,12 +476,65 @@ def summarize_escalation_runs(
     }
 
 
+def _fmt_optional(value: Any, fmt: str = ".3f") -> str:
+    if value is None:
+        return "n/a"
+    try:
+        return format(float(value), fmt)
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def _append_zebra_arm_table(
+    lines: List[str],
+    title: str,
+    arms: Mapping[str, Any],
+    *,
+    show_rollback: bool = True,
+) -> None:
+    lines.append("")
+    lines.append(title)
+    if show_rollback:
+        lines.append(
+            f"{'Arm':<26} {'Correct':>10} {'Acc':>7} {'full_run_tok/item':>18} "
+            f"{'extra_tok/item':>15} {'extra_tok/spend_item (spend_n)':>32} {'Rollback saves':>14}"
+        )
+    else:
+        lines.append(
+            f"{'Arm':<26} {'Correct':>10} {'Acc':>7} {'full_run_tok/item':>18} "
+            f"{'extra_tok/item':>15} {'extra_tok/spend_item (spend_n)':>32}"
+        )
+    for key in ("single", "matched_best_of_n", "swarm"):
+        arm = arms.get(key) or {}
+        fr = _fmt_optional(arm.get("full_run_tokens_per_item"))
+        extra = arm.get("extra_tokens_per_item")
+        extra_s = "-" if extra is None else f"{float(extra):.3f}"
+        per_spend = arm.get("extra_tokens_per_spending_item")
+        spend_n = arm.get("extra_spending_items_n")
+        if per_spend is None:
+            spend_s = "-"
+        else:
+            spend_s = f"{float(per_spend):.3f} (n={spend_n})"
+        rb = arm.get("rollback_saves")
+        row = (
+            f"{arm.get('label', key):<26} "
+            f"{arm.get('correct', 0):>4}/{arm.get('n', 0):<5} "
+            f"{float(arm.get('accuracy', 0.0)) * 100:>6.1f}% "
+            f"{fr:>18} "
+            f"{extra_s:>15} "
+            f"{spend_s:>32}"
+        )
+        if show_rollback:
+            row += f" {(str(rb) if rb is not None else '-'):>14}"
+        lines.append(row)
+
+
 def format_bench_stats(summary: Mapping[str, Any]) -> str:
     lines: List[str] = []
     if summary.get("mode") == "escalation_vs_random":
         lines.append("CPU benchmark summary: Escalation vs Random Escalation")
         lines.append(
-            f"{'Arm':<26} {'Correct':>10} {'Acc':>8} {'Mean tokens/item':>18} {'Rollback saves':>15}"
+            f"{'Arm':<26} {'Correct':>10} {'Acc':>7} {'Tokens/item (all rows)':>22} {'Rollback saves':>15}"
         )
         for key in ("escalation", "random_escalation"):
             arm = (summary.get("arms") or {})[key]
@@ -329,8 +542,8 @@ def format_bench_stats(summary: Mapping[str, Any]) -> str:
             lines.append(
                 f"{arm['label']:<26} "
                 f"{arm['correct']:>4}/{arm['n']:<5} "
-                f"{arm['accuracy'] * 100:>7.1f}% "
-                f"{arm['mean_tokens_per_item']:>18.3f} "
+                f"{arm['accuracy'] * 100:>6.1f}% "
+                f"{arm['mean_tokens_per_item']:>22.3f} "
                 f"{(str(rb) if rb is not None else '-'):>15}"
             )
         comp = summary.get("comparison") or {}
@@ -343,19 +556,12 @@ def format_bench_stats(summary: Mapping[str, Any]) -> str:
         return "\n".join(lines)
 
     lines.append("CPU benchmark summary: Single vs Matched-Token best-of-N vs Swarm")
-    lines.append(
-        f"{'Arm':<26} {'Correct':>10} {'Acc':>8} {'Mean tokens/item':>18} {'Rollback saves':>15}"
+    _append_zebra_arm_table(
+        lines,
+        f"Overall (n={summary.get('n_items', 0)})",
+        summary.get("arms") or {},
+        show_rollback=True,
     )
-    for key in ("single", "matched_best_of_n", "swarm"):
-        arm = (summary.get("arms") or {})[key]
-        rb = arm.get("rollback_saves")
-        lines.append(
-            f"{arm['label']:<26} "
-            f"{arm['correct']:>4}/{arm['n']:<5} "
-            f"{arm['accuracy'] * 100:>7.1f}% "
-            f"{arm['mean_tokens_per_item']:>18.3f} "
-            f"{(str(rb) if rb is not None else '-'):>15}"
-        )
 
     def append_comparisons(
         title: str,
@@ -365,7 +571,7 @@ def format_bench_stats(summary: Mapping[str, Any]) -> str:
         lines.append(f"{title}: exact McNemar paired comparisons")
         lines.append(
             f"{'Comparison':<34} {'A vs B':>13} {'fixed / regressed':>18} "
-            f"{'p (two-sided)':>14} {'tokens/item A/B':>18}"
+            f"{'p (two-sided)':>14}"
         )
         for name in (
             "best_of_n_vs_single",
@@ -379,21 +585,56 @@ def format_bench_stats(summary: Mapping[str, Any]) -> str:
                 f"{name:<34} "
                 f"{comp['arm_A_correct']:>4} vs {comp['arm_B_correct']:<4} "
                 f"{comp['fixed']:>8} / {comp['regressed']:<7} "
-                f"{comp['p_value']:>14.6g} "
-                f"{comp['mean_tokens_per_item_A']:>8.3f}/{comp['mean_tokens_per_item_B']:.3f}"
+                f"{comp['p_value']:>14.6g}"
             )
 
     append_comparisons("Overall", summary.get("comparisons") or {})
     bucket = str(summary.get("size_bucket", "X-Large"))
     if bucket in summary:
-        append_comparisons(
-            f"{bucket} (n={(summary.get(bucket) or {}).get('n_items', 0)})",
-            (summary.get(bucket) or {}).get("comparisons") or {},
+        subset = summary.get(bucket) or {}
+        _append_zebra_arm_table(
+            lines,
+            f"{bucket} subset (n={subset.get('n_items', 0)})",
+            subset.get("arms") or {},
+            show_rollback=False,
         )
+        append_comparisons(
+            f"{bucket} (n={subset.get('n_items', 0)})",
+            subset.get("comparisons") or {},
+        )
+    accounting = summary.get("token_accounting") or {}
+    base_total = accounting.get("saved_initial_parser_a_base_tokens_total")
+    lines.append("")
+    lines.append("Token accounting (scoped; no incremental/subset tokens divided by unrelated n):")
+    def _intish(value: Any) -> str:
+        if value is None:
+            return "n/a"
+        try:
+            num = float(value)
+            return str(int(num)) if num.is_integer() else f"{num:.3f}"
+        except (TypeError, ValueError):
+            return str(value)
+
+    lines.append(
+        "  Single full_run_tok/item = saved v7.1 generated_tokens_total "
+        "(initial Parser-A + repair) / n in scope; "
+        f"overall {_intish(accounting.get('saved_generated_tokens_total'))} saved total "
+        f"- {_intish(accounting.get('saved_repair_generated_tokens'))} repair = "
+        f"{_intish(base_total)} initial base."
+    )
+    lines.append(
+        "  Arm 2/3 full_run_tok/item = saved initial Parser-A base + incremental extra decode tokens "
+        "/ overall n=1000 (generated tokens only; prompt/verifier forward tokens excluded); "
+        "X-Large base split is not in artifact -> n/a (not fabricated)."
+    )
+    lines.append(
+        "  Arm 2/3 extra_tok/item = incremental extra decode tokens / all items in scope (zeros included); "
+        "extra_tok/spend_item = same tokens / only items spending >0 (spend_n shown)."
+    )
     if summary.get("rollback_saves") is not None or summary.get("rollback_rounds") is not None:
         lines.append("")
         lines.append(
-            "Rollback saves (unique_sat state preserved): "
+            "Rollback saves (unique_sat state preserved, overall): "
             f"{summary.get('rollback_saves')}; rollback rounds: {summary.get('rollback_rounds')}"
         )
     return "\n".join(lines)

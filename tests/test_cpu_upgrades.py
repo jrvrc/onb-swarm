@@ -736,9 +736,9 @@ def test_bench_stats_reproduces_saved_zebralogic_numbers_without_mutation():
     assert summary["arms"]["single"]["correct"] == 886
     assert summary["arms"]["matched_best_of_n"]["correct"] == 898
     assert summary["arms"]["swarm"]["correct"] == 917
-    assert summary["arms"]["single"]["mean_tokens_per_item"] == pytest.approx(221.408)
-    assert summary["arms"]["matched_best_of_n"]["mean_tokens_per_item"] == pytest.approx(36.211)
-    assert summary["arms"]["swarm"]["mean_tokens_per_item"] == pytest.approx(36.214)
+    assert summary["arms"]["single"]["full_run_tokens_per_item"] == pytest.approx(221.408)
+    assert summary["arms"]["matched_best_of_n"]["extra_tokens_per_item"] == pytest.approx(36.211)
+    assert summary["arms"]["swarm"]["extra_tokens_per_item"] == pytest.approx(36.214)
     assert summary["rollback_saves"] == 67
     assert summary["rollback_rounds"] == 152
 
@@ -753,7 +753,111 @@ def test_bench_stats_reproduces_saved_zebralogic_numbers_without_mutation():
     assert "14 / 0" in text
     assert "0.00012207" in text
     assert "Rollback saves" in text and "67" in text
-    assert "Mean tokens/item" in text
+    assert "full_run_tok/item" in text
+    assert "extra_tok/item" in text
+    assert "extra_tok/spend_item" in text
+    assert "Mean tokens/item" not in text
+
+
+def test_bench_stats_token_numerator_and_denominator_share_scope_and_metric():
+    cases = (
+        REPO_ROOT
+        / "experiments"
+        / "zebralogic_swarm"
+        / "artifacts"
+        / "swarm_zebralogic1000_modal.cases.jsonl"
+    )
+    summary = summarize_zebralogic(cases)
+    overall_n = summary["n_items"]
+    assert overall_n == 1000
+
+    for scope_name, scope, expected_n in (
+        ("overall", summary, 1000),
+        ("X-Large", summary["X-Large"], 200),
+    ):
+        assert scope["n_items"] == expected_n
+        for arm_name, arm in scope["arms"].items():
+            assert arm["n"] == expected_n
+            # The old ambiguous generic field must not come back for Zebra arms.
+            assert "mean_tokens_per_item" not in arm, (scope_name, arm_name)
+            full_total = arm["full_run_tokens_total"]
+            full_per_item = arm["full_run_tokens_per_item"]
+            if full_per_item is not None:
+                assert arm["full_run_denominator_n"] == expected_n
+                assert full_total is not None
+                assert full_total / arm["full_run_denominator_n"] == pytest.approx(
+                    full_per_item
+                )
+            if arm_name in ("matched_best_of_n", "swarm"):
+                assert full_per_item is None or arm["full_run_denominator_n"] == expected_n
+                assert arm["extra_denominator_n"] == expected_n
+                assert arm["extra_tokens_total"] / arm["extra_denominator_n"] == pytest.approx(
+                    arm["extra_tokens_per_item"]
+                )
+                assert arm["extra_spending_items_n"] is not None
+                assert 0 < arm["extra_spending_items_n"] <= expected_n
+                assert (
+                    arm["extra_tokens_total"] / arm["extra_spending_items_n"]
+                    == pytest.approx(arm["extra_tokens_per_spending_item"])
+                )
+                # Incremental tokens must never equal the full-run saved total.
+                if full_per_item is not None:
+                    assert arm["extra_tokens_per_item"] != pytest.approx(
+                        full_per_item
+                    )
+
+    # Overall full-run totals are reconstructible from saved artifact fields:
+    # saved initial Parser-A base (221,408 - 11,194 = 210,214) + extra tokens.
+    assert summary["token_accounting"]["saved_generated_tokens_total"] == pytest.approx(221408)
+    assert summary["token_accounting"]["saved_repair_generated_tokens"] == pytest.approx(11194)
+    assert summary["token_accounting"][
+        "saved_initial_parser_a_base_tokens_total"
+    ] == pytest.approx(210214)
+    assert summary["arms"]["single"]["full_run_tokens_total"] == pytest.approx(221408)
+    assert summary["arms"]["matched_best_of_n"]["full_run_tokens_total"] == pytest.approx(
+        210214 + 36211
+    )
+    assert summary["arms"]["matched_best_of_n"]["full_run_tokens_per_item"] == pytest.approx(
+        246.425
+    )
+    assert summary["arms"]["swarm"]["full_run_tokens_total"] == pytest.approx(
+        210214 + 36214
+    )
+    assert summary["arms"]["swarm"]["full_run_tokens_per_item"] == pytest.approx(246.428)
+    assert summary["arms"]["matched_best_of_n"]["extra_spending_items_n"] == 109
+    assert summary["arms"]["matched_best_of_n"]["extra_tokens_per_spending_item"] == pytest.approx(
+        36211 / 109
+    )
+    assert summary["arms"]["swarm"]["extra_spending_items_n"] == 211
+    assert summary["arms"]["swarm"]["extra_tokens_per_spending_item"] == pytest.approx(
+        36214 / 211
+    )
+
+    # Subset: Arm 2/3 full-run totals are NOT fabricated from an unknown base;
+    # incremental tokens divide by X-Large n=200 or by spending n=61/89 only.
+    xl = summary["X-Large"]
+    assert xl["arms"]["single"]["full_run_tokens_per_item"] == pytest.approx(439.100)
+    assert xl["arms"]["matched_best_of_n"]["full_run_tokens_per_item"] is None
+    assert xl["arms"]["swarm"]["full_run_tokens_per_item"] is None
+    assert xl["arms"]["matched_best_of_n"]["extra_tokens_per_item"] == pytest.approx(126.075)
+    assert xl["arms"]["matched_best_of_n"]["extra_spending_items_n"] == 61
+    assert xl["arms"]["matched_best_of_n"]["extra_tokens_per_spending_item"] == pytest.approx(
+        25215 / 61
+    )
+    assert xl["arms"]["swarm"]["extra_tokens_per_item"] == pytest.approx(112.345)
+    assert xl["arms"]["swarm"]["extra_spending_items_n"] == 89
+    assert xl["arms"]["swarm"]["extra_tokens_per_spending_item"] == pytest.approx(
+        22469 / 89
+    )
+
+    text = format_bench_stats(summary)
+    lines = text.splitlines()
+    swarm_line = next(line for line in lines if line.startswith("Swarm"))
+    best_of_n_line = next(line for line in lines if line.startswith("Matched-Token best-of-N"))
+    # Clearly labelled columns show full-run total vs incremental extra tokens.
+    assert "246.425" in best_of_n_line and "36.211" in best_of_n_line and "332.211" in best_of_n_line
+    assert "246.428" in swarm_line and "36.214" in swarm_line and "171.630" in swarm_line
+    assert "n/a" in text  # X-Large Arm 2/3 full-run base split unavailable
 
 
 def test_bench_stats_optional_escalation_vs_random_comparison():
