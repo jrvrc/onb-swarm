@@ -7245,13 +7245,22 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         raise GateFailure(
             f"missing {gates_path}; run --stage train (hard dev_val gates) before --stage eval"
         )
+    gate_override_used = False
     if not gates.get("gates_passed"):
-        raise GateFailure(f"hard dev_val gates did not pass: {gates.get('failures')}")
+        if not bool(getattr(args, "eval_allow_failed_gates", False)):
+            raise GateFailure(f"hard dev_val gates did not pass: {gates.get('failures')}")
+        gate_override_used = True
+        logger.log(
+            "eval: WARNING explicit --eval-allow-failed-gates override; "
+            f"gates_passed=false failures={gates.get('failures')} "
+            "(proceeding honestly with recorded failed-gate provenance)"
+        )
     tau_flag = float(gates["inverse_verifier_dev"]["tau_flag"])
     hybrid_gate = bool(gates.get("hybrid_direct_fallback_gate_passed"))
     logger.log(
         f"eval: start dry_run={args.dry_run} tau_flag={tau_flag:.6f} "
-        f"hybrid_fallback_gate={hybrid_gate} bridge_proposer={not args.disable_bridge_proposer}"
+        f"hybrid_fallback_gate={hybrid_gate} bridge_proposer={not args.disable_bridge_proposer} "
+        f"gate_override_used={gate_override_used}"
     )
 
     dataset = _load_eval_dataset(args, ctx)
@@ -8094,6 +8103,8 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         "gates": {
             "path": str(gates_path),
             "gates_passed": bool(gates.get("gates_passed")),
+            "gate_override_used": bool(gate_override_used),
+            "failures": list(gates.get("failures") or []),
             "formalizer_a_sanity_pass_rate": gates.get("formalizer_a_dev", {}).get("sanity_pass_rate"),
             "formalizer_b_sanity_pass_rate": gates.get("formalizer_b_dev", {}).get("sanity_pass_rate"),
             "verifier_rejection": gates.get("inverse_verifier_dev", {}).get("hard_negative_rejection"),
@@ -8157,6 +8168,8 @@ def _run_eval(args: argparse.Namespace, ctx: Dict[str, Any]) -> Dict[str, Any]:
         },
         "tau_flag": float(tau_flag),
         "gates_passed": bool(gates.get("gates_passed")),
+        "gate_override_used": bool(gate_override_used),
+        "gate_failures": list(gates.get("failures") or []),
         "timing": eval_report["timing"],
     }
     _save_json(artifacts_dir / "exp007_dory2_summary.json", summary)
@@ -8471,6 +8484,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--disable-bridge-proposer", action="store_true")
     p.add_argument("--max-bridge-axioms", type=int, default=3)
     p.add_argument("--disable-arm2", action="store_true")
+    p.add_argument(
+        "--eval-allow-failed-gates",
+        action="store_true",
+        help="explicitly run eval when hard dev gates failed, recording failure provenance",
+    )
     p.add_argument(
         "--eval-shard",
         default="",

@@ -1301,6 +1301,8 @@ def test_verifier_mutation_weighted_loss_helpers():
         runner._parse_verifier_mutation_weights('{"swapped_args": -1}')
     with pytest.raises(ValueError):
         runner._parse_verifier_mutation_weights('[1, 2]')
+    parser_args = runner.build_arg_parser().parse_args(["--eval-allow-failed-gates"])
+    assert parser_args.eval_allow_failed_gates is True
 
     # Weighted binary CE: reduce over two examples with positive weight 1 and
     # negative weight 2; compare to manual per-example CE weighting.

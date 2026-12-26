@@ -168,6 +168,10 @@ single-GPU / dual-T4 training ETA projections.
   mutation-aware per-example BCE weights to Verifier negatives; rows align with
   `exp003_prepared_v2.json` `verifier_train_pairs`. Empty map + unit defaults
   keeps the legacy uniform example-mean BCE path exactly.
+- `--eval-allow-failed-gates` is an explicit, honest provenance override for
+  running eval on a best-AUC checkpoint when the hard dev gate remains below
+  threshold; eval artifacts record `gates_passed=false`,
+  `gate_override_used=true`, and the exact failure list. It is off by default.
 - `--cache-h-core --h-core-cache-dir /tmp/exp007_h_core_cache` builds/reuses the
   float16 frozen-prelude+core cache for Verifier training; keep the cache
   outside `work_dir` so it is not downloaded as a kernel output.
