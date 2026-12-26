@@ -5505,8 +5505,8 @@ def _role_specs(args: argparse.Namespace) -> List[Tuple[str, str, int, float, fl
         (
             "inverse_verifier",
             "verifier_train",
-            8,
-            16.0,
+            int(getattr(args, "verifier_rank", 8) or 8),
+            float(getattr(args, "verifier_alpha", 16.0) or 16.0),
             0.0,
             int(args.seed) + 6,
             int(args.epochs_verifier),
@@ -8181,6 +8181,18 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--continue-verifier",
         action="store_true",
         help="continue inverse Verifier from a completed state to --epochs-verifier",
+    )
+    p.add_argument(
+        "--verifier-rank",
+        type=int,
+        default=8,
+        help="LoRA rank for the inverse Verifier role (default 8)",
+    )
+    p.add_argument(
+        "--verifier-alpha",
+        type=float,
+        default=16.0,
+        help="LoRA alpha for the inverse Verifier role (default 16.0)",
     )
     p.add_argument(
         "--verifier-continue-lr",

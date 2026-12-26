@@ -1276,6 +1276,21 @@ def test_verifier_continuation_lr_schedule_and_audit_helpers():
     assert audit["false_alarm_stats"]["n"] == 1
     assert audit["false_alarm_stats"]["quantifiers_mean"] >= 1.0
 
+    base_role_args = SimpleNamespace(
+        seed=20261225,
+        epochs_formalizer_a=1,
+        epochs_formalizer_b=1,
+        epochs_verifier=1,
+        lr_formalizer=3e-4,
+        lr_verifier=1e-4,
+    )
+    spec_default = {x[0]: x for x in runner._role_specs(base_role_args)}["inverse_verifier"]
+    assert spec_default[2] == 8 and spec_default[3] == 16.0
+    base_role_args.verifier_rank = 16
+    base_role_args.verifier_alpha = 32.0
+    spec_r16 = {x[0]: x for x in runner._role_specs(base_role_args)}["inverse_verifier"]
+    assert spec_r16[2] == 16 and spec_r16[3] == 32.0
+
 
 def test_continue_completed_verifier_epochs_dry_run(tmp_path):
     from scripts import kaggle_dory2_folio as runner

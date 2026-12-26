@@ -160,6 +160,9 @@ single-GPU / dual-T4 training ETA projections.
   saved adapter/optimizer/state using cosine decay without warmup over the
   planned continuation epochs. Formalizer A/B states remain `completed=true`
   and are never retrained.
+- `--verifier-rank` / `--verifier-alpha` set the Verifier LoRA geometry
+  (defaults `8` / `16.0`; e.g. `--verifier-rank 16 --verifier-alpha 32`
+  keeps the same alpha/r=2 scaling for an r=16 gate-recovery ablation).
 - `--cache-h-core --h-core-cache-dir /tmp/exp007_h_core_cache` builds/reuses the
   float16 frozen-prelude+core cache for Verifier training; keep the cache
   outside `work_dir` so it is not downloaded as a kernel output.
