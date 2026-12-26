@@ -1,6 +1,8 @@
-![Open Neural Bus architecture diagram](docs/architecture.svg)
-
 # onb-swarm
+
+**Why it's cheap to try:** keep one model loaded and store each agent's memory in a plain SQLite database. A small team can run a multi-agent simulation without renting a bigger machine for every agent it adds. The GPU runs were tested on NVIDIA T4 and L4, so a 16 GB GPU such as an RTX 3090 should be enough to replicate.
+
+![Open Neural Bus architecture diagram](docs/architecture.svg)
 
 **Emergent & stigmergic multi-role swarm lab built on [`open-neural-bus>=1.1.0`](https://github.com/jrvrc/open-neural-bus).**
 
