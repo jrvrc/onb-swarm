@@ -1,6 +1,6 @@
 # onb-swarm
 
-**Why it's cheap to try:** keep one model loaded and store each agent's memory in a plain SQLite database. A small team can run a multi-agent simulation without renting a bigger machine for every agent it adds. The GPU runs were tested on NVIDIA T4 and L4, so a 16 GB GPU such as an RTX 3090 should be enough to replicate.
+**Why it's cheap to try:** the swarm loads a single model and keeps each role's state in SQLite, so extra agents reuse the same weights rather than requiring their own machine. That makes multi-agent experiments affordable for small teams. Tested on NVIDIA T4 and L4; a 16 GB GPU such as an RTX 3090 should be enough to reproduce the runs.
 
 ![Open Neural Bus architecture diagram](docs/architecture.svg)
 
