@@ -95,6 +95,9 @@ from .pheromone import (
     strict_entailment_validator,
 )
 from .oracle import Oracle, OracleTool, Verdict, proposal_from_oracle
+from .code_oracle import CodeTestOracle
+from .arg_order_check import check_argument_order
+from .bundle_check import check_bundle, format_bundle_result
 from .safety import (
     IdlePassthroughBackend,
     assert_idle_zero_drift,
@@ -211,6 +214,10 @@ __all__ = [
     "OracleTool",
     "Verdict",
     "proposal_from_oracle",
+    "CodeTestOracle",
+    "check_argument_order",
+    "check_bundle",
+    "format_bundle_result",
     "DEFAULT_BROKEN_POLICY",
     "DEFAULT_POLICY_RULES",
     "DEFAULT_VALID_POLICY",
