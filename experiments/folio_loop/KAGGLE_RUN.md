@@ -163,6 +163,11 @@ single-GPU / dual-T4 training ETA projections.
 - `--verifier-rank` / `--verifier-alpha` set the Verifier LoRA geometry
   (defaults `8` / `16.0`; e.g. `--verifier-rank 16 --verifier-alpha 32`
   keeps the same alpha/r=2 scaling for an r=16 gate-recovery ablation).
+- `--verifier-mutation-weights-json '{"swapped_args":2.5,...}'` (plus
+  `--verifier-mutation-default-weight`, `--verifier-positive-weight`) applies
+  mutation-aware per-example BCE weights to Verifier negatives; rows align with
+  `exp003_prepared_v2.json` `verifier_train_pairs`. Empty map + unit defaults
+  keeps the legacy uniform example-mean BCE path exactly.
 - `--cache-h-core --h-core-cache-dir /tmp/exp007_h_core_cache` builds/reuses the
   float16 frozen-prelude+core cache for Verifier training; keep the cache
   outside `work_dir` so it is not downloaded as a kernel output.

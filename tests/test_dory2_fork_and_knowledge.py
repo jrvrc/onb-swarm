@@ -1292,6 +1292,69 @@ def test_verifier_continuation_lr_schedule_and_audit_helpers():
     assert spec_r16[2] == 16 and spec_r16[3] == 32.0
 
 
+def test_verifier_mutation_weighted_loss_helpers():
+    from scripts import kaggle_dory2_folio as runner
+
+    parsed = runner._parse_verifier_mutation_weights('{"swapped_args": 2.5, "and_to_or": 2.0}')
+    assert parsed == {"swapped_args": 2.5, "and_to_or": 2.0}
+    with pytest.raises(ValueError):
+        runner._parse_verifier_mutation_weights('{"swapped_args": -1}')
+    with pytest.raises(ValueError):
+        runner._parse_verifier_mutation_weights('[1, 2]')
+
+    # Weighted binary CE: reduce over two examples with positive weight 1 and
+    # negative weight 2; compare to manual per-example CE weighting.
+    logits = torch.tensor([[2.0, -1.0], [-2.0, 1.0]], dtype=torch.float32)
+    labels = torch.tensor([0, 1], dtype=torch.long)
+    loss_sum, n_weight, loss = runner._verifier_binary_loss(
+        logits,
+        labels,
+        batch_idxs=[0, 1],
+        row_loss_weights=[1.0, 2.0],
+        use_weighted=True,
+    )
+    per = torch.nn.functional.cross_entropy(logits, labels, reduction="none")
+    expected_sum = per[0] * 1.0 + per[1] * 2.0
+    assert torch.allclose(loss_sum, expected_sum)
+    assert math.isclose(n_weight, 3.0)
+    assert torch.allclose(loss, expected_sum / 3.0)
+    loss_sum_u, n_u, loss_u = runner._verifier_binary_loss(
+        logits,
+        labels,
+        batch_idxs=[0, 1],
+        row_loss_weights=[1.0, 1.0],
+        use_weighted=False,
+    )
+    assert torch.allclose(loss_sum_u, per.sum())
+    assert math.isclose(n_u, 2.0)
+    assert torch.allclose(loss_u, per.sum() / 2.0)
+
+    # Align weights with real prepared train pairs (7000 rows) and mutation map.
+    import json as _json
+
+    train_path = runner.DEFAULT_DATA_DIR / "exp006_dory2_verifier_train.jsonl"
+    rows = [ _json.loads(line) for line in train_path.read_text(encoding="utf-8").splitlines() ]
+    args = SimpleNamespace(
+        data_dir=str(runner.DEFAULT_DATA_DIR),
+        verifier_mutation_weights_json='{"swapped_args": 2.5}',
+        verifier_mutation_default_weight=1.0,
+        verifier_positive_weight=1.0,
+    )
+    weights, info = runner._verifier_row_loss_weights(rows, args)
+    assert len(weights) == len(rows) == 7000
+    assert info["weighted"] is True and info["mutation_alignment"] is True
+    assert info["n_positive"] == 3500 and info["n_negative"] == 3500
+    assert info["mutation_counts"].get("swapped_args", 0) > 0
+    assert info["negative_weight_sum"] > 3500.0
+    # Positive rows stay at 1.0; swapped_args negatives get 2.5.
+    assert all(w == 1.0 for r, w in zip(rows, weights) if str(r["label"]).upper() == "YES")
+    assert any(w == 2.5 for r, w in zip(rows, weights) if str(r["label"]).upper() == "NO")
+    # Empty map + unit defaults returns exactly the legacy unweighted path.
+    args0 = SimpleNamespace(data_dir=str(runner.DEFAULT_DATA_DIR))
+    w0, info0 = runner._verifier_row_loss_weights(rows[:2], args0)
+    assert w0 == [1.0, 1.0] and info0["weighted"] is False
+
+
 def test_continue_completed_verifier_epochs_dry_run(tmp_path):
     from scripts import kaggle_dory2_folio as runner
 

@@ -3517,6 +3517,156 @@ def _verifier_rows_for(path: Path, limit: Optional[int] = None) -> List[Dict[str
     return rows
 
 
+def _parse_verifier_mutation_weights(raw: Any) -> Dict[str, float]:
+    if not raw:
+        return {}
+    if isinstance(raw, Mapping):
+        obj = dict(raw)
+    else:
+        try:
+            obj = json.loads(str(raw))
+        except Exception as exc:
+            raise ValueError(f"invalid --verifier-mutation-weights-json: {exc}") from exc
+    if not isinstance(obj, Mapping):
+        raise ValueError("--verifier-mutation-weights-json must be a JSON object")
+    out: Dict[str, float] = {}
+    for key, val in obj.items():
+        w = float(val)
+        if not math.isfinite(w) or w < 0.0:
+            raise ValueError(f"invalid mutation weight for {key!r}: {val!r}")
+        out[str(key)] = w
+    return out
+
+
+def _verifier_row_loss_weights(
+    rows: Sequence[Mapping[str, Any]],
+    args: argparse.Namespace,
+    *,
+    logger: Any = None,
+) -> Tuple[List[float], Dict[str, Any]]:
+    """Optional mutation-aware per-example loss weights for Verifier training.
+
+    Training rows are aligned with ``exp003_prepared_v2.json`` verifier pairs
+    (same order); negative rows carry their deterministic synthetic mutation
+    kind.  Positive rows keep their own weight.  Empty map + unit defaults
+    leaves the standard uniform example-mean BCE path untouched.
+    """
+    mutation_weights = _parse_verifier_mutation_weights(
+        getattr(args, "verifier_mutation_weights_json", "")
+    )
+    positive_weight = float(
+        getattr(args, "verifier_positive_weight", 1.0) if getattr(args, "verifier_positive_weight", None) is not None else 1.0
+    )
+    default_weight = float(
+        getattr(args, "verifier_mutation_default_weight", 1.0)
+        if getattr(args, "verifier_mutation_default_weight", None) is not None
+        else 1.0
+    )
+    if not math.isfinite(positive_weight) or positive_weight < 0.0:
+        raise ValueError(f"invalid --verifier-positive-weight: {positive_weight}")
+    if not math.isfinite(default_weight) or default_weight < 0.0:
+        raise ValueError(f"invalid --verifier-mutation-default-weight: {default_weight}")
+    if (
+        not mutation_weights
+        and math.isclose(positive_weight, 1.0, abs_tol=1e-12)
+        and math.isclose(default_weight, 1.0, abs_tol=1e-12)
+    ):
+        return [1.0] * len(rows), {
+            "weighted": False,
+            "mutation_alignment": None,
+            "mutation_weights": {},
+            "positive_weight": 1.0,
+            "default_negative_weight": 1.0,
+        }
+
+    prep_path = Path(str(getattr(args, "data_dir", DEFAULT_DATA_DIR))) / "exp003_prepared_v2.json"
+    prep = _load_json(prep_path, default={}) or {}
+    pairs = list(prep.get("verifier_train_pairs") or [])
+    aligned = len(pairs) == len(rows)
+    if aligned:
+        for row, pair in zip(rows, pairs):
+            if (
+                str(row.get("label", "")).upper() != str(pair.get("label", "")).upper()
+                or _norm_text(row.get("sentence")) != _norm_text(pair.get("sentence"))
+            ):
+                aligned = False
+                break
+    weights: List[float] = []
+    mutation_counts: collections.Counter = collections.Counter()
+    mutation_weight_sums: Dict[str, float] = {}
+    positive_count = 0
+    if not aligned:
+        if logger is not None:
+            logger.log(
+                f"verifier loss weights: prepared-pair alignment unavailable "
+                f"(rows={len(rows)} pairs={len(pairs)}); applying defaults only"
+            )
+        for row in rows:
+            is_yes = str(row.get("label", "")).upper() == "YES"
+            w = positive_weight if is_yes else default_weight
+            weights.append(float(w))
+            if is_yes:
+                positive_count += 1
+            else:
+                mutation_counts["<unaligned>"] += 1
+                mutation_weight_sums["<unaligned>"] = mutation_weight_sums.get("<unaligned>", 0.0) + float(w)
+    else:
+        for row, pair in zip(rows, pairs):
+            is_yes = str(row.get("label", "")).upper() == "YES"
+            if is_yes:
+                w = positive_weight
+                positive_count += 1
+            else:
+                mut = str(pair.get("mutation") or "unknown")
+                w = float(mutation_weights.get(mut, default_weight))
+                mutation_counts[mut] += 1
+                mutation_weight_sums[mut] = mutation_weight_sums.get(mut, 0.0) + float(w)
+            weights.append(float(w))
+    weighted = any(not math.isclose(w, 1.0, abs_tol=1e-12) for w in weights)
+    info = {
+        "weighted": bool(weighted),
+        "mutation_alignment": bool(aligned),
+        "mutation_weights": dict(mutation_weights),
+        "positive_weight": float(positive_weight),
+        "default_negative_weight": float(default_weight),
+        "n_rows": int(len(rows)),
+        "n_positive": int(positive_count),
+        "n_negative": int(len(rows) - positive_count),
+        "weight_sum": round(float(sum(weights)), 6),
+        "positive_weight_sum": round(float(positive_count * positive_weight), 6),
+        "negative_weight_sum": round(float(sum(weights) - positive_count * positive_weight), 6),
+        "mutation_counts": dict(mutation_counts),
+        "mutation_weight_sums": {k: round(float(v), 6) for k, v in mutation_weight_sums.items()},
+    }
+    return weights, info
+
+
+def _verifier_binary_loss(
+    binary: Any,
+    labels_bin: Any,
+    *,
+    batch_idxs: Sequence[int],
+    row_loss_weights: Sequence[float],
+    use_weighted: bool,
+) -> Tuple[Any, float, Any]:
+    import torch
+    import torch.nn.functional as F
+
+    if not use_weighted:
+        loss_sum = F.cross_entropy(binary, labels_bin, reduction="sum")
+        n = float(int(labels_bin.numel()))
+        return loss_sum, n, loss_sum / float(max(1.0, n))
+    per_example = F.cross_entropy(binary, labels_bin, reduction="none")
+    weights = torch.tensor(
+        [float(row_loss_weights[int(i)]) for i in batch_idxs],
+        dtype=per_example.dtype,
+        device=per_example.device,
+    )
+    loss_sum = (per_example * weights).sum()
+    n = float(weights.sum().detach().cpu().item())
+    return loss_sum, n, loss_sum / float(max(1e-9, n))
+
+
 def _collate_lm_batch(
     rows: Sequence[Mapping[str, Any]],
     *,
@@ -4237,6 +4387,15 @@ def _train_role(
         # Keep dry-run tiny and fast while still exercising multi-step resume.
         rows = rows[: max(2, int(DRY_RUN_STEPS_DEFAULT))]
 
+    verifier_row_weights: List[float] = [1.0] * len(rows)
+    verifier_weight_info: Dict[str, Any] = {}
+    use_weighted_verifier_loss = False
+    if role == "inverse_verifier":
+        verifier_row_weights, verifier_weight_info = _verifier_row_loss_weights(
+            rows, args, logger=base_logger
+        )
+        use_weighted_verifier_loss = bool(verifier_weight_info.get("weighted"))
+
     state = _load_json(state_path, default={}) or {}
     if args.force:
         state = {}
@@ -4332,6 +4491,13 @@ def _train_role(
             f"phase_total_steps={phase_meta.get('total_steps')} "
             f"planned_total_epochs={phase_meta.get('planned_total_epochs')}"
             if continuation_mode
+            else ""
+        )
+        + (
+            f" verifier_loss_weighted=true weight_sum={verifier_weight_info.get('weight_sum')} "
+            f"neg_weight_sum={verifier_weight_info.get('negative_weight_sum')} "
+            f"pos_weight={verifier_weight_info.get('positive_weight')}"
+            if use_weighted_verifier_loss
             else ""
         )
     )
@@ -4643,6 +4809,13 @@ def _train_role(
         }
         if role == "inverse_verifier":
             man["labels"] = {"yes_id": yes_id, "no_id": no_id, "order": ["NO", "YES"]}
+            man["verifier_loss_weighting"] = (
+                "mutation_weighted_example_bce"
+                if use_weighted_verifier_loss
+                else "uniform_example_mean_bce"
+            )
+            if verifier_weight_info:
+                man["verifier_loss_weight_config"] = copy.deepcopy(verifier_weight_info)
             man["verifier_prefill_scope"] = "ACTIVE coda LoRA on prefill+answer (prelude/core frozen)"
             man["prefill_scope_note"] = (
                 "Matches Dory2ForkAdapter ACTIVE prefill scope: coda LoRA active for the "
@@ -4679,6 +4852,13 @@ def _train_role(
         }
         if continuation_mode:
             state_payload["lr_phase"] = copy.deepcopy(phase_meta)
+        if role == "inverse_verifier":
+            state_payload["verifier_loss_weighting"] = (
+                "mutation_weighted_example_bce"
+                if use_weighted_verifier_loss
+                else "uniform_example_mean_bce"
+            )
+            state_payload["verifier_loss_weight_config"] = copy.deepcopy(verifier_weight_info)
         _save_json(state_path, state_payload)
         logger.log(
             f"train[{role}]: checkpoint tag={tag} step={step} epoch={epoch} "
@@ -4739,15 +4919,27 @@ def _train_role(
                 )
                 current_lr = float(lr)
             else:
-                window_weight = max(
-                    1,
-                    int(
-                        sum(
-                            len(queue[j]["indices"])
-                            for j in range(qi, window_end)
-                        )
-                    ),
-                )
+                if use_weighted_verifier_loss:
+                    window_weight = max(
+                        1e-9,
+                        float(
+                            sum(
+                                float(verifier_row_weights[int(i)])
+                                for j in range(qi, window_end)
+                                for i in queue[j]["indices"]
+                            )
+                        ),
+                    )
+                else:
+                    window_weight = max(
+                        1,
+                        int(
+                            sum(
+                                len(queue[j]["indices"])
+                                for j in range(qi, window_end)
+                            )
+                        ),
+                    )
                 if continuation_mode:
                     current_lr = _verifier_continuation_lr_at_step(
                         int(step) - int(phase_meta.get("start_step", start_step)),
@@ -4875,11 +5067,13 @@ def _train_role(
                         binary = torch.stack(
                             [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
                         )
-                        loss_sum = F.cross_entropy(
-                            binary, labels_bin, reduction="sum"
+                        loss_sum, n_examples, loss = _verifier_binary_loss(
+                            binary,
+                            labels_bin,
+                            batch_idxs=batch_idxs,
+                            row_loss_weights=verifier_row_weights,
+                            use_weighted=use_weighted_verifier_loss,
                         )
-                        n_examples = int(labels_bin.numel())
-                        loss = loss_sum / float(max(1, n_examples))
                 else:
                     input_ids, attention, labels_bin = _collate_verifier_batch(
                         batch_rows, pad_id=pad_id, device=device
@@ -4908,11 +5102,13 @@ def _train_role(
                         binary = torch.stack(
                             [last_logits[:, no_id], last_logits[:, yes_id]], dim=-1
                         )
-                        loss_sum = F.cross_entropy(
-                            binary, labels_bin, reduction="sum"
+                        loss_sum, n_examples, loss = _verifier_binary_loss(
+                            binary,
+                            labels_bin,
+                            batch_idxs=batch_idxs,
+                            row_loss_weights=verifier_row_weights,
+                            use_weighted=use_weighted_verifier_loss,
                         )
-                        n_examples = int(labels_bin.numel())
-                        loss = loss_sum / float(max(1, n_examples))
                 last_binary_stats = _tensor_stats(binary)
             debug_nf_steps = ctx.get("debug_force_nonfinite_loss_steps")
             if debug_nf_steps and int(step + 1) in {int(x) for x in debug_nf_steps}:
@@ -4965,7 +5161,7 @@ def _train_role(
                 except Exception:
                     adapter.model.zero_grad(set_to_none=True)
             else:
-                backward_loss = loss_sum / float(max(1, window_weight))
+                backward_loss = loss_sum / float(max(1e-9, window_weight))
                 if not bool(torch.isfinite(backward_loss).item()):
                     event = {
                         "step": int(step + 1),
@@ -4997,7 +5193,7 @@ def _train_role(
                     else:
                         backward_loss.backward()
                     pending_loss_sum += float(loss_sum.detach().cpu().item())
-                    pending_examples += int(n_examples)
+                    pending_examples += float(n_examples)
         micro_since_step += 1
         qi += 1
         if int(item["end"]) >= int(item["epoch_rows"]):
@@ -5064,7 +5260,7 @@ def _train_role(
                     and math.isfinite(mean_window_loss)
                 ):
                     losses.append(float(mean_window_loss))
-                    total_supervised_tokens += int(pending_examples)
+                    total_supervised_tokens += int(round(float(pending_examples)))
             pending_loss_sum = 0.0
             pending_examples = 0
             optimizer.zero_grad(set_to_none=True)
@@ -8210,6 +8406,23 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--verifier-gate-tag",
         default="",
         help="suffix tag for verifier-gate artifacts (e.g. epoch_2)",
+    )
+    p.add_argument(
+        "--verifier-mutation-weights-json",
+        default="",
+        help="optional JSON map mutation_kind -> loss weight for Verifier negatives",
+    )
+    p.add_argument(
+        "--verifier-mutation-default-weight",
+        type=float,
+        default=1.0,
+        help="default Verifier negative loss weight when not in the mutation map",
+    )
+    p.add_argument(
+        "--verifier-positive-weight",
+        type=float,
+        default=1.0,
+        help="Verifier positive (YES) example loss weight (default 1.0)",
     )
     p.add_argument("--lr-formalizer", type=float, default=3e-4)
     p.add_argument(
