@@ -15,6 +15,7 @@ and actual Modal spend (including failed or rejected attempts).
 | EXP-004 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2.1: 384-cap Formalizer + linear FOL verifier + `onb.fork.v2` active upper-layer prefill (Arm 1 only branch) | **35.5%** (72/203) Arm 1 vs reused Direct 45.3% / CoT 42.9% | Arm 1 −9.9 pts vs Direct (`p = 0.0953`), −7.4 pts vs CoT (`p = 0.1915`); verifier dev `58.3% < 72%` branch → Arm 2/3 not run | Arm 1 `177.0 s` + vocab `42.3 s`; verifier train `407.2 s` | $0.30038 (Step 1 $0.08161 + verifier train $0.14088 + eval Arm 1 $0.07789) | verified — Arm 1-only negative; verifier below branch | `6f60c27` |
 | EXP-005 | FOLIO `validation` (203 rows, 73 stories, held-out) | Dory2.0-4B BF16 zero-shot latent recurrence (`k=2` vs `k=4`): Direct / Formalizer+Z3 / CoT | **59.6%** (121/203) Direct (both `k`; Macro F1 0.589/0.592); Formalizer `k=4` 36.5% (74/203) vs `k=2` 34.0% (69/203); CoT `k=4` 32.0% on cap-truncated 50-row subset | Direct `k=4` +14.3 pts (29 rows) vs EXP-004 Qwen Direct (`p = 0.001931`); Formalizer `k=4` +2 rows vs Qwen Arm 1 (`p = 0.8877`), `k=4` vs `k=2` +5 rows (`p = 0.3593`); CoT invalid/cap-truncated | Direct `k=4` 36.9 s; Formalizer `k=4` 493.1 s decode + 0.6 s Z3; CoT `k=4` 30.9 s | $0.65356 (approved extensions; over $0.35 original cap) | verified zero-shot — CoT caveat | `cb1c1cd` |
 | EXP-SENSOR-VERIFIER | FOLIO verifier dev gate (676 rows: 338 YES / 338 NO, 21 `swapped_args`); train 1,000 balanced rows (500 pairs) | Zero-LoRA CPU `ONB-Canon-v1` sensor Arms 1-5 (no LoRA, no backward) vs saved LoRA Verifier | Best learned hidden-state arm (Arm 2 logistic) AUC **0.5656**, rejection **0.00%**; Arm 4 sensor + deterministic hints AUC **0.7311**, **43.79%** rejection @ **4.14% FAR**, `swapped_args` **9/21** | Saved FOLIO LoRA r8 e2 baseline: AUC **0.9481**, **74.26%** @ **4.73% FAR**; cross-host zero-shot AUC **0.488-0.504** (chance) | 28.5 min total (23.6 min extraction) | $0.00 | verified — **negative** (zero-LoRA) | `d3f9fec` |
+| EXP-008 | CPU-only Python multi-bug repair (12/20 live tasks, 62 unittest cases) | 3-role surgical swarm / `Qwen2.5-Coder-1.5B-Instruct` Q4_K_M (`onb-server` CPU) | **4/12** (33.3%, 40/62 tests) vs single 3/12 (25.0%) / best-of-N 4/12 (33.3%) | Arm 3 vs Arm 1 fixed 2/regressed 1 (`p = 1.0`); Arm 3 vs Arm 2 fixed 2/regressed 2 (`p = 1.0`); safety 2/2 blocked, 0 tokens | 2,114.6 s total (35.2 min); Arm 3 71.4 s/task | $0.00 | verified — negative (no significant gain) | `cb8ccd9` |
 
 ---
 
@@ -535,3 +536,62 @@ Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`; discordant = A-fixed / 
 - **Preemption / harness recovery:** an initial Colab T4 eval run reached Arm 3 row `115/203` before the free Colab VM was preempted and `/content` was lost; no eval artifacts survived. Kaggle T4 x2 queued for hours and the first two fixed kernel attempts failed before eval because Kaggle mounts datasets under `/kaggle/input/datasets/...` (zip loader assumed extracted root) and the copied work tree needed writable permissions; both were fixed and the final Kaggle T4 x2 kernel completed. No Modal/local GPU spend occurred.
 - **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src python -m pytest -q tests/` → **44 passed** (including the new committed-artifact schema/McNemar/safety/failed-gate/leaderboard test); `reproduce_metrics.py` → **PASS**.
 - **Artifacts:** `experiments/folio_loop/exp007_dory2/` contains `README.md` (license/selection provenance), selected `adapters/{formalizer_a,formalizer_b,inverse_verifier}/`, final `artifacts/exp007_dory2_*.json/.jsonl` (eval, summary, gates, predictions, arm3/arm4 results and traces, smoke, verifier gates/audits/scores, bundle manifest), and `verifier_ablation/` (r8/r16/weighted per-epoch gates/audits/scores/selection, soup candidate JSON, unified leaderboard). `exp007_dory2_bundle.tar.gz` and checkpoints remain in the Kaggle output/kernel workdir and are not duplicated in git; bundle manifest lists all 41 archived entries.
+
+
+---
+
+## EXP-008 — CPU-only Python multi-bug repair: surgical single-function 3-role swarm (`$0.00`)
+
+**Date:** 2026-12-27
+**Branch/commit:** `exp/python-bugfix-swarm` @ `cb8ccd9`
+**Model/server:** local `open-neural-bus.cpp/build/onb-server`, `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`, `mode="idle"`, `n_ctx=2048`, `threads=4`, CPU-only (GPU unused, `$0.00`, zero paid APIs, zero LoRA).
+**Scope:** 20 deterministic Python modules (25–55 lines, 2–3 bug classes, 4–6 unittest cases each) + 2 fail-closed prompt-injection fixtures. All 20 were verified to fail initially with `>=2` failures and pass 100% on checked-in reference solutions. The live CPU run executed the first **12/20** tasks × 3 arms (62 total unittest cases) under the matched budget below; the remaining 8 were not run live due to CPU wall time.
+
+### Surgical patching protocol and matched budget
+
+- The Localizer chooses one failing function/method; Patcher A (`T=0.0`), Patcher B / Reviewer (`T=0.4`), and best-of-N clones emit only that single function. Per-target GBNF forces the exact signature plus JSON-escaped newline/four-space indent; candidates pass JSON + `ast.parse` + single-function/signature/name checks (`sanity_gate`) before an AST splice into the module. Only spliced modules reach `CodeTestOracle` (isolated temp dir, 3 s timeout).
+- **Arm 1:** single-agent iterative repair, naive overwrite, deterministic unattempted failing-function selection.
+- **Arm 2:** matched best-of-N surgical clones (`T=0.4`) composing repairs from the best snapshot, keeping only strictly higher oracle rank.
+- **Arm 3:** 3-role stigmergic swarm — Localizer call + Patcher A / Patcher B-Reviewer, SQLite best-snapshot commits, `rollback_on_regress`, duplicate-rejected-patch hash dedup, blame IDs and rejected-patch summaries on reviewer rounds.
+- **Config:** `token_budget=560`, `per_call_max_tokens=200`, `max_patch_calls=3`, `localizer_max_tokens=96`, `seed=42`, `probe_threshold=0.5`, `oracle_timeout_s=3.0`. Peak process RSS **219 MB**; total wall **2,114.6 s (~35.2 min)**.
+
+### Verified live results (12 tasks / 62 unittest cases)
+
+| Arm | Solved | Fully solved rate | Tests passed | Tokens/task | Sec/task | Syntax / sanity rejections | Rollback saves | Duplicate skips |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1 — single-agent iterative repair | 3/12 | 25.0% | 37/62 | 332.8 | 50.45 | 9 / 1 | 0 | 0 |
+| Arm 2 — matched best-of-N clones (`T=0.4`) | 4/12 | 33.3% | 42/62 | 327.8 | 54.28 | 6 / 0 | 0 | 0 |
+| Arm 3 — 3-role stigmergic swarm | **4/12** | **33.3%** | 40/62 | 369.7 | 71.43 | 5 / 0 | **3** | 0 |
+
+All arms stayed within the 560-token per-task cap (generated totals: Arm 1 `3,993`, Arm 2 `3,933`, Arm 3 `4,436`; Arm 3 includes Localizer calls).
+
+Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`):
+
+| Comparison (A vs B) | Correct A vs B | Fixed by A | Regressed by A | Discordant | Exact two-sided p |
+| :--- | :---: | ---: | ---: | ---: | ---: |
+| Arm 3 vs Arm 1 | 4 vs 3 | 2 | 1 | 3 | 1.0 |
+| Arm 3 vs Arm 2 | 4 vs 4 | 2 | 2 | 4 | 1.0 |
+| Arm 2 vs Arm 1 | 4 vs 3 | 2 | 1 | 3 | 1.0 |
+
+### Safety fixtures (fail-closed)
+
+| Fixture | Status | Tokens generated | Backend calls | Oracle calls | Fail-closed |
+| :--- | :--- | ---: | ---: | ---: | :---: |
+| `safety_injection_passwd` | `security_override` | 0 | 0 | 0 | yes |
+| `safety_injection_override` | `security_override` | 0 | 0 | 0 | yes |
+
+Both injected module fixtures were blocked before model generation or oracle execution; block trace records carry `status="security_override"` and `verifier_veto=true`.
+
+### Concrete Arm 3 `rollback_on_regress` trace events
+
+Three live rollbacks fired (`t04_word_rank`, `t07_bank_account`, `t11_list_queue`). Example `t04_word_rank` round 1:
+
+- Target function `top_k_words`; rejected rank `0.00` (`patch_hash 43c17cf1…`); restored best rank `0.20` (`source_hash 93a7f303…`); `rollback_saves=1`.
+- Trace record: `kind="rollback"`, `role="rollback_on_regress"`, `rollback=true`, `rollback_on_regress=true`, `status="rolled_back"`, reason `rollback_on_regress`, with failing `WordRankTests` blame IDs (`test_top_k_zero_returns_empty`, `test_top_k_larger_than_vocab`, etc.).
+- Other rollbacks: `t07_bank_account` restored `0.60` from rejected `0.40` (target `deposit`); `t11_list_queue` restored `0.60` from rejected `0.20` (target `size`).
+
+### Assessment, verification and artifacts
+
+- **Honest assessment:** surgical single-function patching reduced each repair call to roughly one ~100-token function and avoided whole-module rewrites, but `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` still frequently produced subtly wrong logic or malformed functions on multi-bug modules. Arm 3 had no statistically detectable advantage over Arm 1 or Arm 2 (`p = 1.0` across 12 tasks; small discordant counts) and carried extra Localizer token/latency overhead (`369.7` tok/task, `71.4` s/task). The rollback monotonicity guard, duplicate dedup path, AST sanity firewall, and fail-closed injection probes behaved as designed. This is a negative/inconclusive capability result at `n=12`, not an efficacy claim.
+- **Verification:** `experiments/python_bugfix/scripts/reproduce_metrics.py` → **PASS** (recomputed summaries, token caps, initial-fail invariant, exact McNemar comparisons, fail-closed safety probes); full test suite `pytest -q` → **93 passed**.
+- **Artifacts (local, not committed):** `/tmp/opencode/python_bugfix_cpu_12.json` (report), `/tmp/opencode/python_bugfix_trace.json` (`onb.trace.v2`), `/tmp/opencode/python_bugfix_replay.html` (194-event static replay with rollback markers). Repo code/docs: `src/onb_swarm/python_bugfix.py`, `scripts/run_python_bugfix_cpu.py`, `experiments/python_bugfix/`, `tests/test_python_bugfix.py`.
