@@ -38,9 +38,9 @@
   <text x="40" y="78" class="font subtitle">Same frozen-trunk &amp; rollback primitives — differing in depth (roles), scale (tiers), and distribution (peers)</text>
 
   <!-- Status Pill -->
-  <rect x="1156" y="34" width="244" height="36" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
-  <circle cx="1180" cy="52" r="5" fill="#10B981"/>
-  <text x="1195" y="57" class="font" font-size="13" font-weight="700" fill="#047857">1 Frozen LLM · 0% Drift</text>
+  <rect x="1122" y="34" width="278" height="36" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <circle cx="1144" cy="52" r="5" fill="#10B981"/>
+  <text x="1158" y="57" class="font" font-size="13" font-weight="700" fill="#047857">1 Frozen LLM / Host · 0% Drift</text>
 
   <!-- ===================================================== -->
   <!-- PANEL 1: 1. Role Loop (Depth)                         -->
@@ -59,7 +59,7 @@
 
   <!-- 3 Role Chips -->
   <rect x="96" y="257" width="108" height="38" rx="7" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.3"/>
-  <text x="150" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#3730A3">Adapters</text>
+  <text x="150" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#3730A3">Cartridges</text>
 
   <rect x="216" y="257" width="108" height="38" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
   <text x="270" y="280" text-anchor="middle" class="font" font-size="11" font-weight="700" fill="#92400E">Verifier</text>
@@ -136,14 +136,11 @@
 
   <!-- N-Tier Escalation Ladder (Stacked Cards) -->
   <rect x="522" y="354" width="396" height="84" rx="12" fill="#FFFDF5" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <!-- Ghost Cards (representing arbitrary Tier 2..K) -->
   <rect x="554" y="361" width="348" height="42" rx="9" fill="#475569" opacity="0.45"/>
   <rect x="546" y="367" width="348" height="42" rx="9" fill="#1E293B" opacity="0.78"/>
-  <!-- Front Card -->
   <rect x="538" y="373" width="348" height="42" rx="9" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
   <text x="712" y="391" text-anchor="middle" class="font" font-size="12.2" font-weight="700" fill="#FFFFFF">Tier 1 → … → Tier K Specialists</text>
   <text x="712" y="406" text-anchor="middle" class="font" font-size="9.8" font-weight="600" fill="#FCD34D">Each tier proposes targeted patches</text>
-  <!-- Bottom Stop Rule -->
   <text x="720" y="430" text-anchor="middle" class="font" font-size="9.8" font-weight="700" fill="#92400E">Stop once verified or budget reached</text>
 
   <!-- Arrow: Ladder -> Governor -->
@@ -206,7 +203,7 @@
   <!-- Stateless Connector -->
   <line x1="1182" y1="444" x2="1182" y2="460" stroke="#818CF8" stroke-width="1.8"/>
   <rect x="1052" y="460" width="260" height="24" rx="12" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.4"/>
-  <text x="1182" y="476" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#4338CA">stateless calls · no shared KV</text>
+  <text x="1182" y="476" text-anchor="middle" class="font" font-size="10.5" font-weight="700" fill="#4338CA">stateless calls · isolated KV</text>
   <line x1="1182" y1="484" x2="1182" y2="505" stroke="#6366F1" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
 
   <!-- Deployment Footprint -->
