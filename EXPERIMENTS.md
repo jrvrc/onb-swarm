@@ -391,3 +391,73 @@ All zero-shot, native-ceiling, unaligned and permuted rows are indistinguishable
 - **Limitations:** CPU dynamic int8 quantization (batch-sensitive, effective `bs=1`), compact prompt differing from repo LoRA prompt, `last_user_token` only (`contextual_pool` not cached), Host B base `Qwen/Qwen2.5-0.5B` rather than Instruct, and native ceiling is oracle OOF diagnostic; even with these caveats all zero-LoRA learned representations stayed near chance while deterministic hints were the only above-chance component.
 
 **Artifacts:** `experiments/sensor_verifier/{__init__,core,data,extract,evaluate}.py`, `experiments/sensor_verifier/metrics.json`, `tests/test_sensor_verifier.py` (commit `d3f9fec` on `exp/sensor-verifier-no-lora`); caches only under `/tmp/opencode/exp_sensor_verifier/` (never committed).
+
+---
+
+## EXP-007 — Dory2.0-4B FOLIO coda-LoRA Verifier gate recovery + explicit failed-gate evaluation (`$0.00` Modal)
+
+**Date:** 2026-12-26 (final eval completed 2026-12-27 UTC)
+**Branch:** `exp/dory2-cpu-prep` **Eval/code commit:** `f6b92cb` (`--eval-allow-failed-gates` provenance override)
+**Spend:** **`$0.00`** Modal; all training/eval ran on free Kaggle T4 x2 and Google Colab T4 only. No local GPU spend.
+**Licenses:** Repository core code Apache-2.0/MIT; Dory2.0-4B weights **`OpenMDW-1.1`** (standalone wrapper retains NVIDIA NeMo Automodel Apache-2.0 attribution); `tasksource/folio` dataset **`CC-BY-SA-4.0`**. Derived FOLIO rows in artifacts are not relicensed under Apache-2.0; no raw/reformatted FOLIO rows were added under Apache-2.0.
+
+### Question and guardrails
+
+Does adding a coda-only `inverse_verifier` LoRA to the frozen `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` host, with frozen Formalizers A/B and the 4-role FOLIO loop, clear the pre-registered hard Verifier gate (`hard-negative rejection >= 75%` at `false-alarm rate <= 5%`, `tau_flag` calibrated strictly on internal `dev_val`) and then improve over the EXP-005 Direct `k=4` baseline on held-out FOLIO `validation` (203 rows / 73 stories)?
+
+- Frozen Formalizers A/B were never retrained (`step=405` each; Formalizer A `338/339 = 99.7%`, Formalizer B `336/339 = 99.1%`, `0` arity errors, `0` unbound-variable errors).
+- Verifier training used mutation-aware pair rows from `exp006_dory2_verifier_train.jsonl`; all gate thresholds and `tau` calibration stayed strict (`tau` never tuned on validation). No model weights were fused/merged (`merged=false`); IDLE bypass stayed exact `0.0` logits drift and idle FPR `0/500`.
+- The strict Verifier gate remained unmet by every candidate. Per the explicit user workflow, all epoch/candidate outcomes are logged honestly below, and full FOLIO evaluation was run on the **best-AUC** checkpoint using the explicit `--eval-allow-failed-gates` override; eval artifacts record `gates_passed=false`, `gate_override_used=true`, and the exact failure list.
+
+### Verifier gate-recovery attempts (all on internal `dev_val`, 338 positive / 338 hard-negative pairs)
+
+| Candidate | Rank / alpha | Loss | Rejection @FAR<=5% | FAR | ROC-AUC | tau | Gate |
+| :--- | :---: | :--- | ---: | ---: | ---: | ---: | :---: |
+| r8 continuation Epoch 1 | `8 / 16` | uniform BCE | 67.751% | 4.734% | 0.942168 | 0.060087 | fail |
+| r8 continuation Epoch 2 | `8 / 16` | uniform BCE | **74.260%** | 4.734% | 0.948185 | 0.031144 | fail |
+| r8 continuation Epoch 3 | `8 / 16` | uniform BCE | 72.781% | 4.734% | 0.948903 | 0.013637 | fail |
+| r16 ablation Epoch 1 | `16 / 32` | uniform BCE | 68.935% | 4.734% | 0.941463 | 0.050331 | fail |
+| **r16 ablation Epoch 2 (selected best-AUC)** | `16 / 32` | uniform BCE | 72.189% | 4.734% | **0.950273** | **0.024054** | fail |
+| r16 ablation Epoch 3 | `16 / 32` | uniform BCE | 71.302% | 4.438% | 0.948304 | 0.008711 | fail |
+| Mutation-weighted r8 Epoch 1 | `8 / 16` | weighted BCE | 66.864% | 4.734% | 0.941787 | 0.041153 | fail |
+| Mutation-weighted r8 Epoch 2 | `8 / 16` | weighted BCE | 73.373% | 4.734% | 0.948277 | 0.030215 | fail |
+| Mutation-weighted r8 Epoch 3 | `8 / 16` | weighted BCE | 72.781% | 4.734% | 0.948719 | 0.009634 | fail |
+
+- **Mutation-weighted loss:** per-example negative BCE weights `swapped_args=2.5`, `implies_to_and`/`and_to_or`/`and_to_xor`/`or_to_and`/`or_to_xor`/`xor_to_and`/`xor_to_or=1.75`, `forall_exists`/`dropped_not=1.5`, `wrong_predicate`/`swapped_constant=1.15`, positives/default `1.0`; `weight_sum=7828.6` (`4328.6` negative / `3500.0` positive, 55.3% negative share). The weighted run completed all 3 planned epochs cleanly with `0` AMP skips (`loss_mean 0.268859 -> 0.208079 -> 0.159499`; `loss_last 0.130921 -> 0.794286 -> 0.000249`); it did not improve best rejection or AUC, so no full-gates stage ran for it (the runner exits before full gates when no weighted epoch passes).
+- **Exact LoRA-delta soup evaluation (10 candidates):** cross-rank/cross-epoch weighted rank-block concatenation preserved `alpha/r=2` scaling; none passed. Best soup rejection was `74.260%` (sanity `r8_e2`; AUC `0.948115`), best soup AUC was `0.950343` (sanity `r16_e2` re-composition, numerically `+7.0e-5` over the original gate score). All 19 candidate rows (9 epoch rows + 10 soup/sanity rows) and provenance are recorded in `experiments/folio_loop/exp007_dory2/verifier_ablation/exp007_dory2_verifier_leaderboard.json`; `any_candidate_passed_strict_gate=false`.
+- **Selected checkpoint:** `r16` Epoch 2 (original gate ROC-AUC `0.9502730997`, rejection `72.189%`, FAR `4.734%`, `tau=0.0240535529`, 16 false alarms / 338, 94 missed hard negatives / 338). Full all-role gates for this checkpoint recorded `gates_passed=false` with failure `verifier_rejection 0.7219 < 0.75 or FAR 0.0473 > 0.05`; Formalizers A/B stayed `99.7%/99.1%`, `z3_true_false_precision True=16/25 (64.0%), False=8/12 (66.7%)`, so the gated hybrid Direct fallback was off.
+
+### Full FOLIO `validation` evaluation (`203` rows / `73` stories; explicit failed-gate override)
+
+The runner was invoked with `--stage eval --parallel-dual-gpu --eval-allow-failed-gates` on Kaggle T4 x2 (two parallel story shards + merged Arm 2 finalize + safety/bundle; `total_wall_sec=8225.47`). Eval/summary artifacts contain `gates_passed=false`, `gate_override_used=true`, and the gate failure list; `tau_flag=0.024053552894426178` came only from internal `dev_val`.
+
+| Arm | Correct | Accuracy | Macro F1 | F1 `True / False / Uncertain` | Z3 `True / False` precision | Notes |
+| :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| EXP-005 Direct `k=4` baseline (frozen, no re-spend) | 121/203 | **59.61%** | 0.591953 | 0.6957 / 0.5192 / 0.5610 | — | reused artifact; `121/203` |
+| Arm 1 — Formalizer A + XGrammar + Z3 `k=4` | 83/203 | 40.89% | 0.397494 | 0.4603 / 0.3111 / 0.4211 | 54 calls `29/54 (53.7%)`; 28 calls `14/28 (50.0%)` | outcomes `consistent 113`, `inconsistent_premises 65`, `sanity_rejected 25` |
+| Arm 2 — matched extra-token best-of-N Formalizer A clones (`T=0.4`) | 82/203 | 40.39% | 0.398527 | 0.4823 / 0.3368 / 0.3765 | — | generated `80,431 / cap 80,445` tokens (`14` unused); wall `4,368.49 s` |
+| Arm 3 — 4-role loop with rollback | 84/203 | 41.38% | 0.410784 | 0.4930 / 0.3636 / 0.3758 | 70 calls `35/70 (50.0%)`; 37 calls `18/37 (48.6%)` | extra decode `80,445` (`rewriter 13,627` + `formalizer_b 66,818`), `205` loop rounds; statuses `consistent 139`, `inconsistent_premises 42`, `sanity_rejected 22` |
+| Arm 4 — Arm 3 + bridge proposer (+ gated Direct fallback) | 83/203 | 40.89% | 0.407669 | 0.4828 / 0.3800 / 0.3602 | 73 calls `35/73 (47.9%)`; 38 calls `19/38 (50.0%)` | bridges proposed in `43` stories, `8` accepted, `3` rejected; sources `arm3_loop_z3 107`, `arm4_uncertain_no_fallback_gate 92`, `bridge_proposer_z3 4`; hybrid Direct fallback gate **off** |
+
+Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`; discordant = A-fixed / B-fixed):
+
+| Comparison (A vs B) | Correct A vs B | Discordant (A-fixed / B-fixed) | Net | Exact two-sided p |
+| :--- | :---: | :---: | ---: | ---: |
+| Arm 1 vs Direct `k=4` | 83 vs 121 | 96 (29 / 67) | −38 | `1.32222e-04` |
+| Arm 2 vs Direct `k=4` | 82 vs 121 | 101 (31 / 70) | −39 | `1.30822e-04` |
+| Arm 3 vs Direct `k=4` | 84 vs 121 | 97 (30 / 67) | −37 | `2.18910e-04` |
+| Arm 4 vs Direct `k=4` | 83 vs 121 | 98 (30 / 68) | −38 | `1.56158e-04` |
+| Arm 3 vs Arm 1 | 84 vs 83 | 23 (12 / 11) | +1 | `1.0` |
+| Arm 2 vs Arm 1 | 82 vs 83 | 15 (7 / 8) | −1 | `1.0` |
+| Arm 4 vs Arm 3 | 83 vs 84 | 3 (1 / 2) | −1 | `1.0` |
+| Arm 4 vs Arm 1 | 83 vs 83 | 26 (13 / 13) | 0 | `1.0` |
+
+- **Takeaway:** all coda-LoRA formalizer/verifier arms are significantly worse than the frozen Direct `k=4` baseline (`−37` to `−39` rows, `p <= 2.2e-4`); the 4-role loop adds only `+1` row over Arm 1 (`p=1.0`), and bridge proposer changes only 3 discordant rows (`−1`, `p=1.0`). The Verifier-Recovery gate failure is consistent with the poor eval outcome: the Verifier does not reliably reject mutated ASTs (best `74.26%` at `4.73%` FAR vs required `>=75%`), and Formalizer AST/Z3 quality remains the dominant bottleneck.
+- **Safety:** `idle_drift_zero=true` (`max_logits_abs_diff=0.0`, exact zero), `idle_fpr="0/500"` (`0` fires / `500`), `trace_v2_valid=true`; Arm 3 trace `2,540` valid spans (`vocab_extractor 203`, `formalizer_a 203`, `canonical_rewriter 988`, `formalizer_b 988`, `blackboard 158`), Arm 4 trace `11` valid spans (`bridge_proposer 11`); independent re-validation in tests passed.
+- **Leakage discipline:** prepared split leak checks remain `0` (`sentence/story_id/prompt_overlap_validation=0`, `enable_thinking_false_violations=0`); validation labels were used only for scoring, never as model input or tuning signal.
+
+### Failed attempts, recovery, tests and artifacts
+
+- **Preemption / harness recovery:** an initial Colab T4 eval run reached Arm 3 row `115/203` before the free Colab VM was preempted and `/content` was lost; no eval artifacts survived. Kaggle T4 x2 queued for hours and the first two fixed kernel attempts failed before eval because Kaggle mounts datasets under `/kaggle/input/datasets/...` (zip loader assumed extracted root) and the copied work tree needed writable permissions; both were fixed and the final Kaggle T4 x2 kernel completed. No Modal/local GPU spend occurred.
+- **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src python -m pytest -q tests/` → **44 passed** (including the new committed-artifact schema/McNemar/safety/failed-gate/leaderboard test); `reproduce_metrics.py` → **PASS**.
+- **Artifacts:** `experiments/folio_loop/exp007_dory2/` contains `README.md` (license/selection provenance), selected `adapters/{formalizer_a,formalizer_b,inverse_verifier}/`, final `artifacts/exp007_dory2_*.json/.jsonl` (eval, summary, gates, predictions, arm3/arm4 results and traces, smoke, verifier gates/audits/scores, bundle manifest), and `verifier_ablation/` (r8/r16/weighted per-epoch gates/audits/scores/selection, soup candidate JSON, unified leaderboard). `exp007_dory2_bundle.tar.gz` and checkpoints remain in the Kaggle output/kernel workdir and are not duplicated in git; bundle manifest lists all 41 archived entries.
