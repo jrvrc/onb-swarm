@@ -1,0 +1,113 @@
+# EXP-010 — Blood (Phase 1 Setup, Oracle, Dataset & CPU Zero-Shot Baseline)
+
+Branch: `exp/exp010-blood` (worktree `/home/vm/repositories/onb-swarm-exp010`,
+based on `exp/text2sql-swarm` @ `f7cc60d` so the existing oracle interface is
+reused; no EXP-009 files are modified).
+
+## Pinned toolchain
+
+- Upstream: `https://github.com/anomalyco/blood`
+- Release tag: **`v0.0.25`**
+- Commit SHA: **`427981f4d5a53da52eaa1f70b75170bd23c2de46`** (2026-12-26)
+- License: **MIT**
+- Local source clone: `/home/vm/.cache/exp010_blood/blood`
+- Prebuilt binary: `/home/vm/.cache/exp010_blood/bin/blood`
+  (`blood-0.0.25-linux-x86_64.tar.gz`, SHA256 checked against release
+  `SHA256SUMS.txt`; binary SHA256 `1b4f8035…92de`)
+- Tests use **`blood test --engine vm`** on CPU because no Clang is installed
+  in this environment (`blood test` native refuses with "could not start
+  clang"; the VM lane is deterministic and requires no compiler).
+- Assets at pinned commit:
+  - `skills/blood/SKILL.md` — 17,921 bytes, 220 lines, **6,012** Qwen tokens
+  - `site/llms.txt` — 1,869 bytes, 469 Qwen tokens
+  - `editors/tree-sitter/grammar.js` — 34,940 bytes, 1,260 lines
+    (tree-sitter asset kept for potential Phase 2 GBNF work; no GBNF written)
+
+## Oracle
+
+`src/onb_swarm/blood_oracle.py` implements `BloodOracle` with the same
+`Verdict(status, rank, blame_ids, feedback)` protocol as `SqlOracle` /
+`CodeTestOracle`. Every check runs the pinned binary in an isolated temp
+sandbox (`work/`, `home/`, `tmp/`, `db/` outside the checkout), with a hard
+timeout, process-group kill, minimal environment, network proxy guards and
+safe relative `.blood` path validation.
+
+Deterministic monotonic ranks:
+
+| Rank | Condition |
+| :---: | :--- |
+| `0.00` | syntax/parse error, missing binary, empty/invalid JSON output or timeout |
+| `0.25` | parses, fails type/ownership/mode/effect/name check |
+| `0.60` | compiles cleanly, fails unit test(s) or lint errors (compile-only) |
+| `1.00` | compiles cleanly + passes all selected unit tests (or clean check + 0 lint errors) |
+
+`blame_ids` carry concise `code:file:line:col` or `test:<name>:<code>` tokens;
+`feedback["diagnostics"]` stores structured rule code, file/line/col, message,
+hint, and raw diagnostic text for Repairer prompts.
+
+## Dataset (`experiments/blood_swarm/`)
+
+- `dataset.py` — corpus inventory, top-level Blood item parser, prompt builder
+  (target body completely stripped), hash dedupe, package-disjoint splitter,
+  overlap/token summaries.
+- `scripts/build_dataset.py` — audits eligible packages, extracts tasks,
+  verifies every gold target with `BloodOracle` in an isolated sandbox, writes
+  `data/{train,dev,test}.jsonl` (local, git-ignored) and
+  `artifacts/{dataset_audit,split_manifest}.json`.
+- `scripts/run_cpu_baseline.py` — Arm 0 / Arm 1 zero-shot CPU baseline on a
+  20-task `dev` slice using `Qwen2.5-Coder-1.5B-Instruct` Q4_K_M +
+  `open-neural-bus.cpp/build/onb-cli`.
+- Artifacts: `artifacts/compiler_probe.json`,
+  `artifacts/dataset_audit.json`, `artifacts/split_manifest.json`,
+  `artifacts/cpu_baseline_report.json`.
+
+Generated JSONL splits are local-only under `experiments/blood_swarm/data/`.
+
+## CPU zero-shot baseline (20-task `dev` slice, Q4_K_M, greedy, `n_ctx=16384`)
+
+Model: `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF` `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf`
+(SHA256 `cc324af0…b046`), runtime `open-neural-bus.cpp/build/onb-cli`,
+execution engine `blood test --engine vm`, CPU 8 threads, `max_tokens=640`.
+Slice: 20 tasks (`11` compile+test, `9` compile-only; packages `tools/binsec` and
+`tools/blood-suggest`). Arm 1 prepends the pinned `SKILL.md` (6,012 Qwen
+tokens); max prompt tokens Arm 0 = 1,663, Arm 1 = 7,690 (both fit `n_ctx` with
+`max_tokens`).
+
+| Metric | Arm 0 Base | Arm 1 Base + SKILL.md |
+| :--- | ---: | ---: |
+| Rank `0.00` | 10 | 16 |
+| Rank `0.25` | 7 | 2 |
+| Rank `0.60` | 1 | 1 |
+| Rank `1.00` | 2 | 1 |
+| Compile rate (`>=0.60`) | 15% | 10% |
+| Full pass rate (`==1.00`) | 10% | 5% |
+| Mean generated tokens/task | 143.35 | 230.80 |
+| Mean wall-clock s/task | 26.33 | 142.73 |
+
+Exact per-task raw generations, diagnostics, error root-cause categories and
+representative examples are in `artifacts/cpu_baseline_report.json` and local
+`out/baseline_full_results.json`. Phase 2 GPU training was not launched.
+
+## Phase 1.5 — CPU corpus expansion (train only, zero leakage)
+
+Completed on CPU only (`Modal spend = $0.00`; no Kaggle GPU/Modal job launched).
+Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-ignored).
+
+- Workspace-aware audit of isolated package sandboxes (minimal dependency
+  closure, preserved repo-relative layout) unblocked **161/173** candidate
+  packages (including newly unblocked Phase 1 packages; 6 heavy packages hit
+  the 60 s timeout, 3 real check failures, 1 missing path dep, 1 closure too
+  large, 1 workspace refusal).
+- `data/train_tasks_v2.jsonl`: **5,828** tasks / **14.04M** total tokens
+  (5,744 compile-only, 84 compile+test), **5,567 verified** (95.5%), 261
+  parse-only; prompt p50/p90/p99 2236.5 / 2392 / 2399 tokens; target body
+  p50/p90/p99 310 / 780 / 1289.7 tokens. All 61 large non-dev/test packages
+  considered (with `pkg/ui` excluded as an ancestor of sealed dev/test
+  `pkg/ui/handoff`) are covered.
+- `data/train_syntax_cpt.jsonl`: **1,548** chunks / **2,396,899** tokens
+  (512–2,048 token chunks, deduped exact/near-exact), from 134 check-passing
+  packages, 100% workspace-check-passing source packages.
+- Zero-leakage audit: all checks **0**, `dev.jsonl` / `test.jsonl` SHA256
+  unchanged from Phase 1 (`10c263b1…` / `f04ae148…`), prompt-body leaks **0**,
+  stale Rust patterns (`<'a>`, `-> impl Trait`) **0**.
+- Phase 2 GPU training was **not** launched.

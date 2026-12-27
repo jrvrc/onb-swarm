@@ -1,0 +1,3107 @@
+{
+  "packages": {
+    "apps/bawk2": {
+      "bytes": 5260323,
+      "closure": [
+        "apps/bawk2",
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 163,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bawk2",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 12.231
+    },
+    "apps/bbat": {
+      "bytes": 855868,
+      "closure": [
+        "apps/bbat",
+        "pkg/ansi"
+      ],
+      "code": "",
+      "error": "",
+      "files": 32,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bbat",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.07
+    },
+    "apps/bbench": {
+      "bytes": 2515386,
+      "closure": [
+        "apps/bbench",
+        "pkg/binfmt",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 77,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bbench",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 9.688
+    },
+    "apps/bcsv": {
+      "bytes": 808154,
+      "closure": [
+        "apps/bcsv",
+        "pkg/csv"
+      ],
+      "code": "",
+      "error": "",
+      "files": 22,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bcsv",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.24
+    },
+    "apps/bdev": {
+      "bytes": 4700238,
+      "closure": [
+        "apps/bdev",
+        "pkg/binfmt",
+        "pkg/tar",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 140,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bdev",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 13.109
+    },
+    "apps/bdiff": {
+      "bytes": 1760306,
+      "closure": [
+        "apps/bdiff",
+        "pkg/diff",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 75,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bdiff",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.147
+    },
+    "apps/bdu": {
+      "bytes": 3746842,
+      "closure": [
+        "apps/bdu",
+        "pkg/ansi",
+        "pkg/terminal",
+        "pkg/ui/tokens",
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 114,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bdu",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.429
+    },
+    "apps/bfd": {
+      "bytes": 6123982,
+      "closure": [
+        "apps/bfd",
+        "pkg/diff",
+        "pkg/git",
+        "pkg/regex",
+        "pkg/verify",
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 188,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bfd",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 13.257
+    },
+    "apps/bfzf": {
+      "bytes": 586928,
+      "closure": [
+        "apps/bfzf",
+        "pkg/fuzzy"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bfzf",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.439
+    },
+    "apps/bgrep": {
+      "bytes": 6877076,
+      "closure": [
+        "apps/bgrep",
+        "pkg/regex",
+        "pkg/verify",
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 187,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bgrep",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 15.585
+    },
+    "apps/bhash": {
+      "bytes": 126545,
+      "closure": [
+        "apps/bhash"
+      ],
+      "code": "",
+      "error": "",
+      "files": 5,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bhash",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.643
+    },
+    "apps/bjq": {
+      "bytes": 5450913,
+      "closure": [
+        "apps/bjq",
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 190,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bjq",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 17.527
+    },
+    "apps/blood-loc": {
+      "bytes": 936688,
+      "closure": [
+        "apps/blood-loc",
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 23,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/blood-loc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.041
+    },
+    "apps/blood-sd": {
+      "bytes": 3806120,
+      "closure": [
+        "apps/blood-sd",
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 130,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/blood-sd",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 9.333
+    },
+    "apps/blood-tools": {
+      "bytes": 216584,
+      "closure": [
+        "apps/blood-tools"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/blood-tools",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.701
+    },
+    "apps/bmd": {
+      "bytes": 1319046,
+      "closure": [
+        "apps/bmd",
+        "pkg/ansi",
+        "pkg/html",
+        "pkg/md"
+      ],
+      "code": "",
+      "error": "",
+      "files": 56,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bmd",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.355
+    },
+    "apps/bpm": {
+      "bytes": 4100758,
+      "closure": [
+        "apps/bpm",
+        "pkg/ansi",
+        "pkg/fuzzy",
+        "pkg/terminal",
+        "pkg/tui",
+        "pkg/ui/doc",
+        "pkg/ui/tokens"
+      ],
+      "code": "",
+      "error": "",
+      "files": 139,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bpm",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.082
+    },
+    "apps/bproto": {
+      "bytes": 13639139,
+      "closure": [
+        "apps/bproto",
+        "pkg/grpc",
+        "pkg/html",
+        "pkg/http",
+        "pkg/proto",
+        "pkg/proto/gen",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 437,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bproto",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 30.977
+    },
+    "apps/bsed": {
+      "bytes": 4075668,
+      "closure": [
+        "apps/bsed",
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 135,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bsed",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 10.519
+    },
+    "apps/bsort": {
+      "bytes": 629430,
+      "closure": [
+        "apps/bsort"
+      ],
+      "code": "",
+      "error": "",
+      "files": 22,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bsort",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.498
+    },
+    "apps/bsqlite": {
+      "bytes": 11977595,
+      "closure": [
+        "apps/bsqlite",
+        "pkg/bsqlite",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 306,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bsqlite",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 57.798
+    },
+    "apps/bterm": {
+      "bytes": 31586066,
+      "closure": [
+        "apps/bterm",
+        "pkg/abi",
+        "pkg/ansi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/html",
+        "pkg/http",
+        "pkg/image",
+        "pkg/log",
+        "pkg/motion",
+        "pkg/pty",
+        "pkg/regex",
+        "pkg/schedule",
+        "pkg/terminal",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/toml",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/desktop",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/terminal",
+        "pkg/ui/tokens",
+        "pkg/verify",
+        "pkg/vt"
+      ],
+      "files": 991,
+      "missing_deps": [],
+      "ok": false,
+      "package": "apps/bterm",
+      "reason": "timeout",
+      "seconds": 60.678,
+      "timeout_s": 60.0
+    },
+    "apps/btoml": {
+      "bytes": 756614,
+      "closure": [
+        "apps/btoml",
+        "pkg/toml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 26,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/btoml",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.333
+    },
+    "apps/bwc": {
+      "bytes": 355264,
+      "closure": [
+        "apps/bwc"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "apps/bwc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.057
+    },
+    "bench/1brc": {
+      "bytes": 123718,
+      "closure": [
+        "bench/1brc"
+      ],
+      "code": "",
+      "error": "",
+      "files": 3,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/1brc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.454
+    },
+    "bench/bsqlite/native": {
+      "bytes": 11961565,
+      "closure": [
+        "bench/bsqlite/native",
+        "pkg/bsqlite",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 306,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/bsqlite/native",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 54.975
+    },
+    "bench/compress": {
+      "bytes": 611486,
+      "closure": [
+        "bench/compress",
+        "pkg/brotli"
+      ],
+      "code": "",
+      "error": "",
+      "files": 13,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/compress",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.131
+    },
+    "bench/concurrency-arena": {
+      "bytes": 22100290,
+      "closure": [
+        "bench/concurrency-arena",
+        "pkg/bsqlite",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "files": 603,
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/concurrency-arena",
+      "reason": "timeout",
+      "seconds": 60.57,
+      "timeout_s": 60.0
+    },
+    "bench/everyday/etl": {
+      "bytes": 22348919,
+      "closure": [
+        "bench/everyday/etl",
+        "pkg/bsqlite",
+        "pkg/csv",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "files": 609,
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/everyday/etl",
+      "reason": "timeout",
+      "seconds": 60.987,
+      "timeout_s": 60.0
+    },
+    "bench/everyday/todobackend": {
+      "bytes": 23308081,
+      "closure": [
+        "bench/everyday/todobackend",
+        "pkg/bsqlite",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/sql",
+        "pkg/sql/sqlite",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "files": 642,
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/everyday/todobackend",
+      "reason": "timeout",
+      "seconds": 60.537,
+      "timeout_s": 60.0
+    },
+    "bench/everyday/webhook-hub": {
+      "bytes": 21990550,
+      "closure": [
+        "bench/everyday/webhook-hub",
+        "pkg/bsqlite",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "files": 598,
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/everyday/webhook-hub",
+      "reason": "timeout",
+      "seconds": 60.498,
+      "timeout_s": 60.0
+    },
+    "bench/ingress": {
+      "bytes": 44306,
+      "closure": [
+        "bench/ingress"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/ingress",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.656
+    },
+    "bench/io-uring": {
+      "bytes": 23374557,
+      "closure": [
+        "bench/io-uring",
+        "pkg/bsqlite",
+        "pkg/grpc",
+        "pkg/html",
+        "pkg/http",
+        "pkg/proto",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "files": 658,
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/io-uring",
+      "reason": "timeout",
+      "seconds": 60.548,
+      "timeout_s": 60.0
+    },
+    "bench/jsonbench": {
+      "bytes": 26130,
+      "closure": [
+        "bench/jsonbench"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/jsonbench",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.93
+    },
+    "bench/scheduler-eval/blood": {
+      "bytes": 42391,
+      "closure": [
+        "bench/scheduler-eval/blood"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/scheduler-eval/blood",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.413
+    },
+    "bench/scheduler-eval/runner": {
+      "bytes": 162394,
+      "closure": [
+        "bench/scheduler-eval/runner"
+      ],
+      "code": "moved_read_param",
+      "error": "",
+      "files": 8,
+      "message": "[access] rejected moved_read_param: cannot move out of `t` because it borrows read parameter `tools` (borrowed at expr 228); parameter 7 is a read borrow; its value is moved into an owned result here \u2014 write `move` on that parameter, or `.clone()` it (scheduler-eval-runner:bench.sched_runner.render_json) at bench/scheduler-eval/runner/report.blood:468:65 (expr 248)\n   --> bench/scheduler-eval/runn",
+      "missing_deps": [],
+      "ok": false,
+      "package": "bench/scheduler-eval/runner",
+      "reason": "check_fail:moved_read_param",
+      "returncode": 1,
+      "seconds": 0.619
+    },
+    "bench/tasks": {
+      "bytes": 5130,
+      "closure": [
+        "bench/tasks"
+      ],
+      "code": "",
+      "error": "",
+      "files": 2,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/tasks",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.327
+    },
+    "bench/ui": {
+      "bytes": 9404125,
+      "closure": [
+        "bench/ui",
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 317,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/ui",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 35.298
+    },
+    "bench/wasm/blood": {
+      "bytes": 3862110,
+      "closure": [
+        "bench/wasm/blood",
+        "pkg/csv",
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 126,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "bench/wasm/blood",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 9.225
+    },
+    "bench/wasm/resolver-probe": {
+      "error": "workspace closure too large for bench/wasm/resolver-probe: files>5000 or bytes>80000000",
+      "ok": false,
+      "package": "bench/wasm/resolver-probe",
+      "reason": "closure_too_large",
+      "seconds": 0.831
+    },
+    "docs": {
+      "bytes": 1754032,
+      "closure": [
+        "docs",
+        "pkg/abi",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 88,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "docs",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 8.401
+    },
+    "examples/c-host": {
+      "bytes": 2275,
+      "closure": [
+        "examples/c-host"
+      ],
+      "code": "",
+      "error": "",
+      "files": 2,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "examples/c-host",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.323
+    },
+    "examples/c-library": {
+      "bytes": 1559,
+      "closure": [
+        "examples/c-library"
+      ],
+      "code": "",
+      "error": "",
+      "files": 2,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "examples/c-library",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.333
+    },
+    "examples/easyracer": {
+      "bytes": 11178680,
+      "closure": [
+        "examples/easyracer",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 350,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "examples/easyracer",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 26.871
+    },
+    "examples/llm-gateway": {
+      "bytes": 11161215,
+      "closure": [
+        "examples/llm-gateway",
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 334,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "examples/llm-gateway",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 24.539
+    },
+    "pkg/abi": {
+      "bytes": 587752,
+      "closure": [
+        "pkg/abi"
+      ],
+      "code": "",
+      "error": "",
+      "files": 17,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/abi",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.714
+    },
+    "pkg/abi/export_tests": {
+      "bytes": 591746,
+      "closure": [
+        "pkg/abi",
+        "pkg/abi/export_tests"
+      ],
+      "code": "",
+      "error": "",
+      "files": 19,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/abi/export_tests",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.762
+    },
+    "pkg/ansi": {
+      "bytes": 78847,
+      "closure": [
+        "pkg/ansi"
+      ],
+      "code": "",
+      "error": "",
+      "files": 3,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ansi",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.351
+    },
+    "pkg/arrow": {
+      "bytes": 832392,
+      "closure": [
+        "pkg/arrow",
+        "pkg/lz4"
+      ],
+      "code": "",
+      "error": "",
+      "files": 21,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/arrow",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.111
+    },
+    "pkg/audio": {
+      "bytes": 1294295,
+      "closure": [
+        "pkg/audio"
+      ],
+      "code": "",
+      "error": "",
+      "files": 99,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/audio",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.008
+    },
+    "pkg/audio/sfx": {
+      "bytes": 1471232,
+      "closure": [
+        "pkg/audio",
+        "pkg/audio/sfx"
+      ],
+      "code": "",
+      "error": "",
+      "files": 111,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/audio/sfx",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.118
+    },
+    "pkg/binfmt": {
+      "bytes": 1856492,
+      "closure": [
+        "pkg/binfmt",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 57,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/binfmt",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 6.367
+    },
+    "pkg/bitmap": {
+      "bytes": 314823,
+      "closure": [
+        "pkg/bitmap"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/bitmap",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.952
+    },
+    "pkg/blas": {
+      "bytes": 50108,
+      "closure": [
+        "pkg/blas"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/blas",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.652
+    },
+    "pkg/blas/cblas": {
+      "bytes": 101310,
+      "closure": [
+        "pkg/blas",
+        "pkg/blas/cblas"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/blas/cblas",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.593
+    },
+    "pkg/bls": {
+      "bytes": 108385,
+      "closure": [
+        "pkg/bls"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/bls",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.646
+    },
+    "pkg/brotli": {
+      "bytes": 575292,
+      "closure": [
+        "pkg/brotli"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/brotli",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.869
+    },
+    "pkg/bsqlite": {
+      "bytes": 11947494,
+      "closure": [
+        "pkg/bsqlite",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 303,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/bsqlite",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 53.42
+    },
+    "pkg/bsqlite/cabi": {
+      "bytes": 11963289,
+      "closure": [
+        "pkg/bsqlite",
+        "pkg/bsqlite/cabi",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 306,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/bsqlite/cabi",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 51.174
+    },
+    "pkg/bsqlite/oracle/acid": {
+      "bytes": 155654,
+      "closure": [
+        "pkg/bsqlite/oracle/acid"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/bsqlite/oracle/acid",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.773
+    },
+    "pkg/cache": {
+      "bytes": 405121,
+      "closure": [
+        "pkg/cache"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/cache",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.839
+    },
+    "pkg/cbor": {
+      "bytes": 357897,
+      "closure": [
+        "pkg/cbor"
+      ],
+      "code": "",
+      "error": "",
+      "files": 11,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/cbor",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.156
+    },
+    "pkg/config": {
+      "bytes": 808143,
+      "closure": [
+        "pkg/config",
+        "pkg/toml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 35,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/config",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.018
+    },
+    "pkg/csv": {
+      "bytes": 386301,
+      "closure": [
+        "pkg/csv"
+      ],
+      "code": "",
+      "error": "",
+      "files": 11,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/csv",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.194
+    },
+    "pkg/decimal": {
+      "bytes": 203482,
+      "closure": [
+        "pkg/decimal"
+      ],
+      "code": "",
+      "error": "",
+      "files": 6,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/decimal",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.794
+    },
+    "pkg/diff": {
+      "bytes": 1624855,
+      "closure": [
+        "pkg/diff",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 63,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/diff",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.747
+    },
+    "pkg/ffv1": {
+      "bytes": 379753,
+      "closure": [
+        "pkg/ffv1"
+      ],
+      "code": "",
+      "error": "",
+      "files": 17,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ffv1",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.973
+    },
+    "pkg/flac": {
+      "bytes": 342618,
+      "closure": [
+        "pkg/flac"
+      ],
+      "code": "",
+      "error": "",
+      "files": 20,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/flac",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.882
+    },
+    "pkg/fuzzy": {
+      "bytes": 411279,
+      "closure": [
+        "pkg/fuzzy"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/fuzzy",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.776
+    },
+    "pkg/gguf": {
+      "bytes": 1246565,
+      "closure": [
+        "pkg/gguf",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 44,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/gguf",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.196
+    },
+    "pkg/git": {
+      "bytes": 2987497,
+      "closure": [
+        "pkg/diff",
+        "pkg/git",
+        "pkg/verify",
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 96,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/git",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.376
+    },
+    "pkg/gpu": {
+      "bytes": 214260,
+      "closure": [
+        "pkg/gpu"
+      ],
+      "code": "",
+      "error": "",
+      "files": 13,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/gpu",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.042
+    },
+    "pkg/grammar": {
+      "bytes": 1602177,
+      "closure": [
+        "pkg/grammar"
+      ],
+      "code": "",
+      "error": "",
+      "files": 49,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/grammar",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.987
+    },
+    "pkg/graph": {
+      "bytes": 408676,
+      "closure": [
+        "pkg/graph"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/graph",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.596
+    },
+    "pkg/grpc": {
+      "bytes": 12479387,
+      "closure": [
+        "pkg/grpc",
+        "pkg/html",
+        "pkg/http",
+        "pkg/proto",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 389,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/grpc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 26.133
+    },
+    "pkg/html": {
+      "bytes": 644364,
+      "closure": [
+        "pkg/html"
+      ],
+      "code": "",
+      "error": "",
+      "files": 28,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/html",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.965
+    },
+    "pkg/http": {
+      "bytes": 11127663,
+      "closure": [
+        "pkg/html",
+        "pkg/http",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 332,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/http",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 24.352
+    },
+    "pkg/http/h3": {
+      "bytes": 11878444,
+      "closure": [
+        "pkg/html",
+        "pkg/http",
+        "pkg/http/h3",
+        "pkg/quic",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 356,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/http/h3",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 34.377
+    },
+    "pkg/http/tls": {
+      "bytes": 11431703,
+      "closure": [
+        "pkg/html",
+        "pkg/http",
+        "pkg/http/tls",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 339,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/http/tls",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 24.594
+    },
+    "pkg/image": {
+      "bytes": 3351994,
+      "closure": [
+        "pkg/image",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 143,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/image",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 8.728
+    },
+    "pkg/image/cabi": {
+      "bytes": 3354959,
+      "closure": [
+        "pkg/image",
+        "pkg/image/cabi",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 146,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/image/cabi",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 8.342
+    },
+    "pkg/jni": {
+      "bytes": 49019,
+      "closure": [
+        "pkg/jni"
+      ],
+      "code": "",
+      "error": "",
+      "files": 3,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/jni",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.539
+    },
+    "pkg/jsonrpc": {
+      "bytes": 231606,
+      "closure": [
+        "pkg/jsonrpc"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/jsonrpc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.786
+    },
+    "pkg/jwt": {
+      "bytes": 205668,
+      "closure": [
+        "pkg/jwt"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/jwt",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.023
+    },
+    "pkg/kmeans": {
+      "bytes": 264787,
+      "closure": [
+        "pkg/kmeans"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/kmeans",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.287
+    },
+    "pkg/kv": {
+      "bytes": 2552301,
+      "closure": [
+        "pkg/kv",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 82,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/kv",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.154
+    },
+    "pkg/kzg": {
+      "bytes": 166392,
+      "closure": [
+        "pkg/kzg"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/kzg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.631
+    },
+    "pkg/log": {
+      "bytes": 262734,
+      "closure": [
+        "pkg/log"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/log",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.408
+    },
+    "pkg/log/otlp": {
+      "bytes": 11780463,
+      "closure": [
+        "pkg/html",
+        "pkg/http",
+        "pkg/log",
+        "pkg/log/otlp",
+        "pkg/proto",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 363,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/log/otlp",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 23.231
+    },
+    "pkg/lua": {
+      "bytes": 443992,
+      "closure": [
+        "pkg/lua"
+      ],
+      "code": "",
+      "error": "",
+      "files": 9,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/lua",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.719
+    },
+    "pkg/lz4": {
+      "bytes": 230772,
+      "closure": [
+        "pkg/lz4"
+      ],
+      "code": "",
+      "error": "",
+      "files": 6,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/lz4",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.03
+    },
+    "pkg/materials": {
+      "bytes": 174252,
+      "closure": [
+        "pkg/materials",
+        "pkg/noise"
+      ],
+      "code": "",
+      "error": "",
+      "files": 16,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/materials",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.551
+    },
+    "pkg/math": {
+      "bytes": 203573,
+      "closure": [
+        "pkg/math"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/math",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.559
+    },
+    "pkg/math/tex": {
+      "bytes": 759705,
+      "closure": [
+        "pkg/color",
+        "pkg/math/tex"
+      ],
+      "code": "",
+      "error": "",
+      "files": 27,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/math/tex",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.167
+    },
+    "pkg/mcp": {
+      "bytes": 404655,
+      "closure": [
+        "pkg/jsonrpc",
+        "pkg/mcp"
+      ],
+      "code": "",
+      "error": "",
+      "files": 18,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/mcp",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.616
+    },
+    "pkg/mcp/stdio": {
+      "bytes": 430662,
+      "closure": [
+        "pkg/jsonrpc",
+        "pkg/mcp",
+        "pkg/mcp/stdio"
+      ],
+      "code": "",
+      "error": "",
+      "files": 21,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/mcp/stdio",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 4.111
+    },
+    "pkg/md": {
+      "bytes": 1268194,
+      "closure": [
+        "pkg/ansi",
+        "pkg/html",
+        "pkg/md"
+      ],
+      "code": "",
+      "error": "",
+      "files": 53,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/md",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 4.469
+    },
+    "pkg/merkle": {
+      "bytes": 95739,
+      "closure": [
+        "pkg/merkle"
+      ],
+      "code": "",
+      "error": "",
+      "files": 5,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/merkle",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.489
+    },
+    "pkg/mermaid": {
+      "bytes": 1460964,
+      "closure": [
+        "pkg/color",
+        "pkg/mermaid",
+        "pkg/xml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 47,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/mermaid",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.479
+    },
+    "pkg/metrics": {
+      "bytes": 222429,
+      "closure": [
+        "pkg/metrics"
+      ],
+      "code": "",
+      "error": "",
+      "files": 10,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/metrics",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.834
+    },
+    "pkg/motion": {
+      "bytes": 102771,
+      "closure": [
+        "pkg/motion"
+      ],
+      "code": "",
+      "error": "",
+      "files": 9,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/motion",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.589
+    },
+    "pkg/msgpack": {
+      "bytes": 282135,
+      "closure": [
+        "pkg/msgpack"
+      ],
+      "code": "",
+      "error": "",
+      "files": 14,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/msgpack",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.007
+    },
+    "pkg/objc": {
+      "bytes": 111176,
+      "closure": [
+        "pkg/objc"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/objc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.605
+    },
+    "pkg/otel": {
+      "bytes": 11716780,
+      "closure": [
+        "pkg/html",
+        "pkg/http",
+        "pkg/otel",
+        "pkg/proto",
+        "pkg/schedule",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 361,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/otel",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 23.528
+    },
+    "pkg/parquet": {
+      "bytes": 647040,
+      "closure": [
+        "pkg/parquet",
+        "pkg/snappy"
+      ],
+      "code": "",
+      "error": "",
+      "files": 24,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/parquet",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.811
+    },
+    "pkg/pdf": {
+      "bytes": 402094,
+      "closure": [
+        "pkg/pdf"
+      ],
+      "code": "",
+      "error": "",
+      "files": 12,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/pdf",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.587
+    },
+    "pkg/pg": {
+      "bytes": 4008497,
+      "closure": [
+        "pkg/pg",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 124,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/pg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 10.507
+    },
+    "pkg/pool": {
+      "bytes": 79156,
+      "closure": [
+        "pkg/pool"
+      ],
+      "code": "",
+      "error": "",
+      "files": 6,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/pool",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.571
+    },
+    "pkg/proto": {
+      "bytes": 287443,
+      "closure": [
+        "pkg/proto"
+      ],
+      "code": "",
+      "error": "",
+      "files": 14,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/proto",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.771
+    },
+    "pkg/proto/gen": {
+      "bytes": 922511,
+      "closure": [
+        "pkg/proto",
+        "pkg/proto/gen"
+      ],
+      "code": "",
+      "error": "",
+      "files": 38,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/proto/gen",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.7
+    },
+    "pkg/pty": {
+      "bytes": 161757,
+      "closure": [
+        "pkg/pty"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/pty",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.842
+    },
+    "pkg/quic": {
+      "bytes": 3500708,
+      "closure": [
+        "pkg/quic",
+        "pkg/tls",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 108,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/quic",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.911
+    },
+    "pkg/ratelimit": {
+      "bytes": 1415605,
+      "closure": [
+        "pkg/ratelimit",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 52,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ratelimit",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.019
+    },
+    "pkg/rational": {
+      "bytes": 174550,
+      "closure": [
+        "pkg/rational"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/rational",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.459
+    },
+    "pkg/redis": {
+      "bytes": 3811514,
+      "closure": [
+        "pkg/redis",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 120,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/redis",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 8.822
+    },
+    "pkg/regex": {
+      "bytes": 3464701,
+      "closure": [
+        "pkg/regex",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 113,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/regex",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 6.869
+    },
+    "pkg/schedule": {
+      "bytes": 1428501,
+      "closure": [
+        "pkg/schedule",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 54,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/schedule",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.054
+    },
+    "pkg/secp256k1": {
+      "bytes": 93008,
+      "closure": [
+        "pkg/secp256k1"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/secp256k1",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.713
+    },
+    "pkg/semver": {
+      "bytes": 96468,
+      "closure": [
+        "pkg/semver"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/semver",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.812
+    },
+    "pkg/shader": {
+      "bytes": 559202,
+      "closure": [
+        "pkg/color",
+        "pkg/shader"
+      ],
+      "code": "",
+      "error": "",
+      "files": 27,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/shader",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.541
+    },
+    "pkg/sketch": {
+      "bytes": 194396,
+      "closure": [
+        "pkg/sketch"
+      ],
+      "code": "",
+      "error": "",
+      "files": 13,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/sketch",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.614
+    },
+    "pkg/snappy": {
+      "bytes": 206162,
+      "closure": [
+        "pkg/snappy"
+      ],
+      "code": "",
+      "error": "",
+      "files": 5,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/snappy",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.201
+    },
+    "pkg/sql": {
+      "bytes": 962382,
+      "closure": [
+        "pkg/sql"
+      ],
+      "code": "",
+      "error": "",
+      "files": 33,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/sql",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 6.978
+    },
+    "pkg/sql/pg": {
+      "bytes": 5303594,
+      "closure": [
+        "pkg/pg",
+        "pkg/pool",
+        "pkg/sql",
+        "pkg/sql/pg",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 171,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/sql/pg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 15.544
+    },
+    "pkg/sql/sqlite": {
+      "bytes": 13232505,
+      "closure": [
+        "pkg/bsqlite",
+        "pkg/sql",
+        "pkg/sql/sqlite",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 347,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/sql/sqlite",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 56.323
+    },
+    "pkg/svg": {
+      "bytes": 758198,
+      "closure": [
+        "pkg/color",
+        "pkg/svg",
+        "pkg/xml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 38,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/svg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.558
+    },
+    "pkg/syntax": {
+      "bytes": 516347,
+      "closure": [
+        "pkg/syntax"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/syntax",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.867
+    },
+    "pkg/tar": {
+      "bytes": 329451,
+      "closure": [
+        "pkg/tar"
+      ],
+      "code": "",
+      "error": "",
+      "files": 9,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/tar",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.256
+    },
+    "pkg/terminal": {
+      "bytes": 2237690,
+      "closure": [
+        "pkg/ansi",
+        "pkg/terminal",
+        "pkg/ui/tokens"
+      ],
+      "code": "",
+      "error": "",
+      "files": 74,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/terminal",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 2.775
+    },
+    "pkg/time": {
+      "bytes": 135660,
+      "closure": [
+        "pkg/time"
+      ],
+      "code": "",
+      "error": "",
+      "files": 6,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/time",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.019
+    },
+    "pkg/timeline": {
+      "bytes": 106043,
+      "closure": [
+        "pkg/timeline"
+      ],
+      "code": "",
+      "error": "",
+      "files": 6,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/timeline",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.692
+    },
+    "pkg/tls": {
+      "bytes": 3275499,
+      "closure": [
+        "pkg/tls",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 97,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/tls",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.712
+    },
+    "pkg/tls/io": {
+      "bytes": 3383943,
+      "closure": [
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 102,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/tls/io",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.716
+    },
+    "pkg/toml": {
+      "bytes": 614518,
+      "closure": [
+        "pkg/toml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 22,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/toml",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.974
+    },
+    "pkg/tree_sitter": {
+      "bytes": 650490,
+      "closure": [
+        "pkg/tree_sitter"
+      ],
+      "code": "",
+      "error": "",
+      "files": 11,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/tree_sitter",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.638
+    },
+    "pkg/trie": {
+      "bytes": 305845,
+      "closure": [
+        "pkg/trie"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/trie",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.945
+    },
+    "pkg/tui": {
+      "bytes": 3871073,
+      "closure": [
+        "pkg/ansi",
+        "pkg/fuzzy",
+        "pkg/terminal",
+        "pkg/tui",
+        "pkg/ui/doc",
+        "pkg/ui/tokens"
+      ],
+      "code": "",
+      "error": "",
+      "files": 126,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/tui",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 5.681
+    },
+    "pkg/ui": {
+      "bytes": 9305492,
+      "closure": [
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 313,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 29.165
+    },
+    "pkg/ui/android": {
+      "bytes": 9497916,
+      "closure": [
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/android",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 319,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/android",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 29.62
+    },
+    "pkg/ui/app": {
+      "bytes": 9592027,
+      "closure": [
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/app",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 320,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/app",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 33.469
+    },
+    "pkg/ui/authority": {
+      "bytes": 80671,
+      "closure": [
+        "pkg/ui/authority"
+      ],
+      "code": "",
+      "error": "",
+      "files": 5,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/authority",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.49
+    },
+    "pkg/ui/desktop": {
+      "bytes": 129966,
+      "closure": [
+        "pkg/ui/desktop"
+      ],
+      "code": "",
+      "error": "",
+      "files": 9,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/desktop",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.707
+    },
+    "pkg/ui/doc": {
+      "bytes": 77182,
+      "closure": [
+        "pkg/ui/doc"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/doc",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.452
+    },
+    "pkg/ui/examples": {
+      "bytes": 9470925,
+      "closure": [
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/examples",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 321,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/examples",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 29.543
+    },
+    "pkg/ui/inbox": {
+      "bytes": 22880,
+      "closure": [
+        "pkg/ui/inbox"
+      ],
+      "code": "",
+      "error": "",
+      "files": 3,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/inbox",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.552
+    },
+    "pkg/ui/inbox/darwin": {
+      "bytes": 165593,
+      "closure": [
+        "pkg/objc",
+        "pkg/ui/inbox",
+        "pkg/ui/inbox/darwin"
+      ],
+      "code": "",
+      "error": "",
+      "files": 18,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/inbox/darwin",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.739
+    },
+    "pkg/ui/render_plan": {
+      "bytes": 251869,
+      "closure": [
+        "pkg/gpu",
+        "pkg/ui/render_plan"
+      ],
+      "code": "",
+      "error": "",
+      "files": 17,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/render_plan",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.016
+    },
+    "pkg/ui/terminal": {
+      "bytes": 29398933,
+      "closure": [
+        "pkg/abi",
+        "pkg/ansi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/html",
+        "pkg/http",
+        "pkg/image",
+        "pkg/motion",
+        "pkg/pty",
+        "pkg/regex",
+        "pkg/schedule",
+        "pkg/terminal",
+        "pkg/tls",
+        "pkg/tls/io",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/terminal",
+        "pkg/ui/tokens",
+        "pkg/verify",
+        "pkg/vt"
+      ],
+      "code": "",
+      "error": "",
+      "files": 923,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/terminal",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 59.042
+    },
+    "pkg/ui/tokens": {
+      "bytes": 314520,
+      "closure": [
+        "pkg/ui/tokens"
+      ],
+      "code": "",
+      "error": "",
+      "files": 18,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/tokens",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.297
+    },
+    "pkg/ui/web": {
+      "bytes": 9472038,
+      "closure": [
+        "pkg/abi",
+        "pkg/color",
+        "pkg/gpu",
+        "pkg/motion",
+        "pkg/ui",
+        "pkg/ui/authority",
+        "pkg/ui/doc",
+        "pkg/ui/handoff",
+        "pkg/ui/render_plan",
+        "pkg/ui/tokens",
+        "pkg/ui/web",
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 316,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/ui/web",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 29.575
+    },
+    "pkg/uint": {
+      "bytes": 232482,
+      "closure": [
+        "pkg/uint"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/uint",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.693
+    },
+    "pkg/verify": {
+      "bytes": 1141536,
+      "closure": [
+        "pkg/verify"
+      ],
+      "code": "",
+      "error": "",
+      "files": 40,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/verify",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 4.695
+    },
+    "pkg/vt": {
+      "bytes": 5676008,
+      "closure": [
+        "pkg/ansi",
+        "pkg/terminal",
+        "pkg/ui/tokens",
+        "pkg/verify",
+        "pkg/vt"
+      ],
+      "code": "",
+      "error": "",
+      "files": 168,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/vt",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 10.316
+    },
+    "pkg/walk": {
+      "bytes": 602625,
+      "closure": [
+        "pkg/walk"
+      ],
+      "code": "",
+      "error": "",
+      "files": 16,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/walk",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.041
+    },
+    "pkg/watch": {
+      "bytes": 1603926,
+      "closure": [
+        "pkg/walk",
+        "pkg/watch"
+      ],
+      "code": "",
+      "error": "",
+      "files": 48,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/watch",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 3.78
+    },
+    "pkg/watch/cabi": {
+      "bytes": 1633630,
+      "closure": [
+        "pkg/walk",
+        "pkg/watch",
+        "pkg/watch/cabi"
+      ],
+      "code": "",
+      "error": "",
+      "files": 51,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/watch/cabi",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 4.081
+    },
+    "pkg/xml": {
+      "bytes": 228626,
+      "closure": [
+        "pkg/xml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 8,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/xml",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 1.005
+    },
+    "pkg/xz": {
+      "bytes": 116658,
+      "closure": [
+        "pkg/xz"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/xz",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.904
+    },
+    "pkg/yaml": {
+      "bytes": 290598,
+      "closure": [
+        "pkg/yaml"
+      ],
+      "code": "",
+      "error": "",
+      "files": 15,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/yaml",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.762
+    },
+    "pkg/zip": {
+      "bytes": 221253,
+      "closure": [
+        "pkg/zip"
+      ],
+      "code": "",
+      "error": "",
+      "files": 5,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "pkg/zip",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.674
+    },
+    "site/airlock": {
+      "bytes": 1164000,
+      "closure": [
+        "pkg/verify",
+        "site/airlock"
+      ],
+      "code": "unbound_name",
+      "error": "",
+      "files": 46,
+      "message": "[load] rejected unbound_name: scan (site/airlock/scan_tests.blood) at site/airlock/scan_tests.blood:5:12\n --> site/airlock/scan_tests.blood:5:12\n  |\n5 |     assert scan(data, 0) == 1",
+      "missing_deps": [],
+      "ok": false,
+      "package": "site/airlock",
+      "reason": "check_fail:unbound_name",
+      "returncode": 1,
+      "seconds": 0.582
+    },
+    "std": {
+      "bytes": 25117730,
+      "closure": [
+        "std"
+      ],
+      "code": "",
+      "error": "",
+      "files": 658,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "std",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 39.793
+    },
+    "tools/bconform": {
+      "bytes": 255295,
+      "closure": [
+        "tools/bconform"
+      ],
+      "code": "view_escapes",
+      "error": "",
+      "files": 18,
+      "message": "[access] rejected view_escapes: borrowed view (borrowed at expr 37) (bconform:bconform.check_dev_full) at tools/bconform/src/contract.blood:179:57 (expr 42)\n   --> tools/bconform/src/contract.blood:179:57\n    |\n179 |         .Some(obs) => CaseResult { observed_tool: .Some(Observation { stdout_sha: .None, ..obs }), ..res },\n at tools/bconform/src/contract.blood:178:5 (expr 37): borrowed here\n   -->",
+      "missing_deps": [],
+      "ok": false,
+      "package": "tools/bconform",
+      "reason": "check_fail:view_escapes",
+      "returncode": 1,
+      "seconds": 0.714
+    },
+    "tools/bsqlite-trust/dst_pkg": {
+      "bytes": 12097189,
+      "closure": [
+        "pkg/bsqlite",
+        "pkg/verify",
+        "tools/bsqlite-trust/dst_pkg"
+      ],
+      "code": "",
+      "error": "",
+      "files": 309,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/bsqlite-trust/dst_pkg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 46.372
+    },
+    "tools/bsqlite-trust/fuzz_pkg": {
+      "bytes": 11981344,
+      "closure": [
+        "pkg/bsqlite",
+        "pkg/verify",
+        "tools/bsqlite-trust/fuzz_pkg"
+      ],
+      "code": "",
+      "error": "",
+      "files": 305,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/bsqlite-trust/fuzz_pkg",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 48.311
+    },
+    "tools/ctgrind": {
+      "bytes": 274936,
+      "closure": [
+        "tools/ctgrind"
+      ],
+      "code": "",
+      "error": "",
+      "files": 7,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/ctgrind",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.916
+    },
+    "tools/ctgrind/harness": {
+      "bytes": 3455700,
+      "closure": [
+        "pkg/tls",
+        "pkg/verify",
+        "tools/ctgrind/harness"
+      ],
+      "code": "",
+      "error": "",
+      "files": 103,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/ctgrind/harness",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.714
+    },
+    "tools/diff-fuzz": {
+      "bytes": 572879,
+      "closure": [
+        "tools/diff-fuzz"
+      ],
+      "code": "",
+      "error": "workspace_refused",
+      "files": 12,
+      "message": "tools/diff-fuzz/package.blood: 'src/*.blood' names files outside its package",
+      "missing_deps": [],
+      "ok": false,
+      "package": "tools/diff-fuzz",
+      "reason": "workspace_refused",
+      "returncode": 1,
+      "seconds": 0.079
+    },
+    "tools/tls-bogo": {
+      "bytes": 3335994,
+      "closure": [
+        "pkg/tls",
+        "pkg/verify",
+        "tools/tls-bogo"
+      ],
+      "code": "",
+      "error": "",
+      "files": 102,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/tls-bogo",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 7.615
+    },
+    "tools/tls-limbo": {
+      "bytes": 3334632,
+      "closure": [
+        "pkg/tls",
+        "pkg/verify",
+        "tools/tls-limbo"
+      ],
+      "code": "",
+      "error": "",
+      "files": 102,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/tls-limbo",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 8.228
+    },
+    "tools/ui-preview": {
+      "closure": [
+        "tools/ui-preview"
+      ],
+      "error": "[('tools/ui-preview', 'ui', '../ui'), ('tools/ui-preview', 'ui.web', '../ui/web')]",
+      "ok": false,
+      "package": "tools/ui-preview",
+      "reason": "missing_dep",
+      "seconds": 0.022
+    },
+    "tools/verify/windows-abi/dll": {
+      "bytes": 7991,
+      "closure": [
+        "tools/verify/windows-abi/dll"
+      ],
+      "code": "",
+      "error": "",
+      "files": 2,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/verify/windows-abi/dll",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.303
+    },
+    "tools/verify/windows-abi/exe": {
+      "bytes": 27296,
+      "closure": [
+        "tools/verify/windows-abi/exe"
+      ],
+      "code": "",
+      "error": "",
+      "files": 4,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/verify/windows-abi/exe",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 0.389
+    },
+    "tools/wycheproof": {
+      "bytes": 3451730,
+      "closure": [
+        "pkg/tls",
+        "pkg/verify",
+        "tools/wycheproof"
+      ],
+      "code": "",
+      "error": "",
+      "files": 106,
+      "message": "",
+      "missing_deps": [],
+      "ok": true,
+      "package": "tools/wycheproof",
+      "reason": "ok",
+      "returncode": 0,
+      "seconds": 9.326
+    }
+  },
+  "schema": "onb.blood_corpus_v2",
+  "updated_unix": 1798410441.3810575
+}

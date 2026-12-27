@@ -47,3 +47,7 @@ experiments/text2sql_swarm/data/
 experiments/text2sql_swarm/adapters/
 experiments/text2sql_swarm/cartridges/
 experiments/text2sql_swarm/out/
+
+# EXP-010 Blood generated datasets (never commit large local JSONL splits)
+experiments/blood_swarm/data/
+experiments/blood_swarm/out/
