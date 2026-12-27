@@ -14,6 +14,7 @@ and actual Modal spend (including failed or rejected attempts).
 | EXP-003 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2: scoped XGrammar + non-repeat vocab + stronger verifier | no eval (hard dev_val gates failed) | blocked: Formalizer A 77.0% < 92%; Verifier 47.9% < 75% | train only 1,142.3 s | $0.34705 (train; eval $0.00 not launched) | blocked — negative gate | `0b9a592` |
 | EXP-004 | FOLIO `validation` (203 rows, 73 stories, held-out) | FOLIO v2.1: 384-cap Formalizer + linear FOL verifier + `onb.fork.v2` active upper-layer prefill (Arm 1 only branch) | **35.5%** (72/203) Arm 1 vs reused Direct 45.3% / CoT 42.9% | Arm 1 −9.9 pts vs Direct (`p = 0.0953`), −7.4 pts vs CoT (`p = 0.1915`); verifier dev `58.3% < 72%` branch → Arm 2/3 not run | Arm 1 `177.0 s` + vocab `42.3 s`; verifier train `407.2 s` | $0.30038 (Step 1 $0.08161 + verifier train $0.14088 + eval Arm 1 $0.07789) | verified — Arm 1-only negative; verifier below branch | `6f60c27` |
 | EXP-005 | FOLIO `validation` (203 rows, 73 stories, held-out) | Dory2.0-4B BF16 zero-shot latent recurrence (`k=2` vs `k=4`): Direct / Formalizer+Z3 / CoT | **59.6%** (121/203) Direct (both `k`; Macro F1 0.589/0.592); Formalizer `k=4` 36.5% (74/203) vs `k=2` 34.0% (69/203); CoT `k=4` 32.0% on cap-truncated 50-row subset | Direct `k=4` +14.3 pts (29 rows) vs EXP-004 Qwen Direct (`p = 0.001931`); Formalizer `k=4` +2 rows vs Qwen Arm 1 (`p = 0.8877`), `k=4` vs `k=2` +5 rows (`p = 0.3593`); CoT invalid/cap-truncated | Direct `k=4` 36.9 s; Formalizer `k=4` 493.1 s decode + 0.6 s Z3; CoT `k=4` 30.9 s | $0.65356 (approved extensions; over $0.35 original cap) | verified zero-shot — CoT caveat | `cb1c1cd` |
+| EXP-SENSOR-VERIFIER | FOLIO verifier dev gate (676 rows: 338 YES / 338 NO, 21 `swapped_args`); train 1,000 balanced rows (500 pairs) | Zero-LoRA CPU `ONB-Canon-v1` sensor Arms 1-5 (no LoRA, no backward) vs saved LoRA Verifier | Best learned hidden-state arm (Arm 2 logistic) AUC **0.5656**, rejection **0.00%**; Arm 4 sensor + deterministic hints AUC **0.7311**, **43.79%** rejection @ **4.14% FAR**, `swapped_args` **9/21** | Saved FOLIO LoRA r8 e2 baseline: AUC **0.9481**, **74.26%** @ **4.73% FAR**; cross-host zero-shot AUC **0.488-0.504** (chance) | 28.5 min total (23.6 min extraction) | $0.00 | verified — **negative** (zero-LoRA) | `d3f9fec` |
 
 ---
 
@@ -322,3 +323,71 @@ Label balance: `True 72 / False 62 / Uncertain 69`.
 - **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **22 passed**.
 
 **Artifacts:** `experiments/folio_loop/exp005_dory2_{eval,scored,spend,cot_summary,formalizer_k4_summary,smoke_modal}.json`, `exp005_dory2_{vocab,direct,cot}_k{2,4}.json`, `exp005_dory2_formalizer_{items_k{2,4}.jsonl,rows_k{2,4}}.json`, preserved invalid `exp005_dory2_cot_earlystop_bad_{k2,k4}.json`, checkpoints `exp005_{eval,cot,finish,formalizer_k4}_checkpoint.json`, modules `dory2_{model,eval,folio}.py`, scripts `scripts/exp005_dory2_*_modal.py` and `scripts/exp005_report_local.py`.
+
+---
+
+## EXP-SENSOR-VERIFIER — Zero-LoRA `ONB-Canon-v1` sensor verifier + cross-host swap (`experiments/sensor_verifier/`) — NEGATIVE
+
+**Date:** 2026-12-27
+**Branch:** `exp/sensor-verifier-no-lora` **Commit:** `d3f9fec` (off `main` @ `6aaadfc`)
+**Question:** Can a zero-LoRA, base-LLM-swappable `ONB-Canon-v1` sensor replace the LoRA Inverse Verifier on FOLIO verifier pairs, and does it transfer zero-shot across hosts?
+**Verdict:** **No — negative result.** All learned hidden-state sensors (Arms 1-3) stayed near chance (dev AUC **0.536-0.566**, hard-negative rejection **0.00-9.47%** at `<= 5%` FAR) versus the saved FOLIO LoRA Verifier baseline (AUC **0.9481**, **74.26%** rejection @ **4.73%** FAR). Adding deterministic Plane-4 hints (Arm 4) reached AUC **0.7311** and **43.79%** rejection @ **4.14%** FAR (`swapped_args` **9/21 = 42.9%**), still far below LoRA and driven mostly by deterministic cues (`hints_only`: AUC **0.7337**, **42.01%** rejection @ **3.55%** FAR). Host A -> Host B zero-shot transfer was indistinguishable from chance (AUC **0.488-0.504**).
+
+**Constraints:** 100% CPU-only (`$0.00` Modal, zero GPU); zero LoRA weights/adapters; zero base-LLM backward passes; frozen forward passes + CPU fitting only; no FOLIO rows, weights, or activation caches committed (`/tmp/opencode/exp_sensor_verifier/` only).
+
+### Step 0 — Local assets & sensor API
+
+- `open-neural-bus` v1.2.1 sibling source; `compile_span_sensor` in `examples/cad_copilot/build_student.py`; confirmed `span_mode` (`last_user_token` / `contextual_pool`), `gate_mode` (`cosine`/`ridge`/`logistic`), `calibration_strategy="quantile_fpr"`.
+- Pre-existing `host_profile.pt` for `Qwen/Qwen2.5-1.5B-Instruct` at `open-neural-bus/examples/logic_copilot/host_profile.pt`: `canon_id=ONB-Canon-v1`, slot layers `[16, 18, 19, 21, 22, 24]`, alignment cosines `0.816-0.903`, sha256 `b7d453ab...`, mtime `2026-12-24T14:05:44Z`.
+- No pre-existing host profile for SmolLM2 or Qwen2.5-0.5B.
+
+### Dataset & hosts
+
+- **Dataset:** FOLIO verifier pairs from read-only local `experiments/folio_loop/data/exp003_prepared_v2.json` (chosen over ZebraLogic because the local repo stores only ZebraLogic verifier aggregate manifest counts, not a persisted train/dev pair split; FOLIO provides clean train/dev pairs with mutation labels including exactly 21 dev `swapped_args`).
+- **Train:** `N_train = 1,000` rows = `500` balanced pairs (`500 YES / 500 NO`), stratified across all 16 train mutation types, strict `0` train/dev sentence overlap.
+- **Dev:** exact `676` rows (`338 YES / 338 NO`); mutations: polarity `159`, `swapped_args` **21**, `swapped_constant` `49`, `wrong_predicate` `56`, connective flips `43`, quantifier flips `10`.
+- **Host A:** `Qwen/Qwen2.5-1.5B-Instruct`; ONB-Canon-v1 slots `[16,18,19,21,22,24]`; raw probe layers `[12,20,27]`.
+- **Host B:** `Qwen/Qwen2.5-0.5B` (local cache contains only base snapshot, no `-Instruct`); calibrated with `onb calibrate --canon ONB-Canon-v1 --device cpu --dtype bfloat16` in **213 s**, slot layers `[14,15,17,18,20,21]`, alignment cosines `0.775-0.873`; **zero task labels / zero verifier training on Host B**.
+- **CPU adaptation:** frozen forward passes used dynamic int8 Linear quantization (bf16 residual) to meet budget (~112 tok/s Host A vs ~14.5 tok/s unquantized bf16). Unquantized bf16 `bs=2` padded vs `bs=1` parity passed (`rel_fro_diff <= 0.0116`, cosine `>= 0.99993`); dynamic int8 activation quantization proved batch-sensitive, so bulk extraction used effective `batch_size=1`. Prompt: compact raw linear-FOL `PREDICATES/CONSTANTS/Sentence/FOL/Answer` (no long instruction sentence) identical across hosts.
+
+### Arms 1-4 vs saved LoRA Verifier baselines
+
+All thresholds calibrated from **train OOF valid scores only** (zero dev leakage): Arms 1-3 `target_fpr=0.05 + safety_margin=0.01`; Arm 4 `target_fpr=0.02 + safety_margin=0.01`.
+
+| Arm | Dev ROC-AUC | Rejection @ <=5% FAR (exact FAR) | `swapped_args` catch | Bare-logit drift |
+| :--- | ---: | ---: | ---: | ---: |
+| Saved LoRA Verifier — FOLIO r8 e2 | **0.9481** | **74.26% @ 4.73% FAR** | n/a (not in saved summary) | 0.0 |
+| Saved LoRA Verifier — ZebraLogic *(different dataset)* | n/a | **92.0% @ 5.0% FAR** | n/a | 0.0 |
+| **Arm 1** single-slot ONB 256d logistic (best train-OOF slot 4; all slots OOF AUC 0.474-0.523) | 0.5606 | 1.78% @ 0.59% FAR | 0/21 (0.0%) | **0.0** |
+| **Arm 2** multi-slot 1,536d logistic | 0.5656 | 0.00% @ 0.00% FAR (tau=0 floor) | 0/21 (0.0%) | **0.0** |
+| **Arm 2** multi-slot 1,536d tiny MLP | 0.5471 | 0.00% @ 0.00% FAR (tau=0 floor) | 0/21 (0.0%) | **0.0** |
+| **Arm 2** multi-slot 1,536d pairwise contrastive | 0.5483 | 9.47% @ 4.73% FAR | 1/21 (4.8%) | **0.0** |
+| **Arm 3** raw `[h12,h20,h27]` logistic | 0.5451 | 5.33% @ 2.37% FAR | 1/21 (4.8%) | **0.0** |
+| **Arm 3** raw `[h12,h20,h27]` tiny MLP | 0.5362 | 0.00% @ 0.00% FAR | 0/21 (0.0%) | **0.0** |
+| **Arm 3** raw `[h12,h20,h27]` pairwise contrastive | 0.5508 | 5.03% @ 1.48% FAR | 0/21 (0.0%) | **0.0** |
+| **Arm 4** ONB sensor + deterministic hints (logistic calibrator) | **0.7311** | **43.79% @ 4.14% FAR** | **9/21 (42.9%)** | **0.0** |
+| *Arm 4 diagnostic — deterministic hints only* | 0.7337 | 42.01% @ 3.55% FAR | 5/21 (23.8%) | **0.0** |
+
+**Mutation breakdown (Arm 4, best zero-LoRA arm):** polarity **130/159 (81.8%)** (`added_not` 88.0%, `atom_polarity` 84.5%, `dropped_not` 0.0%), `swapped_args` **9/21 (42.9%)**, quantifier flip **1/10 (10.0%)**, connective flips **3/43 (7.0%)**, `wrong_predicate` **3/56 (5.4%)**, `swapped_constant` **2/49 (4.1%)**. Arms 1-3 were near zero across all mutation categories (mostly 0-7.5%; Arm 3 logistic/contrastive caught 3/10 quantifier flips but little else).
+
+### Arm 5 — Cross-host swap (Host A Qwen2.5-1.5B-Instruct -> Host B Qwen2.5-0.5B base, zero Host B task training)
+
+Host A sensors/thresholds applied unmodified to Host B dev `h_bus`; Host B native ceiling is a 5-fold OOF diagnostic on Host B dev with oracle OOF threshold calibration.
+
+| Sensor (Host A-trained) | Zero-shot AUC | Zero-shot @ Host A `tau` (rej / exact FAR) | Zero-shot oracle-recal @5% FAR | Native Host B ceiling AUC / rej | Unaligned control AUC | Permuted-row control AUC |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Arm 1 single-slot (slot 4) | 0.4882 | 0.30% / 0.30% FAR | 5.03% @ 4.73% | 0.5616 / 8.88% *(best native slot 5: 0.5963 / 9.47%)* | 0.4623 | 0.5480 |
+| Arm 2 logistic | 0.4914 | 0.00% / 0.00% FAR | 4.14% @ 4.73% | 0.5614 / 8.58% | 0.4885 | 0.4650 |
+| Arm 2 MLP | 0.5040 | 0.00% / 0.00% FAR | 3.85% @ 4.73% | 0.5401 / 7.10% | 0.4955 | 0.4728 |
+| Arm 2 contrastive | 0.4967 | 0.59% / 0.30% FAR | 5.03% @ 4.73% | 0.5614 / 6.21% | 0.5005 | 0.5002 |
+
+All zero-shot, native-ceiling, unaligned and permuted rows are indistinguishable from chance (`~0.46-0.60` AUC); no cross-host portability signal was observed.
+
+### Compute, memory, tests & limitations
+
+- **Official CPU wall (metrics.json):** **1,710.2 s = 28.5 min** total: parity check `18.2 s`, Host A extraction `1,224.2 s` (20.4 min; 1,000 train + 676 dev), Host B `onb calibrate` `213.0 s`, Host B dev extraction `189.4 s` (676), eval `65.4 s`. Extraction-only **23.6 min** (within 15-30 min target). Preliminary rate probes / prompt diagnostics / eval reruns added ~10 min exploratory CPU time.
+- **Peak RSS:** **5,239.4 MB** (Host A extraction during bf16->int8 conversion); Host B extraction `2,816.3 MB`; eval `505.4 MB`.
+- **Tests:** `PYTHONPATH=src /tmp/opencode/venv/bin/pytest -q` → **73 passed** (67 baseline + 6 new `tests/test_sensor_verifier.py`); `experiments/zebralogic_swarm/scripts/reproduce_metrics.py` → **PASS**.
+- **Limitations:** CPU dynamic int8 quantization (batch-sensitive, effective `bs=1`), compact prompt differing from repo LoRA prompt, `last_user_token` only (`contextual_pool` not cached), Host B base `Qwen/Qwen2.5-0.5B` rather than Instruct, and native ceiling is oracle OOF diagnostic; even with these caveats all zero-LoRA learned representations stayed near chance while deterministic hints were the only above-chance component.
+
+**Artifacts:** `experiments/sensor_verifier/{__init__,core,data,extract,evaluate}.py`, `experiments/sensor_verifier/metrics.json`, `tests/test_sensor_verifier.py` (commit `d3f9fec` on `exp/sensor-verifier-no-lora`); caches only under `/tmp/opencode/exp_sensor_verifier/` (never committed).
