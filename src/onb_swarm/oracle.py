@@ -56,7 +56,7 @@ class Verdict:
 
     @property
     def ok(self) -> bool:
-        return self.status in ("verified", "ok", "pass", "unique_sat", "consistent")
+        return self.status in ("verified", "ok", "pass", "unique_sat", "consistent", "exec_ok")
 
     def to_tool_outcome(self) -> ToolOutcome:
         """Adapt to the public ``onb.tool.v1`` outcome shape."""

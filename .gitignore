@@ -40,3 +40,10 @@ Thumbs.db
 # Local scratch
 *.log
 tmp/
+
+# EXP-009 generated datasets / adapters / cartridges (never commit weights or
+# large datasets)
+experiments/text2sql_swarm/data/
+experiments/text2sql_swarm/adapters/
+experiments/text2sql_swarm/cartridges/
+experiments/text2sql_swarm/out/

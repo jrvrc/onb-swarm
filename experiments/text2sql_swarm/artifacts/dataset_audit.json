@@ -1,0 +1,205 @@
+{
+  "audit": {
+    "clean_executable_rows": 61626,
+    "clean_unique_schema_signatures": 48042,
+    "clean_unique_table_signatures": 19081,
+    "executable_yield_percent": 58.2196,
+    "gate_reject_reasons": {
+      "unsafe_sql:forbidden_keyword": 369,
+      "unsafe_sql:multiple_statements": 496,
+      "unsafe_sql:not_read_only_select": 10604
+    },
+    "gate_rejected_total": 11469,
+    "max_steps": 500000,
+    "oracle_status_counts": {
+      "empty_result": 10196,
+      "exec_ok": 61626,
+      "runtime_error": 16299,
+      "syntax_error": 6261
+    },
+    "source_split_counts": {
+      "test": 5851,
+      "train": 100000
+    },
+    "total_rows": 105851
+  },
+  "dataset": "gretelai/synthetic_text_to_sql",
+  "dev_verifier_schema_subset_of_dev_gate": true,
+  "disjointness": {
+    "pairwise": [
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_proposer",
+        "split_b": "train_verifier"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_proposer",
+        "split_b": "train_repairer"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_proposer",
+        "split_b": "dev_gate"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_proposer",
+        "split_b": "test_eval"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_verifier",
+        "split_b": "train_repairer"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_verifier",
+        "split_b": "dev_gate"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_verifier",
+        "split_b": "test_eval"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_repairer",
+        "split_b": "dev_gate"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "train_repairer",
+        "split_b": "test_eval"
+      },
+      {
+        "shared_schema_signatures": 0,
+        "shared_table_signatures": 0,
+        "split_a": "dev_gate",
+        "split_b": "test_eval"
+      }
+    ],
+    "splits_checked": [
+      "train_proposer",
+      "train_verifier",
+      "train_repairer",
+      "dev_gate",
+      "test_eval"
+    ],
+    "total_shared_schema_signatures": 0,
+    "total_shared_table_signatures": 0,
+    "zero_overlap": true
+  },
+  "license": "Apache-2.0",
+  "metadata": {
+    "dev_negative_failures": 12,
+    "repairer_groups_consumed": 1750,
+    "repairer_mutation_counts": {
+      "flipped_comparison": 51,
+      "syntax_break": 549,
+      "wrong_aggregate": 39,
+      "wrong_column": 156,
+      "wrong_group_by": 58,
+      "wrong_table": 897
+    },
+    "repairer_status_counts": {
+      "empty_result": 119,
+      "runtime_error": 1082,
+      "syntax_error": 549
+    },
+    "seed": 20261227,
+    "targets": {
+      "dev_gate": 250,
+      "test_eval": 200,
+      "train_proposer": 3500,
+      "train_repairer": 1750,
+      "train_verifier_pairs": 3500
+    },
+    "verifier_base_groups_consumed": 1837,
+    "verifier_base_rows_used": 1750,
+    "verifier_label_counts": {
+      "NO": 1750,
+      "YES": 1750
+    },
+    "verifier_mutation_counts": {
+      "dropped_where": 77,
+      "flipped_comparison": 195,
+      "swapped_and_or": 36,
+      "swapped_column": 1191,
+      "wrong_aggregate": 182,
+      "wrong_group_by": 46,
+      "wrong_order_direction": 23
+    }
+  },
+  "schema": "onb.text2sql_dataset_audit.v1",
+  "seed": 20261227,
+  "splits": {
+    "dev_gate": {
+      "rows": 250,
+      "unique_schema_signatures": 250,
+      "unique_table_signatures": 250
+    },
+    "dev_verifier": {
+      "rows": 476,
+      "unique_schema_signatures": 238,
+      "unique_table_signatures": 238
+    },
+    "test_eval": {
+      "rows": 200,
+      "unique_schema_signatures": 200,
+      "unique_table_signatures": 200
+    },
+    "train_proposer": {
+      "rows": 3500,
+      "unique_schema_signatures": 3500,
+      "unique_table_signatures": 3500
+    },
+    "train_repairer": {
+      "mutation_counts": {
+        "flipped_comparison": 51,
+        "syntax_break": 549,
+        "wrong_aggregate": 39,
+        "wrong_column": 156,
+        "wrong_group_by": 58,
+        "wrong_table": 897
+      },
+      "oracle_status_counts": {
+        "empty_result": 119,
+        "runtime_error": 1082,
+        "syntax_error": 549
+      },
+      "rows": 1750,
+      "unique_schema_signatures": 1750,
+      "unique_table_signatures": 1750
+    },
+    "train_verifier": {
+      "label_counts": {
+        "NO": 1750,
+        "YES": 1750
+      },
+      "pure_label_microbatch_rate_bs2_after_exact_length_mix": 0.4617,
+      "rows": 3500,
+      "shuffled": true,
+      "unique_schema_signatures": 1750,
+      "unique_table_signatures": 1750
+    }
+  },
+  "written_files": {
+    "dev_gate": "dev_gate.jsonl",
+    "dev_verifier": "dev_verifier.jsonl",
+    "split_manifest": "split_manifest.json",
+    "test_eval": "test_eval.jsonl",
+    "train_proposer": "train_proposer.jsonl",
+    "train_repairer": "train_repairer.jsonl",
+    "train_verifier": "train_verifier.jsonl"
+  }
+}
