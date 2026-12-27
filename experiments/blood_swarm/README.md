@@ -111,3 +111,37 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   unchanged from Phase 1 (`10c263b1…` / `f04ae148…`), prompt-body leaks **0**,
   stale Rust patterns (`<'a>`, `-> impl Trait`) **0**.
 - Phase 2 GPU training was **not** launched.
+
+## Phase 2 — unattended Kaggle T4×2 training (prepared, private)
+
+- `phase2_train.py` — self-contained trainer: Stage A CPT (all-token causal loss
+  on `train_syntax_cpt.jsonl`, 2,398,444 tokens/epoch, 3 chunks truncated by
+  1 token at `max_seq_len=2048`), Stage B SFT on `train_tasks_v2.jsonl`
+  filtered to `verified is True` (5,567 tasks, 13,641,301 tokens including
+  chat template + EOS, `max_seq_len=3328`, zero oversize skips), strict
+  target-only loss masking (`labels=-100` on prompt tokens, target body + EOS
+  only). LoRA `r=64`, `alpha=128`, dropout `0.05`, q/k/v/o/gate/up/down;
+  fp16 base/autocast with `GradScaler(init_scale=128.0)` and 1.0 floor;
+  gradient checkpointing; frozen-prefix `no_grad`; exact layer-scope check;
+  pre-injection raw-base logits IDLE drift check (`0.0`); graceful 9.5h
+  per-arm deadline; Stage A/B adapters, config, manifest, loss JSONL and raw
+  greedy `dev.jsonl` (`n=40`) predictions.
+- `kaggle_phase2_runner.py` + `scripts/prepare_phase2_kaggle.py` — private
+  `jrvrc123/onb-swarm-exp010-blood-train` T4×2 kernel (`NvidiaTeslaT4`) with
+  Gate 0 (50-step `arm_a_fork` smoke on GPU 0, auto-abort on OOM/NaN/scope/
+  drift/loss failure), arm_b_full 10-step throughput calibration on GPU 1,
+  `>9.0h` projected-runtime CPT 2→1 epoch trim rule, parallel isolated
+  subprocesses (`arm_a_fork` GPU 0 layers 14..27, `arm_b_full` GPU 1 layers
+  0..27), and consolidated `out/phase2_summary.json`.
+- Uploaded dataset files: `train_syntax_cpt.jsonl`, `train_tasks_v2.jsonl`,
+  `dev.jsonl`, `split_manifest_v2.json`, `token_counts.json`,
+  `phase2_train.py` + `phase2_source_manifest.json`; **`test.jsonl` is not
+  uploaded** and was not loaded/trained/evaluated. `dev.jsonl` / `test.jsonl`
+  SHA256 unchanged (`10c263b1…` / `f04ae148…`). Modal spend `$0.00`.
+- Preflight artifact: `artifacts/phase2_preflight.json` — bare `Ok(`/`Err(`
+  spot-check: 85 occurrences, all enum variant declarations (80) or doc
+  comments (5) in prompt context, 0 bare calls in gold bodies, harmless.
+- CPU tiny-model tests: `tests/test_blood_phase2.py` covers layer scope,
+  frozen-prefix no-grad, IDLE drift 0.0, target-only masks, verified filter,
+  AMP guard fail-fast, graceful deadline, adapter save/reload, greedy dev
+  generation.
