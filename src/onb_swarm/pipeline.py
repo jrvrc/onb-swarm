@@ -31,9 +31,11 @@ import json
 import math
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -57,6 +59,7 @@ DEFAULT_LORA_R = 8
 DEFAULT_LORA_ALPHA = 16
 DEFAULT_NUM_LAYERS = 28
 DEFAULT_GRAD_SCALER_MIN_SCALE = 1.0
+DEFAULT_GRAD_SCALER_INIT_SCALE = 128.0
 
 # Keys that must never be visible to an inference role or oracle during a run.
 _FORBIDDEN_INPUT_KEYS = frozenset(
@@ -360,6 +363,67 @@ def cleanup_gpu_memory() -> None:
         pass
 
 
+def select_compute_dtype(torch_module: Any = None) -> Any:
+    """Select ``float16`` on pre-Ampere GPUs (e.g. T4 ``sm_75``), bf16 on newer.
+
+    T4 has no native bf16; forcing fp16 keeps AMP/GradScaler active and avoids
+    silent bf16 emulation.  CPU falls back to float32.
+    """
+    if torch_module is None:
+        import torch as torch_module  # type: ignore
+    torch = torch_module
+    if not torch.cuda.is_available():
+        return torch.float32
+    try:
+        cap = torch.cuda.get_device_capability(0)
+    except Exception:
+        cap = (0, 0)
+    if int(cap[0]) >= 8 and bool(torch.cuda.is_bf16_supported()):
+        return torch.bfloat16
+    return torch.float16
+
+
+def audit_trainable_lora_scope(
+    model: Any, *, l_fork: int, num_layers: int = DEFAULT_NUM_LAYERS
+) -> Dict[str, Any]:
+    """Audit trainable parameters against the ``LoRA[> L_fork]`` contract."""
+    trainable_names: List[str] = []
+    trainable_layers: set[int] = set()
+    out_of_scope: List[str] = []
+    lora_module_layers: set[int] = set()
+    lora_out_of_scope: List[str] = []
+    for name, param in model.named_parameters():
+        layer: Optional[int] = None
+        match = re.search(r"(?:^|\.)layers\.(\d+)\.", str(name))
+        if match:
+            layer = int(match.group(1))
+        is_lora = "lora_" in str(name).lower()
+        if is_lora and layer is not None:
+            lora_module_layers.add(layer)
+        if not bool(getattr(param, "requires_grad", False)):
+            continue
+        trainable_names.append(str(name))
+        if layer is not None:
+            trainable_layers.add(layer)
+        if layer is None or layer <= int(l_fork) or layer >= int(num_layers) or not is_lora:
+            out_of_scope.append(str(name))
+        if is_lora and layer is not None and (layer <= int(l_fork) or layer >= int(num_layers)):
+            lora_out_of_scope.append(str(name))
+    expected_layers = list(range(int(l_fork) + 1, int(num_layers)))
+    return {
+        "trainable_param_count": len(trainable_names),
+        "trainable_layers": sorted(trainable_layers),
+        "expected_layers": expected_layers,
+        "all_trainable_in_upper_lora_layers": len(out_of_scope) == 0
+        and len(trainable_names) > 0,
+        "out_of_scope_trainable": out_of_scope[:50],
+        "out_of_scope_count": len(out_of_scope),
+        "lora_module_layers": sorted(lora_module_layers),
+        "lora_out_of_scope_count": len(lora_out_of_scope),
+        "sample_trainable_names": trainable_names[:8],
+    }
+
+
 # ---------------------------------------------------------------------------
 # EXP-007 stability helpers
 # ---------------------------------------------------------------------------
@@ -476,6 +540,11 @@ class FailFastGradScaler:
         if self.min_scale < 1.0:
             raise ValueError("FailFastGradScaler min_scale must be >= 1.0")
         self.enabled = bool(enabled)
+        self.init_scale = float(init_scale)
+        self.nonfinite_loss_events = 0
+        self.nonfinite_grad_events = 0
+        self.nonfinite_scale_events = 0
+        self.grad_checks_passed = 0
         self._scaler = GradScaler(
             enabled=bool(enabled),
             init_scale=float(init_scale),
@@ -485,12 +554,15 @@ class FailFastGradScaler:
         )
 
     def scale(self, loss: Any) -> Any:
+        if not _tensor_is_finite(loss):
+            self.nonfinite_loss_events += 1
         assert_finite_pre_backward(loss)
         return self._scaler.scale(loss)
 
     def _check_scale(self) -> float:
         scale = float(self._scaler.get_scale())
         if not math.isfinite(scale) or scale < self.min_scale:
+            self.nonfinite_scale_events += 1
             raise FloatingPointError(
                 f"GradScaler scale {scale!r} fell below fail-fast floor "
                 f"min_scale={self.min_scale}"
@@ -504,9 +576,11 @@ class FailFastGradScaler:
             for param in group.get("params", []):
                 grad = getattr(param, "grad", None)
                 if grad is not None and not _tensor_is_finite(grad):
+                    self.nonfinite_grad_events += 1
                     raise FloatingPointError(
                         "non-finite gradient detected after unscale_; aborting before step"
                     )
+        self.grad_checks_passed += 1
 
     def step(self, optimizer: Any, *args: Any, **kwargs: Any) -> Any:
         self._check_scale()
@@ -514,12 +588,30 @@ class FailFastGradScaler:
 
     def update(self, *args: Any, **kwargs: Any) -> None:
         self._scaler.update(*args, **kwargs)
+        self._check_scale()
 
     def get_scale(self) -> float:
         return float(self._scaler.get_scale())
 
     def state_dict(self) -> Dict[str, Any]:
         return dict(self._scaler.state_dict())
+
+    def stats(self) -> Dict[str, Any]:
+        return {
+            "enabled": bool(self.enabled),
+            "init_scale": float(self.init_scale),
+            "current_scale": float(self.get_scale()),
+            "min_scale": float(self.min_scale),
+            "nonfinite_loss_events": int(self.nonfinite_loss_events),
+            "nonfinite_grad_events": int(self.nonfinite_grad_events),
+            "nonfinite_scale_events": int(self.nonfinite_scale_events),
+            "grad_checks_passed": int(self.grad_checks_passed),
+            "amp_skips": int(
+                self.nonfinite_loss_events
+                + self.nonfinite_grad_events
+                + self.nonfinite_scale_events
+            ),
+        }
 
 
 def _encode_examples(
@@ -609,64 +701,105 @@ def _collate_batch(
     }
 
 
-def _frozen_prefill_loss(
+def _get_past_key_values(output: Any) -> Any:
+    past = getattr(output, "past_key_values", None)
+    if past is None:
+        past = getattr(output, "cache", None)
+    return past
+
+
+def frozen_prefill_continuation_logits(
     model: Any,
     batch: Mapping[str, Any],
     *,
     pad_id: int,
-) -> Any:
-    """Frozen-LoRA prefill over prompt tokens, then LoRA-active continuation.
+) -> Dict[str, Any]:
+    """Frozen-LoRA prefill + LoRA-active final-token refresh and continuation.
 
-    This mirrors the ONB deployment path used for the certified verifier:
-    prompt prefill runs with adapters disabled (``torch.no_grad``), then the
-    target continuation tokens (or final-token refresh) run with LoRA active.
+    Aligns with the deployment decode path exactly:
+
+    * payload prefix tokens ``prompt[:-1]`` run with adapters disabled
+      (``torch.no_grad``) and populate the KV cache;
+    * the final prompt token refreshes the cache with LoRA active and predicts
+      the first completion token;
+    * remaining completion tokens run with LoRA active and predict shifted
+      targets (including the trailing EOS token).
+
+    Loss is computed on the shifted continuation logits so the first completion
+    token is predicted from the final prompt token (not from itself).
     """
     import torch  # type: ignore
     import torch.nn.functional as F  # type: ignore
 
     input_ids = batch["input_ids"]
     labels = batch["labels"]
-    attention_mask = batch["attention_mask"]
+    attention_mask = batch.get("attention_mask")
     device = input_ids.device
     batch_size, seq_len = input_ids.shape
 
     prompt_parts: List[Any] = []
-    comp_parts: List[Any] = []
-    label_parts: List[Any] = []
+    cont_input_parts: List[Any] = []
+    cont_label_parts: List[Any] = []
     for row in range(batch_size):
         lab = labels[row]
-        valid = lab != -100
-        positions = torch.nonzero(valid, as_tuple=False).flatten()
-        if positions.numel() == 0:
+        valid_positions = torch.nonzero(lab != -100, as_tuple=False).flatten()
+        if valid_positions.numel() == 0:
             prompt_parts.append(input_ids[row, :0])
-            comp_parts.append(input_ids[row, :0])
-            label_parts.append(lab[:0])
+            cont_input_parts.append(input_ids[row, :0])
+            cont_label_parts.append(lab[:0])
             continue
-        first = int(positions[0].item())
-        prompt_parts.append(input_ids[row, :first])
-        comp_parts.append(input_ids[row, first:])
-        label_parts.append(lab[first:])
+        first = int(valid_positions[0].item())
+        if attention_mask is not None:
+            actual_len = int(attention_mask[row].sum().item())
+        else:
+            actual_len = int(seq_len)
+        actual_len = max(int(actual_len), int(first))
+        if first >= 1:
+            # Keep the last prompt token for the LoRA-active refresh so the
+            # first predicted completion token receives LoRA gradients.
+            prompt_parts.append(input_ids[row, : first - 1])
+            cont_input_parts.append(
+                input_ids[row, first - 1 : max(first - 1, actual_len - 1)]
+            )
+            cont_label_parts.append(lab[first:actual_len])
+        else:
+            prompt_parts.append(input_ids[row, :0])
+            end = max(0, actual_len - 1)
+            cont_input_parts.append(input_ids[row, :end])
+            cont_label_parts.append(lab[1:actual_len])
 
     max_prompt = max((int(p.numel()) for p in prompt_parts), default=0)
-    max_comp = max((int(c.numel()) for c in comp_parts), default=0)
-    if max_comp == 0:
+    max_cont = max((int(c.numel()) for c in cont_input_parts), default=0)
+    if max_cont == 0:
         raise FloatingPointError("batch has no trainable continuation tokens")
 
-    prompt_ids = torch.full((batch_size, max_prompt), int(pad_id), dtype=torch.long, device=device)
+    prompt_ids = torch.full(
+        (batch_size, max_prompt), int(pad_id), dtype=torch.long, device=device
+    )
     prompt_mask = torch.zeros((batch_size, max_prompt), dtype=torch.long, device=device)
     prompt_lengths = torch.zeros((batch_size,), dtype=torch.long, device=device)
     for row, p in enumerate(prompt_parts):
         n = int(p.numel())
         prompt_lengths[row] = n
-        if n:
+        if n and max_prompt:
             prompt_ids[row, max_prompt - n :] = p
             prompt_mask[row, max_prompt - n :] = 1
     prompt_positions = (prompt_mask.long().cumsum(dim=-1) - 1).clamp_min(0)
 
-    with torch.no_grad():
-        disable = getattr(model, "disable_adapter", None)
-        if callable(disable):
-            with disable():
+    past = None
+    if max_prompt > 0:
+        with torch.no_grad():
+            disable = getattr(model, "disable_adapter", None)
+            if callable(disable):
+                with disable():
+                    prefill = model(
+                        input_ids=prompt_ids,
+                        attention_mask=prompt_mask,
+                        position_ids=prompt_positions,
+                        use_cache=True,
+                        logits_to_keep=1,
+                    )
+            else:
                 prefill = model(
                     input_ids=prompt_ids,
                     attention_mask=prompt_mask,
@@ -674,43 +807,64 @@ def _frozen_prefill_loss(
                     use_cache=True,
                     logits_to_keep=1,
                 )
-        else:
-            prefill = model(
-                input_ids=prompt_ids,
-                attention_mask=prompt_mask,
-                position_ids=prompt_positions,
-                use_cache=True,
-                logits_to_keep=1,
-            )
-        past = prefill.past_key_values
+            past = _get_past_key_values(prefill)
 
-    comp_ids = torch.full((batch_size, max_comp), int(pad_id), dtype=torch.long, device=device)
-    comp_labels = torch.full((batch_size, max_comp), -100, dtype=torch.long, device=device)
-    comp_mask = torch.zeros((batch_size, max_comp), dtype=torch.long, device=device)
-    comp_positions = torch.zeros((batch_size, max_comp), dtype=torch.long, device=device)
-    for row, (c, lab) in enumerate(zip(comp_parts, label_parts)):
+    cont_ids = torch.full(
+        (batch_size, max_cont), int(pad_id), dtype=torch.long, device=device
+    )
+    cont_labels = torch.full(
+        (batch_size, max_cont), -100, dtype=torch.long, device=device
+    )
+    cont_mask = torch.zeros((batch_size, max_cont), dtype=torch.long, device=device)
+    cont_positions = torch.zeros(
+        (batch_size, max_cont), dtype=torch.long, device=device
+    )
+    for row, (c, lab) in enumerate(zip(cont_input_parts, cont_label_parts)):
         n = int(c.numel())
         if n:
-            comp_ids[row, :n] = c
-            comp_labels[row, :n] = lab
-            comp_mask[row, :n] = 1
-            comp_positions[row, :n] = prompt_lengths[row] + torch.arange(n, device=device)
+            cont_ids[row, :n] = c
+            cont_labels[row, :n] = lab
+            cont_mask[row, :n] = 1
+            cont_positions[row, :n] = prompt_lengths[row] + torch.arange(
+                n, device=device
+            )
 
-    full_mask = torch.cat([prompt_mask, comp_mask], dim=1)
-    out = model(
-        input_ids=comp_ids,
-        attention_mask=full_mask,
-        position_ids=comp_positions,
-        past_key_values=past,
-        use_cache=False,
-    )
+    full_mask = torch.cat([prompt_mask, cont_mask], dim=1)
+    forward_kwargs: Dict[str, Any] = {
+        "input_ids": cont_ids,
+        "attention_mask": full_mask,
+        "position_ids": cont_positions,
+        "use_cache": False,
+    }
+    if past is not None:
+        forward_kwargs["past_key_values"] = past
+    out = model(**forward_kwargs)
     logits = out.logits if hasattr(out, "logits") else out[0]
     loss = F.cross_entropy(
         logits.reshape(-1, logits.shape[-1]),
-        comp_labels.reshape(-1),
+        cont_labels.reshape(-1),
         ignore_index=-100,
     )
-    return loss
+    return {
+        "loss": loss,
+        "logits": logits,
+        "labels": cont_labels,
+        "prompt_mask": prompt_mask,
+        "cont_mask": cont_mask,
+        "prompt_lengths": prompt_lengths,
+        "max_prompt": int(max_prompt),
+        "max_cont": int(max_cont),
+    }
+
+
+def _frozen_prefill_loss(
+    model: Any,
+    batch: Mapping[str, Any],
+    *,
+    pad_id: int,
+) -> Any:
+    """Frozen-LoRA prefill + LoRA-active continuation loss (aligned with decode)."""
+    return frozen_prefill_continuation_logits(model, batch, pad_id=pad_id)["loss"]
 
 
 def _copy_bundle_notices(root: Path, *, base_model: str) -> None:
@@ -759,6 +913,7 @@ def train_lora_cartridge(
     from peft import LoraConfig, get_peft_model  # type: ignore
     from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
 
+    started_all = time.perf_counter()
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     model_name = str(model_name or spec.base_model)
@@ -769,22 +924,35 @@ def train_lora_cartridge(
     torch.manual_seed(int(seed))
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(int(seed))
-    chosen_device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    dtype = (
-        torch.bfloat16
-        if torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-        else (torch.float16 if torch.cuda.is_available() else torch.float32)
-    )
+    chosen_device = device or ("cuda:0" if torch.cuda.is_available() else "cpu")
+    if chosen_device == "cuda":
+        chosen_device = "cuda:0"
+    use_cuda = bool(torch.cuda.is_available() and chosen_device.startswith("cuda"))
+    if use_cuda:
+        try:
+            torch.cuda.set_device(chosen_device)
+            torch.cuda.reset_peak_memory_stats()
+        except Exception:
+            pass
+    dtype = select_compute_dtype(torch) if use_cuda else torch.float32
+
+    def _sync() -> None:
+        if use_cuda and torch.cuda.is_available():
+            try:
+                torch.cuda.synchronize()
+            except Exception:
+                pass
+
     tokenizer = AutoTokenizer.from_pretrained(model_name)
     if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
         tokenizer.pad_token_id = tokenizer.eos_token_id
     model = AutoModelForCausalLM.from_pretrained(
         model_name,
         torch_dtype=dtype,
-        device_map="auto" if torch.cuda.is_available() else None,
+        device_map="auto" if use_cuda else None,
     )
-    if chosen_device == "cpu" and not torch.cuda.is_available():
-        model = model.to("cpu")
+    if not use_cuda:
+        model = model.to(chosen_device)
     lora_layers = list(range(int(spec.l_fork) + 1, int(num_layers)))
     lora_config = LoraConfig(
         r=int(spec.lora_r),
@@ -797,6 +965,23 @@ def train_lora_cartridge(
     )
     model = get_peft_model(model, lora_config)
     model.train()
+    scope_audit = audit_trainable_lora_scope(
+        model, l_fork=int(spec.l_fork), num_layers=int(num_layers)
+    )
+    if not scope_audit["all_trainable_in_upper_lora_layers"]:
+        raise RuntimeError(
+            f"trainable parameter scope violates LoRA[>{spec.l_fork}] contract: "
+            f"{scope_audit['out_of_scope_trainable']}"
+        )
+    _sync()
+    if use_cuda:
+        try:
+            load_peak_mb = float(torch.cuda.max_memory_allocated() / (1024 * 1024))
+        except Exception:
+            load_peak_mb = None
+    else:
+        load_peak_mb = None
+    load_sec = time.perf_counter() - started_all
 
     encode_rows = list(examples)
     if mix_labels:
@@ -822,17 +1007,47 @@ def train_lora_cartridge(
     if not encoded:
         raise ValueError("no trainable examples after encoding")
     pad_id = int(encoded[0].get("pad_id", 0))
-    optimizer = torch.optim.AdamW(
-        [p for p in model.parameters() if p.requires_grad], lr=float(lr)
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(trainable_params, lr=float(lr))
+    use_amp = bool(use_cuda and dtype in (torch.float16, torch.bfloat16))
+    scaler = FailFastGradScaler(
+        enabled=use_amp,
+        init_scale=DEFAULT_GRAD_SCALER_INIT_SCALE,
+        min_scale=DEFAULT_GRAD_SCALER_MIN_SCALE,
     )
-    use_amp = bool(torch.cuda.is_available() and dtype in (torch.float16, torch.bfloat16))
-    scaler = FailFastGradScaler(enabled=use_amp, min_scale=DEFAULT_GRAD_SCALER_MIN_SCALE)
     rng = random.Random(int(seed))
     steps = 0
     optimizer_steps = 0
+    step_times: List[float] = []
+    optimizer_step_times: List[float] = []
+    losses: List[float] = []
+    grad_norms: List[float] = []
     max_batches = (
         max(1, int(max_steps)) if max_steps is not None else None
     )
+
+    def _optimizer_step() -> None:
+        nonlocal optimizer_steps
+        opt_started = time.perf_counter()
+        scaler.unscale_(optimizer)
+        grad_norm = torch.nn.utils.clip_grad_norm_(trainable_params, 1.0)
+        norm_val = (
+            float(grad_norm.detach().float().item())
+            if hasattr(grad_norm, "detach")
+            else float(grad_norm)
+        )
+        if not math.isfinite(norm_val):
+            scaler.nonfinite_grad_events += 1
+            raise FloatingPointError(f"non-finite grad norm {norm_val!r}")
+        grad_norms.append(norm_val)
+        scaler.step(optimizer)
+        scaler.update()
+        optimizer.zero_grad(set_to_none=True)
+        _sync()
+        optimizer_step_times.append(time.perf_counter() - opt_started)
+        optimizer_steps += 1
+
+    train_started = time.perf_counter()
     for epoch in range(int(epochs)):
         order = list(range(len(encoded)))
         rng.shuffle(order)
@@ -852,10 +1067,13 @@ def train_lora_cartridge(
             if max_batches is not None and steps >= max_batches:
                 break
             batch = _collate_batch(batch_rows, pad_id=pad_id)
-            if chosen_device.startswith("cuda"):
+            if use_cuda:
                 batch = {k: v.to(chosen_device) for k, v in batch.items()}
-            assert_finite_pre_backward(batch["input_ids"], batch["attention_mask"], batch["labels"])
-            # Move only model inputs; labels can stay on same device.
+            assert_finite_pre_backward(
+                batch["input_ids"], batch["attention_mask"], batch["labels"]
+            )
+            _sync()
+            step_started = time.perf_counter()
             if prefill == "off":
                 loss = _frozen_prefill_loss(model, batch, pad_id=pad_id)
             else:
@@ -866,30 +1084,31 @@ def train_lora_cartridge(
                 )
                 loss = outputs.loss
             assert_finite_pre_backward(loss)
+            loss_val = float(loss.detach().float().item())
+            losses.append(loss_val)
             scaled = scaler.scale(loss / max(1, int(grad_accum)))
             scaled.backward()
+            _sync()
+            step_times.append(time.perf_counter() - step_started)
             steps += 1
             if steps % max(1, int(grad_accum)) == 0:
-                scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(
-                    [p for p in model.parameters() if p.requires_grad], 1.0
-                )
-                scaler.step(optimizer)
-                scaler.update()
-                optimizer.zero_grad(set_to_none=True)
-                optimizer_steps += 1
+                _optimizer_step()
         if max_batches is not None and steps >= max_batches:
             break
     if steps % max(1, int(grad_accum)) != 0 and steps > 0:
-        scaler.unscale_(optimizer)
-        torch.nn.utils.clip_grad_norm_(
-            [p for p in model.parameters() if p.requires_grad], 1.0
-        )
-        scaler.step(optimizer)
-        scaler.update()
-        optimizer.zero_grad(set_to_none=True)
-        optimizer_steps += 1
+        _optimizer_step()
+    train_wall_sec = time.perf_counter() - train_started
 
+    peak_alloc_ms = None
+    peak_reserved_ms = None
+    if use_cuda:
+        try:
+            peak_alloc_ms = float(torch.cuda.max_memory_allocated() / (1024 * 1024))
+            peak_reserved_ms = float(torch.cuda.max_memory_reserved() / (1024 * 1024))
+        except Exception:
+            pass
+
+    save_started = time.perf_counter()
     model.save_pretrained(str(out))
     if hasattr(tokenizer, "save_pretrained"):
         try:
@@ -897,6 +1116,12 @@ def train_lora_cartridge(
         except Exception:
             pass
     _copy_bundle_notices(out, base_model=model_name)
+    save_sec = time.perf_counter() - save_started
+
+    amp_stats = scaler.stats()
+    step_times_rounded = [round(float(x), 6) for x in step_times]
+    opt_times_rounded = [round(float(x), 6) for x in optimizer_step_times]
+    dtype_name = str(dtype).replace("torch.", "")
     manifest = {
         "schema": CARTRIDGE_SCHEMA,
         "role": spec.name,
@@ -916,12 +1141,30 @@ def train_lora_cartridge(
         "max_length": int(max_length),
         "mix_within_lengths": bool(mix_labels),
         "grad_scaler_min_scale": DEFAULT_GRAD_SCALER_MIN_SCALE,
+        "grad_scaler_init_scale": DEFAULT_GRAD_SCALER_INIT_SCALE,
         "examples": len(encoded),
         "training_steps": int(steps),
         "optimizer_steps": int(optimizer_steps),
+        "compute_dtype": dtype_name,
+        "amp_enabled": bool(use_amp),
+        "amp_skips": int(amp_stats.get("amp_skips", 0)),
+        "peak_vram_allocated_mb": peak_alloc_ms,
+        "peak_vram_reserved_mb": peak_reserved_ms,
+        "trainable_scope": scope_audit,
     }
     (out / "training_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8"
+    )
+    mean_step = sum(step_times) / len(step_times) if step_times else 0.0
+    sorted_steps = sorted(step_times)
+    median_step = (
+        sorted_steps[len(sorted_steps) // 2]
+        if sorted_steps
+        else 0.0
+    )
+    steady_steps = step_times[1:] if len(step_times) > 1 else step_times
+    steady_median_step = (
+        sorted(steady_steps)[len(steady_steps) // 2] if steady_steps else 0.0
     )
     summary = {
         "role": spec.name,
@@ -929,8 +1172,37 @@ def train_lora_cartridge(
         "examples": len(encoded),
         "steps": int(steps),
         "optimizer_steps": int(optimizer_steps),
+        "device": chosen_device,
+        "compute_dtype": dtype_name,
+        "amp_enabled": bool(use_amp),
+        "amp_stats": amp_stats,
+        "trainable_scope": scope_audit,
+        "load_sec": round(float(load_sec), 4),
+        "train_wall_sec": round(float(train_wall_sec), 4),
+        "save_sec": round(float(save_sec), 4),
+        "total_wall_sec": round(float(time.perf_counter() - started_all), 4),
+        "load_peak_vram_mb": load_peak_mb,
+        "peak_vram_allocated_mb": peak_alloc_ms,
+        "peak_vram_reserved_mb": peak_reserved_ms,
+        "step_times_sec": step_times_rounded,
+        "optimizer_step_times_sec": opt_times_rounded,
+        "first_step_sec": round(float(step_times[0]), 6) if step_times else 0.0,
+        "mean_step_sec": round(float(mean_step), 6),
+        "median_step_sec": round(float(median_step), 6),
+        "steady_median_step_sec": round(float(steady_median_step), 6),
+        "losses": [round(float(x), 6) for x in losses],
+        "loss_mean": round(float(sum(losses) / len(losses)), 6) if losses else None,
+        "loss_finite": all(math.isfinite(x) for x in losses),
+        "grad_norms": [round(float(x), 6) for x in grad_norms],
+        "grad_norm_max": round(float(max(grad_norms)), 6) if grad_norms else None,
+        "grad_norm_last": round(float(grad_norms[-1]), 6) if grad_norms else None,
+        "max_seq_len": max((int(r["length"]) for r in encoded), default=0),
+        "mean_seq_len": round(
+            sum(int(r["length"]) for r in encoded) / max(1, len(encoded)), 2
+        ),
         "manifest": manifest,
     }
+    del model, optimizer, scaler, tokenizer
     cleanup_gpu_memory()
     return summary if return_summary else {}
 

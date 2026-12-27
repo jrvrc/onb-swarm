@@ -694,3 +694,238 @@ def test_schema_disjoint_partitioner_zero_overlap_and_groups_same_table_names():
         r["id"] for rows in primary_like.values() for r in rows
     ]
     assert len(all_ids) == len(set(all_ids))
+
+
+# ---------------------------------------------------------------------------
+# Frozen-prefill train/eval alignment + CPU tiny training instrumentation
+# ---------------------------------------------------------------------------
+
+
+class _TinyTokenizer:
+    """Character tokenizer used only by CPU-only alignment tests."""
+
+    eos_token_id = 1
+    pad_token_id = 0
+    chat_template = None
+
+    def __call__(self, text, add_special_tokens=False, return_tensors=None):
+        import torch
+
+        ids = [max(2, min(255, ord(ch))) for ch in str(text)] or [0]
+        if return_tensors == "pt":
+            return {
+                "input_ids": torch.tensor([ids], dtype=torch.long),
+                "attention_mask": torch.ones((1, len(ids)), dtype=torch.long),
+            }
+        return {"input_ids": ids, "attention_mask": [1] * len(ids)}
+
+    def decode(self, ids, skip_special_tokens=True):
+        return "".join(
+            chr(int(i)) if int(i) >= 2 and int(i) < 256 else "" for i in ids
+        )
+
+    def convert_tokens_to_ids(self, token):
+        return None
+
+    def save_pretrained(self, path):
+        root = Path(path)
+        root.mkdir(parents=True, exist_ok=True)
+        (root / "tokenizer_config.json").write_text("{}", encoding="utf-8")
+
+
+def _tiny_qwen_config():
+    from transformers import Qwen2Config
+
+    return Qwen2Config(
+        vocab_size=256,
+        hidden_size=32,
+        intermediate_size=64,
+        num_hidden_layers=4,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+        max_position_embeddings=256,
+        bos_token_id=1,
+        eos_token_id=1,
+        pad_token_id=0,
+    )
+
+
+def test_frozen_prefill_train_eval_alignment_and_idle_zero_on_cpu():
+    torch = pytest.importorskip("torch")
+    pytest.importorskip("transformers")
+    pytest.importorskip("peft")
+    from peft import LoraConfig, get_peft_model
+    from transformers import Qwen2ForCausalLM
+
+    from onb_swarm.pipeline import (
+        _collate_batch,
+        _encode_examples,
+        frozen_prefill_continuation_logits,
+    )
+    from experiments.text2sql_swarm.scripts.exp009_text2sql_kaggle import (
+        HostRoleBackend,
+        _extract_sql,
+    )
+
+    torch.manual_seed(0)
+    tok = _TinyTokenizer()
+    base = Qwen2ForCausalLM(_tiny_qwen_config())
+    base.eval()
+    with torch.no_grad():
+        probe_enc = tok("hi", return_tensors="pt")
+        base_probe_logits = base(
+            input_ids=probe_enc["input_ids"],
+            attention_mask=probe_enc["attention_mask"],
+            use_cache=False,
+        ).logits[:, -1, :].float().cpu()
+    base_probe = {
+        "prompt": "hi",
+        "input_ids": probe_enc["input_ids"].cpu(),
+        "attention_mask": probe_enc["attention_mask"].cpu(),
+        "logits": base_probe_logits,
+    }
+    lcfg = LoraConfig(
+        r=4,
+        lora_alpha=8,
+        lora_dropout=0.0,
+        target_modules=["q_proj", "v_proj"],
+        layers_to_transform=[2, 3],
+        task_type="CAUSAL_LM",
+    )
+    model = get_peft_model(base, lcfg, adapter_name="proposer")
+    with torch.no_grad():
+        for name, param in model.named_parameters():
+            if "lora_B" in name:
+                param.normal_(0.0, 0.05)
+    role = RoleSpec(
+        name="proposer",
+        role_kind="proposer",
+        base_model="tiny",
+        l_fork=1,
+        lora_r=4,
+        lora_alpha=8,
+        prefill_mode="off",
+        adapter_dir="/tmp/unused",
+    )
+    host = HostRoleBackend(
+        [role], model=model, tokenizer=tok, base_probe=base_probe
+    )
+    row = {"prompt": "hi there", "completion": "SELECT 1"}
+    encoded = _encode_examples(
+        tok, [row], max_length=64, apply_chat_template=False
+    )[0]
+    batch = _collate_batch([encoded], pad_id=encoded["pad_id"])
+    with torch.no_grad():
+        train_out = frozen_prefill_continuation_logits(
+            model, batch, pad_id=encoded["pad_id"]
+        )
+        ids = torch.tensor(encoded["input_ids"], dtype=torch.long)
+        labels = torch.tensor(encoded["labels"], dtype=torch.long)
+        eval_out = host.teacher_forced_continuation_logits(
+            ids, labels, adapter="proposer"
+        )
+        eval_off = host.teacher_forced_continuation_logits(
+            ids, labels, adapter="proposer", disable_adapter=True
+        )
+    train_logits = train_out["logits"].float()
+    eval_logits = eval_out["logits"].float()
+    assert float((train_logits - eval_logits).abs().max().item()) < 1e-5
+    lora_signal = float(
+        (eval_logits - eval_off["logits"].float()).abs().max().item()
+    )
+    assert lora_signal > 1e-5
+
+    idle = host.idle_drift_check()
+    assert idle["zero"] is True
+    assert idle["max_abs_diff"] == 0.0
+
+    first = int((labels != -100).nonzero()[0].item())
+    prefix_ids = ids[: max(0, first - 1)].unsqueeze(0)
+    prefix_mask = torch.ones_like(prefix_ids)
+    parity = host.prefill_prefix_parity(
+        prefix_ids, prefix_mask, adapter="proposer"
+    )
+    assert parity["zero"] is True
+    assert parity["lora_active_would_change_max_abs_diff"] > 0.0
+
+    # First decoded token (LoRA ON final-token refresh) matches teacher-forced
+    # logits' argmax for the first target position.
+    generated = host.generate_text("hi there", adapter="proposer", max_new_tokens=1)
+    assert generated["generated_tokens"] == 1
+    full = torch.cat(
+        [torch.tensor(encoded["input_ids"][:first], dtype=torch.long),
+         torch.tensor([ord("A"), ord("B")], dtype=torch.long)]
+    ).unsqueeze(0)
+    lab = torch.full_like(full, -100)
+    lab[0, first:] = full[0, first:]
+    forced = host.teacher_forced_continuation_logits(
+        full, lab, adapter="proposer"
+    )
+    first_pred = int(forced["logits"][0, 0].argmax().item())
+    assert generated["text"] == tok.decode([first_pred])
+    base_gen = host.generate_text("hi there", adapter=None, max_new_tokens=1)
+    assert base_gen["adapter"] is None
+
+    # Fair Arm-0 SQL fence cleanup (same helper used by all arms).
+    assert _extract_sql("```sql\nSELECT a FROM t;\n```") == "SELECT a FROM t;"
+    assert _extract_sql("SELECT a\n-- note\nFROM t") == "SELECT a FROM t"
+    assert _extract_sql("```\nSELECT a FROM t\n```") == "SELECT a FROM t"
+
+
+def test_train_lora_cartridge_cpu_tiny_scope_and_instrumentation(monkeypatch, tmp_path):
+    torch = pytest.importorskip("torch")
+    transformers = pytest.importorskip("transformers")
+    pytest.importorskip("peft")
+    from transformers import Qwen2ForCausalLM
+
+    from onb_swarm.pipeline import train_lora_cartridge
+
+    tok = _TinyTokenizer()
+    cfg = _tiny_qwen_config()
+    monkeypatch.setattr(
+        transformers.AutoTokenizer,
+        "from_pretrained",
+        lambda *a, **k: tok,
+    )
+    monkeypatch.setattr(
+        transformers.AutoModelForCausalLM,
+        "from_pretrained",
+        lambda *a, **k: Qwen2ForCausalLM(cfg),
+    )
+    role = RoleSpec(
+        name="tiny_proposer",
+        role_kind="proposer",
+        base_model="tiny-local",
+        l_fork=1,
+        lora_r=4,
+        lora_alpha=8,
+        prefill_mode="off",
+        adapter_dir=str(tmp_path / "tiny_proposer"),
+    )
+    examples = [
+        {"prompt": "hi there", "completion": "SELECT 1"},
+        {"prompt": "hello", "completion": "SELECT 2"},
+    ]
+    summary = train_lora_cartridge(
+        role,
+        examples,
+        output_dir=tmp_path / "tiny_proposer",
+        num_layers=4,
+        batch_size=2,
+        grad_accum=2,
+        max_steps=2,
+        max_length=64,
+        apply_chat_template=False,
+    )
+    assert summary["steps"] == 1
+    assert summary["optimizer_steps"] == 1
+    assert summary["loss_finite"] is True
+    assert summary["amp_enabled"] is False
+    assert summary["compute_dtype"] == "float32"
+    assert summary["trainable_scope"]["trainable_layers"] == [2, 3]
+    assert summary["trainable_scope"]["out_of_scope_count"] == 0
+    assert len(summary["step_times_sec"]) == 1
+    assert summary["grad_norm_max"] is not None
+    ok, reasons, details = verify_cartridge(role)
+    assert ok is True, reasons
+    assert details["config_layers"] == [2, 3]
