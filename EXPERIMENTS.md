@@ -394,6 +394,80 @@ All zero-shot, native-ceiling, unaligned and permuted rows are indistinguishable
 
 ---
 
+## EXP-006 — CPU `WordNet` bridge ablation + Dory2.0 `coda` LoRA / `GDP` fork hook (`$0.00`)
+
+**Date:** 2026-12-25
+**Branch:** `exp/dory2-cpu-prep` **Commit:** `ad4d2bc`
+**Scope:** entirely on CPU (`$0.00` Modal spend; no Modal jobs launched; no GPU; prior certified EXP-001..005 raw artifacts left untouched). Dory2.0 weights are **`OpenMDW-1.1`**, distinct from the repository core Apache-2.0/MIT; cache/layout notes reference NVIDIA NeMo Automodel `dory2` (Apache-2.0). No `*.safetensors` weights were downloaded (local HF cache contains metadata/tokenizer only).
+
+### Step 1 — `WordNet` knowledge tool + consistency filter (`src/onb_swarm/knowledge_tool.py`)
+
+- Implements `onb.tool.v1` `WordNetKnowledgeTool` (`onb_wordnet_bridges`, schema `onb.wordnet_bridge.v1`) using `nltk.corpus.wordnet` (`nltk 3.10.4`, with optional local SQLite predicate/pair cache and deterministic fallback). It normalizes `camelCase`/`snake_case` predicates to lemmas, considers only unary predicates co-occurring in the story ASTs, and proposes strict bridges: noun hypernym `IsA` (`Cat → Mammal`, `isBee → isAnimal`), lexical compound head (`QueenBee → Bee`), exact/shared-synset synonyms (`Sofa ↔ Couch`), WordNet antonyms (`Supervised ⊥ Unsupervised`) and strict coordinate-sibling exclusion (`Cat ⊥ Dog`), avoiding shared-head/compound false siblings.
+- `BridgeConsistencyFilter` tests bridges incrementally with `solve_fol` over a `SQLiteGovernor` job (`rollback_on_regress=True`, `fol_consistency_validator`); any candidate causing `inconsistent_premises` is rolled back, and injected bridges are capped at `<= 8/story`.
+- Warm per-story tool latency: avg **`0.1418 ms`**, p95 **`1.1928 ms`**, max **`2.1992 ms`** (`< 5 ms`; first cold WordNet load `2,935.929 ms`); full 203-row ablation wall `3.335 s` (`Z3 solve ms total 322.045`).
+
+### Step 2 — `$0.00` CPU ablation on saved EXP-005 Dory2.0-4B (`k=4`) outputs
+
+All variants use the saved 203-row `validation` predictions/ASTs and `k=4` vocabularies; no re-decoding.
+
+| Variant | Correct | Accuracy | Macro F1 | F1 `T/F/U` | Z3 precision `True / False` | Bridges / notes |
+| :--- | ---: | ---: | ---: | :--- | :--- | :--- |
+| **A** Saved Dory2 `k=4` ASTs + WordNet bridges + filter → Z3 | 74/203 | **36.5%** | 0.2655 | 0.1720 / 0.1143 / 0.5103 | `8/21` (38.1%) / `4/8` (50.0%) | `7` candidates, **`4` added**, **`3` rejected**, `0` capped, `0` row-level label changes |
+| **B** Hybrid: saved Z3 if `True`/`False`, else Dory2 Direct `k=4` | 112/203 | **55.2%** | 0.5446 | 0.6216 / 0.4762 / 0.5359 | `8/21` (38.1%) / `4/8` (50.0%) | `29` Z3 calls used, `174` Direct fallbacks (no WordNet) |
+| **C** Hybrid + WordNet: Z3+WordNet if `True`/`False`, else Direct `k=4` | 112/203 | **55.2%** | 0.5446 | 0.6216 / 0.4762 / 0.5359 | `8/21` (38.1%) / `4/8` (50.0%) | identical to B; WordNet did not change any row label |
+| Reference: saved Dory2 Direct `k=4` | 121/203 | **59.6%** | 0.5920 | 0.6957 / 0.5192 / 0.5610 | — | EXP-005 baseline |
+| Reference: saved Formalizer + Z3 `k=4` | 74/203 | 36.5% | 0.2655 | 0.1720 / 0.1143 / 0.5103 | `8/21` / `4/8` | outcomes `consistent 37`, `inconsistent_premises 22`, `sanity_rejected 144`, `solver_unknown 0` |
+
+3-class confusion matrices (rows = gold `True / False / Uncertain`; columns = pred `T/F/U`):
+
+| Variant | Gold → pred `T/F/U` | Correct |
+| :--- | :--- | ---: |
+| A / saved Formalizer `k=4` | `True`: 8/2/62; `False`: 8/4/50; `Uncertain`: 5/2/62 | 74/203 |
+| B / C Hybrid | `True`: 46/6/20; `False`: 14/25/23; `Uncertain`: 16/12/41 | 112/203 |
+| Dory2 Direct `k=4` | `True`: 48/4/20; `False`: 6/27/29; `Uncertain`: 12/11/46 | 121/203 |
+
+- **Why WordNet was neutral here:** only `6` stories had `>=2` unary predicates with strict lexical relations. Candidates: `isa:IsCat->IsMammal`; `disjoint:isSupervised->isUnsupervised`; `isa:isBileDuctCancer->isDisease`; `isa:isSevereCancer->isDisease`; and story `472` `isa:isBee->isAnimal`, `isa:isQueenBee->isAnimal`, `isa:isQueenBee->isBee`. The first four were accepted (story `472` base premises were already `inconsistent_premises`, so all `3` candidates were rejected/rollback-protected; no consistent-base rollback fired in this saved run). Only `1` row received an accepted bridge (story `256`) and it duplicated the existing premise `All cats are mammals`; therefore A == saved Formalizer (`p = 1.0`, discordant `0`). The rollback path itself is covered by `tests/test_dory2_fork_and_knowledge.py` (premises forcing `Cat→Mammal` conflict → rollback event, accepted `0`).
+- **Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`):**
+
+| Comparison (A vs B) | Correct A vs B | Discordant (A-fixed / B-fixed) | Net | Exact two-sided p |
+| :--- | :---: | :---: | ---: | ---: |
+| A `Z3+WordNet` vs Dory2 Direct `k=4` | 74 vs 121 | 89 (21 / 68) | −47 | `5.9867e-07` |
+| B Hybrid (no WordNet) vs Dory2 Direct `k=4` | 112 vs 121 | 9 (0 / 9) | −9 | **`0.00390625`** |
+| C Hybrid+WordNet vs Dory2 Direct `k=4` | 112 vs 121 | 9 (0 / 9) | −9 | **`0.00390625`** |
+| B Hybrid vs saved Formalizer `k=4` | 112 vs 74 | 80 (59 / 21) | +38 | `2.5291e-05` |
+| C Hybrid+WordNet vs saved Formalizer `k=4` | 112 vs 74 | 80 (59 / 21) | +38 | `2.5291e-05` |
+| C Hybrid+WordNet vs B Hybrid | 112 vs 112 | 0 (0 / 0) | 0 | `1.0` |
+| A `Z3+WordNet` vs saved Formalizer `k=4` | 74 vs 74 | 0 (0 / 0) | 0 | `1.0` |
+
+**Conclusion:** WordNet bridging is safe but metric-neutral on the saved `k=4` ASTs (low strict-relation recall; accepted bridge was redundant), and the hybrid fallback loses `9` rows vs Direct (`p = 0.0039`) because the 29 low-precision Z3 `True`/`False` calls override correct Direct answers.
+
+### Step 3 — Dory2.0 modeling inspection + `coda` LoRA / `GDP` hook (`src/onb_swarm/dory2_fork.py`)
+
+- **Inspection (`experiments/folio_loop/exp006_dory2_inspection.json`):** local HF metadata only (`config.json`, tokenizer/chat template; no `*.safetensors` present/downloaded) plus lightweight NeMo Automodel reference files (`7` `.py` files, `123,433` bytes, Apache-2.0). Exact layout: `52` layers = **14 prelude** (`model.layers[0:14]`), **24 core** (`model.layers[14:38]`, shared recurrent block), **14 coda** (`model.layers[38:52]`, output block). Cache slots: core per-loop slots `layer_idx + loop * 52`; coda slots `38..51` (fixed once, conditioned on `conds[num_loops]`); coda attention slot `[42]`, coda GDP slots `[39, 41, 44, 46, 48, 50]`. Standalone `Dory2Cache` fields: `attn_k`, `attn_v`, `conv_states`, `recurrent_states`, `tokens`, `num_loops`; NeMo reference `last_loop` mode keeps a single attention KV cache per recurrent layer written only on the last loop via `DoryPastReader` (constant memory; earlier loops read it).
+- **`Dory2ForkAdapter`:** mounts PEFT LoRA **only** on coda mixer projections using an exact full-path regex (`model.layers.(38..51).mixer.<proj>`; `0` LoRA modules / `0` trainable params in prelude and core, base weights frozen, `merged=false`); switches `k ∈ {1..4}` independently for `IDLE` (`k_idle`) and `ACTIVE` (`k_active`); isolates per-`(mode,k)` caches with deep cloning of GDP `conv_states`/`recurrent_states` + Attention `attn_k`/`attn_v` (no shared tensor storage), rejects stale-cache loop mismatch, and disables LoRA layers on `IDLE` for exact **`max_logits_abs_diff = 0.0`** (`0.000000%` drift) against the vanilla model. With LoRA mounted and nonzero `lora_B`, active logits differ; `k=1 → 4 → 2` produces distinct finite logits and repeating a loop count with a fresh cache is deterministic.
+- **Chat template + XGrammar:** `render_dory2_chat_prompt(..., enable_thinking=False)` renders `<think></think>` (closed empty think block; distinct from `enable_thinking=True` open `<think>`), with `0` violations in prepared data; `compile_dory2_xgrammar` compiles the order-preserving `atom1`/`atom2` schema (`sort_keys=False`, `op` first) and a tiny dummy Dory2 (`torch` GDP kernel, CPU) constrained decode emits schema-valid JSON with `op` as the first property.
+- **Tiny dummy-Dory2 CPU tests (`tests/test_dory2_fork_and_knowledge.py`):** `2 prelude / 2 core / 2 coda` random-init config, CPU `< 1 s` per model; verify coda-only LoRA scope, IDLE `0.0` drift, loop switching + cache isolation/decoding, schema-valid XGrammar JSON, and WordNet IsA/synonym/disjoint/rollback/cap behavior. Full suite: `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **29 passed**; `reproduce_metrics.py` → **PASS**.
+
+### Step 4 — Dory2-formatted training JSONL prep (`$0.00`)
+
+Prepared from checked-in zero-leakage EXP-003 split with official Dory2 tokenizer (local cache only), ChatML `enable_thinking=False`, EOS id `11`, order-preserving `schema_sha256` per story:
+
+| File | Split | Items | Labels | Prompt tokens (mean / max) | Target tokens (mean / max) | Bytes |
+| :--- | :--- | ---: | :--- | ---: | ---: | ---: |
+| `exp006_dory2_formalizer_train.jsonl` | train | 1,619 | AST JSON | 246.28 / 375 | 70.01 / 328 | 7.20 MB |
+| `exp006_dory2_formalizer_dev.jsonl` | dev_val | 339 | AST JSON | 249.05 / 337 | 71.00 / 290 | 1.52 MB |
+| `exp006_dory2_verifier_train.jsonl` | train | 7,000 | 3,500 YES / 3,500 NO | 128.82 / 319 | 2.00 / 2 | 15.72 MB |
+| `exp006_dory2_verifier_dev.jsonl` | dev_val | 676 | 338 YES / 338 NO | 162.57 / 310 | 2.00 / 2 | 1.89 MB |
+
+- **Leak checks (all `0`):** normalized sentence overlap vs validation `0`, story-id overlap `0`, exact prompt overlap vs validation Formalizer prompts `0`, `enable_thinking=False` violations `0` (stats in `experiments/folio_loop/data/exp006_dory2_prepare_stats.json`). Validation labels used only for scoring/subset; not read by training prep.
+
+### Spend, safety & artifacts
+
+- **Modal spend:** **`$0.00`** (no Modal jobs launched, no GPU; previous remaining balance `$0.48200855` untouched). Prior certified EXP-001..005 raw artifacts unmodified; unrelated untracked `docs/architecture.svg` untouched; `git push` not run.
+- **Artifacts:** `experiments/folio_loop/exp006_cpu_ablation.json`, `exp006_dory2_inspection.json`, `files data/exp006_dory2_{formalizer,verifier}_{train,dev}.jsonl`, `data/exp006_dory2_prepare_stats.json`; modules `src/onb_swarm/{knowledge_tool,dory2_fork}.py`; scripts `experiments/folio_loop/scripts/exp006_{cpu_ablation,inspect_dory2,prepare_dory2_data}.py`; tests `tests/test_dory2_fork_and_knowledge.py`.
+
+---
+
 ## EXP-007 — Dory2.0-4B FOLIO coda-LoRA Verifier gate recovery + explicit failed-gate evaluation (`$0.00` Modal)
 
 **Date:** 2026-12-26 (final eval completed 2026-12-27 UTC)

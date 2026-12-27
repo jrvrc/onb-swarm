@@ -652,6 +652,13 @@ class Dory2Model(nn.Module):
         self.loop_conditioner = Dory2LoopConditioner(config.loop_conditioning_hidden_size)
         self.loop_seam = Dory2LoopSeam(config)
         self.state_update = Dory2StateUpdate(config)
+        # When True, training runs the frozen prelude + core x k propagation
+        # strictly under torch.no_grad() and detaches the coda input before the
+        # 14 coda layers, keeping autograd/checkpointing on coda-only LoRA.
+        self.coda_autograd_only = False
+        self._last_coda_input_grad_fn_is_none = None
+        self._last_coda_input_requires_grad = None
+        self._last_coda_from_cached_h_core = None
 
     def loop_conditions(self, num_loops: int) -> torch.Tensor:
         max_loops = self.config.loop_conditioning_max_loops
@@ -664,18 +671,15 @@ class Dory2Model(nn.Module):
         budget = torch.full_like(progress, min(num_loops, max_loops) / max_loops)
         return self.loop_conditioner(progress, budget)
 
-    def forward(
+    def _forward_prefix(
         self,
         inputs_embeds: torch.Tensor,
         stream: _Stream,
-        num_loops: Optional[int] = None,
+        conds: torch.Tensor,
+        num_loops: int,
     ) -> torch.Tensor:
         c = self.config
-        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
-        if num_loops < 1:
-            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
         n_in, n_rec = c.n_input_layers, c.n_recurrent_layers
-        conds = self.loop_conditions(num_loops)
         h = self._run_segment(self.layers[:n_in], inputs_embeds, stream, None, 0)
         input_h, state = h, h
         for loop in range(num_loops):
@@ -690,9 +694,100 @@ class Dory2Model(nn.Module):
             )
             new_state = self.state_update(state, x, loop_input)
             state = self.loop_seam.exit(state, new_state, conds[loop], loop)
+        return state
+
+    def extract_prefix_hidden(
+        self,
+        inputs_embeds: torch.Tensor,
+        stream: _Stream,
+        num_loops: Optional[int] = None,
+    ) -> torch.Tensor:
+        """Return detached frozen prelude + core x k hidden state ``h_core``.
+
+        Runs strictly under ``torch.no_grad()`` in the same flattened valid-token
+        stream layout used by :meth:`forward`, so the returned tensor can be
+        cached (float16) and later fed to :meth:`forward_coda_from_h_core`.
+        """
+        c = self.config
+        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
+        if num_loops < 1:
+            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
+        with torch.no_grad():
+            conds = self.loop_conditions(num_loops)
+            state = self._forward_prefix(inputs_embeds, stream, conds, num_loops)
+            return state.detach()
+
+    def forward_coda_from_h_core(
+        self,
+        h_core: torch.Tensor,
+        stream: _Stream,
+        num_loops: Optional[int] = None,
+    ) -> torch.Tensor:
+        """Run only the 14 trainable coda layers from a cached ``h_core``.
+
+        ``h_core`` is a flat valid-token tensor matching ``stream.cu_seqlens``;
+        it is detached / marked leaf-requires-grad so autograd and gradient
+        checkpointing stay confined to the coda-only LoRA graph.
+        """
+        c = self.config
+        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
+        if num_loops < 1:
+            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
+        n_in, n_rec = c.n_input_layers, c.n_recurrent_layers
+        conds = self.loop_conditions(num_loops)
+        if torch.is_grad_enabled():
+            h_core = h_core.detach()
+            if not h_core.requires_grad:
+                h_core.requires_grad_(True)
+        else:
+            h_core = h_core.detach()
+        self._last_coda_input_grad_fn_is_none = bool(h_core.grad_fn is None)
+        self._last_coda_input_requires_grad = bool(h_core.requires_grad)
+        self._last_coda_from_cached_h_core = True
         h = self._run_segment(
-            self.layers[n_in + n_rec :], state, stream, conds[num_loops], 0
+            self.layers[n_in + n_rec :],
+            h_core,
+            stream,
+            conds[num_loops],
+            0,
         )
+        return self.norm_f(h)
+
+    def forward(
+        self,
+        inputs_embeds: torch.Tensor,
+        stream: _Stream,
+        num_loops: Optional[int] = None,
+    ) -> torch.Tensor:
+        c = self.config
+        num_loops = c.n_recurrent_loops if num_loops is None else int(num_loops)
+        if num_loops < 1:
+            raise ValueError(f"num_loops must be >= 1, got {num_loops}")
+        n_in, n_rec = c.n_input_layers, c.n_recurrent_layers
+        isolate_coda = bool(getattr(self, "coda_autograd_only", False))
+        if isolate_coda and torch.is_grad_enabled():
+            with torch.no_grad():
+                conds = self.loop_conditions(num_loops)
+                state = self._forward_prefix(inputs_embeds, stream, conds, num_loops)
+            h_core = state.detach()
+            if not h_core.requires_grad:
+                h_core.requires_grad_(True)
+            self._last_coda_input_grad_fn_is_none = bool(h_core.grad_fn is None)
+            self._last_coda_input_requires_grad = bool(h_core.requires_grad)
+            self._last_coda_from_cached_h_core = False
+            h = self._run_segment(
+                self.layers[n_in + n_rec :],
+                h_core,
+                stream,
+                conds[num_loops],
+                0,
+            )
+        else:
+            conds = self.loop_conditions(num_loops)
+            state = self._forward_prefix(inputs_embeds, stream, conds, num_loops)
+            h = self._run_segment(
+                self.layers[n_in + n_rec :], state, stream, conds[num_loops], 0
+            )
         return self.norm_f(h)
 
     def _run_segment(
@@ -731,6 +826,89 @@ class Dory2ForCausalLM(nn.Module):
         self.kernel = kernel
         self.model = Dory2Model(config, kernel=kernel)
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
+
+    def extract_h_core(
+        self,
+        input_ids: torch.Tensor,
+        attention_mask: Optional[torch.Tensor] = None,
+        *,
+        num_loops: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """Extract detached float valid-token ``h_core`` for a prefill batch.
+
+        Returns ``h_core_flat`` in row-major valid-token order plus the boolean
+        valid mask and per-row lengths; splitting by lengths recovers each row's
+        ``[len_i, hidden]`` tensor for the optional disk cache.
+        """
+        rows, new_tokens = input_ids.shape[:2]
+        if attention_mask is None:
+            valid_mask = torch.ones(
+                rows, new_tokens, dtype=torch.bool, device=input_ids.device
+            )
+        else:
+            valid_mask = attention_mask[:, -new_tokens:] > 0
+        if not bool(valid_mask.any()):
+            raise ValueError("empty Dory2 prompt batch")
+        flat_ids = input_ids[valid_mask]
+        embeds = self.model.embed_tokens(flat_ids)
+        cu = _cu_seqlens_from_valid(valid_mask)
+        lengths = cu[1:] - cu[:-1]
+        max_seqlen = int(lengths.max().item()) if lengths.numel() else 0
+        stream = _Stream(cu, max_seqlen, generation=None, kernel=self.kernel)
+        num_loops_use = int(
+            self.config.n_recurrent_loops if num_loops is None else num_loops
+        )
+        h_core_flat = self.model.extract_prefix_hidden(
+            embeds, stream, num_loops_use
+        )
+        return {
+            "h_core_flat": h_core_flat,
+            "valid_mask": valid_mask,
+            "lengths": [int(x) for x in lengths.tolist()],
+            "cu_seqlens": cu,
+            "num_loops": num_loops_use,
+        }
+
+    def forward_from_h_core(
+        self,
+        h_core: torch.Tensor,
+        attention_mask: Optional[torch.Tensor] = None,
+        *,
+        num_loops: Optional[int] = None,
+        logits_to_keep: Any = 0,
+    ) -> SimpleNamespace:
+        """Run coda-only forward from padded ``[rows, seq, hidden]`` ``h_core``."""
+        rows, new_tokens = h_core.shape[:2]
+        if attention_mask is None:
+            valid_mask = torch.ones(
+                rows, new_tokens, dtype=torch.bool, device=h_core.device
+            )
+        else:
+            valid_mask = attention_mask[:, -new_tokens:] > 0
+        if not bool(valid_mask.any()):
+            raise ValueError("empty Dory2 cached h_core batch")
+        flat_h_core = h_core[valid_mask]
+        cu = _cu_seqlens_from_valid(valid_mask)
+        lengths = cu[1:] - cu[:-1]
+        max_seqlen = int(lengths.max().item()) if lengths.numel() else 0
+        num_loops_use = int(
+            self.config.n_recurrent_loops if num_loops is None else num_loops
+        )
+        stream = _Stream(cu, max_seqlen, generation=None, kernel=self.kernel)
+        flat_hidden = self.model.forward_coda_from_h_core(
+            flat_h_core, stream, num_loops_use
+        )
+        hidden = flat_hidden.new_zeros(rows, new_tokens, flat_hidden.shape[-1])
+        hidden[valid_mask] = flat_hidden
+        if isinstance(logits_to_keep, int):
+            if logits_to_keep > 0:
+                hidden_for_logits = hidden[:, -logits_to_keep:, :]
+            else:
+                hidden_for_logits = hidden
+        else:
+            hidden_for_logits = hidden[:, logits_to_keep, :]
+        logits = self.lm_head(hidden_for_logits)
+        return SimpleNamespace(logits=logits, past_key_values=None)
 
     def forward(
         self,

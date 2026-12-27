@@ -1,0 +1,169 @@
+{
+ "schema": "onb.folio_exp006_dory2_data_prep.v1",
+ "exp": "EXP-006",
+ "step": "step4_2_dory2_training_jsonl_prep",
+ "modal_spend_usd": 0.0,
+ "gpu_used": false,
+ "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+ "weight_license": "OpenMDW-1.1",
+ "tokenizer_local_dir": "/home/vm/.cache/huggingface/hub/models--nvidia--NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/snapshots/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+ "tokenizer_loaded_local_files_only": true,
+ "weights_downloaded": false,
+ "enable_thinking": false,
+ "chat_template_contract": {
+  "has_chat_template": true,
+  "template_honors_enable_thinking": true,
+  "false_has_empty_closed_think_block": true,
+  "false_ends_with_open_think": false,
+  "false_equals_true": false,
+  "false_prompt_token_count": 24
+ },
+ "eos_token_id": 11,
+ "schema_options": {
+  "max_depth": 6,
+  "max_quantifier_depth": 3,
+  "sort_keys": false,
+  "property_order": "op_first"
+ },
+ "files": {
+  "exp006_dory2_formalizer_train.jsonl": {
+   "path": "experiments/folio_loop/data/exp006_dory2_formalizer_train.jsonl",
+   "bytes": 7198631,
+   "lines": 1619,
+   "sha256": "a55ffe911937b025a2e860ded30e516e6c490e3f3bd779a06adac9159dc19157"
+  },
+  "exp006_dory2_formalizer_dev.jsonl": {
+   "path": "experiments/folio_loop/data/exp006_dory2_formalizer_dev.jsonl",
+   "bytes": 1522353,
+   "lines": 339,
+   "sha256": "5f2ef2607d38a9f75d52c314e2f4483141bcfa3d93765836c6a281931cf2e3ca"
+  },
+  "exp006_dory2_verifier_train.jsonl": {
+   "path": "experiments/folio_loop/data/exp006_dory2_verifier_train.jsonl",
+   "bytes": 15722721,
+   "lines": 7000,
+   "sha256": "e05e9fa6dd9a0464aedcc143591cd1c28b87f2554a8eda8de159c36222c48ef2"
+  },
+  "exp006_dory2_verifier_dev.jsonl": {
+   "path": "experiments/folio_loop/data/exp006_dory2_verifier_dev.jsonl",
+   "bytes": 1885611,
+   "lines": 676,
+   "sha256": "50af62797ba3ecab87d4efe8f9f424319516a9fd3272ce159815ecb005ed60a7"
+  }
+ },
+ "formalizer": {
+  "train": {
+   "path": "experiments/folio_loop/data/exp006_dory2_formalizer_train.jsonl",
+   "split": "train",
+   "n_items": 1619,
+   "sentence_overlap_validation": 0,
+   "story_id_overlap_validation": 0,
+   "prompt_overlap_validation": 0,
+   "enable_thinking_false_violations": 0,
+   "unique_prompts": 1619,
+   "prompt_tokens": {
+    "min": 199,
+    "mean": 246.28,
+    "max": 375
+   },
+   "target_tokens": {
+    "min": 19,
+    "mean": 70.01,
+    "max": 328
+   }
+  },
+  "dev_val": {
+   "path": "experiments/folio_loop/data/exp006_dory2_formalizer_dev.jsonl",
+   "split": "dev_val",
+   "n_items": 339,
+   "sentence_overlap_validation": 0,
+   "story_id_overlap_validation": 0,
+   "prompt_overlap_validation": 0,
+   "enable_thinking_false_violations": 0,
+   "unique_prompts": 338,
+   "prompt_tokens": {
+    "min": 203,
+    "mean": 249.05,
+    "max": 337
+   },
+   "target_tokens": {
+    "min": 19,
+    "mean": 71.0,
+    "max": 290
+   }
+  }
+ },
+ "verifier": {
+  "train": {
+   "path": "experiments/folio_loop/data/exp006_dory2_verifier_train.jsonl",
+   "split": "train",
+   "n_items": 7000,
+   "label_counts": {
+    "YES": 3500,
+    "NO": 3500
+   },
+   "sentence_overlap_validation": 0,
+   "story_id_overlap_validation": 0,
+   "prompt_overlap_validation": 0,
+   "enable_thinking_false_violations": 0,
+   "prompt_tokens": {
+    "min": 86,
+    "mean": 128.82,
+    "max": 319
+   },
+   "target_tokens": {
+    "min": 2,
+    "mean": 2.0,
+    "max": 2
+   }
+  },
+  "dev_val": {
+   "path": "experiments/folio_loop/data/exp006_dory2_verifier_dev.jsonl",
+   "split": "dev_val",
+   "n_items": 676,
+   "label_counts": {
+    "YES": 338,
+    "NO": 338
+   },
+   "sentence_overlap_validation": 0,
+   "story_id_overlap_validation": 0,
+   "prompt_overlap_validation": 0,
+   "enable_thinking_false_violations": 0,
+   "prompt_tokens": {
+    "min": 108,
+    "mean": 162.57,
+    "max": 310
+   },
+   "target_tokens": {
+    "min": 2,
+    "mean": 2.0,
+    "max": 2
+   }
+  }
+ },
+ "leak_checks": {
+  "sentence_overlap_validation": 0,
+  "story_id_overlap_validation": 0,
+  "prompt_overlap_validation": 0,
+  "enable_thinking_false_violations": 0
+ },
+ "zero_validation_overlap": true,
+ "examples": {
+  "formalizer_first": {
+   "id": "train_formalizer_0",
+   "story_id": 1,
+   "sentence": "Mary has the flu.",
+   "target_text": "{\"op\":\"atom2\",\"pred\":\"Has\",\"a\":\"mary\",\"b\":\"flu\",\"neg\":false}",
+   "prompt_rendered_tail": " a negated atom and xor for exclusive or.\nPREDICATES: Has/2\nCONSTANTS: flu, influenza, mary, susan\nSentence: Mary has the flu.\nJSON:<|im_end|>\n<|im_start|>assistant\n<think></think>",
+   "prompt_token_count": 199
+  },
+  "verifier_first": {
+   "id": "train_verifier_0",
+   "label": "YES",
+   "target_text": "YES",
+   "prompt_rendered_tail": "tudent/1\nCONSTANTS: erin, mario\nSentence: Either mario is a student or erin is not happy.\nFOL: Student(mario) ∨ ¬Happy(erin)\nAnswer:<|im_end|>\n<|im_start|>assistant\n<think></think>",
+   "prompt_token_count": 111
+  }
+ },
+ "elapsed_sec": 6.62
+}

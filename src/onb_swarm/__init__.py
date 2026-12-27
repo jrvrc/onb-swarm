@@ -71,7 +71,17 @@ from .gbnf import (
     gbnf_json_string_literal,
     gbnf_literal,
 )
+from .dory2_fork import (
+    Dory2ForkAdapter,
+    Dory2Layout,
+    inspect_dory2_config,
+)
 from .grounding import ClueGroundingAdapter
+from .knowledge_tool import (
+    BridgeConsistencyFilter,
+    WordNetKnowledgeTool,
+    collect_unary_predicates_from_asts,
+)
 from .mcnemar import (
     PAIR_DEFINITIONS,
     analyze_cases,
@@ -191,6 +201,13 @@ __all__ = [
     "strict_entailment_validator",
     "validate_swarm_fork_contract",
     "validate_trace_v2",
+    # EXP-006: WordNet bridge tool + Dory2 coda LoRA / GDP fork prep
+    "WordNetKnowledgeTool",
+    "BridgeConsistencyFilter",
+    "collect_unary_predicates_from_asts",
+    "Dory2ForkAdapter",
+    "Dory2Layout",
+    "inspect_dory2_config",
     # FOLIO safe FOL compiler / 4-role loop
     "EQ_PRED",
     "FolParseError",

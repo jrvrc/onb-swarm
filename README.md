@@ -105,7 +105,7 @@ result = run_swarm_puzzle(
 ## Key engineering notes
 
 - **Frozen-prefill verifier mismatch:** the first full-sequence-trained Inverse Verifier scored `95.4%` hard-negative rejection (`4.8%` FA) with LoRA active throughout, but dropped to **`77.2%` rejection (`4.4%` FA)** on ONB's frozen-host prefill path (LoRA OFF on prefill, ON last-token/decode). Retraining on that exact path, fixing binary pair order `[NO, YES]`, and saving an unmerged `r=8` layers `17..27` soup (`0.625*B + 0.375*C`) recovered **`92.0%` rejection at `5.0%` FA** (`raw_acc=0.928`, `tau_flag=0.679179`, `merged=false`).
-- **XGrammar property order, `GradScaler` fail-fast, and exact-length mixing** are documented with exact counts in [`docs/engineering_notes.md`](docs/engineering_notes.md) (lessons 3–4 originate on the ongoing EXP-007 `exp/dory2-cpu-prep` branch).
+- **XGrammar property order, `GradScaler` fail-fast, and exact-length mixing** are documented with exact counts in [`docs/engineering_notes.md`](docs/engineering_notes.md) (lessons 3–4 originate in EXP-007; results are recorded in [`EXPERIMENTS.md`](EXPERIMENTS.md)).
 
 ## Package layout
 
@@ -122,6 +122,8 @@ src/onb_swarm/
   bench_stats.py    CPU Single vs best-of-N vs Swarm scoped summary helper + CLI
   trace_replay.py   zero-dependency static HTML trace replay loader/renderer
   byzantine_demo.py simulated CPU poisoned-peer demo core
+  dory2_fork.py     coda-only LoRA/GDP fork hook, cache isolation, exact IDLE 0.0 drift
+  knowledge_tool.py WordNet onb.tool.v1 bridge proposer + rollback consistency filter
   mcnemar.py        exact discordant-pair McNemar statistics + CLI
   safety.py         0.0 idle-drift + onb.fork.v2 scope checks
   tool.py / grounding.py / sync.py / fol_compiler.py / fol_loop.py
@@ -147,12 +149,12 @@ docs/                           architecture.svg + engineering_notes.md
 | Status | Scope | Evidence / claim boundary |
 | :--- | :--- | :--- |
 | **Certified on real benchmarks** | ZebraLogicBench `grid_mode` (1,000 puzzles, frozen `Qwen2.5-1.5B-Instruct`) | **ZebraLogic `91.7%`** (`886 → 898 → 917`); overall Arm 3 vs Arm 1 exact McNemar `p = 7.84157e-07`; X-Large Arm 3 vs Arm 2 `14 / 0`, **`p = 0.00012207`**, `rollback_saves=67`; recomputed by `reproduce_metrics.py` and `bench_stats`. |
-| **Honest negative / bounded** | FOLIO held-out with the same 1.5B frozen-host stack; EXP-007 Dory2.0-4B | **FOLIO 1.5B wall:** EXP-002 `36.9%` vs frozen Direct `45.3%` (`p = 0.5078`); EXP-004 Arm 1-only `35.5%` (verifier below branch); see `EXPERIMENTS.md`. **EXP-007 Dory2.0-4B is in progress** on the separate `exp/dory2-cpu-prep` branch; no unfinished eval result is claimed here. |
+| **Honest negative / bounded** | FOLIO held-out with the same 1.5B frozen-host stack; EXP-005–007 Dory2.0-4B | **FOLIO 1.5B wall:** EXP-002 `36.9%` vs frozen Direct `45.3%` (`p = 0.5078`); EXP-004 Arm 1-only `35.5%` (verifier below branch). **FOLIO Dory2.0-4B (EXP-005/007):** frozen Direct `k=4` `121/203 (59.6%)`; EXP-007 arms `82–84/203 (40.4–41.4%)`, all below Direct (`p <= 2.2e-4`); Verifier gate failed (best `74.26%` rejection @ `4.73%` FAR; selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection). Full failed-gate eval is recorded in `EXPERIMENTS.md` (raw artifacts on `exp/dory2-cpu-prep`). |
 | **CPU-verified / simulated demos** | `EscalationPolicy`, `PolicyRepairOracle`, `CodeTestOracle`, `demo_byzantine`, `replay_trace`, `check_bundle`, `arg_order_check` prototype | Deterministic CPU unit tests and simulated demos only. `demo_byzantine.py` is explicitly a **simulated CPU fault-tolerance demo** (no GPU model, no benchmark metric). `audit_arg_order.py` runs only on a user-supplied local JSONL and ships synthetic tests only. Zero paid APIs or GPU spend. |
 
 ## Next experiments
 
-1. **EXP-007 Dory2.0-4B continuation** on `exp/dory2-cpu-prep` (T4/Kaggle T4x2; progress tracked there, not claimed on this branch).
+1. **Dory2.0-4B FOLIO (EXP-007 complete, negative):** Verifier rejection stayed below the strict 75% gate (best `74.26%` @ `4.73%` FAR; selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection) and all four eval arms stayed below frozen Direct (`40.4–41.4%` vs `59.6%`, `p <= 2.2e-4`). Next lever is Formalizer AST/Z3 quality and Verifier mutation coverage; reusable coda-LoRA/GDP fork and WordNet bridge core is now on `main`.
 2. **Byzantine contagion & immune swarm phase transitions** over signed `onb.sync.v1` replication packets, mapping consensus breakdown vs pheromone `rho` / quorum thresholds.
 3. **`.nmod` social emergence** — exchange bounded cartridge-level deltas between frozen hosts via `onb.cartridge` / `onb.fork`.
 
