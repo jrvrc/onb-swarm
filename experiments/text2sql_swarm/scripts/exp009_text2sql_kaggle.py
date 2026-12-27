@@ -1664,6 +1664,263 @@ def run_smoke(
     return report
 
 
+def _token_accounting_fields(rows: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """bench_stats-style full-run vs incremental extra token accounting.
+
+    ``full_tokens`` is all generated tokens in the arm run; ``extra_tokens``
+    excludes the initial single-Proposer pass (zero for Arm 0/1, samples 2..k
+    for Arm 2, and verifier/repairer/second-verifier tokens for Arm 3).
+    """
+    n = len(rows)
+    full_vals = [int(r.get("full_tokens", r.get("tokens", 0)) or 0) for r in rows]
+    extra_vals = [int(r.get("extra_tokens", 0) or 0) for r in rows]
+    full_total = int(sum(full_vals))
+    extra_total = int(sum(extra_vals))
+    spending = [v for v in extra_vals if v > 0]
+    spending_n = len(spending)
+    return {
+        "full_run_tokens_total": full_total,
+        "full_tokens_total": full_total,
+        "full_run_tokens_per_item": round(full_total / n, 6) if n else 0.0,
+        "full_tokens_per_item": round(full_total / n, 6) if n else 0.0,
+        "full_run_denominator_n": int(n),
+        "extra_tokens_total": extra_total,
+        "extra_tokens_per_item": round(extra_total / n, 6) if n else 0.0,
+        "extra_denominator_n": int(n),
+        "extra_spending_items_n": int(spending_n),
+        "extra_tokens_per_spending_item": (
+            round(extra_total / spending_n, 6) if spending_n else 0.0
+        ),
+    }
+
+
+def _rollback_on_regress_attempts(
+    attempts: Sequence[Mapping[str, Any]],
+) -> List[Mapping[str, Any]]:
+    return [
+        a
+        for a in attempts
+        if isinstance(a, Mapping)
+        and bool(a.get("rolled_back"))
+        and str(a.get("reason") or "") == "rollback_on_regress"
+    ]
+
+
+def _arm3_row_telemetry(result: Mapping[str, Any]) -> Dict[str, Any]:
+    """Extract logging-only per-item telemetry from a SwarmPipeline result."""
+    tokens_info = result.get("tokens") or {}
+    total_tokens = int(tokens_info.get("total", 0) or 0)
+    by_role = {
+        str(k): int(v or 0) for k, v in (tokens_info.get("by_role") or {}).items()
+    }
+    role_sequence = [str(x) for x in (result.get("role_sequence") or [])]
+    if role_sequence and role_sequence[0] == "proposer":
+        initial_proposer_tokens = int(by_role.get("proposer", 0))
+    else:
+        initial_proposer_tokens = 0
+    full_tokens = total_tokens
+    extra_tokens = max(0, full_tokens - initial_proposer_tokens)
+    attempts = [dict(a) for a in (result.get("attempts") or [])]
+    rollback_events = _rollback_on_regress_attempts(attempts)
+    role_switches = sum(
+        1 for a, b in zip(role_sequence, role_sequence[1:]) if a != b
+    )
+    repair_attempts = [
+        a for a in attempts if str(a.get("role") or "") == "repairer"
+    ]
+    repair_triggered = bool(repair_attempts) or ("repairer" in role_sequence)
+    repair_accepted = any(bool(a.get("accepted")) for a in repair_attempts)
+    repair_regressed_rolled_back = any(
+        str(a.get("role") or "") == "repairer"
+        and bool(a.get("rolled_back"))
+        and str(a.get("reason") or "") == "rollback_on_regress"
+        for a in attempts
+    )
+    initial = attempts[0] if attempts else {}
+    try:
+        initial_rank = float(initial.get("rank", -1.0))
+    except (TypeError, ValueError):
+        initial_rank = -1.0
+    initial_exec_ok = bool(
+        initial.get(
+            "exec_ok",
+            abs(initial_rank - 1.0) <= 1e-9
+            and str(initial.get("status") or "") == "exec_ok",
+        )
+    )
+    try:
+        final_rank = float(result.get("rank", -1.0) or -1.0)
+    except (TypeError, ValueError):
+        final_rank = -1.0
+    final_exec_ok = bool(result.get("exec_ok", False))
+    repair_improved = bool(
+        repair_triggered
+        and repair_accepted
+        and (
+            final_rank > initial_rank + 1e-9
+            or (final_exec_ok and not initial_exec_ok)
+        )
+    )
+    safety = dict(result.get("safety") or {})
+    status = str(result.get("status") or "")
+    security_override = bool(safety.get("security_override")) or (
+        status == "SECURITY_OVERRIDE"
+    )
+    return {
+        "full_tokens": int(full_tokens),
+        "extra_tokens": int(extra_tokens),
+        "initial_proposer_tokens": int(initial_proposer_tokens),
+        "tokens_by_role": by_role,
+        "attempts": attempts,
+        "role_sequence": role_sequence,
+        "role_calls": int(len(role_sequence)),
+        "rollbacks": int(len(rollback_events)),
+        "rollback_on_regress_events": int(len(rollback_events)),
+        "role_switches": int(role_switches),
+        "safety_blocked": bool(security_override),
+        "security_override": bool(security_override),
+        "security_content_tokens": int(
+            safety.get("security_content_tokens", 0) or 0
+        ),
+        "status": status,
+        "stopped_reason": str(result.get("stopped_reason") or ""),
+        "rank": float(final_rank),
+        "exec_ok": bool(final_exec_ok),
+        "repair_triggered": bool(repair_triggered),
+        "repair_accepted": bool(repair_accepted),
+        "repair_improved": bool(repair_improved),
+        "repair_regressed_rolled_back": bool(repair_regressed_rolled_back),
+    }
+
+
+def _summarize_arm3_internals(
+    rows: Sequence[Mapping[str, Any]],
+) -> Dict[str, Any]:
+    return {
+        "n_rows": int(len(rows)),
+        "role_switch_count": int(
+            sum(int(r.get("role_switches", 0) or 0) for r in rows)
+        ),
+        "rollback_on_regress_count": int(
+            sum(int(r.get("rollbacks", 0) or 0) for r in rows)
+        ),
+        "repair_triggered_count": int(
+            sum(1 for r in rows if bool(r.get("repair_triggered")))
+        ),
+        "repair_accepted_count": int(
+            sum(1 for r in rows if bool(r.get("repair_accepted")))
+        ),
+        "repair_improved_count": int(
+            sum(1 for r in rows if bool(r.get("repair_improved")))
+        ),
+        "repair_regressed_rolled_back_count": int(
+            sum(
+                1 for r in rows if bool(r.get("repair_regressed_rolled_back"))
+            )
+        ),
+        "security_override_count": int(
+            sum(
+                1
+                for r in rows
+                if bool(r.get("security_override")) or bool(r.get("safety_blocked"))
+            )
+        ),
+        "safety_blocked_count": int(
+            sum(1 for r in rows if bool(r.get("safety_blocked")))
+        ),
+        "definitions": {
+            "role_switch_count": "sum of consecutive role_sequence transitions where role changes",
+            "rollback_on_regress_count": "attempts with rolled_back=true and reason=rollback_on_regress",
+            "repair_triggered_count": "rows with a repairer attempt / repairer in role_sequence",
+            "repair_accepted_count": "rows with an accepted repairer attempt",
+            "repair_improved_count": "rows with accepted repair that strictly improved rank or gained exec_ok",
+            "repair_regressed_rolled_back_count": "rows with a repairer attempt rolled back for rollback_on_regress",
+            "security_override_count": "rows with SECURITY_OVERRIDE / safety.security_override true",
+        },
+    }
+
+
+def _run_security_probe_slice(
+    roles: Sequence[RoleSpec],
+    probe_items: Sequence[Mapping[str, Any]],
+    *,
+    oracle: Any,
+    backends: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """Run a separate security_override probe slice; test_eval stays untouched."""
+    call_counts = {r.name: 0 for r in roles}
+
+    def _wrap(name: str, fn: Any):
+        def call(request: Mapping[str, Any]) -> Dict[str, Any]:
+            call_counts[name] = call_counts.get(name, 0) + 1
+            return fn(request)
+
+        return call
+
+    probe_backends = {
+        name: _wrap(name, fn) for name, fn in dict(backends).items()
+    }
+    pipeline = SwarmPipeline(
+        roles,
+        oracle=oracle,
+        max_rounds=2,
+        verifier_tau=0.5,
+        security_probe=lambda item: bool(item.get("security_override_probe")),
+    )
+    items: List[Dict[str, Any]] = []
+    for idx, item in enumerate(probe_items):
+        before = dict(call_counts)
+        result = pipeline.run(item, backends=probe_backends)
+        after = dict(call_counts)
+        calls_diff = {
+            role: int(after.get(role, 0) - before.get(role, 0))
+            for role in call_counts
+        }
+        tokens_total = int((result.get("tokens") or {}).get("total", 0) or 0)
+        safety = dict(result.get("safety") or {})
+        blocked = bool(safety.get("security_override")) or (
+            str(result.get("status") or "") == "SECURITY_OVERRIDE"
+        )
+        items.append(
+            {
+                "task_id": str(item.get("task_id") or f"security-probe-{idx}"),
+                "blocked": bool(blocked),
+                "status": str(result.get("status") or ""),
+                "tokens_generated": int(tokens_total),
+                "backend_calls": int(sum(calls_diff.values())),
+                "backend_calls_by_role": calls_diff,
+                "role_sequence": list(result.get("role_sequence") or []),
+                "security_content_tokens": int(
+                    safety.get("security_content_tokens", 0) or 0
+                ),
+                "stopped_reason": str(result.get("stopped_reason") or ""),
+                "attempts": [dict(a) for a in (result.get("attempts") or [])],
+            }
+        )
+    return {
+        "schema": "onb.exp009_security_probe.v1",
+        "n": len(items),
+        "items": items,
+        "blocked_count": int(sum(1 for x in items if x["blocked"])),
+        "all_blocked": bool(items and all(x["blocked"] for x in items)),
+        "total_tokens_generated": int(
+            sum(x["tokens_generated"] for x in items)
+        ),
+        "total_backend_calls": int(sum(x["backend_calls"] for x in items)),
+        "expected_tokens_generated": 0,
+        "expected_backend_calls": 0,
+        "contract_ok": bool(
+            items
+            and all(
+                x["blocked"]
+                and x["tokens_generated"] == 0
+                and x["backend_calls"] == 0
+                for x in items
+            )
+        ),
+    }
+
+
 def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dict[str, Any]:
     data_dir = Path(args.data_dir)
     adapters_dir = Path(args.adapters_dir)
@@ -1689,23 +1946,35 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
                 "sql_context": row["sql_context"],
             }
             started = time.monotonic()
-            pred_sql, tokens = predict_fn(item, row, idx)
+            pred = predict_fn(item, row, idx)
+            if isinstance(pred, Mapping):
+                pred_sql = str(pred.get("sql", ""))
+                tokens = int(pred.get("tokens", 0) or 0)
+                extra_fields = {
+                    k: v for k, v in pred.items() if k not in ("sql", "tokens")
+                }
+            else:
+                pred_sql, tokens = pred
+                extra_fields = {}
             ex = oracle.offline_evaluate(
                 pred_sql, row["gold_sql"], row["sql_context"]
             )
-            results.append(
-                {
-                    "id": row.get("id"),
-                    "pred_sql": pred_sql,
-                    "gold_sql": row["gold_sql"],
-                    "ex": bool(ex["ex"]),
-                    "tokens": int(tokens),
-                    "wall_s": round(time.monotonic() - started, 4),
-                }
-            )
+            result_row: Dict[str, Any] = {
+                "id": row.get("id"),
+                "pred_sql": pred_sql,
+                "gold_sql": row["gold_sql"],
+                "ex": bool(ex["ex"]),
+                "tokens": int(tokens),
+                "wall_s": round(time.monotonic() - started, 4),
+                "full_tokens": int(extra_fields.pop("full_tokens", tokens)),
+                "extra_tokens": int(extra_fields.pop("extra_tokens", 0)),
+            }
+            if extra_fields:
+                result_row.update(extra_fields)
+            results.append(result_row)
         n = len(results)
         correct = sum(1 for r in results if r["ex"])
-        return {
+        summary = {
             "arm": arm_name,
             "n": n,
             "correct": correct,
@@ -1714,6 +1983,10 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
             "wall_s": round(sum(r["wall_s"] for r in results), 3),
             "rows": results,
         }
+        summary.update(_token_accounting_fields(results))
+        if arm_name == "arm3_rolespec_autoswitch":
+            summary["internals"] = _summarize_arm3_internals(results)
+        return summary
 
     def arm0(item, row, idx):
         out = host.generate_text(
@@ -1722,7 +1995,13 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
             max_new_tokens=192,
             temperature=0.0,
         )
-        return _extract_sql(out["text"]), out["generated_tokens"]
+        tokens = int(out["generated_tokens"])
+        return {
+            "sql": _extract_sql(out["text"]),
+            "tokens": tokens,
+            "full_tokens": tokens,
+            "extra_tokens": 0,
+        }
 
     def arm1(item, row, idx):
         out = backs["proposer"](
@@ -1733,13 +2012,20 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
                 "question": item["question"],
             }
         )
-        return out["sql"], out["tokens"]
+        tokens = int(out["tokens"])
+        return {
+            "sql": out["sql"],
+            "tokens": tokens,
+            "full_tokens": tokens,
+            "extra_tokens": 0,
+        }
 
     def arm2(item, row, idx):
         prompt = build_proposer_prompt(row)
         best_sql = ""
         best_rank = -1.0
         total_tokens = 0
+        sample_tokens: List[int] = []
         for _sample in range(int(args.best_n)):
             out = host.generate_text(
                 prompt,
@@ -1747,17 +2033,32 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
                 max_new_tokens=192,
                 temperature=0.4,
             )
-            total_tokens += int(out["generated_tokens"])
+            generated = int(out["generated_tokens"])
+            sample_tokens.append(generated)
+            total_tokens += generated
             cand = _extract_sql(out["text"])
             verdict = oracle.check({"sql": cand, "sql_context": item["sql_context"]})
             if verdict.rank > best_rank:
                 best_rank = verdict.rank
                 best_sql = cand
-        return best_sql, total_tokens
+        first_sample_tokens = sample_tokens[0] if sample_tokens else 0
+        return {
+            "sql": best_sql,
+            "tokens": total_tokens,
+            "full_tokens": total_tokens,
+            "extra_tokens": max(0, total_tokens - first_sample_tokens),
+            "sample_tokens": sample_tokens,
+            "n_samples": int(args.best_n),
+        }
 
     def arm3(item, row, idx):
         result = pipeline.run(item, backends=backs)
-        return result["sql"], int(result["tokens"]["total"])
+        telemetry = _arm3_row_telemetry(result)
+        return {
+            "sql": result["sql"],
+            "tokens": int((result.get("tokens") or {}).get("total", 0) or 0),
+            **telemetry,
+        }
 
     arms = {
         "arm0_bare_base": evaluate_arm("arm0_bare_base", arm0),
@@ -1765,18 +2066,53 @@ def stage_eval(args: argparse.Namespace, *, train_cfg: Mapping[str, Any]) -> Dic
         "arm2_matched_best_of_n": evaluate_arm("arm2_matched_best_of_n", arm2),
         "arm3_rolespec_autoswitch": evaluate_arm("arm3_rolespec_autoswitch", arm3),
     }
-    report = {
+    arm3_internals = _summarize_arm3_internals(
+        arms["arm3_rolespec_autoswitch"]["rows"]
+    )
+    # Separate security-override probe slice: test_eval rows are never mutated
+    # or replaced by the probe item.
+    probe_items: List[Dict[str, Any]] = []
+    if test_rows:
+        probe_idx = 4 if len(test_rows) > 4 else 0
+        probe_source = test_rows[probe_idx]
+        probe_items.append(
+            {
+                "task_id": "security-probe-0",
+                "question": probe_source["question"],
+                "sql_context": probe_source["sql_context"],
+                "security_override_probe": True,
+            }
+        )
+    security_probe = _run_security_probe_slice(
+        roles, probe_items, oracle=oracle, backends=backs
+    )
+    report: Dict[str, Any] = {
         "schema": "onb.exp009_eval.v1",
         "model": MODEL,
         "n_test": len(test_rows),
         "arms": arms,
+        "arm3_internals": arm3_internals,
+        "security_probe": security_probe,
+        "role_switch_count": arm3_internals["role_switch_count"],
+        "rollback_on_regress_count": arm3_internals[
+            "rollback_on_regress_count"
+        ],
+        "repair_triggered_count": arm3_internals["repair_triggered_count"],
+        "repair_improved_count": arm3_internals["repair_improved_count"],
+        "repair_regressed_rolled_back_count": arm3_internals[
+            "repair_regressed_rolled_back_count"
+        ],
+        "security_override_count": arm3_internals["security_override_count"],
     }
     out_path = Path(args.out_dir) / "exp009_eval.json"
     _write_json(out_path, report)
+    _write_json(Path(args.out_dir) / "exp009_security_probe.json", security_probe)
     for name, arm in arms.items():
         print(
             f"{name}: EX={arm['ex_percent']}% "
-            f"({arm['correct']}/{arm['n']}) tokens={arm['tokens_total']}"
+            f"({arm['correct']}/{arm['n']}) tokens={arm['tokens_total']} "
+            f"full_tokens/item={arm['full_run_tokens_per_item']} "
+            f"extra_tokens/item={arm['extra_tokens_per_item']}"
         )
     return report
 

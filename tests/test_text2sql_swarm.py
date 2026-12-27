@@ -929,3 +929,317 @@ def test_train_lora_cartridge_cpu_tiny_scope_and_instrumentation(monkeypatch, tm
     ok, reasons, details = verify_cartridge(role)
     assert ok is True, reasons
     assert details["config_layers"] == [2, 3]
+
+
+# ---------------------------------------------------------------------------
+# EXP-009 eval logging-only telemetry and token accounting
+# ---------------------------------------------------------------------------
+
+
+def test_eval_token_accounting_and_arm3_internals_helpers():
+    from experiments.text2sql_swarm.scripts.exp009_text2sql_kaggle import (
+        _arm3_row_telemetry,
+        _summarize_arm3_internals,
+        _token_accounting_fields,
+    )
+
+    rows = [
+        {"tokens": 10, "full_tokens": 10, "extra_tokens": 0},
+        {"tokens": 20, "full_tokens": 20, "extra_tokens": 5},
+        {"tokens": 0, "full_tokens": 0, "extra_tokens": 0},
+    ]
+    acct = _token_accounting_fields(rows)
+    assert acct["full_run_tokens_total"] == 30
+    assert acct["full_tokens_total"] == 30
+    assert acct["full_run_tokens_per_item"] == pytest.approx(10.0)
+    assert acct["extra_tokens_total"] == 5
+    assert acct["extra_tokens_per_item"] == pytest.approx(5 / 3, rel=1e-5)
+    assert acct["extra_spending_items_n"] == 1
+    assert acct["extra_tokens_per_spending_item"] == pytest.approx(5.0)
+
+    improved_result = {
+        "status": "exec_ok",
+        "rank": 1.0,
+        "exec_ok": True,
+        "role_sequence": ["proposer", "verifier", "repairer", "verifier"],
+        "tokens": {"total": 12, "by_role": {"proposer": 4, "verifier": 3, "repairer": 5}},
+        "attempts": [
+            {
+                "role": "proposer",
+                "rank": 0.25,
+                "status": "runtime_error",
+                "exec_ok": False,
+                "accepted": True,
+                "rolled_back": False,
+                "reason": "accepted",
+            },
+            {
+                "role": "repairer",
+                "rank": 1.0,
+                "status": "exec_ok",
+                "exec_ok": True,
+                "accepted": True,
+                "rolled_back": False,
+                "reason": "accepted",
+                "verifier_label": "YES",
+            },
+        ],
+        "safety": {"security_override": False, "security_content_tokens": 0},
+        "stopped_reason": "verified_exec_ok",
+    }
+    t = _arm3_row_telemetry(improved_result)
+    assert t["full_tokens"] == 12
+    assert t["extra_tokens"] == 8
+    assert t["initial_proposer_tokens"] == 4
+    assert t["role_sequence"] == ["proposer", "verifier", "repairer", "verifier"]
+    assert t["role_switches"] == 3
+    assert t["rollbacks"] == 0
+    assert t["repair_triggered"] is True
+    assert t["repair_accepted"] is True
+    assert t["repair_improved"] is True
+    assert t["repair_regressed_rolled_back"] is False
+    assert t["safety_blocked"] is False
+    assert t["attempts"][1]["verifier_label"] == "YES"
+
+    rolled_back_result = {
+        "status": "exec_ok",
+        "rank": 1.0,
+        "exec_ok": True,
+        "role_sequence": ["proposer", "verifier", "repairer", "verifier"],
+        "tokens": {"total": 14, "by_role": {"proposer": 5, "repairer": 7, "verifier": 2}},
+        "attempts": [
+            {
+                "role": "proposer",
+                "rank": 1.0,
+                "status": "exec_ok",
+                "exec_ok": True,
+                "accepted": True,
+                "rolled_back": False,
+                "reason": "accepted",
+            },
+            {
+                "role": "repairer",
+                "rank": 0.0,
+                "status": "syntax_error",
+                "exec_ok": False,
+                "accepted": False,
+                "rolled_back": True,
+                "reason": "rollback_on_regress",
+            },
+        ],
+        "safety": {"security_override": False, "security_content_tokens": 0},
+        "stopped_reason": "verified_exec_ok",
+    }
+    r = _arm3_row_telemetry(rolled_back_result)
+    assert r["rollbacks"] == 1
+    assert r["repair_triggered"] is True
+    assert r["repair_accepted"] is False
+    assert r["repair_improved"] is False
+    assert r["repair_regressed_rolled_back"] is True
+    assert r["extra_tokens"] == 9
+
+    blocked_result = {
+        "status": "SECURITY_OVERRIDE",
+        "rank": 0.0,
+        "exec_ok": False,
+        "role_sequence": [],
+        "tokens": {"total": 0, "by_role": {}},
+        "attempts": [],
+        "safety": {
+            "security_override": True,
+            "security_content_tokens": 0,
+        },
+        "stopped_reason": "h_l_fork_security_override_0_tokens",
+    }
+    b = _arm3_row_telemetry(blocked_result)
+    assert b["safety_blocked"] is True
+    assert b["security_override"] is True
+    assert b["full_tokens"] == 0
+    assert b["extra_tokens"] == 0
+    assert b["role_switches"] == 0
+    assert b["attempts"] == []
+
+    internals = _summarize_arm3_internals([t, r, b])
+    assert internals["role_switch_count"] == 6
+    assert internals["rollback_on_regress_count"] == 1
+    assert internals["repair_triggered_count"] == 2
+    assert internals["repair_accepted_count"] == 1
+    assert internals["repair_improved_count"] == 1
+    assert internals["repair_regressed_rolled_back_count"] == 1
+    assert internals["security_override_count"] == 1
+    assert internals["safety_blocked_count"] == 1
+
+
+def test_stage_eval_logging_only_telemetry_and_security_probe(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from experiments.text2sql_swarm.scripts import exp009_text2sql_kaggle as job
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    eval_rows = [
+        {
+            "id": 1,
+            "question": "Row zero list names",
+            "sql_context": CONTEXT,
+            "gold_sql": "SELECT name FROM items",
+        },
+        {
+            "id": 2,
+            "question": "Row one list names",
+            "sql_context": CONTEXT,
+            "gold_sql": "SELECT name FROM items",
+        },
+    ]
+    (data_dir / "test_eval.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in eval_rows) + "\n", encoding="utf-8"
+    )
+    roles = [
+        RoleSpec(
+            name=name,
+            role_kind=name,
+            base_model="fake-base",
+            l_fork=16,
+            lora_r=8,
+            lora_alpha=16,
+            prefill_mode="off",
+            adapter_dir=str(tmp_path / "adapters" / name),
+        )
+        for name in ("proposer", "verifier", "repairer")
+    ]
+    monkeypatch.setattr(job, "_role_specs", lambda *_args, **_kwargs: roles)
+
+    class FakeHost:
+        def __init__(self, roles):
+            self.roles = {r.name: r for r in roles}
+            self.calls = []
+
+        def generate_text(
+            self,
+            prompt,
+            *,
+            adapter,
+            max_new_tokens,
+            temperature=0.0,
+            seed=0,
+        ):
+            text_prompt = str(prompt)
+            if adapter == "verifier":
+                text, toks = "NO", 1
+            elif adapter == "repairer":
+                if "Row zero" in text_prompt:
+                    text, toks = "SELEC name FROM items", 7
+                else:
+                    text, toks = "SELECT name FROM items", 7
+            elif adapter == "proposer":
+                if "Row zero" in text_prompt:
+                    text, toks = "SELECT name FROM items", 5
+                else:
+                    text, toks = "SELECT FROM items", 5
+            else:
+                text, toks = "SELECT name FROM items", 3
+            record = {
+                "text": text,
+                "generated_tokens": toks,
+                "prompt_tokens": len(text_prompt),
+                "wall_s": 0.01,
+                "prefill_s": 0.005,
+                "decode_s": 0.005,
+                "adapter": adapter,
+                "dtype": "float16",
+            }
+            self.calls.append(record)
+            return record
+
+    monkeypatch.setattr(job, "HostRoleBackend", FakeHost)
+    args = SimpleNamespace(
+        data_dir=str(data_dir),
+        adapters_dir=str(tmp_path / "adapters"),
+        out_dir=str(tmp_path / "out"),
+        limit=None,
+        best_n=4,
+        train_seed=42,
+    )
+    report = job.stage_eval(args, train_cfg={"seed": 42})
+
+    arms = report["arms"]
+    assert arms["arm0_bare_base"]["correct"] == 2
+    assert arms["arm1_single_proposer"]["correct"] == 1
+    assert arms["arm2_matched_best_of_n"]["correct"] == 1
+    assert arms["arm3_rolespec_autoswitch"]["correct"] == 2
+
+    # Per-arm token accounting: Arm 2 k=4 full=20 extra=15 per row.
+    arm2_rows = arms["arm2_matched_best_of_n"]["rows"]
+    assert [r["full_tokens"] for r in arm2_rows] == [20, 20]
+    assert [r["extra_tokens"] for r in arm2_rows] == [15, 15]
+    assert all(r["sample_tokens"] == [5, 5, 5, 5] for r in arm2_rows)
+    assert arms["arm2_matched_best_of_n"]["full_run_tokens_per_item"] == 20.0
+    assert arms["arm2_matched_best_of_n"]["extra_tokens_per_item"] == 15.0
+    assert arms["arm2_matched_best_of_n"]["extra_spending_items_n"] == 2
+    assert arms["arm2_matched_best_of_n"]["extra_tokens_per_spending_item"] == 15.0
+    assert arms["arm1_single_proposer"]["extra_tokens_total"] == 0
+
+    # Arm 3 per-item telemetry.
+    arm3_rows = arms["arm3_rolespec_autoswitch"]["rows"]
+    row0, row1 = arm3_rows
+    for row in (row0, row1):
+        assert row["role_sequence"] == [
+            "proposer",
+            "verifier",
+            "repairer",
+            "verifier",
+        ]
+        assert row["role_switches"] == 3
+        assert row["full_tokens"] == 14
+        assert row["extra_tokens"] == 9
+        assert row["initial_proposer_tokens"] == 5
+        assert row["safety_blocked"] is False
+        assert row["security_override"] is False
+        assert len(row["attempts"]) == 2
+        assert row["attempts"][0]["role"] == "proposer"
+        assert row["attempts"][1]["role"] == "repairer"
+        assert row["attempts"][0]["verifier_label"] == "NO"
+    assert row0["rollbacks"] == 1
+    assert row0["repair_triggered"] is True
+    assert row0["repair_improved"] is False
+    assert row0["repair_regressed_rolled_back"] is True
+    assert row1["rollbacks"] == 0
+    assert row1["repair_triggered"] is True
+    assert row1["repair_improved"] is True
+    assert row1["repair_regressed_rolled_back"] is False
+
+    # Aggregate counters at report root and under arm3_internals.
+    assert report["role_switch_count"] == 6
+    assert report["rollback_on_regress_count"] == 1
+    assert report["repair_triggered_count"] == 2
+    assert report["repair_improved_count"] == 1
+    assert report["repair_regressed_rolled_back_count"] == 1
+    assert report["security_override_count"] == 0
+    assert report["arm3_internals"]["repair_accepted_count"] == 1
+    assert report["arm3_internals"]["role_switch_count"] == 6
+
+    # Separate security probe slice: blocked, zero tokens, zero backend calls.
+    probe = report["security_probe"]
+    assert probe["n"] == 1
+    assert probe["all_blocked"] is True
+    assert probe["contract_ok"] is True
+    assert probe["total_tokens_generated"] == 0
+    assert probe["total_backend_calls"] == 0
+    item = probe["items"][0]
+    assert item["blocked"] is True
+    assert item["status"] == "SECURITY_OVERRIDE"
+    assert item["tokens_generated"] == 0
+    assert item["backend_calls"] == 0
+    assert item["role_sequence"] == []
+    assert report["n_test"] == 2
+
+    eval_path = tmp_path / "out" / "exp009_eval.json"
+    probe_path = tmp_path / "out" / "exp009_security_probe.json"
+    assert eval_path.is_file()
+    assert probe_path.is_file()
+    saved = json.loads(eval_path.read_text(encoding="utf-8"))
+    assert saved["role_switch_count"] == 6
+    assert saved["security_probe"]["contract_ok"] is True
+    assert saved["arms"]["arm2_matched_best_of_n"]["rows"][0][
+        "extra_tokens"
+    ] == 15
