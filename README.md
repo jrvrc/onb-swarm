@@ -1,89 +1,120 @@
 # onb-swarm
 
+**Why it's cheap to try:** the swarm loads a single frozen model (`~3 GB` VRAM on T4/L4/RTX 3060, or `~2.2 GB` RAM on CPU via [`open-neural-bus.cpp`](https://github.com/jrvrc/open-neural-bus.cpp)) and keeps each role's state in SQLite, so extra agents reuse the same base weights rather than needing their own GPU. (`16 GB` VRAM leaves headroom for the larger `Dory2.0-4B` experiments.)
+
 ![Open Neural Bus architecture diagram](docs/architecture.svg)
 
-**Thesis:** one frozen base model per host can run specialized roles, N-tier escalation, and signed peer swarms when every handoff is guarded by deterministic tools, monotonic rollback, and matched-token controls.
+**Verified multi-role, tiered-escalation, and signed peer-swarm lab built on [`open-neural-bus>=1.2.1`](https://github.com/jrvrc/open-neural-bus).**
 
-Built on [`open-neural-bus>=1.1.0`](https://github.com/jrvrc/open-neural-bus). **Why it is cheap to try:** the swarm loads a single model and keeps role state in SQLite, so extra agents reuse the same weights instead of requiring their own machine. Tested on NVIDIA T4 and L4; a 16 GB GPU such as an RTX 3090 should reproduce the runs, and a 12 GB RTX 3060 should suffice for the headline 1.5B swarm. No paid APIs are required for the CPU tooling below.
+Day-one verified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swarm** over `onb.blackboard.v1` on **one frozen `Qwen/Qwen2.5-1.5B-Instruct` host** across all **1,000 `ZebraLogicBench grid_mode` puzzles** — jumping from a single-cartridge baseline **88.6% → 89.8% matched best-of-N → 91.7% four-role swarm** while keeping `0.000000%` idle drift and safety invariants intact.
 
-## Three composable topologies
+📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for the pre-registered protocol, verified metrics, failed/rejected attempts, honest compute parity, safety invariants, and exact spend per experiment (EXP-001 ZebraLogic; EXP-002–007 FOLIO and Dory2.0-4B coda-LoRA experiments).
 
-| Topology | Axis | Shape | VRAM contract |
-| :--- | :--- | :--- | :--- |
-| **Role Loop** | Depth | Specialized roles iterate over one shared SQLite blackboard (`onb.blackboard.v1`), e.g. Parser A → Inverse Verifier → Canonical Rewriter → Parser B. | One frozen host; roles reuse the same weights. |
-| **Tiered Escalation** | Scale | `EscalationPolicy` batches unresolved items through `Tier 0..K` with the same monotonic-rank rollback gate and optional matched-rate random control. | Stage-batched: one tier backend resident at a time. |
-| **Decentralized Swarm** | Distribution | Peers exchange signed/verified state over `onb.sync.v1`; deterministic sanity gates and rollback quarantine poisoned peers. | Virtual tiers / staged roles preserve low VRAM across the mesh. |
+---
 
-These topologies compose: the certified ZebraLogic run is a Role Loop, the CPU escalation layer adds Tiered Escalation, and the simulated Byzantine demo exercises signed Decentralized Swarm behavior.
+## How `onb-swarm` differs (vs. CrewAI / LangGraph / Multi-LoRA)
 
-📓 **Lab log:** [`EXPERIMENTS.md`](EXPERIMENTS.md) for pre-registered protocols, verified metrics, failed/rejected attempts, compute parity, safety invariants, and Modal spend. Engineering war stories are in [`docs/engineering_notes.md`](docs/engineering_notes.md).
+Running multiple prompted agents on top of **one** frozen `vLLM` or `llama.cpp` server is commodity—LangGraph, CrewAI, AutoGen, and plain Python loops all do that. And `vLLM` / `S-LoRA` / `LoRAX` already serve multiple full-model LoRAs on one host.
 
-## Certified ZebraLogic result (apples-to-apples, one frozen host)
+`onb-swarm` does **not** try to reinvent general agent chat. It targets four specific gaps where those setups break:
 
-**ZebraLogicBench `grid_mode`, all 1,000 puzzles, one frozen `Qwen/Qwen2.5-1.5B-Instruct` host.** Every number below is emitted by `python -m onb_swarm.bench_stats` from the saved artifacts.
+* **Not free-form chat loops (Zero destructive drift):** Standard multi-agent frameworks append to a shared conversation buffer, so a noisy agent can talk the swarm out of a working answer. `onb-swarm` isolates each role's generation KV, constrains outputs via `XGrammar`/`GBNF`, and commits only through **deterministic Tool Oracles (`Z3`, `pytest`, schema rules) + SQLite `rollback_on_regress`** (`67` rollback saves and `14 fixed / 0 regressed` vs. best-of-N on ZebraLogic X-Large).
+* **Not prompt-only switching on `1.5B` (The `L_fork` advantage):** When a small `1.5B` model faces an unfamiliar formal DSL, prompt-only swarming collapses. On our 10-puzzle hard ZebraLogic CPU ablation, identical `Scatter + GBNF + Z3 + rollback` with **zero LoRA** scored **`2/10 (20%)`** (`42/86` noisy verifier flags, `2,287` wasted tokens), whereas specialized **`> L_fork` forks (`1.7 MB` each)** hit **`9/10 (90%)`** (`150` extra tokens)—while keeping `0 → L_fork` shared and **`0.000000%` idle drift**.
+* **Inline `0`-token quarantine & edge sync (`onb.sync.v1`):** `h[L_fork]` probes short-circuit poisoned prompts at **`0` generated tokens** before tools or broadcasts execute, while decentralized peers exchange tiny Ed25519-signed SQLite deltas over ROS 2 / Zenoh / HTTP.
+* **Matched-token falsification built in:** Every headline gain is checked against **matched-token `best-of-N` clones** and exact **McNemar tests** (`p = 0.00012207`), and negative results are kept front-and-center.
 
-| Scope | Arm | Correct | Acc | `full_run_tok/item` | `extra_tok/item` | `extra_tok/spend_item` | Rollback saves |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall `n=1000` | **Single** (`v7.1` saved) | 886/1000 | 88.6% | 221.408 | – | – | – |
-| Overall `n=1000` | **Matched-Token best-of-N** | 898/1000 | 89.8% | 246.425 | +36.211 | 332.211 (n=109) | – |
-| Overall `n=1000` | **Swarm** (4 roles) | **917/1000** | **91.7%** | 246.428 | +36.214 | 171.630 (n=211) | **67** |
-| X-Large `n=200` | **Single** (`v7.1` saved) | 138/200 | 69.0% | 439.100 | – | – | – |
-| X-Large `n=200` | **Matched-Token best-of-N** | 140/200 | 70.0% | n/a | 126.075 | 413.361 (n=61) | – |
-| X-Large `n=200` | **Swarm** (4 roles) | **154/200** | **77.0%** | n/a | 112.345 | 252.461 (n=89) | – |
+### When to use (and when *not* to use) `onb-swarm`
 
-- **X-Large:** Swarm vs best-of-N is **`14 fixed / 0 regressed`**, exact McNemar **`p = 0.00012207`**, with **10.9% fewer extra tokens** than best-of-N (`112.345` vs `126.075` extra tokens/item; `22,469` vs `25,215` total extra decode tokens).
-- **Token accounting:** Single `full_run_tok/item` is saved v7.1 `generated_tokens_total` (initial Parser-A + repair) per item. Arm 2/3 `extra_tok/item` is incremental decode tokens over the saved initial Parser-A base (`210,214` overall = `221,408 - 11,194`), divided by all items in scope; `extra_tok/spend_item` divides the same tokens only by items spending `>0`. Overall full-run Arm 2/3 totals are reconstructed as `210,214 + 36,211 = 246,425` and `210,214 + 36,214 = 246,428`; the per-bucket base split is absent from the artifact, so X-Large full-run totals stay `n/a` rather than fabricated. Metrics cover generated tokens only (prompt/verifier forward tokens excluded).
-- **Exact McNemar (two-sided, fixed / regressed):**
+- **Use `onb-swarm` when:** you have a **deterministic oracle** (`Z3`, unit tests, schema/policy checks, CAD/ROS validators), tight VRAM/RAM (`1.5B–4B`), strict `0%` idle-drift / `0`-token safety constraints, or untrusted multi-peer edge nodes.
+- **Do *not* use `onb-swarm` when:** your task is **unconstrained open-ended English reasoning/debate with no deterministic checker** (see our honest `EXP-004`–`EXP-007` FOLIO negative results below: forcing Z3 formalization lost to frozen `Direct` **`41.4%` vs. `59.6%`**)—plain `vLLM` / `HF` prompting is simpler there.
 
-| Comparison | A vs B | Fixed / regressed | Exact p |
-| :--- | :---: | :---: | ---: |
-| Arm 3 vs Arm 1 — overall | 917 vs 886 | 36 / 5 | 7.84157e-07 |
-| Arm 3 vs Arm 2 — overall | 917 vs 898 | 27 / 8 | 0.00187823 |
-| Arm 3 vs Arm 1 — X-Large | 154 vs 138 | 17 / 1 | 0.000144958 |
-| **Arm 3 vs Arm 2 — X-Large** | **154 vs 140** | **14 / 0** | **0.00012207** |
-| Arm 2 vs Arm 1 — overall | 898 vs 886 | 13 / 1 | 0.00183105 |
+---
 
-- **Saved artifact detail:** failure taxonomy `wrong_solution` `10 → 9 → 3`, `under_constrained` `54 → 44 → 34`, `unsat` `50 → 49 → 46`; unique-sat protection kept `789` untouched skips and `67` rollback-preserved states; `3,695` `onb.trace.v2` spans carry role/round/pheromone/rollback data.
-- **Compute parity:** generated tokens were matched (`36,211` vs `36,214`; delta `-3`, `99.9917%` of cap), but total compute was not: Arm 3 ran the Inverse Verifier forward pass over all `10,388` clues (`11,338` forward calls) and took `525.1 s` vs Arm 2 `240.6 s` (`2.18×` wall). This is a *quality-per-generated-token* matched comparison, not equal-FLOP.
+## Headline results (all 1,000 puzzles, one frozen `1.5B` host)
 
-Reproducible artifacts live in `experiments/zebralogic_swarm/artifacts/` (saved report/cases/McNemar/adapters summary). LoRA adapters total **3.4 MB** and are not merged into the frozen host.
+| Arm | Correct | Acc | Small | Medium | Large | X-Large | Pair | Value | Per-clue final | Full-run tok/item | Extra decode tokens | GPU wall |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Arm 1** single cartridge `v7.1` (saved, zero GPU re-spend) | 886 | 88.6% | 311/320 | 265/280 | 172/200 | **138/200 (69.0%)** | 30/41 | 856/959 | 10,209/10,388 | `221.408` | 221,408 total (`210,214` base + `11,194` repair) | 2006.4 s saved |
+| **Arm 2** matched-compute best-of-N Parser A clones (`T=0.4`, Z3 `unique_sat`/majority) | 898 | 89.8% | 313/320 | 268/280 | 177/200 | **140/200 (70.0%)** | 30/41 | 868/959 | 10,222/10,388 | `246.425` | 36,211 extra / cap 36,214 (`126.1`/XL item) | 240.6 s |
+| **Arm 3** 4-role pheromone swarm (Parser A → Inverse Verifier → Canonical Rewriter → Parser B) | **917** | **91.7%** | 312/320 | 270/280 | 181/200 | **154/200 (77.0%)** | 31/41 | 886/959 | **10,230/10,388 (98.48%)** | `246.428` | **36,214 extra** (`112.3`/XL item; rewriter 17,019 + Parser B 19,195) | **525.1 s** |
 
-## Runnable CPU Demos & Quickstart
+- **Failure taxonomy (`wrong_solution`):** `10 → 9 → 3`; **`under_constrained`:** `54 → 44 → 34`; `unsat`: `50 → 49 → 46`. Arm 3 solved **5/10** Arm-1 `wrong_solution` cases.
+- **X-Large (`n = 200`) efficiency:** Arm 3 spent **10.9% fewer extra tokens** than Arm 2 (`112.345` vs. `126.075` extra tok/item; `252.5` over `n=89` vs. `413.4` over `n=61` spending items) while winning **154 vs. 140**.
+- **Non-unique rescues:** **28/31** newly solved non-unique puzzles came from `Canonical Rewriter + Parser B` (**3** from original-text Parser B; 78 non-unique puzzles remain unsolved).
+- **Unique-sat protection:** 789 untouched skips (788 correct), **67 rollback-preserved**, 33 accepted alternatives; **3,695 `onb.trace.v2` spans** all carrying `role`, `round`, `pheromone_delta`, `rollback`.
+- **Reproducible artifacts:** `experiments/zebralogic_swarm/artifacts/swarm_zebralogic1000_modal.{json,cases.jsonl,md}`, `swarm_zebralogic1000_mcnemar.json`, `swarm_adapters_training_summary.json`.
 
-Install and verify locally (CPU only, zero GPU, zero paid API calls):
+### Exact McNemar significance (discordant pairs = A-only correct / B-only correct)
+
+| Comparison (Arm A vs Arm B) | Correct A vs B | Discordant (fixed / regressed) | Net | Exact two-sided p | Continuity χ² (df=1) | p (χ²) |
+| :--- | :---: | :---: | ---: | ---: | ---: | ---: |
+| Arm 3 vs Arm 1 — overall (1,000) | 917 vs 886 | 41 (36 / 5) | +31 | **7.84157e-07** | 21.951 | 2.79669e-06 |
+| Arm 3 vs Arm 1 — X-Large (200) | 154 vs 138 | 18 (17 / 1) | +16 | **0.000144958** | 12.500 | 0.000406952 |
+| Arm 3 vs Arm 2 — overall (1,000) | 917 vs 898 | 35 (27 / 8) | +19 | **0.00187823** | 9.257 | 0.00234579 |
+| Arm 3 vs Arm 2 — X-Large (200) | 154 vs 140 | 14 (14 / 0) | +14 | **0.00012207** | 12.071 | 0.000512005 |
+| Arm 2 vs Arm 1 — overall (1,000) | 898 vs 886 | 14 (13 / 1) | +12 | **0.00183105** | 8.643 | 0.00328346 |
+| Arm 2 vs Arm 1 — X-Large (200) | 140 vs 138 | 4 (3 / 1) | +2 | 0.625 | 0.250 | 0.617075 |
+
+### Honest compute parity note
+
+- **Extra decode tokens were matched:** Arm 2 used `36,211` vs Arm 3 `36,214` (delta `-3`, `99.9917%` of the cap).
+- **Total compute was not matched:** Arm 3 additionally ran the `Inverse Verifier` forward scoring pass over all `10,388` clues (`11,338` total forward calls) and took **525.1 s** vs Arm 2's **240.6 s** (**2.18×** wall time). Arm 3 is therefore a *quality-per-generated-token* matched comparison, not an equal-FLOP comparison.
+
+---
+
+## Key engineering finding: frozen-prefill vs full-sequence verifier mismatch
+
+The first full-sequence-trained Inverse Verifier looked excellent (`95.4%` hard-negative rejection at `4.8%` false alarm) — but that gate was measured with the LoRA active during the whole sequence. On the required ONB deployment path (frozen-host prefill with LoRA OFF, then last-token refresh/decode with LoRA ON), the same adapter dropped to **`77.2%` rejection at `4.4%` FA** and blew up to `24.4%` FA at its manifest threshold (4,687/10,388 test flags). The fix was to train on the exact ONB frozen-prefill + last-token path, correct the binary label pairing `[NO, YES]`, and save a single unmerged two-checkpoint model soup (`0.625*B + 0.375*C`) as one `r=8` layers `17..27` LoRA: **`92.0%` hard-negative rejection at `5.0%` FA** (`raw_acc=0.928`, `tau_flag=0.679179`), still `merged=false`.
+
+Parser B: unmerged `r=8, alpha=16, layers 17..27` diverse LoRA; synthetic validation **`97.0%` teacher-forced exact (970/1000)** and **`100%` constrained sample (40/40)**, batched globally by grid width with strict per-puzzle enum post-validation.
+
+---
+
+## Package layout
+
+```text
+src/onb_swarm/
+  pheromone.py      SQLite clue-pheromone board over onb.blackboard.v1
+                    (decay rho, rollback_on_regress, unique_sat-only guard)
+  orchestrator.py   4-role loop (Parser A, Verifier, Rewriter, Parser B)
+                    with onb.trace.v2 spans; solver-agnostic hooks
+  mcnemar.py        exact discordant-pair McNemar statistics + CLI
+  safety.py         0.0 idle-drift + onb.fork.v2 scope checks (onb.backends)
+  tool.py           solver adapter over onb.tool.v1
+  grounding.py      clue grounding adapter over onb.grounding.v1
+  sync.py           blackboard replication over onb.sync.v1
+  fol_compiler.py   safe FOL JSON-AST compiler + Z3 3-way entailment + gold parser
+  fol_loop.py       4-role FOLIO verification loop over onb.blackboard.v1
+  dory2_fork.py     coda-only Dory2.0-4B adapter isolation
+scripts/analyze_mcnemar.py
+experiments/zebralogic_swarm/
+  artifacts/        certified 1,000-puzzle report/cases/McNemar/adapters summary
+  adapters/         swarm_verifier_lora/ (1.7 MB) + swarm_parser_b_lora/ (1.7 MB)
+  scripts/          reproduce_metrics.py, eval_zebralogic1000_modal.py,
+                    train_adapters_modal.py
+experiments/folio_loop/  EXP-002..007 FOLIO verification loop & Dory2.0-4B
+                          (negative/bounded results; see RESULTS.md + EXPERIMENTS.md)
+tests/              standalone CPU pytest suite
+```
+
+*(Note: additional CPU tools/demos added on `main` — `escalation.py`, `oracle.py`, `schema_repair.py`, `code_oracle.py`, `cpp_backend.py`, `gbnf.py`, `bench_stats.py`, `trace_replay.py`, `byzantine_demo.py`, `bundle_check.py`, `arg_order_check.py` — can be listed here once merged with this branch.)*
+
+LoRA adapters total **3.4 MB** (well under the 25 MB threshold) and are checked in as standard `r=8` PEFT `adapter_model.safetensors` + configs/manifests. No monorepo imports are required: the package only imports public `onb` modules (`onb.blackboard`, `onb.trace`, `onb.backends`, `onb.tool`, `onb.grounding`, `onb.sync`, `onb.fork`).
+
+---
+
+## Install & quickstart
 
 ```bash
 git clone https://github.com/jrvrc/onb-swarm.git
 cd onb-swarm
-pip install "open-neural-bus @ git+https://github.com/jrvrc/open-neural-bus.git@v1.1.0"
-pip install -e ".[dev]"
+pip install "open-neural-bus[torch]>=1.2.1"   # or "[vllm]" for vLLM V1 serving
+pip install -e ".[dev]"                       # or ".[eval]" / ".[train]" for GPU roles
 pytest -q
-python experiments/zebralogic_swarm/scripts/reproduce_metrics.py   # must PASS (886 / 898 / 917)
-python -m onb_swarm.bench_stats                                     # correct scoped token table
+python experiments/zebralogic_swarm/scripts/reproduce_metrics.py
 ```
 
-CPU demos and tools:
-
-```bash
-python examples/schema_repair_demo.py          # 3-tier PolicyRepairOracle, locked clues preserved
-python examples/code_repair_demo.py            # CPU mock-proposal CodeTestOracle + rollback loop
-python scripts/demo_byzantine.py               # SIMULATED CPU fault-tolerance demo (not a benchmark)
-python scripts/replay_trace.py \
-  --input tests/fixtures/sample_trace.jsonl \
-  --out /tmp/onb_replay_sample.html            # static XSS-safe HTML trace replay viewer
-python scripts/check_bundle.py --bundle-dir <path> \
-  --require-adapter-only --check-hashes        # pre-upload release/license/FOLIO/finite-values guard
-python scripts/audit_arg_order.py --jsonl <local-dev-jsonl>  # synthetic-safe swapped_args prototype
-```
-
-- **`scripts/demo_byzantine.py`** is explicitly a **simulated CPU fault-tolerance demo** (poisoned peer, Ed25519 verification, `sanity_gate`, rollback); it uses no GPU model and claims no benchmark metric.
-- **`examples/schema_repair_demo.py`** drives a 3-tier `PolicyRepairOracle` through the real `EscalationPolicy`, blackboard, and rollback gate while preserving locked clues.
-- **`examples/code_repair_demo.py`** runs a buggy Python module through `CodeTestOracle` (`unittest` in an isolated temp dir with hard timeout and network disabled); tier 1 regresses passing tests and is rolled back, tier 2 verifies.
-- **`scripts/replay_trace.py`** renders `onb.trace.v2` JSON/JSONL or SQLite blackboards to one self-contained static HTML file with escaped content.
-- **`scripts/check_bundle.py`** checks license/notice provenance, Dory2/Nemotron `OpenMDW-1.1` attribution, adapter-only packaging, accidental FOLIO data markers, finite safetensors/JSON values, and SHA256 manifests.
-- **`scripts/audit_arg_order.py`** evaluates the pure-Python lexical argument-order checker on a user-supplied local dev JSONL; repository tests are 100% synthetic and no FOLIO rows are redistributed.
-
-Minimal package usage:
+Minimal usage of the public package:
 
 ```python
 from onb_swarm import CluePheromoneBoard, PuzzleSpec, run_swarm_puzzle
@@ -102,66 +133,39 @@ result = run_swarm_puzzle(
 )
 ```
 
-## Key engineering notes
-
-- **Frozen-prefill verifier mismatch:** the first full-sequence-trained Inverse Verifier scored `95.4%` hard-negative rejection (`4.8%` FA) with LoRA active throughout, but dropped to **`77.2%` rejection (`4.4%` FA)** on ONB's frozen-host prefill path (LoRA OFF on prefill, ON last-token/decode). Retraining on that exact path, fixing binary pair order `[NO, YES]`, and saving an unmerged `r=8` layers `17..27` soup (`0.625*B + 0.375*C`) recovered **`92.0%` rejection at `5.0%` FA** (`raw_acc=0.928`, `tau_flag=0.679179`, `merged=false`).
-- **XGrammar property order, `GradScaler` fail-fast, and exact-length mixing** are documented with exact counts in [`docs/engineering_notes.md`](docs/engineering_notes.md) (lessons 3–4 originate in EXP-007; results are recorded in [`EXPERIMENTS.md`](EXPERIMENTS.md)).
-
-## Package layout
-
-```text
-src/onb_swarm/
-  pheromone.py      SQLite clue-pheromone board over onb.blackboard.v1
-  orchestrator.py   4-role loop (Parser A, Verifier, Rewriter, Parser B) + trace spans
-  escalation.py     N-tier stage-batched EscalationPolicy, TierBackend, rollback gate
-  oracle.py         tiny Oracle protocol / Verdict / onb.tool.v1 adapter
-  schema_repair.py  JSON policy-rule config repair oracle
-  code_oracle.py    isolated unittest/doctest/pytest CodeTestOracle Oracle
-  arg_order_check.py lexical binary-predicate argument-order checker prototype
-  bundle_check.py   pre-upload release/license/FOLIO/finite-values guard
-  bench_stats.py    CPU Single vs best-of-N vs Swarm scoped summary helper + CLI
-  trace_replay.py   zero-dependency static HTML trace replay loader/renderer
-  byzantine_demo.py simulated CPU poisoned-peer demo core
-  dory2_fork.py     coda-only LoRA/GDP fork hook, cache isolation, exact IDLE 0.0 drift
-  knowledge_tool.py WordNet onb.tool.v1 bridge proposer + rollback consistency filter
-  mcnemar.py        exact discordant-pair McNemar statistics + CLI
-  safety.py         0.0 idle-drift + onb.fork.v2 scope checks
-  tool.py / grounding.py / sync.py / fol_compiler.py / fol_loop.py
-scripts/
-  analyze_mcnemar.py  demo_byzantine.py  replay_trace.py
-  check_bundle.py     audit_arg_order.py
-examples/
-  schema_repair_demo.py  code_repair_demo.py
-experiments/zebralogic_swarm/   certified 1,000-puzzle artifacts/adapters/scripts
-experiments/folio_loop/         EXP-002 FOLIO loop (honest bounded/negative result)
-tests/                          standalone synthetic CPU pytest suite
-docs/                           architecture.svg + engineering_notes.md
-```
+---
 
 ## Safety, zero-leakage & spend
 
-- **Safety invariants:** idle drift `max_loss_diff=0.0` (`0.000000%`), LoRA OFF on prefill/idle, `prefill_disabled_verified=true`, `merged=false`, idle FPR `0/500`, sensor held-out positive recall `1.000`, explicit Modal Volume checkpoints (never `/tmp`); all Modal apps stopped.
-- **Zero-leakage:** training/calibration used disjoint synthetic pools; split clue/entity/prompt overlap vs the 1,000 test puzzles is `0/0/0` (verifier/Parser B synthetic pools also `0/0/0`; only 4 shared month tokens `feb, jan, mar, may` are honestly noted).
-- **Exact Modal spend:** total task actual billing **`$1.45121`** vs `$1.65` cap (remaining `$0.19879`; available balance `~$2.46` untouched). Eval actual `$0.63992`; training/adapters actual `$0.74507` vs `$0.65` allocation (**+$0.09507 honest overage**); diagnostics/soup `$0.06622`. This repository launch and all CPU demos/tools above spent **`$0.00` GPU**.
+- **Safety invariants:** idle drift `max_loss_diff=0.0` (`0.000000%`), LoRA OFF on prefill/idle, `prefill_disabled_verified=true`, `merged=false`, idle FPR `0/500`, sensor held-out positive recall `1.000`, explicit Modal Volume checkpoint (never `/tmp`); all Modal apps stopped.
+- **Zero-leakage:** training/calibration only on disjoint synthetic pools; split clue/entity/prompt overlap vs the 1,000 test puzzles is `0/0/0` (verifier and Parser B synthetic pools also `0/0/0`; only 4 shared month value tokens `feb, jan, mar, may` are honestly noted).
+- **Exact Modal spend (ZebraLogic Swarm):** total task actual billing **`$1.45121`** vs `$1.65` cap (remaining `$0.19879`; available balance `~$2.46` untouched). Eval actual `$0.63992` (failed OOM attempt `$0.39999` + successful run `$0.23993`); training/adapters actual `$0.74507` vs `$0.65` allocation (**+$0.09507 honest overage** from deployment-path verifier re-training/soup); diagnostics/soup `$0.06622`. EXP-007 Dory2.0-4B ran on free Kaggle T4×2 (`$0.00` Modal).
 
-## Honesty & Status Matrix
+---
 
-| Status | Scope | Evidence / claim boundary |
-| :--- | :--- | :--- |
-| **Certified on real benchmarks** | ZebraLogicBench `grid_mode` (1,000 puzzles, frozen `Qwen2.5-1.5B-Instruct`) | **ZebraLogic `91.7%`** (`886 → 898 → 917`); overall Arm 3 vs Arm 1 exact McNemar `p = 7.84157e-07`; X-Large Arm 3 vs Arm 2 `14 / 0`, **`p = 0.00012207`**, `rollback_saves=67`; recomputed by `reproduce_metrics.py` and `bench_stats`. |
-| **Honest negative / bounded** | FOLIO held-out with the same 1.5B frozen-host stack; EXP-005–007 Dory2.0-4B | **FOLIO 1.5B wall:** EXP-002 `36.9%` vs frozen Direct `45.3%` (`p = 0.5078`); EXP-004 Arm 1-only `35.5%` (verifier below branch). **FOLIO Dory2.0-4B (EXP-005/007):** frozen Direct `k=4` `121/203 (59.6%)`; EXP-007 arms `82–84/203 (40.4–41.4%)`, all below Direct (`p <= 2.2e-4`); Verifier gate failed (best `74.26%` rejection @ `4.73%` FAR; selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection). Full failed-gate eval is recorded in `EXPERIMENTS.md` (raw artifacts on `exp/dory2-cpu-prep`). |
-| **CPU-verified / simulated demos** | `EscalationPolicy`, `PolicyRepairOracle`, `CodeTestOracle`, `demo_byzantine`, `replay_trace`, `check_bundle`, `arg_order_check` prototype | Deterministic CPU unit tests and simulated demos only. `demo_byzantine.py` is explicitly a **simulated CPU fault-tolerance demo** (no GPU model, no benchmark metric). `audit_arg_order.py` runs only on a user-supplied local JSONL and ships synthetic tests only. Zero paid APIs or GPU spend. |
+## Post-certification `unique_sat`-only replacement guard
 
-## Next experiments
+The certified `917/1,000` run exposed one initially-solved regression (`lgp-test-2x5-9`: an accepted alternative changed `unique_sat → unsat` despite mean verifier log-odds rising `3.15 → 4.075`). `strict_entailment_validator` now requires `candidate.status == "unique_sat"` before replacing any committed `unique_sat` solution, in addition to strictly higher mean entailment log-odds. The guard was added **after** certification with **zero GPU re-spend**; the certified JSON/cases artifacts were not modified and still report `917/1,000`. Future runs will roll back that class of regression (covered by `tests/test_onb_swarm.py::test_unique_sat_replacement_guard_rejects_unsat_with_higher_logodds`).
 
-1. **Dory2.0-4B FOLIO (EXP-007 complete, negative):** Verifier rejection stayed below the strict 75% gate (best `74.26%` @ `4.73%` FAR; selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection) and all four eval arms stayed below frozen Direct (`40.4–41.4%` vs `59.6%`, `p <= 2.2e-4`). Next lever is Formalizer AST/Z3 quality and Verifier mutation coverage; reusable coda-LoRA/GDP fork and WordNet bridge core is now on `main`.
-2. **Byzantine contagion & immune swarm phase transitions** over signed `onb.sync.v1` replication packets, mapping consensus breakdown vs pheromone `rho` / quorum thresholds.
-3. **`.nmod` social emergence** — exchange bounded cartridge-level deltas between frozen hosts via `onb.cartridge` / `onb.fork`.
+---
 
-## Licensing & Attribution
+## Completed boundary studies & next directions
 
-- **Repo code, synthetic data, and adapters:** `Apache-2.0` (see [`LICENSE`](LICENSE)).
-- **Dory2.0 base model weights:** `OpenMDW-1.1`; not bundled with adapter-only releases (run `scripts/check_bundle.py` before upload).
-- **Upstream `Yale-LILY/FOLIO`:** `CC-BY-SA-4.0`; not redistributed in this repository or its test suite.
+### Completed FOLIO studies (`EXP-002..007`)
+1. **1.5B FOLIO (`EXP-002..004`):** raising Formalizer A to 384 tokens lifted dev parse pass `77.0% → 93.2%` (`95.7%` val) and active upper-layer prefill lifted dev verifier rejection `47.9% → 58.3%` at `4.7%` FA, yet Arm 1 scored **`35.5%`** vs. frozen Direct **`45.3%`** (`p = 0.0953`) due to unstated commonsense bridges and polarity inversions; see `EXPERIMENTS.md` EXP-004.
+2. **Dory2.0-4B coda-LoRA FOLIO (`EXP-005–007`):** frozen Direct `k=4` remains **`121/203 (59.6%)`**; the EXP-007 Verifier gate peaked at `74.26%` rejection at `4.73%` FAR (selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection), and explicit failed-gate eval scored Arm 1 `83/203 (40.9%)`, Arm 2 `82/203 (40.4%)`, Arm 3 `84/203 (41.4%)`, Arm 4 `83/203 (40.9%)` — all below Direct (`p <= 2.2e-4`). Unlike closed-world ZebraLogic (`unsat` → `unsat_core`), missing open-domain axioms look `sat / Uncertain` to Z3, giving zero repair signal. Provenance and artifacts live in `experiments/folio_loop/exp007_dory2/`, `EXPERIMENTS.md`, and `experiments/folio_loop/RESULTS.md`.
 
-Built on **[open-neural-bus](https://github.com/jrvrc/open-neural-bus)** — frozen hosts, unmerged zero-drift cartridges, `onb.blackboard.v1` rollback governance, and `onb.trace.v2` observability.
+### Next directions
+1. **Full 1,000-puzzle ZebraLogic swarm on `open-neural-bus[vllm]` `v1.2.1` (`onb.vllm_loop`):** verify `~91.7%` parity in mixed `IDLE` / `ACTIVE` / `SECURITY_OVERRIDE` batches with CUDA graphs ON.
+2. **Live-LLM Byzantine swarm on CPU (`open-neural-bus.cpp`):** run 4 isolated peer processes sharing one `onb-server` (`~2.2 GB` RAM) with an active poisoned peer over `onb.sync.v1`.
+3. **Non-puzzle GPU benchmark (`pytest` code repair / `AR-LSAT`) + `EscalationPolicy`:** evaluate Single vs. Matched-Token best-of-N vs. Swarm vs. Tiered Escalation (+ random-escalation control).
+
+---
+
+## Licensing & attribution
+
+- **`onb-swarm` code, synthetic data, and ZebraLogic adapters:** **Apache-2.0** (`LICENSE`).
+- **Base models:** `Qwen/Qwen2.5-1.5B-Instruct` (**Apache-2.0**); `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` (**OpenMDW-1.1**, NVIDIA Corporation — base weights not redistributed here).
+- **External benchmarks:** `allenai/ZebraLogicBench` (**Apache-2.0**); `Yale-LILY/FOLIO` / `tasksource/folio` (**CC-BY-SA-4.0**, Han et al., 2022 — fetched at runtime and never bundled under Apache-2.0).
+
+Built on **[open-neural-bus](https://github.com/jrvrc/open-neural-bus)** and **[open-neural-bus.cpp](https://github.com/jrvrc/open-neural-bus.cpp)** — frozen hosts, unmerged zero-drift cartridges, `onb.blackboard.v1` rollback governance, and `onb.trace.v2` observability.
