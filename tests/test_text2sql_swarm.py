@@ -1243,3 +1243,379 @@ def test_stage_eval_logging_only_telemetry_and_security_probe(monkeypatch, tmp_p
     assert saved["arms"]["arm2_matched_best_of_n"]["rows"][0][
         "extra_tokens"
     ] == 15
+
+
+# ---------------------------------------------------------------------------
+# EXP-009 v2 on-policy dataset / gate contracts
+# ---------------------------------------------------------------------------
+
+
+def _v2_context(table: str, val: str = "x") -> str:
+    return (
+        f"CREATE TABLE {table} (id INT, name TEXT, qty INT); "
+        f"INSERT INTO {table} (id, name, qty) VALUES (1, '{val}', 10), (2, 'b', 20);"
+    )
+
+
+def _v2_row(row_id, table: str, *, question: str = "List names"):
+    ctx = _v2_context(table)
+    fp = schema_fingerprint(ctx)
+    return {
+        "id": row_id,
+        "source_split": "train",
+        "domain": "test",
+        "sql_complexity": "simple",
+        "sql_task_type": "select",
+        "sql_context": ctx,
+        "question": question,
+        "sql_prompt": question,
+        "gold_sql": f"SELECT name FROM {table}",
+        "sql": f"SELECT name FROM {table}",
+        "schema_signature": fp["schema_signature"],
+        "table_signature": fp["table_signature"],
+        "tables": fp["tables"],
+        "columns_by_table": fp["columns_by_table"],
+        "ordered_schema_tokens": fp["ordered_schema_tokens"],
+    }
+
+
+def _write_v1_splits(root: Path, rows_by_file):
+    root.mkdir(parents=True, exist_ok=True)
+    for filename, rows in rows_by_file.items():
+        (root / filename).write_text(
+            "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+        )
+
+
+def test_v2_harvest_pool_zero_overlap_with_all_v1_splits_and_deterministic(tmp_path):
+    from experiments.text2sql_swarm.v2_dataset import (
+        V1_SPLIT_FILES,
+        harvest_overlap_report,
+        select_harvest_pool,
+    )
+
+    splits_dir = tmp_path / "v1_splits"
+    rows_by_file = {
+        "train_proposer.jsonl": [_v2_row(1, "v1_proposer_tbl")],
+        "train_verifier.jsonl": [_v2_row(2, "v1_verifier_tbl")],
+        "train_repairer.jsonl": [_v2_row(3, "v1_repairer_tbl")],
+        "dev_gate.jsonl": [_v2_row(4, "v1_dev_tbl")],
+        "dev_verifier.jsonl": [_v2_row(5, "v1_dev_tbl")],
+        "test_eval.jsonl": [_v2_row(6, "v1_test_tbl")],
+    }
+    assert set(rows_by_file) == set(V1_SPLIT_FILES)
+    _write_v1_splits(splits_dir, rows_by_file)
+    excluded = []
+    for rows in rows_by_file.values():
+        excluded.extend(rows)
+    ex_s = {r["schema_signature"] for r in excluded}
+    ex_t = {r["table_signature"] for r in excluded}
+    clean = list(excluded) + [
+        _v2_row(100 + i, f"unseen_tbl_{i}") for i in range(6)
+    ]
+    selected_a, stats_a = select_harvest_pool(
+        clean,
+        excluded_schema_signatures=ex_s,
+        excluded_table_signatures=ex_t,
+        target=4,
+        seed=20261227,
+    )
+    selected_b, _ = select_harvest_pool(
+        clean,
+        excluded_schema_signatures=ex_s,
+        excluded_table_signatures=ex_t,
+        target=4,
+        seed=20261227,
+    )
+    assert [r["harvest_id"] for r in selected_a] == [r["harvest_id"] for r in selected_b]
+    assert [r["id"] for r in selected_a] == [r["id"] for r in selected_b]
+    assert len(selected_a) == 4
+    assert stats_a["selected_unique_schema_signatures"] == 4
+    assert stats_a["selected_unique_table_signatures"] == 4
+    assert all(r["table_signature"] not in ex_t for r in selected_a)
+    assert all(r["schema_signature"] not in ex_s for r in selected_a)
+    overlap = harvest_overlap_report(selected_a, splits_dir)
+    assert overlap["zero_overlap"] is True
+    assert overlap["total_shared_schema_signatures"] == 0
+    assert overlap["total_shared_table_signatures"] == 0
+
+
+def test_v2_repairer_dataset_zero_echo_and_exact_feedback_channels():
+    from experiments.text2sql_swarm.v2_dataset import (
+        EXEC_OK_VERIFIER_REJECTION_MESSAGE,
+        build_repairer_v2_rows,
+        normalize_sql_identity,
+    )
+
+    ctx = _v2_context("items")
+    gold = "SELECT name FROM items"
+    base = _v2_row(1, "items")
+    records = [
+        {
+            **base,
+            "id": 101,
+            "proposer_sql": "SELECT name FROM items WHERE id = 1",
+            "proposer_ex": False,
+            "proposer_status": "exec_ok",
+            "proposer_rank": 1.0,
+        },
+        {
+            **base,
+            "id": 102,
+            "proposer_sql": "SELECT nope FROM items",
+            "proposer_ex": False,
+            "proposer_status": "runtime_error",
+            "proposer_rank": 0.25,
+        },
+        {
+            **base,
+            "id": 103,
+            "proposer_sql": gold + ";",
+            "proposer_ex": False,  # forced identity row; must be filtered
+            "proposer_status": "exec_ok",
+            "proposer_rank": 1.0,
+        },
+        {
+            **base,
+            "id": 104,
+            "proposer_sql": "",
+            "proposer_ex": False,
+            "proposer_status": "syntax_error",
+            "proposer_rank": 0.0,
+        },
+    ]
+    rows, stats = build_repairer_v2_rows(records, seed=7)
+    assert stats["identity_dropped"] == 1
+    assert stats["empty_dropped"] == 1
+    assert stats["rows"] == 2
+    assert stats["verbatim_echo_rows"] == 0
+    assert stats["verbatim_echo_percent"] == 0.0
+    assert stats["channel_counts"]["silent_exec_ok_verifier_reject"] == 1
+    assert stats["channel_counts"]["oracle_exec_error"] == 1
+    by_id = {int(r["id"]): r for r in rows}
+    assert by_id[101]["error_or_blame"] == EXEC_OK_VERIFIER_REJECTION_MESSAGE
+    assert EXEC_OK_VERIFIER_REJECTION_MESSAGE in by_id[101]["prompt"]
+    assert by_id[101]["failure_channel"] == "silent_exec_ok_verifier_reject"
+    assert by_id[102]["error_or_blame"] == "no such column: nope"
+    assert by_id[102]["failure_channel"] == "oracle_exec_error"
+    assert by_id[102]["completion"] == gold
+    for row in rows:
+        assert normalize_sql_identity(row["completion"]) != normalize_sql_identity(
+            row["broken_sql"]
+        )
+
+
+def test_v2_verifier_dataset_onpolicy_labels_priority_balance_and_length_mixing():
+    from onb_swarm.pipeline import mix_within_lengths, pure_label_microbatch_rate
+    from experiments.text2sql_swarm.v2_dataset import build_verifier_v2_rows
+
+    records = []
+    for i in range(20):
+        records.append(
+            {
+                **_v2_row(1000 + i, "items"),
+                "id": 1000 + i,
+                "harvest_id": f"h-{1000 + i}",
+                "proposer_sql": "SELECT name FROM items",
+                "proposer_ex": True,
+                "proposer_status": "exec_ok",
+                "proposer_rank": 1.0,
+            }
+        )
+    for i in range(10):
+        records.append(
+            {
+                **_v2_row(2000 + i, "items"),
+                "id": 2000 + i,
+                "harvest_id": f"h-{2000 + i}",
+                "proposer_sql": "SELECT name FROM items WHERE id = 1",
+                "proposer_ex": False,
+                "proposer_status": "exec_ok",
+                "proposer_rank": 1.0,
+            }
+        )
+    for i in range(10):
+        records.append(
+            {
+                **_v2_row(3000 + i, "items"),
+                "id": 3000 + i,
+                "harvest_id": f"h-{3000 + i}",
+                "proposer_sql": "SELECT nope FROM items",
+                "proposer_ex": False,
+                "proposer_status": "runtime_error",
+                "proposer_rank": 0.25,
+            }
+        )
+    rows, stats = build_verifier_v2_rows(
+        records,
+        target_yes=10,
+        target_no=10,
+        synthetic_fraction=0.20,
+        seed=11,
+    )
+    assert len(rows) == 20
+    assert stats["balanced_50_50"] is True
+    assert stats["label_counts"] == {"YES": 10, "NO": 10}
+    assert stats["no_real_proposer_rows"] == 8
+    assert stats["no_real_proposer_percent"] >= 70.0
+    assert stats["no_silent_exec_ok_rows"] == 8
+    assert stats["no_synthetic_mutation_rows"] == 2
+    assert 15.0 <= stats["no_synthetic_mutation_percent"] <= 25.0
+    # Silent exec_ok EX=0 negatives are prioritized over rank<1 failures.
+    assert stats["no_mutation_counts"].get("onpolicy_silent_exec_ok_failure") == 8
+    assert stats["no_mutation_counts"].get("onpolicy_exec_failure", 0) == 0
+    # Balanced length-mixing with equal-length prompts mixes labels inside
+    # exact-length buckets instead of producing pure-label microbatches.
+    equal_ctx = (
+        "CREATE TABLE items (id INT, name TEXT, qtyx INT); "
+        "INSERT INTO items (id, name, qtyx) VALUES (1, 'x', 10), (2, 'b', 20);"
+    )
+    equal_fp = schema_fingerprint(equal_ctx)
+    equal_base = {
+        "source_split": "train",
+        "domain": "test",
+        "sql_complexity": "simple",
+        "sql_task_type": "select",
+        "sql_context": equal_ctx,
+        "question": "List names",
+        "sql_prompt": "List names",
+        "gold_sql": "SELECT name FROM items",
+        "sql": "SELECT name FROM items",
+        "schema_signature": equal_fp["schema_signature"],
+        "table_signature": equal_fp["table_signature"],
+        "tables": equal_fp["tables"],
+        "columns_by_table": equal_fp["columns_by_table"],
+        "ordered_schema_tokens": equal_fp["ordered_schema_tokens"],
+    }
+    equal_len_records = []
+    for i in range(20):
+        equal_len_records.append(
+            {
+                **equal_base,
+                "id": 4000 + i,
+                "harvest_id": f"h-{4000 + i}",
+                "proposer_sql": "SELECT name FROM items",
+                "proposer_ex": True,
+                "proposer_status": "exec_ok",
+                "proposer_rank": 1.0,
+            }
+        )
+    for i in range(10):
+        equal_len_records.append(
+            {
+                **equal_base,
+                "id": 5000 + i,
+                "harvest_id": f"h-{5000 + i}",
+                "proposer_sql": "SELECT qtyx FROM items",
+                "proposer_ex": False,
+                "proposer_status": "exec_ok",
+                "proposer_rank": 1.0,
+            }
+        )
+    equal_rows, equal_stats = build_verifier_v2_rows(
+        equal_len_records,
+        target_yes=10,
+        target_no=10,
+        synthetic_fraction=0.0,
+        seed=11,
+    )
+    assert equal_stats["balanced_50_50"] is True
+    prompt_lengths = {len(str(r["prompt"])) for r in equal_rows}
+    assert len(prompt_lengths) == 1
+    mixed = mix_within_lengths(
+        equal_rows,
+        length_fn=lambda r: len(str(r["prompt"])),
+        seed=7,
+    )
+    assert len(mixed) == len(equal_rows)
+    assert sum(1 for r in mixed if r["label"] == "YES") == 10
+    assert pure_label_microbatch_rate(mixed, batch_size=2) < 1.0
+
+
+def test_v2_verifier_gate_metrics_tau_and_logit_gap_telemetry():
+    from experiments.text2sql_swarm.scripts.exp009_v2_kaggle import (
+        summarize_verifier_gate,
+        summarize_repairs,
+    )
+
+    rows = [
+        {"id": 1, "proposer_ex": True, "proposer_rank": 1.0, "proposer_status": "exec_ok"},
+        {"id": 2, "proposer_ex": True, "proposer_rank": 1.0, "proposer_status": "exec_ok"},
+        {"id": 3, "proposer_ex": False, "proposer_rank": 1.0, "proposer_status": "exec_ok"},
+        {"id": 4, "proposer_ex": False, "proposer_rank": 0.25, "proposer_status": "runtime_error"},
+    ]
+    gaps = [2.0, 1.0, -1.0, -2.0]
+    summary = summarize_verifier_gate(rows, gaps)
+    assert summary["overall_roc_auc"] == pytest.approx(1.0)
+    assert summary["silent_error_roc_auc"] == pytest.approx(1.0)
+    assert summary["tau_zero"]["yes_recall_sensitivity"] == pytest.approx(1.0)
+    assert summary["tau_zero"]["no_recall_specificity"] == pytest.approx(1.0)
+    assert summary["tau_zero"]["false_accept_rate_on_invalid"] == pytest.approx(0.0)
+    assert summary["best_tau"] > 0.0
+
+    # Pipeline attempt telemetry records verifier_logit_gap if provided.
+    def verifier_with_gap(req):
+        return {
+            "label": "YES",
+            "confidence": 0.99,
+            "p_yes": 0.99,
+            "logit_gap": 3.25,
+            "tokens": 1,
+        }
+
+    pipeline = _runtime_pipeline(_roles(), max_rounds=1)
+    result = pipeline.run(
+        {"task_id": "gap", "question": "List names", "sql_context": CONTEXT},
+        backends={
+            "proposer": lambda req: {"sql": "SELECT name FROM items", "tokens": 4},
+            "verifier": verifier_with_gap,
+            "repairer": lambda req: {"sql": "SELECT name FROM items", "tokens": 4},
+        },
+    )
+    assert result["attempts"][0]["verifier_logit_gap"] == pytest.approx(3.25)
+    mod = [
+        s for s in result["trace_spans"]
+        if (s.get("span", s).get("data") or {}).get("action") == "verifier_gate"
+    ]
+    assert mod and mod[0]["span"]["data"]["verifier_logit_gap"] == pytest.approx(3.25)
+
+    # Repairer subset summary distinguishes echo vs substantive fixes/regressions.
+    recs = [
+        {
+            "id": 1,
+            "proposer_ex": False,
+            "repairer_v2": {
+                "repaired_sql": "SELECT name FROM items",
+                "repaired_status": "exec_ok",
+                "duplicate_patch_exact": False,
+                "duplicate_patch_normalized": False,
+                "substantive_edit": True,
+                "rank_improved": True,
+                "ex_fixed": True,
+                "ex_regressed": False,
+            },
+        },
+        {
+            "id": 2,
+            "proposer_ex": False,
+            "repairer_v2": {
+                "repaired_sql": "SELECT nope FROM items",
+                "repaired_status": "runtime_error",
+                "duplicate_patch_exact": True,
+                "duplicate_patch_normalized": True,
+                "substantive_edit": False,
+                "rank_improved": False,
+                "ex_fixed": False,
+                "ex_regressed": False,
+            },
+        },
+    ]
+    s = summarize_repairs(
+        recs,
+        version="v2",
+        subset_predicate=lambda r: (not bool(r.get("proposer_ex"))),
+    )
+    assert s["n"] == 2
+    assert s["duplicate_patch_exact_rate"] == pytest.approx(0.5)
+    assert s["substantive_edit_rate"] == pytest.approx(0.5)
+    assert s["ex_fixed"] == 1 and s["ex_fixed_rate"] == pytest.approx(0.5)

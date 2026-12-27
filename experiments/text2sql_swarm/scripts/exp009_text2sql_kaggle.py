@@ -523,6 +523,333 @@ class HostRoleBackend:
         self.calls.append(dict(record))
         return record
 
+    def generate_batch_text(
+        self,
+        prompts: Sequence[str],
+        *,
+        adapter: Optional[str],
+        max_new_tokens: int,
+        temperature: float = 0.0,
+        seed: int = 0,
+    ) -> List[Dict[str, Any]]:
+        """Batched greedy/sampled generation with exact ``prefill_mode='off'``.
+
+        Left-pads prompts with explicit position ids and masks so each sequence
+        is independent; greedy parity against ``generate_text`` is checked by
+        the v2 harvest/gate runners before trusting batch output.
+        """
+        torch = self.torch
+        prompt_list = [str(p) for p in prompts]
+        batch_size = len(prompt_list)
+        if batch_size == 0:
+            return []
+        started = time.perf_counter()
+        # Tokenize each rendered prompt independently (same rendering as
+        # ``generate_text``), then left-pad for batched prefill.
+        rendered = [self._render(p) for p in prompt_list]
+        ids_list = [
+            [int(x) for x in self.tokenizer(t, add_special_tokens=False)["input_ids"]]
+            for t in rendered
+        ]
+        lengths = [len(x) for x in ids_list]
+        max_len = max(1, max(lengths))
+        pad_id = getattr(self.tokenizer, "pad_token_id", None)
+        if pad_id is None:
+            pad_id = getattr(self.tokenizer, "eos_token_id", 0)
+        pad_id = int(pad_id or 0)
+        input_ids = torch.full(
+            (batch_size, max_len), pad_id, dtype=torch.long, device=self.device
+        )
+        attention_mask = torch.zeros(
+            (batch_size, max_len), dtype=torch.long, device=self.device
+        )
+        for i, ids in enumerate(ids_list):
+            n = len(ids)
+            if n:
+                input_ids[i, max_len - n :] = torch.tensor(
+                    ids, dtype=torch.long, device=self.device
+                )
+                attention_mask[i, max_len - n :] = 1
+        position_ids = (attention_mask.long().cumsum(dim=-1) - 1).clamp_min(0)
+        eos_ids = self._eos_ids()
+        use_adapter = adapter is not None and adapter in self.roles
+        prefill_s = 0.0
+        decode_s = 0.0
+        if use_adapter:
+            role = self.roles[str(adapter)]
+            set_adapter = getattr(self.model, "set_adapter", None)
+            if callable(set_adapter):
+                self.model.set_adapter(str(adapter))
+            disable = getattr(self.model, "disable_adapter", None)
+            if role.prefill_mode == "off" and callable(disable):
+                with torch.inference_mode():
+                    prefill_started = time.perf_counter()
+                    past = None
+                    if max_len > 1:
+                        with disable():
+                            pf = self.model(
+                                input_ids=input_ids[:, :-1],
+                                attention_mask=attention_mask[:, :-1],
+                                position_ids=position_ids[:, :-1],
+                                use_cache=True,
+                                logits_to_keep=1,
+                            )
+                        past = self._past(pf)
+                    prefill_s = time.perf_counter() - prefill_started
+                    decode_started = time.perf_counter()
+                    refresh_kwargs: Dict[str, Any] = {
+                        "input_ids": input_ids[:, -1:],
+                        "attention_mask": attention_mask,
+                        "position_ids": position_ids[:, -1:],
+                        "use_cache": True,
+                        "logits_to_keep": 1,
+                    }
+                    if past is not None:
+                        refresh_kwargs["past_key_values"] = past
+                    out = self.model(**refresh_kwargs)
+                    past = self._past(out)
+                    logits = out.logits[:, -1, :]
+                    generated_lists, decode_s = self._decode_batch_from_logits(
+                        logits,
+                        past,
+                        attention_mask,
+                        position_ids,
+                        lengths=lengths,
+                        max_new_tokens=int(max_new_tokens),
+                        temperature=float(temperature),
+                        eos_ids=eos_ids,
+                        started=decode_started,
+                    )
+            else:
+                with torch.inference_mode():
+                    prefill_started = time.perf_counter()
+                    out = self.model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        position_ids=position_ids,
+                        use_cache=True,
+                        logits_to_keep=1,
+                    )
+                    past = self._past(out)
+                    prefill_s = time.perf_counter() - prefill_started
+                    decode_started = time.perf_counter()
+                    generated_lists, decode_s = self._decode_batch_from_logits(
+                        out.logits[:, -1, :],
+                        past,
+                        attention_mask,
+                        position_ids,
+                        lengths=lengths,
+                        max_new_tokens=int(max_new_tokens),
+                        temperature=float(temperature),
+                        eos_ids=eos_ids,
+                        started=decode_started,
+                    )
+        else:
+            disable = getattr(self.model, "disable_adapter", None)
+            with torch.inference_mode():
+                prefill_started = time.perf_counter()
+                if callable(disable):
+                    with disable():
+                        out = self.model(
+                            input_ids=input_ids,
+                            attention_mask=attention_mask,
+                            position_ids=position_ids,
+                            use_cache=True,
+                            logits_to_keep=1,
+                        )
+                else:
+                    out = self.model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        position_ids=position_ids,
+                        use_cache=True,
+                        logits_to_keep=1,
+                    )
+                past = self._past(out)
+                prefill_s = time.perf_counter() - prefill_started
+                decode_started = time.perf_counter()
+                generated_lists, decode_s = self._decode_batch_from_logits(
+                    out.logits[:, -1, :],
+                    past,
+                    attention_mask,
+                    position_ids,
+                    lengths=lengths,
+                    max_new_tokens=int(max_new_tokens),
+                    temperature=float(temperature),
+                    eos_ids=eos_ids,
+                    started=decode_started,
+                )
+        wall_s = time.perf_counter() - started
+        outputs: List[Dict[str, Any]] = []
+        for i, generated in enumerate(generated_lists):
+            text = self.tokenizer.decode(
+                generated, skip_special_tokens=True
+            ).strip()
+            record = {
+                "text": text,
+                "generated_tokens": len(generated),
+                "prompt_tokens": int(lengths[i]),
+                "wall_s": round(float(wall_s), 6),
+                "prefill_s": round(float(prefill_s), 6),
+                "decode_s": round(float(decode_s), 6),
+                "adapter": adapter,
+                "dtype": self.dtype_name,
+                "batched": True,
+                "batch_size": int(batch_size),
+            }
+            self.calls.append(dict(record))
+            outputs.append(record)
+        return outputs
+
+    def _decode_batch_from_logits(
+        self,
+        logits: Any,
+        past: Any,
+        attention_mask: Any,
+        position_ids: Any,
+        *,
+        lengths: Sequence[int],
+        max_new_tokens: int,
+        temperature: float,
+        eos_ids: set,
+        started: float,
+    ):
+        torch = self.torch
+        batch_size = int(logits.shape[0])
+        generated_lists: List[List[int]] = [[] for _ in range(batch_size)]
+        finished = [False] * batch_size
+        pad_id = getattr(self.tokenizer, "pad_token_id", None)
+        if pad_id is None:
+            pad_id = getattr(self.tokenizer, "eos_token_id", 0)
+        pad_id = int(pad_id or 0)
+        cur_mask = attention_mask
+        # Position of the first generated token equals the prompt length.
+        next_position = attention_mask.long().sum(dim=1, keepdim=True)
+        max_new_tokens = int(max_new_tokens)
+        for _step in range(max_new_tokens):
+            if all(finished):
+                break
+            if temperature > 0.0:
+                probs = torch.softmax(logits.float() / float(temperature), dim=-1)
+                next_ids = torch.multinomial(probs, 1).squeeze(-1)
+            else:
+                next_ids = logits.argmax(dim=-1)
+            next_list = [int(x) for x in next_ids.detach().cpu().tolist()]
+            feed_ids = torch.full(
+                (batch_size, 1), pad_id, dtype=torch.long, device=self.device
+            )
+            any_active = False
+            for i in range(batch_size):
+                if finished[i]:
+                    continue
+                tok = next_list[i]
+                if tok in eos_ids:
+                    finished[i] = True
+                    continue
+                generated_lists[i].append(tok)
+                if len(generated_lists[i]) >= max_new_tokens:
+                    finished[i] = True
+                    continue
+                feed_ids[i, 0] = tok
+                any_active = True
+            if not any_active:
+                break
+            cur_mask = torch.cat(
+                [
+                    cur_mask,
+                    torch.ones(
+                        (batch_size, 1),
+                        dtype=cur_mask.dtype,
+                        device=self.device,
+                    ),
+                ],
+                dim=1,
+            )
+            out = self.model(
+                input_ids=feed_ids,
+                attention_mask=cur_mask,
+                position_ids=next_position,
+                past_key_values=past,
+                use_cache=True,
+                logits_to_keep=1,
+            )
+            past = self._past(out)
+            logits = out.logits[:, -1, :]
+            next_position = next_position + 1
+        return generated_lists, time.perf_counter() - started
+
+    def first_token_logits(
+        self,
+        prompt: str,
+        *,
+        adapter: Optional[str],
+    ) -> Any:
+        """Return float CPU logits for the first continuation token."""
+        torch = self.torch
+        input_ids, attention_mask = self._tokenize_prompt(prompt)
+        use_adapter = adapter is not None and adapter in self.roles
+        disable = getattr(self.model, "disable_adapter", None)
+        set_adapter = getattr(self.model, "set_adapter", None)
+        if use_adapter:
+            role = self.roles[str(adapter)]
+            if callable(set_adapter):
+                self.model.set_adapter(str(adapter))
+        with torch.inference_mode():
+            if use_adapter and role.prefill_mode == "off" and callable(disable) and input_ids.shape[1] > 1:
+                with disable():
+                    pf = self.model(
+                        input_ids=input_ids[:, :-1],
+                        attention_mask=attention_mask[:, :-1],
+                        use_cache=True,
+                        logits_to_keep=1,
+                    )
+                past = self._past(pf)
+                out = self.model(
+                    input_ids=input_ids[:, -1:],
+                    attention_mask=attention_mask,
+                    past_key_values=past,
+                    use_cache=True,
+                    logits_to_keep=1,
+                )
+            elif callable(disable) and not use_adapter:
+                with disable():
+                    out = self.model(
+                        input_ids=input_ids,
+                        attention_mask=attention_mask,
+                        use_cache=False,
+                    )
+            else:
+                out = self.model(
+                    input_ids=input_ids,
+                    attention_mask=attention_mask,
+                    use_cache=False,
+                )
+            return out.logits[:, -1, :].float().cpu()
+
+    def verifier_logit_gap(
+        self,
+        prompt: str,
+        *,
+        adapter: str = "verifier",
+        yes_id: int,
+        no_id: int,
+    ) -> Dict[str, Any]:
+        logits = self.first_token_logits(prompt, adapter=adapter)
+        yes_logit = float(logits[0, int(yes_id)].item())
+        no_logit = float(logits[0, int(no_id)].item())
+        gap = yes_logit - no_logit
+        p_yes = 1.0 / (1.0 + math.exp(-max(-40.0, min(40.0, gap))))
+        top1_id = int(logits[0].argmax().item())
+        return {
+            "logit_yes": yes_logit,
+            "logit_no": no_logit,
+            "logit_gap": gap,
+            "p_yes": p_yes,
+            "top1_id": top1_id,
+            "yes_token_id": int(yes_id),
+            "no_token_id": int(no_id),
+        }
+
     # -- smoke alignment helpers ----------------------------------------
     def idle_drift_check(self, prompt: Optional[str] = None) -> Dict[str, Any]:
         """Compare raw pre-LoRA base logits vs adapter-disabled PEFT logits."""

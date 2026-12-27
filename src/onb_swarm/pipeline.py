@@ -1377,6 +1377,21 @@ def _parse_verifier_result(result: Mapping[str, Any]) -> Dict[str, Any]:
                 break
             except (TypeError, ValueError):
                 pass
+    logit_gap: Optional[float] = None
+    for key in ("logit_gap", "verifier_logit_gap"):
+        if payload.get(key) is not None:
+            try:
+                logit_gap = float(payload[key])
+                break
+            except (TypeError, ValueError):
+                pass
+    if logit_gap is None and "logit_yes" in payload and "logit_no" in payload:
+        try:
+            logit_gap = float(payload["logit_yes"]) - float(payload["logit_no"])
+        except (TypeError, ValueError):
+            logit_gap = None
+    if p_yes is None and logit_gap is not None:
+        p_yes = _sigmoid(logit_gap)
     if p_yes is None and "logit_yes" in payload and "logit_no" in payload:
         try:
             p_yes = _sigmoid(float(payload["logit_yes"]) - float(payload["logit_no"]))
@@ -1415,6 +1430,7 @@ def _parse_verifier_result(result: Mapping[str, Any]) -> Dict[str, Any]:
         "label": label,
         "p_yes": float(p_yes),
         "confidence": float(p_yes),
+        "logit_gap": logit_gap,
         "raw": payload,
     }
 
@@ -2016,6 +2032,7 @@ class SwarmPipeline:
                 candidate_facts["verifier_label"] = parsed["label"]
                 candidate_facts["verifier_confidence"] = float(parsed["confidence"])
                 candidate_facts["verifier_p_yes"] = float(parsed["p_yes"])
+                candidate_facts["verifier_logit_gap"] = parsed.get("logit_gap")
                 record(
                     "modulator",
                     role=verifier_role.name,
@@ -2027,6 +2044,7 @@ class SwarmPipeline:
                         "label": parsed["label"],
                         "p_yes": float(parsed["p_yes"]),
                         "confidence": float(parsed["confidence"]),
+                        "verifier_logit_gap": parsed.get("logit_gap"),
                         "verifier_tau": float(self.verifier_tau),
                         "verifier_veto": bool(flagged),
                         "sql": sql_text,
@@ -2121,6 +2139,7 @@ class SwarmPipeline:
                     "blame_ids": list(verdict.blame_ids),
                     "verifier_label": candidate_facts.get("verifier_label"),
                     "verifier_confidence": candidate_facts.get("verifier_confidence"),
+                    "verifier_logit_gap": candidate_facts.get("verifier_logit_gap"),
                 }
             )
             needs_repair = (
