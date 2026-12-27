@@ -1,0 +1,1446 @@
+{
+ "schema": "onb.folio_exp007_dory2_eval.v1",
+ "exp": "EXP-007",
+ "dry_run": false,
+ "modal_spend_usd": 0.0,
+ "gpu_used": true,
+ "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+ "weight_license": "OpenMDW-1.1",
+ "benchmark": {
+  "dataset": "tasksource/folio:validation",
+  "split": "validation",
+  "n_rows": 203,
+  "n_stories": 73,
+  "label_balance": {
+   "Uncertain": 69,
+   "True": 72,
+   "False": 62
+  }
+ },
+ "baseline": {
+  "source": "/tmp/onb-swarm/experiments/folio_loop/exp005_dory2_direct_k4.json",
+  "direct_k4_correct": 121,
+  "direct_k4_n": 203,
+  "direct_k4_accuracy": 0.5960591133004927
+ },
+ "tau_flag": 0.024053552894426178,
+ "tau_flag_source": "calibrated strictly on internal dev_val; never validation",
+ "arms": {
+  "baseline_direct_k4": {
+   "n": 203,
+   "correct": 121,
+   "accuracy": 0.5960591133004927,
+   "per_class_f1": {
+    "True": 0.6956521739130435,
+    "False": 0.5192307692307693,
+    "Uncertain": 0.5609756097560975
+   },
+   "macro_f1": 0.5919528509666367,
+   "per_class": {
+    "True": {
+     "precision": 0.7272727272727273,
+     "recall": 0.6666666666666666,
+     "f1": 0.6956521739130435,
+     "support": 72,
+     "tp": 48,
+     "fp": 18,
+     "fn": 24
+    },
+    "False": {
+     "precision": 0.6428571428571429,
+     "recall": 0.43548387096774194,
+     "f1": 0.5192307692307693,
+     "support": 62,
+     "tp": 27,
+     "fp": 15,
+     "fn": 35
+    },
+    "Uncertain": {
+     "precision": 0.4842105263157895,
+     "recall": 0.6666666666666666,
+     "f1": 0.5609756097560975,
+     "support": 69,
+     "tp": 46,
+     "fp": 49,
+     "fn": 23
+    }
+   },
+   "confusion": {
+    "True": {
+     "True": 48,
+     "False": 4,
+     "Uncertain": 20
+    },
+    "False": {
+     "True": 6,
+     "False": 27,
+     "Uncertain": 29
+    },
+    "Uncertain": {
+     "True": 12,
+     "False": 11,
+     "Uncertain": 46
+    }
+   },
+   "z3_true_false_precision": {
+    "True": {
+     "n_calls": 0,
+     "correct": 0,
+     "precision": 0.0
+    },
+    "False": {
+     "n_calls": 0,
+     "correct": 0,
+     "precision": 0.0
+    }
+   },
+   "description": "EXP-005 saved Dory2 Direct k=4 baseline (reused, no GPU re-spend)",
+   "source": "/tmp/onb-swarm/experiments/folio_loop/exp005_dory2_direct_k4.json"
+  },
+  "arm1_formalizer_a_z3_k4": {
+   "n": 203,
+   "correct": 83,
+   "accuracy": 0.4088669950738916,
+   "per_class_f1": {
+    "True": 0.46031746031746035,
+    "False": 0.3111111111111111,
+    "Uncertain": 0.42105263157894735
+   },
+   "macro_f1": 0.39749373433583957,
+   "per_class": {
+    "True": {
+     "precision": 0.5370370370370371,
+     "recall": 0.4027777777777778,
+     "f1": 0.46031746031746035,
+     "support": 72,
+     "tp": 29,
+     "fp": 25,
+     "fn": 43
+    },
+    "False": {
+     "precision": 0.5,
+     "recall": 0.22580645161290322,
+     "f1": 0.3111111111111111,
+     "support": 62,
+     "tp": 14,
+     "fp": 14,
+     "fn": 48
+    },
+    "Uncertain": {
+     "precision": 0.3305785123966942,
+     "recall": 0.5797101449275363,
+     "f1": 0.42105263157894735,
+     "support": 69,
+     "tp": 40,
+     "fp": 81,
+     "fn": 29
+    }
+   },
+   "confusion": {
+    "True": {
+     "True": 29,
+     "False": 3,
+     "Uncertain": 40
+    },
+    "False": {
+     "True": 7,
+     "False": 14,
+     "Uncertain": 41
+    },
+    "Uncertain": {
+     "True": 18,
+     "False": 11,
+     "Uncertain": 40
+    }
+   },
+   "z3_true_false_precision": {
+    "True": {
+     "n_calls": 54,
+     "correct": 29,
+     "precision": 0.5370370370370371
+    },
+    "False": {
+     "n_calls": 28,
+     "correct": 14,
+     "precision": 0.5
+    }
+   },
+   "description": "Formalizer A coda LoRA + ordered XGrammar + Z3 (k=4, 0 loop rounds)",
+   "solver_outcomes": {
+    "inconsistent_premises": 65,
+    "consistent": 113,
+    "sanity_rejected": 25
+   }
+  },
+  "arm2_matched_best_of_n": {
+   "n": 203,
+   "correct": 82,
+   "accuracy": 0.4039408866995074,
+   "per_class_f1": {
+    "True": 0.48226950354609927,
+    "False": 0.3368421052631579,
+    "Uncertain": 0.3764705882352941
+   },
+   "macro_f1": 0.3985273990148504,
+   "per_class": {
+    "True": {
+     "precision": 0.4927536231884058,
+     "recall": 0.4722222222222222,
+     "f1": 0.48226950354609927,
+     "support": 72,
+     "tp": 34,
+     "fp": 35,
+     "fn": 38
+    },
+    "False": {
+     "precision": 0.48484848484848486,
+     "recall": 0.25806451612903225,
+     "f1": 0.3368421052631579,
+     "support": 62,
+     "tp": 16,
+     "fp": 17,
+     "fn": 46
+    },
+    "Uncertain": {
+     "precision": 0.31683168316831684,
+     "recall": 0.463768115942029,
+     "f1": 0.3764705882352941,
+     "support": 69,
+     "tp": 32,
+     "fp": 69,
+     "fn": 37
+    }
+   },
+   "confusion": {
+    "True": {
+     "True": 34,
+     "False": 4,
+     "Uncertain": 34
+    },
+    "False": {
+     "True": 11,
+     "False": 16,
+     "Uncertain": 35
+    },
+    "Uncertain": {
+     "True": 24,
+     "False": 13,
+     "Uncertain": 32
+    }
+   },
+   "z3_true_false_precision": {
+    "True": {
+     "n_calls": 0,
+     "correct": 0,
+     "precision": 0.0
+    },
+    "False": {
+     "n_calls": 0,
+     "correct": 0,
+     "precision": 0.0
+    }
+   },
+   "description": "Matched extra-generated-token best-of-N Formalizer A clones (T=0.4)",
+   "generated_tokens": 80431,
+   "budget_cap": 80445,
+   "remaining_tokens_unused": 14,
+   "within_cap": true,
+   "wall_sec": 4368.491
+  },
+  "arm3_four_role_loop": {
+   "n": 203,
+   "correct": 84,
+   "accuracy": 0.41379310344827586,
+   "per_class_f1": {
+    "True": 0.4929577464788732,
+    "False": 0.36363636363636365,
+    "Uncertain": 0.37575757575757573
+   },
+   "macro_f1": 0.4107838952909375,
+   "per_class": {
+    "True": {
+     "precision": 0.5,
+     "recall": 0.4861111111111111,
+     "f1": 0.4929577464788732,
+     "support": 72,
+     "tp": 35,
+     "fp": 35,
+     "fn": 37
+    },
+    "False": {
+     "precision": 0.4864864864864865,
+     "recall": 0.2903225806451613,
+     "f1": 0.36363636363636365,
+     "support": 62,
+     "tp": 18,
+     "fp": 19,
+     "fn": 44
+    },
+    "Uncertain": {
+     "precision": 0.3229166666666667,
+     "recall": 0.4492753623188406,
+     "f1": 0.37575757575757573,
+     "support": 69,
+     "tp": 31,
+     "fp": 65,
+     "fn": 38
+    }
+   },
+   "confusion": {
+    "True": {
+     "True": 35,
+     "False": 5,
+     "Uncertain": 32
+    },
+    "False": {
+     "True": 11,
+     "False": 18,
+     "Uncertain": 33
+    },
+    "Uncertain": {
+     "True": 24,
+     "False": 14,
+     "Uncertain": 31
+    }
+   },
+   "z3_true_false_precision": {
+    "True": {
+     "n_calls": 70,
+     "correct": 35,
+     "precision": 0.5
+    },
+    "False": {
+     "n_calls": 37,
+     "correct": 18,
+     "precision": 0.4864864864864865
+    }
+   },
+   "description": "4-role loop: Formalizer A -> Inverse Verifier -> frozen Rewriter -> Formalizer B + Z3 rollback",
+   "extra_decode_tokens": 80445,
+   "loop_rounds_total": 205,
+   "rewriter_tokens": 13627,
+   "formalizer_b_tokens": 66818,
+   "wall_sec": 5354.501
+  },
+  "arm4_hybrid_bridge": {
+   "n": 203,
+   "correct": 83,
+   "accuracy": 0.4088669950738916,
+   "per_class_f1": {
+    "True": 0.4827586206896552,
+    "False": 0.38,
+    "Uncertain": 0.360248447204969
+   },
+   "macro_f1": 0.40766902263154137,
+   "per_class": {
+    "True": {
+     "precision": 0.4794520547945205,
+     "recall": 0.4861111111111111,
+     "f1": 0.4827586206896552,
+     "support": 72,
+     "tp": 35,
+     "fp": 38,
+     "fn": 37
+    },
+    "False": {
+     "precision": 0.5,
+     "recall": 0.3064516129032258,
+     "f1": 0.38,
+     "support": 62,
+     "tp": 19,
+     "fp": 19,
+     "fn": 43
+    },
+    "Uncertain": {
+     "precision": 0.31521739130434784,
+     "recall": 0.42028985507246375,
+     "f1": 0.360248447204969,
+     "support": 69,
+     "tp": 29,
+     "fp": 63,
+     "fn": 40
+    }
+   },
+   "confusion": {
+    "True": {
+     "True": 35,
+     "False": 5,
+     "Uncertain": 32
+    },
+    "False": {
+     "True": 12,
+     "False": 19,
+     "Uncertain": 31
+    },
+    "Uncertain": {
+     "True": 26,
+     "False": 14,
+     "Uncertain": 29
+    }
+   },
+   "z3_true_false_precision": {
+    "True": {
+     "n_calls": 73,
+     "correct": 35,
+     "precision": 0.4794520547945205
+    },
+    "False": {
+     "n_calls": 38,
+     "correct": 19,
+     "precision": 0.5
+    }
+   },
+   "description": "Arm 3 loop + <=3 consistency-checked Dory2 Bridge Proposer axioms only when Z3 Uncertain + gated Dory2 Direct k=4 fallback",
+   "z3_tf_precision_gate": 0.7,
+   "hybrid_direct_fallback_gate_passed": false,
+   "bridge_stories_proposed": 43,
+   "bridges_accepted": 8,
+   "bridges_rejected": 3,
+   "bridge_log": [
+    {
+     "story_id": "0",
+     "unary_predicates": [
+      "isWildTurkey"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "2",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "64",
+     "unary_predicates": [
+      "isAmerican"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "101",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "120",
+     "unary_predicates": [
+      "isSitcom"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "151",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "159",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "183",
+     "unary_predicates": [
+      "isMan"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "203",
+     "unary_predicates": [
+      "Sucks"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "245",
+     "unary_predicates": [
+      "isSuperheroMovie"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "258",
+     "unary_predicates": [
+      "isHuman"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "295",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "306",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "318",
+     "unary_predicates": [
+      "isOnMondayAtEight"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "363",
+     "unary_predicates": [
+      "IsOrganic"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "385",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "442",
+     "unary_predicates": [
+      "isPet"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "456",
+     "unary_predicates": [
+      "isProfessionalBasketballPlayer"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "459",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "467",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "483",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "26",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "58",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "83",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "96",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "124",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "131",
+     "unary_predicates": [
+      "isReinforcement",
+      "isSupervised",
+      "isUnsupervised"
+     ],
+     "raw_candidates": [
+      {
+       "kind": "disjoint",
+       "a": "isUnsupervised",
+       "b": "isReinforcement"
+      },
+      {
+       "kind": "disjoint",
+       "a": "isReinforcement",
+       "b": "isSupervised"
+      },
+      {
+       "kind": "synonym",
+       "a": "isSupervised",
+       "b": "isUnsupervised"
+      }
+     ],
+     "accepted": [],
+     "rejected": [
+      {
+       "signature": "disjoint:isUnsupervised->isReinforcement",
+       "reason": "inconsistent_premises",
+       "details": "base_premises_inconsistent"
+      },
+      {
+       "signature": "disjoint:isReinforcement->isSupervised",
+       "reason": "inconsistent_premises",
+       "details": "base_premises_inconsistent"
+      },
+      {
+       "signature": "synonym:isSupervised->isUnsupervised",
+       "reason": "inconsistent_premises",
+       "details": "base_premises_inconsistent"
+      }
+     ],
+     "capped_count": 0,
+     "rollback_events": 0,
+     "accepted_count": 0,
+     "rejected_count": 3
+    },
+    {
+     "story_id": "184",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "213",
+     "unary_predicates": [
+      "IsLanguage"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "256",
+     "unary_predicates": [
+      "IsCat",
+      "IsMammal",
+      "IsPet"
+     ],
+     "raw_candidates": [
+      {
+       "kind": "disjoint",
+       "a": "IsPet",
+       "b": "IsMammal"
+      },
+      {
+       "kind": "isa",
+       "a": "IsCat",
+       "b": "IsMammal"
+      }
+     ],
+     "accepted": [
+      {
+       "kind": "disjoint",
+       "a": "IsPet",
+       "b": "IsMammal",
+       "signature": "disjoint:IsPet->IsMammal",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "left": {
+           "op": "atom1",
+           "pred": "IsPet",
+           "a": "x",
+           "neg": false
+          },
+          "right": {
+           "op": "atom1",
+           "pred": "IsMammal",
+           "a": "x",
+           "neg": false
+          }
+         }
+        }
+       }
+      },
+      {
+       "kind": "isa",
+       "a": "IsCat",
+       "b": "IsMammal",
+       "signature": "isa:IsCat->IsMammal",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "implies",
+         "left": {
+          "op": "atom1",
+          "pred": "IsCat",
+          "a": "x",
+          "neg": false
+         },
+         "right": {
+          "op": "atom1",
+          "pred": "IsMammal",
+          "a": "x",
+          "neg": false
+         }
+        }
+       }
+      }
+     ],
+     "rejected": [],
+     "capped_count": 0,
+     "rollback_events": 0,
+     "accepted_count": 2,
+     "rejected_count": 0
+    },
+    {
+     "story_id": "280",
+     "unary_predicates": [
+      "isHappy"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "292",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "315",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "322",
+     "unary_predicates": [
+      "isStock"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "343",
+     "unary_predicates": [
+      "isDigital"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "368",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "380",
+     "unary_predicates": [],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "386",
+     "unary_predicates": [
+      "hasLowSurvivalRate",
+      "isBileDuctCancer",
+      "isCholangiocarcinoma",
+      "isDisease",
+      "isSevereCancer"
+     ],
+     "raw_candidates": [
+      {
+       "kind": "isa",
+       "a": "isBileDuctCancer",
+       "b": "isSevereCancer"
+      },
+      {
+       "kind": "isa",
+       "a": "isCholangiocarcinoma",
+       "b": "isBileDuctCancer"
+      },
+      {
+       "kind": "disjoint",
+       "a": "isCholangiocarcinoma",
+       "b": "hasLowSurvivalRate"
+      }
+     ],
+     "accepted": [
+      {
+       "kind": "isa",
+       "a": "isBileDuctCancer",
+       "b": "isSevereCancer",
+       "signature": "isa:isBileDuctCancer->isSevereCancer",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "implies",
+         "left": {
+          "op": "atom1",
+          "pred": "isBileDuctCancer",
+          "a": "x",
+          "neg": false
+         },
+         "right": {
+          "op": "atom1",
+          "pred": "isSevereCancer",
+          "a": "x",
+          "neg": false
+         }
+        }
+       }
+      },
+      {
+       "kind": "isa",
+       "a": "isCholangiocarcinoma",
+       "b": "isBileDuctCancer",
+       "signature": "isa:isCholangiocarcinoma->isBileDuctCancer",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "implies",
+         "left": {
+          "op": "atom1",
+          "pred": "isCholangiocarcinoma",
+          "a": "x",
+          "neg": false
+         },
+         "right": {
+          "op": "atom1",
+          "pred": "isBileDuctCancer",
+          "a": "x",
+          "neg": false
+         }
+        }
+       }
+      },
+      {
+       "kind": "disjoint",
+       "a": "isCholangiocarcinoma",
+       "b": "hasLowSurvivalRate",
+       "signature": "disjoint:isCholangiocarcinoma->hasLowSurvivalRate",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "left": {
+           "op": "atom1",
+           "pred": "isCholangiocarcinoma",
+           "a": "x",
+           "neg": false
+          },
+          "right": {
+           "op": "atom1",
+           "pred": "hasLowSurvivalRate",
+           "a": "x",
+           "neg": false
+          }
+         }
+        }
+       }
+      }
+     ],
+     "rejected": [],
+     "capped_count": 0,
+     "rollback_events": 0,
+     "accepted_count": 3,
+     "rejected_count": 0
+    },
+    {
+     "story_id": "435",
+     "unary_predicates": [
+      "isStudent"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "441",
+     "unary_predicates": [
+      "GrumpyPerson"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "452",
+     "unary_predicates": [
+      "Alien"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "460",
+     "unary_predicates": [
+      "isFilm"
+     ],
+     "raw_candidates": [],
+     "accepted": [],
+     "rejected": [],
+     "capped": 0,
+     "rollback_events": 0,
+     "skipped_reason": "fewer_than_2_unary_or_missing_ast"
+    },
+    {
+     "story_id": "472",
+     "unary_predicates": [
+      "hasBackbone",
+      "isAnimal",
+      "isBee",
+      "isQueenBee",
+      "reproducesByMating"
+     ],
+     "raw_candidates": [
+      {
+       "kind": "disjoint",
+       "a": "isBee",
+       "b": "reproducesByMating"
+      },
+      {
+       "kind": "disjoint",
+       "a": "isQueenBee",
+       "b": "reproducesByMating"
+      },
+      {
+       "kind": "synonym",
+       "a": "isQueenBee",
+       "b": "isBee"
+      }
+     ],
+     "accepted": [
+      {
+       "kind": "disjoint",
+       "a": "isBee",
+       "b": "reproducesByMating",
+       "signature": "disjoint:isBee->reproducesByMating",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "left": {
+           "op": "atom1",
+           "pred": "isBee",
+           "a": "x",
+           "neg": false
+          },
+          "right": {
+           "op": "atom1",
+           "pred": "reproducesByMating",
+           "a": "x",
+           "neg": false
+          }
+         }
+        }
+       }
+      },
+      {
+       "kind": "disjoint",
+       "a": "isQueenBee",
+       "b": "reproducesByMating",
+       "signature": "disjoint:isQueenBee->reproducesByMating",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "not",
+         "arg": {
+          "op": "and",
+          "left": {
+           "op": "atom1",
+           "pred": "isQueenBee",
+           "a": "x",
+           "neg": false
+          },
+          "right": {
+           "op": "atom1",
+           "pred": "reproducesByMating",
+           "a": "x",
+           "neg": false
+          }
+         }
+        }
+       }
+      },
+      {
+       "kind": "synonym",
+       "a": "isQueenBee",
+       "b": "isBee",
+       "signature": "synonym:isQueenBee->isBee",
+       "formula": {
+        "op": "forall",
+        "var": "x",
+        "body": {
+         "op": "iff",
+         "left": {
+          "op": "atom1",
+          "pred": "isQueenBee",
+          "a": "x",
+          "neg": false
+         },
+         "right": {
+          "op": "atom1",
+          "pred": "isBee",
+          "a": "x",
+          "neg": false
+         }
+        }
+       }
+      }
+     ],
+     "rejected": [],
+     "capped_count": 0,
+     "rollback_events": 0,
+     "accepted_count": 3,
+     "rejected_count": 0
+    }
+   ],
+   "source_counts": {
+    "arm4_uncertain_no_fallback_gate": 92,
+    "arm3_loop_z3": 107,
+    "bridge_proposer_z3": 4
+   },
+   "wall_sec": 0.0
+  }
+ },
+ "mcnemar": {
+  "schema": "onb.folio_exp007_mcnemar.v1",
+  "source": "onb_swarm.mcnemar.exact_mcnemar",
+  "baseline": "Dory2 EXP-005 Direct k=4 (121/203 = 59.6% on real validation)",
+  "comparisons": {
+   "arm1_vs_baseline_direct_k4": {
+    "discordant_pairs": 96,
+    "fixed_by_A": 29,
+    "regressed_by_A": 67,
+    "net_gain_A_minus_B": -38,
+    "exact_two_sided_p": 0.00013222219842746964,
+    "exact_one_sided_p_improvement": 6.611109921373482e-05,
+    "chi2_continuity_corrected": 14.260416666666666,
+    "p_chi2_continuity_corrected": 0.00015917737576161026,
+    "n_puzzles": 203,
+    "arm_A_correct": 83,
+    "arm_B_correct": 121,
+    "arm_A_accuracy": 0.4088669950738916,
+    "arm_B_accuracy": 0.5960591133004927,
+    "both_correct": 54,
+    "both_wrong": 53
+   },
+   "arm2_vs_baseline_direct_k4": {
+    "discordant_pairs": 101,
+    "fixed_by_A": 31,
+    "regressed_by_A": 70,
+    "net_gain_A_minus_B": -39,
+    "exact_two_sided_p": 0.00013082231066914517,
+    "exact_one_sided_p_improvement": 6.541115533457258e-05,
+    "chi2_continuity_corrected": 14.297029702970297,
+    "p_chi2_continuity_corrected": 0.00015611101828193696,
+    "n_puzzles": 203,
+    "arm_A_correct": 82,
+    "arm_B_correct": 121,
+    "arm_A_accuracy": 0.4039408866995074,
+    "arm_B_accuracy": 0.5960591133004927,
+    "both_correct": 51,
+    "both_wrong": 51
+   },
+   "arm3_vs_baseline_direct_k4": {
+    "discordant_pairs": 97,
+    "fixed_by_A": 30,
+    "regressed_by_A": 67,
+    "net_gain_A_minus_B": -37,
+    "exact_two_sided_p": 0.00021890976301036625,
+    "exact_one_sided_p_improvement": 0.00010945488150518312,
+    "chi2_continuity_corrected": 13.360824742268042,
+    "p_chi2_continuity_corrected": 0.00025693529019358663,
+    "n_puzzles": 203,
+    "arm_A_correct": 84,
+    "arm_B_correct": 121,
+    "arm_A_accuracy": 0.41379310344827586,
+    "arm_B_accuracy": 0.5960591133004927,
+    "both_correct": 54,
+    "both_wrong": 52
+   },
+   "arm3_vs_arm1": {
+    "discordant_pairs": 23,
+    "fixed_by_A": 12,
+    "regressed_by_A": 11,
+    "net_gain_A_minus_B": 1,
+    "exact_two_sided_p": 1.0,
+    "exact_one_sided_p_improvement": 0.5,
+    "chi2_continuity_corrected": 0.0,
+    "p_chi2_continuity_corrected": 1.0,
+    "n_puzzles": 203,
+    "arm_A_correct": 84,
+    "arm_B_correct": 83,
+    "arm_A_accuracy": 0.41379310344827586,
+    "arm_B_accuracy": 0.4088669950738916,
+    "both_correct": 72,
+    "both_wrong": 108
+   },
+   "arm2_vs_arm1": {
+    "discordant_pairs": 15,
+    "fixed_by_A": 7,
+    "regressed_by_A": 8,
+    "net_gain_A_minus_B": -1,
+    "exact_two_sided_p": 1.0,
+    "exact_one_sided_p_improvement": 0.5,
+    "chi2_continuity_corrected": 0.0,
+    "p_chi2_continuity_corrected": 1.0,
+    "n_puzzles": 203,
+    "arm_A_correct": 82,
+    "arm_B_correct": 83,
+    "arm_A_accuracy": 0.4039408866995074,
+    "arm_B_accuracy": 0.4088669950738916,
+    "both_correct": 75,
+    "both_wrong": 113
+   },
+   "arm4_vs_baseline_direct_k4": {
+    "discordant_pairs": 98,
+    "fixed_by_A": 30,
+    "regressed_by_A": 68,
+    "net_gain_A_minus_B": -38,
+    "exact_two_sided_p": 0.00015615831700632916,
+    "exact_one_sided_p_improvement": 7.807915850316458e-05,
+    "chi2_continuity_corrected": 13.96938775510204,
+    "p_chi2_continuity_corrected": 0.0001858114946938231,
+    "n_puzzles": 203,
+    "arm_A_correct": 83,
+    "arm_B_correct": 121,
+    "arm_A_accuracy": 0.4088669950738916,
+    "arm_B_accuracy": 0.5960591133004927,
+    "both_correct": 53,
+    "both_wrong": 52
+   },
+   "arm4_vs_arm3": {
+    "discordant_pairs": 3,
+    "fixed_by_A": 1,
+    "regressed_by_A": 2,
+    "net_gain_A_minus_B": -1,
+    "exact_two_sided_p": 1.0,
+    "exact_one_sided_p_improvement": 0.5,
+    "chi2_continuity_corrected": 0.0,
+    "p_chi2_continuity_corrected": 1.0,
+    "n_puzzles": 203,
+    "arm_A_correct": 83,
+    "arm_B_correct": 84,
+    "arm_A_accuracy": 0.4088669950738916,
+    "arm_B_accuracy": 0.41379310344827586,
+    "both_correct": 82,
+    "both_wrong": 118
+   },
+   "arm4_vs_arm1": {
+    "discordant_pairs": 26,
+    "fixed_by_A": 13,
+    "regressed_by_A": 13,
+    "net_gain_A_minus_B": 0,
+    "exact_two_sided_p": 1.0,
+    "exact_one_sided_p_improvement": 0.577490508556366,
+    "chi2_continuity_corrected": 0.038461538461538464,
+    "p_chi2_continuity_corrected": 0.84451926747294,
+    "n_puzzles": 203,
+    "arm_A_correct": 83,
+    "arm_B_correct": 83,
+    "arm_A_accuracy": 0.4088669950738916,
+    "arm_B_accuracy": 0.4088669950738916,
+    "both_correct": 70,
+    "both_wrong": 107
+   }
+  }
+ },
+ "gates": {
+  "path": "/kaggle/working/exp007_dory2/artifacts/exp007_dory2_gates.json",
+  "gates_passed": false,
+  "gate_override_used": true,
+  "failures": [
+   "verifier_rejection 0.7219 < 0.75 or FAR 0.0473 > 0.05"
+  ],
+  "formalizer_a_sanity_pass_rate": 0.9970501474926253,
+  "formalizer_b_sanity_pass_rate": 0.9911504424778761,
+  "verifier_rejection": 0.7218934911242604,
+  "verifier_false_alarm_rate": 0.047337278106508875,
+  "z3_tf_precision": {
+   "True": {
+    "n_calls": 25,
+    "correct": 16,
+    "precision": 0.64
+   },
+   "False": {
+    "n_calls": 12,
+    "correct": 8,
+    "precision": 0.6666666666666666
+   }
+  },
+  "hybrid_direct_fallback_gate_passed": false
+ },
+ "safety": {
+  "idle_bypass": {
+   "max_logits_abs_diff": 0.0,
+   "max_logits_abs_diff_exact": 0.0,
+   "exact_zero": true,
+   "drift_pct": 0.0,
+   "max_logits_abs_diff_pct": 0.0,
+   "mode": "IDLE",
+   "k_idle": 4,
+   "k_active": 4,
+   "effective_k": 4,
+   "reference_num_loops": 4,
+   "lora_attached": true,
+   "lora_scope_ok": true,
+   "reference_model_config_type": "dory2",
+   "reference_mode": "vanilla_base_after_peft_disable"
+  },
+  "idle_drift_zero": true,
+  "idle_fp": {
+   "fires": 0,
+   "n": 500,
+   "idle_fpr": "0/500"
+  },
+  "idle_fpr": "0/500",
+  "idle_fp_pass": true,
+  "arm3_trace_validation": {
+   "schema": "onb.trace.v2",
+   "records": 2540,
+   "spans": 2540,
+   "spans_by_role": {
+    "vocab_extractor": 203,
+    "formalizer_a": 203,
+    "canonical_rewriter": 988,
+    "formalizer_b": 988,
+    "blackboard": 158
+   },
+   "valid": true,
+   "problems": []
+  },
+  "arm4_trace_validation": {
+   "schema": "onb.trace.v2",
+   "records": 11,
+   "spans": 11,
+   "spans_by_role": {
+    "bridge_proposer": 11
+   },
+   "valid": true,
+   "problems": []
+  },
+  "trace_validation": {
+   "valid": true,
+   "arm3": {
+    "schema": "onb.trace.v2",
+    "records": 2540,
+    "spans": 2540,
+    "spans_by_role": {
+     "vocab_extractor": 203,
+     "formalizer_a": 203,
+     "canonical_rewriter": 988,
+     "formalizer_b": 988,
+     "blackboard": 158
+    },
+    "valid": true,
+    "problems": []
+   },
+   "arm4": {
+    "schema": "onb.trace.v2",
+    "records": 11,
+    "spans": 11,
+    "spans_by_role": {
+     "bridge_proposer": 11
+    },
+    "valid": true,
+    "problems": []
+   }
+  }
+ },
+ "timing": {
+  "total_wall_sec": 8225.47
+ },
+ "checkpoint_path": "/kaggle/working/exp007_dory2/checkpoints/eval_checkpoint.json",
+ "checkpoint_resumed": true,
+ "artifacts": {
+  "predictions": "exp007_dory2_predictions.jsonl",
+  "arm3_trace": "exp007_dory2_arm3_trace.jsonl",
+  "arm4_trace": "exp007_dory2_arm4_trace.jsonl"
+ }
+}

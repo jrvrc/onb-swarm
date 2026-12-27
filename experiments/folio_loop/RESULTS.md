@@ -328,3 +328,50 @@
 - **Data prep (`data/exp006_dory2_prepare_stats.json`):** `enable_thinking=False`, EOS `11`, local tokenizer only: Formalizer train `1,619` / dev `339`; Verifier train `7,000` (3,500 YES / 3,500 NO) / dev `676` (338 / 338). Leak checks all `0`: sentence overlap, story-id overlap, prompt overlap, `enable_thinking=False` violations.
 - **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src /tmp/opencode/venv/bin/python -m pytest -q tests/` → **29 passed**; `reproduce_metrics.py` → **PASS**.
 - **Artifacts:** `experiments/folio_loop/exp006_cpu_ablation.json`, `exp006_dory2_inspection.json`, `data/exp006_dory2_{formalizer,verifier}_{train,dev}.jsonl`, `data/exp006_dory2_prepare_stats.json`, scripts `scripts/exp006_{cpu_ablation,inspect_dory2,prepare_dory2_data}.py`, tests `tests/test_dory2_fork_and_knowledge.py`.
+
+---
+
+# EXP-007 — Dory2.0-4B coda-LoRA Verifier gate recovery + explicit failed-gate FOLIO eval (`$0.00` Modal)
+
+**Benchmark:** held-out `tasksource/folio` `validation` (203 rows / 73 stories; label balance `True 72 / False 62 / Uncertain 69`). **Host:** frozen `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` with unmerged coda-only LoRAs (`formalizer_a r=16/alpha=32, step=405`; `formalizer_b r=8/alpha=16, step=405`; selected `inverse_verifier r=16/alpha=32, step=1778` = r16 Epoch 2). **Code commit:** `f6b92cb` on `exp/dory2-cpu-prep`. **Spend:** `$0.00` Modal (free Kaggle T4 x2 / Colab T4 only).
+
+**License attribution:** Dory2.0 weights are **`OpenMDW-1.1`** (standalone wrapper retains NVIDIA NeMo Automodel Apache-2.0 attribution); `tasksource/folio` is **`CC-BY-SA-4.0`**. Derived FOLIO rows/artifacts here (predictions, arm results, verifier dev scores/audits) are not relicensed under Apache-2.0; no raw/reformatted FOLIO rows were added under Apache-2.0.
+
+## Verifier gate recovery — all candidates failed strict gate
+
+Hard gate: `hard-negative rejection >= 75%` at `FAR <= 5%`, `tau_flag` calibrated only on internal `dev_val` (338 positive / 338 hard-negative pairs). No threshold or tau was tuned on validation.
+
+| Candidate | Rank/alpha | Rejection @FAR<=5% | FAR | ROC-AUC | tau | Gate |
+| :--- | :---: | ---: | ---: | ---: | ---: | :---: |
+| r8 continuation Epoch 1/2/3 | `8/16` | 67.751% / **74.260%** / 72.781% | 4.734% | 0.942168 / 0.948185 / 0.948903 | 0.060087 / 0.031144 / 0.013637 | fail |
+| r16 ablation Epoch 1/2/3 | `16/32` | 68.935% / **72.189%** / 71.302% | 4.734% / 4.734% / 4.438% | 0.941463 / **0.950273** / 0.948304 | 0.050331 / 0.024054 / 0.008711 | fail |
+| Mutation-weighted r8 Epoch 1/2/3 | `8/16` | 66.864% / 73.373% / 72.781% | 4.734% | 0.941787 / 0.948277 / 0.948719 | 0.041153 / 0.030215 / 0.009634 | fail |
+| Exact LoRA-delta soups (10 candidates incl. sanity) | `16..96` | best 74.260% (sanity r8_e2); best AUC 0.950343 (sanity r16_e2 re-score) | 4.438–4.734% | — | — | fail |
+
+- Mutation-weighted loss used `swapped_args=2.5`, connective/polarity flips `1.75`, quantifier/dropped-not `1.5`, predicate/constant swaps `1.15`, positives/default `1.0`; `weight_sum=7828.6` (55.3% negative share), `0` AMP skips, but did not improve best rejection/AUC.
+- Selected **best-AUC checkpoint**: r16 Epoch 2 (`AUC 0.950273`, rejection `72.189%`, FAR `4.734%`, `tau=0.024054`, 16 false alarms / 338, 94 missed hard negatives / 338). Best rejection remained r8 Epoch 2 (`74.260%`, AUC `0.948185`). All 19 logged candidate rows are in `experiments/folio_loop/exp007_dory2/verifier_ablation/exp007_dory2_verifier_leaderboard.json`; `any_candidate_passed_strict_gate=false`.
+- Full all-role gates record `gates_passed=false` and failure `verifier_rejection 0.7219 < 0.75 or FAR 0.0473 > 0.05`; Formalizer gates stayed `99.7%/99.1%`, `0` arity/unbound; dev Z3 precision `True 16/25 (64.0%), False 8/12 (66.7%)`, hybrid Direct fallback gate off.
+
+## Full FOLIO validation eval (best-AUC checkpoint, explicit `--eval-allow-failed-gates`)
+
+Eval artifacts record `gates_passed=false`, `gate_override_used=true`, and the exact gate failure list; `tau_flag=0.024053552894426178` from internal `dev_val` only. Run on Kaggle T4 x2 with two parallel story shards + sequential Arm 2 finalize; `total_wall_sec=8225.47`.
+
+| Arm | Correct | Accuracy | Macro F1 | F1 `True/False/Uncertain` | Z3 `True / False` precision |
+| :--- | ---: | ---: | ---: | :--- | :--- |
+| EXP-005 Direct `k=4` baseline (reused) | 121/203 | **59.61%** | 0.591953 | 0.6957 / 0.5192 / 0.5610 | — |
+| Arm 1 — Formalizer A + XGrammar + Z3 | 83/203 | 40.89% | 0.397494 | 0.4603 / 0.3111 / 0.4211 | `29/54 (53.7%)` / `14/28 (50.0%)` |
+| Arm 2 — matched extra-token best-of-N (`T=0.4`) | 82/203 | 40.39% | 0.398527 | 0.4823 / 0.3368 / 0.3765 | — |
+| Arm 3 — 4-role loop with rollback | 84/203 | 41.38% | 0.410784 | 0.4930 / 0.3636 / 0.3758 | `35/70 (50.0%)` / `18/37 (48.6%)` |
+| Arm 4 — Arm 3 + bridge proposer (fallback gate off) | 83/203 | 40.89% | 0.407669 | 0.4828 / 0.3800 / 0.3602 | `35/73 (47.9%)` / `19/38 (50.0%)` |
+
+- **Arm details:** Arm 1 outcomes `consistent 113 / inconsistent_premises 65 / sanity_rejected 25`; Arm 3 extra decode `80,445` tokens (`rewriter 13,627` + `formalizer_b 66,818`), `205` loop rounds, statuses `consistent 139 / inconsistent_premises 42 / sanity_rejected 22`; Arm 2 generated `80,431 / cap 80,445` (`14` unused), wall `4,368.49 s`; Arm 4 bridges `43` stories proposed, `8` accepted, `3` rejected, sources `arm3_loop_z3 107 / arm4_uncertain_no_fallback_gate 92 / bridge_proposer_z3 4`.
+- **Exact paired McNemar:** Arm 1/2/3/4 vs Direct: net `−38 / −39 / −37 / −38`, discordant `96/101/97/98`, exact two-sided p `1.3222e-4 / 1.3082e-4 / 2.1891e-4 / 1.5616e-4`; Arm 3 vs Arm 1: net `+1`, 23 (12/11), p `1.0`; Arm 2 vs Arm 1: net `−1`, 15 (7/8), p `1.0`; Arm 4 vs Arm 3: net `−1`, 3 (1/2), p `1.0`; Arm 4 vs Arm 1: net `0`, 26 (13/13), p `1.0`.
+- **Lessons:** frozen Direct `k=4` remains significantly stronger than all coda-LoRA formalization/verification arms; the Verifier gate failure (72–74% rejection vs 75% requirement) traces to under-rejection of structural AST mutations and Formalizer AST/Z3 quality, not threshold calibration. Bridge proposals and 4-role loop provide no material gain here.
+
+## Safety, leakage, recovery, tests & artifacts
+
+- **Safety:** idle drift exact `0.0` (`max_logits_abs_diff=0.0`, `exact_zero=true`), idle FPR `0/500`, `trace_v2_valid=true`; Arm 3 trace `2,540` spans, Arm 4 trace `11` spans, independently validated; `merged=false`.
+- **Zero-leakage checks:** prepared-data checks remain `0` (`sentence/story_id/prompt_overlap_validation=0`, `enable_thinking_false_violations=0`); validation labels used only for scoring, never model input/tuning.
+- **Recovery:** first Colab eval preempted at Arm 3 `115/203` with `/content` lost; Kaggle T4 x2 queue + two pre-eval kernel bugs (dataset mount path layout, read-only work copy) were fixed before the completed run. Free compute only; `$0.00` Modal.
+- **Tests:** `pytest -q tests/` → **44 passed** (including committed-artifact schema/McNemar/safety/failed-gate/leaderboard test); `reproduce_metrics.py` → **PASS**.
+- **Artifacts:** `experiments/folio_loop/exp007_dory2/{README.md,adapters,artifacts,verifier_ablation}` (selected adapters `~73 MB`, final eval artifacts/traces, all verifier-ablation gates/audits/leaderboard + soup candidates); bundle manifest in `artifacts/exp007_dory2_bundle_manifest.json`; remote bundle/checkpoints remain in Kaggle output.

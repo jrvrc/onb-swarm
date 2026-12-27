@@ -6,7 +6,7 @@
 
 Day-one verified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swarm** over `onb.blackboard.v1` on **one frozen `Qwen/Qwen2.5-1.5B-Instruct` host** across all **1,000 `ZebraLogicBench grid_mode` puzzles** — jumping from a single-cartridge baseline **88.6% → 89.8% matched best-of-N → 91.7% four-role swarm** while keeping baseline conformance and safety invariants intact.
 
-📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for the pre-registered protocol, verified metrics, failed/rejected attempts, honest compute parity, safety invariants, and exact Modal spend per experiment (EXP-001 ZebraLogic; EXP-002 FOLIO 4-role verification loop).
+📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for the pre-registered protocol, verified metrics, failed/rejected attempts, honest compute parity, safety invariants, and exact Modal spend per experiment (EXP-001 ZebraLogic; EXP-002–007 FOLIO 4-role verification loop and Dory2.0-4B coda-LoRA experiments).
 
 ## Headline results (all 1,000 puzzles, one frozen host)
 
@@ -120,5 +120,6 @@ The certified `917/1,000` run exposed one initially-solved regression (`lgp-test
 1. **FOLIO v2.1 (EXP-004, Arm 1 only):** raising Formalizer A to 384 tokens lifted internal dev sanity pass `77.0% -> 93.2%` (`23/339` still truncated; raw logs persisted), and `onb.fork.v2` active upper-layer prefill (`0..16` frozen, LoRA `17..27` ON) lifted dev verifier rejection `47.9% -> 58.3%` at `4.7%` FA — still below the `72%` branch, so Arm 2/3 were skipped; Arm 1 scored `35.5%` vs frozen Direct `45.3%` (`p=0.0953`); see `EXPERIMENTS.md` EXP-004. EXP-002/003 raw artifacts preserved.
 2. **Byzantine contagion & immune swarm phase transitions** — inject adversarial/timeout/poisoned roles over signed replication packets (`onb.sync.v1`) and map consensus breakdown vs pheromone `rho` / quorum thresholds.
 3. **`.nmod` social emergence** — exchange cartridge-level "memes" (bounded LoRA/task deltas) between frozen hosts through the ONB cartridge bus (`onb.cartridge`/`onb.fork`) and measure emergent task specialization.
+4. **Dory2.0-4B coda-LoRA FOLIO (EXP-005–007):** frozen Direct `k=4` remains **121/203 (59.6%)**; the EXP-007 Verifier gate failed at best `74.26%` rejection at `4.73%` FAR (selected best-AUC r16 Epoch 2 `0.950273`, `72.19%` rejection), and explicit failed-gate eval scored Arm 1 `83/203 (40.9%)`, Arm 2 `82/203 (40.4%)`, Arm 3 `84/203 (41.4%)`, Arm 4 `83/203 (40.9%)` — all below Direct (`p <= 2.2e-4`). Honest failed-gate provenance, adapters and full artifacts live in `experiments/folio_loop/exp007_dory2/`; see `EXPERIMENTS.md` EXP-007 and `experiments/folio_loop/RESULTS.md`.
 
 Built on **[open-neural-bus](https://github.com/jrvrc/open-neural-bus)** — frozen hosts, unmerged zero-drift cartridges, `onb.blackboard.v1` rollback governance, and `onb.trace.v2` observability.

@@ -1,0 +1,163 @@
+{
+  "best_epoch": 2,
+  "criterion": "max hard_negative_rejection at FAR<=5%; tie-break ROC-AUC, lower FAR, earlier epoch",
+  "early_stopped_after_epoch_2": false,
+  "epochs": [
+    {
+      "adamw_step": 889,
+      "amp_skipped_steps": 0,
+      "epoch": 1,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.6893491124260355,
+      "negative_p_yes_mean": 0.1590430756352422,
+      "non_skipped_steps": 889,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.5946745562130178,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.017712298703411445
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.6893491124260355,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.05033063259747688
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7366863905325444,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.0953494648991095
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.8313609467455622,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.3923368301671084
+        }
+      ],
+      "positive_p_yes_mean": 0.8708629246205745,
+      "roc_auc": 0.9414630089982844,
+      "snapshot": "/kaggle/working/exp007_dory2/verifier_epochs/epoch_1",
+      "step": 889,
+      "tau_flag": 0.05033063259747688,
+      "train_loss_last": 0.083994,
+      "train_loss_mean": 0.241616,
+      "verifier_gate_passed": false
+    },
+    {
+      "adamw_step": 1778,
+      "amp_skipped_steps": 0,
+      "epoch": 2,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7218934911242604,
+      "negative_p_yes_mean": 0.11606733919759137,
+      "non_skipped_steps": 1778,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6449704142011834,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.010091315485195006
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7218934911242604,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.024053552894426178
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.8106508875739645,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.08632347658627028
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.849112426035503,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.2583259885691872
+        }
+      ],
+      "positive_p_yes_mean": 0.8595575042634364,
+      "roc_auc": 0.9502730996813837,
+      "snapshot": "/kaggle/working/exp007_dory2/verifier_epochs/epoch_2",
+      "step": 1778,
+      "tau_flag": 0.024053552894426178,
+      "train_loss_last": 0.283851,
+      "train_loss_mean": 0.168912,
+      "verifier_gate_passed": false
+    },
+    {
+      "adamw_step": 2667,
+      "amp_skipped_steps": 0,
+      "epoch": 3,
+      "false_alarm_rate": 0.04437869822485207,
+      "hard_negative_rejection": 0.7130177514792899,
+      "negative_p_yes_mean": 0.11818235019714665,
+      "non_skipped_steps": 2667,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6242603550295858,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.003004343016200306
+        },
+        {
+          "achieved_false_alarm_rate": 0.04437869822485207,
+          "hard_negative_rejection": 0.7130177514792899,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.008711384457705508
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7751479289940828,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.030675801710674105
+        },
+        {
+          "achieved_false_alarm_rate": 0.09171597633136094,
+          "hard_negative_rejection": 0.849112426035503,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.17441027833079015
+        }
+      ],
+      "positive_p_yes_mean": 0.8611461343003469,
+      "roc_auc": 0.9483036308252513,
+      "snapshot": "/kaggle/working/exp007_dory2/verifier_epochs/epoch_3",
+      "step": 2667,
+      "tau_flag": 0.008711384457705508,
+      "train_loss_last": 0.000576,
+      "train_loss_mean": 0.121946,
+      "verifier_gate_passed": false
+    }
+  ],
+  "ran_epoch3": true,
+  "verifier_alpha": 32.0,
+  "verifier_rank": 16
+}

@@ -1,0 +1,77 @@
+{
+ "schema": "onb.folio_exp007_dory2_verifier_gate.v1",
+ "exp": "EXP-007",
+ "dry_run": false,
+ "gate_tag": "epoch_2",
+ "role": "inverse_verifier",
+ "n_pairs": 676,
+ "n_positive": 338,
+ "n_negative": 338,
+ "labels": {
+  "yes_id": 51935,
+  "no_id": 16071,
+  "order": [
+   "NO",
+   "YES"
+  ]
+ },
+ "calibration": {
+  "tau_flag": 0.024053552894426178,
+  "hard_negative_rejection": 0.7218934911242604,
+  "false_alarm_rate": 0.047337278106508875,
+  "n_positive": 338,
+  "n_negative": 338,
+  "max_false_alarm": 0.05,
+  "positive_p_yes_mean": 0.8595575042634364,
+  "negative_p_yes_mean": 0.11606733919759137,
+  "positive_p_yes_min": 4.565970064836774e-06,
+  "negative_p_yes_max": 0.9998378071836282
+ },
+ "tau_flag": 0.024053552894426178,
+ "hard_negative_rejection": 0.7218934911242604,
+ "false_alarm_rate": 0.047337278106508875,
+ "rejection_gate_threshold": 0.75,
+ "max_false_alarm": 0.05,
+ "verifier_prefill_scope": "ACTIVE coda LoRA on prefill+answer (prelude/core frozen)",
+ "score_wall_sec": 474.614,
+ "roc_auc": 0.9502730996813837,
+ "operating_curve": [
+  {
+   "target_max_false_alarm": 0.03,
+   "achieved_false_alarm_rate": 0.029585798816568046,
+   "hard_negative_rejection": 0.6449704142011834,
+   "tau_flag": 0.010091315485195006,
+   "n_positive": 338,
+   "n_negative": 338
+  },
+  {
+   "target_max_false_alarm": 0.05,
+   "achieved_false_alarm_rate": 0.047337278106508875,
+   "hard_negative_rejection": 0.7218934911242604,
+   "tau_flag": 0.024053552894426178,
+   "n_positive": 338,
+   "n_negative": 338
+  },
+  {
+   "target_max_false_alarm": 0.07,
+   "achieved_false_alarm_rate": 0.06804733727810651,
+   "hard_negative_rejection": 0.8106508875739645,
+   "tau_flag": 0.08632347658627028,
+   "n_positive": 338,
+   "n_negative": 338
+  },
+  {
+   "target_max_false_alarm": 0.1,
+   "achieved_false_alarm_rate": 0.09763313609467456,
+   "hard_negative_rejection": 0.849112426035503,
+   "tau_flag": 0.2583259885691872,
+   "n_positive": 338,
+   "n_negative": 338
+  }
+ ],
+ "false_alarm_count": 16,
+ "missed_hard_negative_count": 94,
+ "audit_path": "/kaggle/working/exp007_dory2/artifacts/exp007_dory2_verifier_audit_epoch_2.json",
+ "scores_path": "/kaggle/working/exp007_dory2/artifacts/exp007_dory2_verifier_dev_scores_epoch_2.json",
+ "verifier_gate_passed": false
+}

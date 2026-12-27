@@ -1,0 +1,485 @@
+{
+  "candidates": [
+    {
+      "alpha": 16.0,
+      "candidate": "sanity_r8_e2",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.742603550295858,
+      "missed_hard_negative_count": 87,
+      "negative_p_yes_mean": 0.13214576474589368,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6094674556213018,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.007518718061432194
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.742603550295858,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.030908958517211163
+        },
+        {
+          "achieved_false_alarm_rate": 0.0650887573964497,
+          "hard_negative_rejection": 0.7840236686390533,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.07369626970604846
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.8372781065088757,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.29098086621490676
+        }
+      ],
+      "recipe": "[('r8_e2', 1.0)]",
+      "roc_auc": 0.9481154371345542,
+      "source_rank": 8,
+      "tau_flag": 0.030908958517211163,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 32.0,
+      "candidate": "soup_r8_e2_e3_w75",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7366863905325444,
+      "missed_hard_negative_count": 89,
+      "negative_p_yes_mean": 0.12848987348715687,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.621301775147929,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.006744989542092038
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7366863905325444,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.02696349986233355
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7928994082840237,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.07585818002124356
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.834319526627219,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.2523840452764101
+        }
+      ],
+      "recipe": "[('r8_e2', 0.75), ('r8_e3', 0.25)]",
+      "roc_auc": 0.9486625118168132,
+      "source_rank": 16,
+      "tau_flag": 0.02696349986233355,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 32.0,
+      "candidate": "soup_r8_e2_e3_w50",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7396449704142012,
+      "missed_hard_negative_count": 88,
+      "negative_p_yes_mean": 0.12295642854840133,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.636094674556213,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.005957153763749635
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7396449704142012,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.022629200033037256
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7988165680473372,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.07696083569602613
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.8431952662721893,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.21733752104706247
+        }
+      ],
+      "recipe": "[('r8_e2', 0.5), ('r8_e3', 0.5)]",
+      "roc_auc": 0.9490739119778719,
+      "source_rank": 16,
+      "tau_flag": 0.022629200033037256,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 32.0,
+      "candidate": "sanity_r16_e2",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7218934911242604,
+      "missed_hard_negative_count": 94,
+      "negative_p_yes_mean": 0.11603807824828613,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6449704142011834,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.010169657753872614
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7218934911242604,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.024987794590900315
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.8106508875739645,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.08570927928078063
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.8461538461538461,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.25683199138751883
+        }
+      ],
+      "recipe": "[('r16_e2', 1.0)]",
+      "roc_auc": 0.9503431252407128,
+      "source_rank": 16,
+      "tau_flag": 0.024987794590900315,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 64.0,
+      "candidate": "soup_r16_e2_e3_w75",
+      "false_alarm_count": 15,
+      "false_alarm_rate": 0.04437869822485207,
+      "hard_negative_rejection": 0.7189349112426036,
+      "missed_hard_negative_count": 95,
+      "negative_p_yes_mean": 0.11629728148944439,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6568047337278107,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.009196552423046733
+        },
+        {
+          "achieved_false_alarm_rate": 0.04437869822485207,
+          "hard_negative_rejection": 0.7189349112426036,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.01826427835185701
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.8017751479289941,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.07159119944455247
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.8431952662721893,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.19930799790404563
+        }
+      ],
+      "recipe": "[('r16_e2', 0.75), ('r16_e3', 0.25)]",
+      "roc_auc": 0.9501461783550996,
+      "source_rank": 32,
+      "tau_flag": 0.01826427835185701,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 64.0,
+      "candidate": "soup_r16_e2_e3_w50",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7130177514792899,
+      "missed_hard_negative_count": 97,
+      "negative_p_yes_mean": 0.11673828178620826,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6627218934911243,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.007066400963249157
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7130177514792899,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.015543647930770626
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.772189349112426,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.04401864986294638
+        },
+        {
+          "achieved_false_alarm_rate": 0.09467455621301775,
+          "hard_negative_rejection": 0.849112426035503,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.19314738002256465
+        }
+      ],
+      "recipe": "[('r16_e2', 0.5), ('r16_e3', 0.5)]",
+      "roc_auc": 0.9496428696474213,
+      "source_rank": 32,
+      "tau_flag": 0.015543647930770626,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 48.0,
+      "candidate": "soup_r8e2_r16e2_w70",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7366863905325444,
+      "missed_hard_negative_count": 89,
+      "negative_p_yes_mean": 0.12718671817193117,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6124260355029586,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.007577241267860811
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7366863905325444,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.02635535284611975
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7928994082840237,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.08389038641057993
+        },
+        {
+          "achieved_false_alarm_rate": 0.09763313609467456,
+          "hard_negative_rejection": 0.849112426035503,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.28457600421652673
+        }
+      ],
+      "recipe": "[('r8_e2', 0.7), ('r16_e2', 0.3)]",
+      "roc_auc": 0.9484393053464515,
+      "source_rank": 24,
+      "tau_flag": 0.02635535284611975,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 48.0,
+      "candidate": "soup_r8e2_r16e2_w50",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.727810650887574,
+      "missed_hard_negative_count": 92,
+      "negative_p_yes_mean": 0.12413471458557583,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.026627218934911243,
+          "hard_negative_rejection": 0.6183431952662722,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.007518718061432194
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.727810650887574,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.024423090054107213
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7958579881656804,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.08269734267503885
+        },
+        {
+          "achieved_false_alarm_rate": 0.09467455621301775,
+          "hard_negative_rejection": 0.8431952662721893,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.23651623644570763
+        }
+      ],
+      "recipe": "[('r8_e2', 0.5), ('r16_e2', 0.5)]",
+      "roc_auc": 0.948780679948181,
+      "source_rank": 24,
+      "tau_flag": 0.024423090054107213,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 96.0,
+      "candidate": "soup_best4_w35_35_15_15",
+      "false_alarm_count": 16,
+      "false_alarm_rate": 0.047337278106508875,
+      "hard_negative_rejection": 0.7366863905325444,
+      "missed_hard_negative_count": 89,
+      "negative_p_yes_mean": 0.12258449411973373,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.636094674556213,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.0063883209097212856
+        },
+        {
+          "achieved_false_alarm_rate": 0.047337278106508875,
+          "hard_negative_rejection": 0.7366863905325444,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.02333076880848049
+        },
+        {
+          "achieved_false_alarm_rate": 0.0650887573964497,
+          "hard_negative_rejection": 0.7928994082840237,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.06608537866754877
+        },
+        {
+          "achieved_false_alarm_rate": 0.08284023668639054,
+          "hard_negative_rejection": 0.834319526627219,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.15203224162217424
+        }
+      ],
+      "recipe": "[('r8_e2', 0.35), ('r16_e2', 0.35), ('r8_e3', 0.15), ('r16_e3', 0.15)]",
+      "roc_auc": 0.9492445992787367,
+      "source_rank": 48,
+      "tau_flag": 0.02333076880848049,
+      "verifier_gate_passed": false
+    },
+    {
+      "alpha": 64.0,
+      "candidate": "soup_r8e2_r16e2_r8e3_w40_40_20",
+      "false_alarm_count": 15,
+      "false_alarm_rate": 0.04437869822485207,
+      "hard_negative_rejection": 0.7337278106508875,
+      "missed_hard_negative_count": 90,
+      "negative_p_yes_mean": 0.12252186355151971,
+      "operating_curve": [
+        {
+          "achieved_false_alarm_rate": 0.029585798816568046,
+          "hard_negative_rejection": 0.6301775147928994,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.03,
+          "tau_flag": 0.006957608807376377
+        },
+        {
+          "achieved_false_alarm_rate": 0.04437869822485207,
+          "hard_negative_rejection": 0.7337278106508875,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.05,
+          "tau_flag": 0.02017731832286999
+        },
+        {
+          "achieved_false_alarm_rate": 0.06804733727810651,
+          "hard_negative_rejection": 0.7958579881656804,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.07,
+          "tau_flag": 0.07004896087717674
+        },
+        {
+          "achieved_false_alarm_rate": 0.09467455621301775,
+          "hard_negative_rejection": 0.8402366863905325,
+          "n_negative": 338,
+          "n_positive": 338,
+          "target_max_false_alarm": 0.1,
+          "tau_flag": 0.2146914191122419
+        }
+      ],
+      "recipe": "[('r8_e2', 0.4), ('r16_e2', 0.4), ('r8_e3', 0.2)]",
+      "roc_auc": 0.949082665172788,
+      "source_rank": 32,
+      "tau_flag": 0.02017731832286999,
+      "verifier_gate_passed": false
+    }
+  ],
+  "source_log": "colab_soup_run.log"
+}

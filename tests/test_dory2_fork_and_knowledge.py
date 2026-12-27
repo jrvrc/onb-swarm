@@ -1654,3 +1654,180 @@ def test_kaggle_runner_dry_run_end_to_end_checkpoint_resume_and_idle_zero(tmp_pa
     assert "artifacts/exp007_dory2_summary.json" in names
     assert "adapters/formalizer_a/adapter_model.safetensors" in names
     assert "adapters/inverse_verifier/training_manifest.json" in names
+
+
+def test_exp007_committed_eval_artifacts_schema_mcnemar_safety_and_failed_gate():
+    from onb_swarm.mcnemar import exact_mcnemar
+    from onb_swarm.orchestrator import validate_trace_v2
+    from experiments.folio_loop.dory2_folio import metric_block
+
+    root = REPO_ROOT / "experiments" / "folio_loop" / "exp007_dory2"
+    art = root / "artifacts"
+    eval_doc = json.loads((art / "exp007_dory2_eval.json").read_text(encoding="utf-8"))
+    summary = json.loads((art / "exp007_dory2_summary.json").read_text(encoding="utf-8"))
+    gates = json.loads((art / "exp007_dory2_gates.json").read_text(encoding="utf-8"))
+    preds = [
+        json.loads(line)
+        for line in (art / "exp007_dory2_predictions.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    labels = json.loads(
+        (REPO_ROOT / "experiments/folio_loop/data/exp003_validation_labels.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    labels = {str(k): str(v) for k, v in labels.items()}
+
+    assert eval_doc["schema"] == "onb.folio_exp007_dory2_eval.v1"
+    assert summary["schema"] == "onb.folio_exp007_dory2_summary.v1"
+    assert eval_doc["gates"]["gates_passed"] is False
+    assert eval_doc["gates"]["gate_override_used"] is True
+    assert summary["gates_passed"] is False and summary["gate_override_used"] is True
+    assert gates["gates_passed"] is False
+    expected_failures = ["verifier_rejection 0.7219 < 0.75 or FAR 0.0473 > 0.05"]
+    assert eval_doc["gates"]["failures"] == expected_failures
+    assert summary["gate_failures"] == expected_failures
+    assert gates["failures"] == expected_failures
+    assert abs(float(eval_doc["tau_flag"]) - 0.024053552894426178) < 1e-12
+    assert abs(
+        float(eval_doc["tau_flag"]) - float(gates["inverse_verifier_dev"]["tau_flag"])
+    ) < 1e-12
+    assert gates["inverse_verifier_dev"]["hard_negative_rejection"] == pytest.approx(
+        0.7218934911242604
+    )
+    assert gates["inverse_verifier_dev"]["false_alarm_rate"] == pytest.approx(
+        0.047337278106508875
+    )
+    assert gates["inverse_verifier_dev"]["roc_auc"] == pytest.approx(0.9502730996813837)
+    assert gates["formalizer_a_dev"]["sanity_pass_rate"] == pytest.approx(0.9970501474926253)
+    assert gates["formalizer_b_dev"]["sanity_pass_rate"] == pytest.approx(0.9911504424778761)
+
+    assert len(preds) == 203
+    assert {str(r["example_id"]) for r in preds} == set(labels)
+    pred_by_id = {str(r["example_id"]): r for r in preds}
+    assert all(str(r["gold"]) == labels[str(r["example_id"])] for r in preds)
+    eids = sorted(labels)
+    direct = {e: str(pred_by_id[e]["direct_k4"]) for e in eids}
+    baseline = metric_block(direct, labels)
+    assert baseline["correct"] == 121
+    assert eval_doc["baseline"]["direct_k4_correct"] == 121
+    arm_keys = {
+        "arm1_formalizer_a_z3_k4": "arm1",
+        "arm2_matched_best_of_n": "arm2",
+        "arm3_four_role_loop": "arm3",
+        "arm4_hybrid_bridge": "arm4",
+    }
+    expected_counts = {
+        "arm1_formalizer_a_z3_k4": 83,
+        "arm2_matched_best_of_n": 82,
+        "arm3_four_role_loop": 84,
+        "arm4_hybrid_bridge": 83,
+    }
+    arm_preds = {}
+    for arm_name, key in arm_keys.items():
+        preds_arm = {e: str(pred_by_id[e][key]) for e in eids}
+        arm_preds[arm_name] = preds_arm
+        block = metric_block(preds_arm, labels)
+        assert block["correct"] == expected_counts[arm_name]
+        assert int(eval_doc["arms"][arm_name]["correct"]) == expected_counts[arm_name]
+        assert int(summary["arms"][arm_name]["correct"]) == expected_counts[arm_name]
+        assert float(eval_doc["arms"][arm_name]["accuracy"]) == pytest.approx(
+            block["accuracy"]
+        )
+        assert float(eval_doc["arms"][arm_name]["macro_f1"]) == pytest.approx(
+            block["macro_f1"]
+        )
+        for e in eids:
+            assert bool(pred_by_id[e][f"{key}_correct"]) is (preds_arm[e] == labels[e])
+
+    def cmp(a, b):
+        return exact_mcnemar(
+            [a[e] == labels[e] for e in eids], [b[e] == labels[e] for e in eids]
+        )
+
+    expected_cmps = {
+        "arm1_vs_baseline_direct_k4": cmp(arm_preds["arm1_formalizer_a_z3_k4"], direct),
+        "arm2_vs_baseline_direct_k4": cmp(arm_preds["arm2_matched_best_of_n"], direct),
+        "arm3_vs_baseline_direct_k4": cmp(arm_preds["arm3_four_role_loop"], direct),
+        "arm4_vs_baseline_direct_k4": cmp(arm_preds["arm4_hybrid_bridge"], direct),
+        "arm3_vs_arm1": cmp(
+            arm_preds["arm3_four_role_loop"], arm_preds["arm1_formalizer_a_z3_k4"]
+        ),
+        "arm2_vs_arm1": cmp(
+            arm_preds["arm2_matched_best_of_n"], arm_preds["arm1_formalizer_a_z3_k4"]
+        ),
+        "arm4_vs_arm3": cmp(
+            arm_preds["arm4_hybrid_bridge"], arm_preds["arm3_four_role_loop"]
+        ),
+        "arm4_vs_arm1": cmp(
+            arm_preds["arm4_hybrid_bridge"], arm_preds["arm1_formalizer_a_z3_k4"]
+        ),
+    }
+    reported = eval_doc["mcnemar"]["comparisons"]
+    assert set(expected_cmps) == set(reported)
+    for name, exp in expected_cmps.items():
+        got = reported[name]
+        for key in ("discordant_pairs", "fixed_by_A", "regressed_by_A", "net_gain_A_minus_B"):
+            assert int(got[key]) == int(exp[key]), (name, key)
+        assert float(got["exact_two_sided_p"]) == pytest.approx(exp["exact_two_sided_p"])
+
+    safety = eval_doc["safety"]
+    assert safety["idle_drift_zero"] is True
+    assert safety["idle_bypass"]["max_logits_abs_diff"] == 0.0
+    assert safety["idle_fpr"] == "0/500"
+    assert safety["trace_validation"]["valid"] is True
+    for tag, expected_spans in (("arm3", 2540), ("arm4", 11)):
+        trace_path = art / f"exp007_dory2_{tag}_trace.jsonl"
+        records = [
+            json.loads(line)
+            for line in trace_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        validation = validate_trace_v2(records)
+        assert validation["valid"] is True
+        assert validation["spans"] == expected_spans
+        assert eval_doc["safety"]["trace_validation"][tag]["spans"] == expected_spans
+
+    # Raw/reformatted FOLIO split leakage guards remain zero.
+    stats = json.loads(
+        (REPO_ROOT / "experiments/folio_loop/data/exp006_dory2_prepare_stats.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    leaks = stats["leak_checks"]
+    assert leaks == {
+        "sentence_overlap_validation": 0,
+        "story_id_overlap_validation": 0,
+        "prompt_overlap_validation": 0,
+        "enable_thinking_false_violations": 0,
+    }
+
+    # All logged Verifier candidates failed the strict gate; selected eval used best-AUC r16 E2.
+    leader = json.loads(
+        (root / "verifier_ablation/exp007_dory2_verifier_leaderboard.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert leader["any_candidate_passed_strict_gate"] is False
+    assert len(leader["candidates"]) == 19
+    assert all(r["verifier_gate_passed"] is False for r in leader["candidates"])
+    r16_e2 = next(r for r in leader["candidates"] if r["candidate"] == "r16_epoch_2")
+    assert r16_e2["roc_auc"] == pytest.approx(0.9502730996813837)
+    assert r16_e2["hard_negative_rejection"] == pytest.approx(0.7218934911242604)
+    assert leader["best_auc_source_gate_roc_auc"] == pytest.approx(0.9503431252407128)
+
+    # Selected adapter + manifest + license attribution checks.
+    manifest = json.loads(
+        (root / "adapters/inverse_verifier/training_manifest.json").read_text(encoding="utf-8")
+    )
+    assert manifest["rank"] == 16 and manifest["alpha"] == 32.0
+    assert manifest["step"] == 1778 and manifest["selected_best_epoch"] == 2
+    import hashlib
+
+    digest = hashlib.sha256(
+        (root / "adapters/inverse_verifier/adapter_model.safetensors").read_bytes()
+    ).hexdigest()
+    assert digest == "1163ea5ad601a715279ef78a3ea3d8cf3d9301010b58124442f569a845cf619e"
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "OpenMDW-1.1" in readme and "CC-BY-SA-4.0" in readme
+    assert "gate_override_used=true" in readme
