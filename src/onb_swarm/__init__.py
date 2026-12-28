@@ -119,6 +119,34 @@ from .pheromone import (
 )
 from .oracle import Oracle, OracleTool, Verdict, proposal_from_oracle
 from .code_oracle import CodeTestOracle
+from .sql_oracle import (
+    SqlOracle,
+    check_identifier_grounding,
+    compare_result_rows,
+    execution_accuracy,
+    has_top_level_order_by,
+    ordered_schema_tokens,
+    sanity_gate as sql_sanity_gate,
+    schema_grounding_prompt,
+    schema_info_from_context,
+)
+from .pipeline import (
+    CartridgeStatus,
+    RoleSpec,
+    SwarmPipeline,
+    FailFastGradScaler,
+    assert_finite_pre_backward,
+    audit_trainable_lora_scope,
+    cleanup_gpu_memory,
+    frozen_prefill_continuation_logits,
+    mix_within_lengths,
+    monotonic_role_validator,
+    pure_label_microbatch_rate,
+    sanitize_task_input,
+    select_compute_dtype,
+    train_lora_cartridge,
+    verify_cartridge,
+)
 from .arg_order_check import check_argument_order
 from .bundle_check import check_bundle, format_bundle_result
 from .safety import (
@@ -265,4 +293,29 @@ __all__ = [
     "format_bench_stats",
     "summarize_escalation_runs",
     "summarize_zebralogic",
+    # EXP-009: Unified RoleSpec pipeline + read-only SQL oracle
+    "RoleSpec",
+    "CartridgeStatus",
+    "SwarmPipeline",
+    "verify_cartridge",
+    "cleanup_gpu_memory",
+    "mix_within_lengths",
+    "pure_label_microbatch_rate",
+    "assert_finite_pre_backward",
+    "FailFastGradScaler",
+    "train_lora_cartridge",
+    "monotonic_role_validator",
+    "sanitize_task_input",
+    "audit_trainable_lora_scope",
+    "frozen_prefill_continuation_logits",
+    "select_compute_dtype",
+    "SqlOracle",
+    "sql_sanity_gate",
+    "has_top_level_order_by",
+    "compare_result_rows",
+    "execution_accuracy",
+    "schema_info_from_context",
+    "ordered_schema_tokens",
+    "schema_grounding_prompt",
+    "check_identifier_grounding",
 ]
