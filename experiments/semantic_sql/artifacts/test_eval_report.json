@@ -1,0 +1,1268 @@
+{
+  "arm_c_internals": {
+    "attempts_distribution": {
+      "1": 107,
+      "2": 5,
+      "3": 8
+    },
+    "duplicate_patch_attempts": 10,
+    "duplicate_patch_percent_of_retry_calls": 47.62,
+    "fixed_to_ex1_ids": [
+      "test_016",
+      "test_046"
+    ],
+    "fixed_to_ex1_questions": 2,
+    "questions": 120,
+    "questions_with_retries": 13,
+    "regression_ids": [],
+    "regressions": 0,
+    "retries_triggered": 13,
+    "rollbacks_fired_total": 14,
+    "selected_attempt_distribution": {
+      "0": 113,
+      "1": 6,
+      "2": 1
+    },
+    "total_retry_calls": 21
+  },
+  "by_slice": {
+    "composite_multihop": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "sqlite_runtime_error": 19
+        },
+        "correct": 1,
+        "ex_percent": 3.33,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 102.33,
+        "mean_wall_s_per_task": 10.588,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 20,
+          "1.00": 10
+        },
+        "silent_error_count": 9,
+        "silent_error_share_of_wrong_percent": 31.03,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 10,
+          "runtime_error": 19
+        },
+        "wilson_95_ci_percent": [
+          0.59,
+          16.67
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "ambiguous_join_path": 1,
+          "empty_result": 4,
+          "missing_numeric_value": 1
+        },
+        "correct": 21,
+        "ex_percent": 70.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 52.0,
+        "mean_wall_s_per_task": 17.023,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 1,
+          "0.60": 5,
+          "1.00": 24
+        },
+        "silent_error_count": 3,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "compile_error": 1,
+          "empty_result": 4,
+          "lint_error": 1,
+          "ok": 24
+        },
+        "wilson_95_ci_percent": [
+          52.12,
+          83.34
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "empty_result": 5
+        },
+        "correct": 22,
+        "ex_percent": 73.33,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 81.57,
+        "mean_wall_s_per_task": 24.638,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 5,
+          "1.00": 25
+        },
+        "silent_error_count": 3,
+        "silent_error_share_of_wrong_percent": 37.5,
+        "status_counts": {
+          "empty_result": 5,
+          "ok": 25
+        },
+        "wilson_95_ci_percent": [
+          55.55,
+          85.82
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "ambiguous_join_path": 1,
+          "empty_result": 1,
+          "missing_numeric_value": 8,
+          "missing_quoted_value": 1
+        },
+        "correct": 7,
+        "ex_percent": 23.33,
+        "lint_error_count": 9,
+        "lint_error_ex0_catch_count": 6,
+        "lint_error_ex1_fp_count": 3,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.002,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 1,
+          "0.60": 10,
+          "1.00": 19
+        },
+        "silent_error_count": 15,
+        "silent_error_share_of_wrong_percent": 65.22,
+        "status_counts": {
+          "compile_error": 1,
+          "empty_result": 1,
+          "lint_error": 9,
+          "ok": 19
+        },
+        "wilson_95_ci_percent": [
+          11.79,
+          40.93
+        ]
+      }
+    },
+    "lexical": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 12
+        },
+        "correct": 7,
+        "ex_percent": 23.33,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 50.8,
+        "mean_wall_s_per_task": 7.806,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 12,
+          "1.00": 18
+        },
+        "silent_error_count": 11,
+        "silent_error_share_of_wrong_percent": 47.83,
+        "status_counts": {
+          "ok": 18,
+          "runtime_error": 12
+        },
+        "wilson_95_ci_percent": [
+          11.79,
+          40.93
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {},
+        "correct": 30,
+        "ex_percent": 100.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 29.37,
+        "mean_wall_s_per_task": 14.5,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 30
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "ok": 30
+        },
+        "wilson_95_ci_percent": [
+          88.65,
+          100.0
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {},
+        "correct": 30,
+        "ex_percent": 100.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 29.37,
+        "mean_wall_s_per_task": 14.5,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 30
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "ok": 30
+        },
+        "wilson_95_ci_percent": [
+          88.65,
+          100.0
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {},
+        "correct": 30,
+        "ex_percent": 100.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.004,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 30
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "ok": 30
+        },
+        "wilson_95_ci_percent": [
+          88.65,
+          100.0
+        ]
+      }
+    },
+    "negation_and_distractor": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 13
+        },
+        "correct": 5,
+        "ex_percent": 16.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 80.13,
+        "mean_wall_s_per_task": 9.061,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 13,
+          "1.00": 17
+        },
+        "silent_error_count": 12,
+        "silent_error_share_of_wrong_percent": 48.0,
+        "status_counts": {
+          "ok": 17,
+          "runtime_error": 13
+        },
+        "wilson_95_ci_percent": [
+          7.34,
+          33.56
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "redundant_dimension_with_equality_filter": 1
+        },
+        "correct": 21,
+        "ex_percent": 70.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 51.83,
+        "mean_wall_s_per_task": 16.728,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 3,
+          "1.00": 27
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 1,
+          "ok": 27
+        },
+        "wilson_95_ci_percent": [
+          52.12,
+          83.34
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "empty_result": 1
+        },
+        "correct": 22,
+        "ex_percent": 73.33,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 62.63,
+        "mean_wall_s_per_task": 19.787,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 29
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 87.5,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 29
+        },
+        "wilson_95_ci_percent": [
+          55.55,
+          85.82
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 4,
+          "redundant_dimension_with_equality_filter": 7
+        },
+        "correct": 2,
+        "ex_percent": 6.67,
+        "lint_error_count": 10,
+        "lint_error_ex0_catch_count": 10,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.003,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 11,
+          "1.00": 19
+        },
+        "silent_error_count": 17,
+        "silent_error_share_of_wrong_percent": 60.71,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 10,
+          "ok": 19
+        },
+        "wilson_95_ci_percent": [
+          1.85,
+          21.32
+        ]
+      }
+    },
+    "paraphrase_synonym": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 4
+        },
+        "correct": 14,
+        "ex_percent": 46.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 33.97,
+        "mean_wall_s_per_task": 6.506,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 26
+        },
+        "silent_error_count": 12,
+        "silent_error_share_of_wrong_percent": 75.0,
+        "status_counts": {
+          "ok": 26,
+          "runtime_error": 4
+        },
+        "wilson_95_ci_percent": [
+          30.23,
+          63.86
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 2,
+          "redundant_dimension_with_equality_filter": 1
+        },
+        "correct": 15,
+        "ex_percent": 50.0,
+        "lint_error_count": 3,
+        "lint_error_ex0_catch_count": 3,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 31.8,
+        "mean_wall_s_per_task": 14.761,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 26
+        },
+        "silent_error_count": 11,
+        "silent_error_share_of_wrong_percent": 73.33,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 3,
+          "ok": 26
+        },
+        "wilson_95_ci_percent": [
+          33.15,
+          66.85
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "redundant_dimension_with_equality_filter": 1
+        },
+        "correct": 15,
+        "ex_percent": 50.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 39.87,
+        "mean_wall_s_per_task": 17.677,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 29
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 93.33,
+        "status_counts": {
+          "lint_error": 1,
+          "ok": 29
+        },
+        "wilson_95_ci_percent": [
+          33.15,
+          66.85
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "ambiguous_join_path": 1,
+          "missing_metrics": 26,
+          "missing_numeric_value": 1
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.001,
+        "n": 30,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 27,
+          "0.60": 1,
+          "1.00": 2
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 6.67,
+        "status_counts": {
+          "compile_error": 1,
+          "lint_error": 1,
+          "ok": 2,
+          "semantic_error": 26
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          11.35
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "ex_comparison": "ordered rows if gold IR has order_by else unordered multiset; floats rounded 6dp",
+    "frozen_zero_tuning": true,
+    "hidden_db_used_only_for_ex_scoring": true,
+    "non_lexical_rows": 90,
+    "primary_db_used_for_oracle_rollback": true,
+    "schemas": [
+      "healthcare_appointments",
+      "logistics_cargo",
+      "projects_hr",
+      "support_tickets",
+      "university_enrollments"
+    ],
+    "slices": {
+      "composite_multihop": 30,
+      "lexical": 30,
+      "negation_and_distractor": 30,
+      "paraphrase_synonym": 30
+    },
+    "test_rows": 120,
+    "zero_lora": true
+  },
+  "experiment": "EXP-011",
+  "finished_utc": "2026-12-28T11:06:35Z",
+  "lint_audit": {
+    "B_initial_grouping_lint_count": 2,
+    "B_initial_grouping_lint_ex0_caught": 2,
+    "B_initial_grouping_lint_ex1_fp": 0,
+    "B_initial_lint_blame_code_counts": {
+      "missing_numeric_value": 3,
+      "redundant_dimension_with_equality_filter": 2
+    },
+    "B_initial_lint_error_count": 5,
+    "C_selected_lint_error_count": 1,
+    "C_selected_lint_ex1_fp": 0,
+    "all_model_output_grouping_lint_count": 4,
+    "all_model_output_grouping_lint_ex1_fp": 0,
+    "all_model_output_lint_error_by_source": {
+      "B_initial": 5,
+      "C_retry_1": 1,
+      "C_retry_2": 1
+    },
+    "all_model_output_lint_error_count": 7,
+    "all_model_output_lint_ex1_fp_count": 0,
+    "all_model_output_lint_fp_details": [],
+    "all_model_outputs_checked": 141,
+    "definitions": {
+      "grouping_lint": "blame id prefix redundant_dimension_with_equality_filter:",
+      "lint_trigger": "model-emitted IR with oracle status='lint_error' (rank 0.60)",
+      "real_output_lint_fp": "lint_error output whose post-hoc EX_hidden == 1"
+    },
+    "gold_ir_grouping_lint_fp_test_120": 0,
+    "real_output_grouping_lint_fp_count": 0,
+    "real_output_lint_fp_count": 0
+  },
+  "mcnemar": {
+    "B_queryir_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 57,
+        "X_only_correct": 42,
+        "Y_correct": 20,
+        "Y_only_correct": 5,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 15,
+        "both_wrong": 28,
+        "chi2_continuity_corrected": 27.574468085106382,
+        "exact_two_sided_p": 2.4579776436439715e-08,
+        "n": 90,
+        "net_X_minus_Y": 37,
+        "p_chi2_continuity_corrected": 1.511609815676672e-07
+      },
+      "overall": {
+        "X_correct": 87,
+        "X_only_correct": 65,
+        "Y_correct": 27,
+        "Y_only_correct": 5,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 22,
+        "both_wrong": 28,
+        "chi2_continuity_corrected": 49.72857142857143,
+        "exact_two_sided_p": 2.215352840138473e-14,
+        "n": 120,
+        "net_X_minus_Y": 60,
+        "p_chi2_continuity_corrected": 1.7655600474824898e-12
+      }
+    },
+    "B_queryir_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 57,
+        "X_only_correct": 51,
+        "Y_correct": 9,
+        "Y_only_correct": 3,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 6,
+        "both_wrong": 30,
+        "chi2_continuity_corrected": 40.907407407407405,
+        "exact_two_sided_p": 2.9187763317395365e-12,
+        "n": 90,
+        "net_X_minus_Y": 48,
+        "p_chi2_continuity_corrected": 1.5961500528983555e-10
+      },
+      "overall": {
+        "X_correct": 87,
+        "X_only_correct": 51,
+        "Y_correct": 39,
+        "Y_only_correct": 3,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 36,
+        "both_wrong": 30,
+        "chi2_continuity_corrected": 40.907407407407405,
+        "exact_two_sided_p": 2.9187763317395365e-12,
+        "n": 120,
+        "net_X_minus_Y": 48,
+        "p_chi2_continuity_corrected": 1.5961500528983555e-10
+      }
+    },
+    "C_queryir_guard_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 59,
+        "X_only_correct": 44,
+        "Y_correct": 20,
+        "Y_only_correct": 5,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 15,
+        "both_wrong": 26,
+        "chi2_continuity_corrected": 29.46938775510204,
+        "exact_two_sided_p": 7.59715845788378e-09,
+        "n": 90,
+        "net_X_minus_Y": 39,
+        "p_chi2_continuity_corrected": 5.680691065651565e-08
+      },
+      "overall": {
+        "X_correct": 89,
+        "X_only_correct": 67,
+        "Y_correct": 27,
+        "Y_only_correct": 5,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 22,
+        "both_wrong": 26,
+        "chi2_continuity_corrected": 51.68055555555556,
+        "exact_two_sided_p": 6.387730835678276e-15,
+        "n": 120,
+        "net_X_minus_Y": 62,
+        "p_chi2_continuity_corrected": 6.530632835328345e-13
+      }
+    },
+    "C_queryir_guard_vs_B_queryir": {
+      "non_lexical": {
+        "X_correct": 59,
+        "X_only_correct": 2,
+        "Y_correct": 57,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 57,
+        "both_wrong": 31,
+        "chi2_continuity_corrected": 0.5,
+        "exact_two_sided_p": 0.5,
+        "n": 90,
+        "net_X_minus_Y": 2,
+        "p_chi2_continuity_corrected": 0.4795001221869535
+      },
+      "overall": {
+        "X_correct": 89,
+        "X_only_correct": 2,
+        "Y_correct": 87,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 87,
+        "both_wrong": 31,
+        "chi2_continuity_corrected": 0.5,
+        "exact_two_sided_p": 0.5,
+        "n": 120,
+        "net_X_minus_Y": 2,
+        "p_chi2_continuity_corrected": 0.4795001221869535
+      }
+    },
+    "C_queryir_guard_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 59,
+        "X_only_correct": 53,
+        "Y_correct": 9,
+        "Y_only_correct": 3,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "R_regex",
+        "both_correct": 6,
+        "both_wrong": 28,
+        "chi2_continuity_corrected": 42.875,
+        "exact_two_sided_p": 8.137102103233929e-13,
+        "n": 90,
+        "net_X_minus_Y": 50,
+        "p_chi2_continuity_corrected": 5.835160191278079e-11
+      },
+      "overall": {
+        "X_correct": 89,
+        "X_only_correct": 53,
+        "Y_correct": 39,
+        "Y_only_correct": 3,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "R_regex",
+        "both_correct": 36,
+        "both_wrong": 28,
+        "chi2_continuity_corrected": 42.875,
+        "exact_two_sided_p": 8.137102103233929e-13,
+        "n": 120,
+        "net_X_minus_Y": 50,
+        "p_chi2_continuity_corrected": 5.835160191278079e-11
+      }
+    }
+  },
+  "metadata": {
+    "db_hashes": {
+      "ecommerce_orders_hidden": "a1e14e6780606b9fb2f09f8fe905ce799c31ed1880a6ae2df48e66373e2cb02f",
+      "ecommerce_orders_primary": "1a2d1c914cdd09fe0053f4f273a80592d0c5bee93a6545feeadde1809a0a47fa",
+      "healthcare_appointments_hidden": "c41d46eda1b1d3f73180e8361c589dcbb027cf9af8afbd46e8d6d04aa502d1ea",
+      "healthcare_appointments_primary": "cfbeace59d8b5372ed23a7e66ed7456e419321ee6e5243af4b5242eb5f9c5c24",
+      "logistics_cargo_hidden": "1ec747886d99a012eb4aa674a58241e077e2ae7ecdca2c404a270ddb2153d154",
+      "logistics_cargo_primary": "1422f3f204d6000ff99275a397c35422959efa70eb1996712e1859095fe1b584",
+      "projects_hr_hidden": "48c968521581f292278040b139ae2cf375d5ef175d98d87edfb85df115234a45",
+      "projects_hr_primary": "7e7651751b6295fd999efaa9c894e11fa34f55747fe2ca239423c56018cff53d",
+      "saas_billing_hidden": "1813f51603d53311a99d3e7fc498d83fb9c9d367c6b884c7aec10f5e2f5b6796",
+      "saas_billing_primary": "1c92a7b3b54b474050c4e81df08db829de992297cfdbd2fc7c8a246016cd9b48",
+      "sports_league_hidden": "cb9818bef94d193a9b049b809ff3ba74cd73d10279ce1c9a8c3c5fdd4fe4a60a",
+      "sports_league_primary": "c0e347af793dbb80156abdac521d165162c40930addb19ce8692b10130de6d6d",
+      "support_tickets_hidden": "02499003e3302e6b38abd5e954d8f569a056b364e3684a349361939af9763ad7",
+      "support_tickets_primary": "23c7009e4afb51f1b69f018cf9045135fc17ca9f426f089fd0975be1b1db61f6",
+      "university_enrollments_hidden": "3c3ecb4b71073eaa2a7fdb26490f22df0aca673fb16d2ca11b8298feff212c22",
+      "university_enrollments_primary": "b42895d3f72531e4ba4b7896085567f8498c0eb9521340bbbf0c5036cae06142"
+    },
+    "device": "cpu",
+    "experiment": "EXP-011",
+    "frozen_commit": "3adfdf3",
+    "frozen_hashes": {
+      "artifacts/schemas.json": "669b22df51da3ea39645f79a5ba3c370dab533e8702509e268a7f1063c914181",
+      "artifacts/test.jsonl": "f88b3f1ce3db4740c6c0b1c7b01faec3d823c044c3f0696b1f8665fdd1d8cee7",
+      "src/onb_swarm/semantic_sql.py": "cd3ae7be4491dcba86acdbe21dbffe2591a3e22213edda529b35064fc95044b6"
+    },
+    "kaggle_gpu_used": 0,
+    "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+    "max_tokens_single": 160,
+    "modal_spend_usd": 0.0,
+    "model_gguf": "/home/vm/.cache/exp010_blood/models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "model_gguf_bytes": 1117320768,
+    "model_gguf_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "n_ctx": 4096,
+    "not_label": "unconstrained Text-to-SQL",
+    "retry_max": 2,
+    "retry_temperature": 0.3,
+    "runtime": "/home/vm/repositories/open-neural-bus.cpp/build/onb-server",
+    "runtime_sha256": "aba3ce241add8f14c414c5c1394d971e6f4064e534ba463c158365d374d96795",
+    "seed": 42,
+    "split": "test",
+    "temperature_single": 0.0,
+    "threads": 8,
+    "zero_lora": true
+  },
+  "non_lexical_combined": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 36
+      },
+      "correct": 20,
+      "ex_percent": 22.22,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 72.14,
+      "mean_wall_s_per_task": 8.718,
+      "n": 90,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 37,
+        "1.00": 53
+      },
+      "silent_error_count": 33,
+      "silent_error_share_of_wrong_percent": 47.14,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 53,
+        "runtime_error": 36
+      },
+      "wilson_95_ci_percent": [
+        14.87,
+        31.85
+      ]
+    },
+    "B_queryir": {
+      "blame_code_counts": {
+        "ambiguous_join_path": 1,
+        "empty_result": 7,
+        "missing_numeric_value": 3,
+        "redundant_dimension_with_equality_filter": 2
+      },
+      "correct": 57,
+      "ex_percent": 63.33,
+      "lint_error_count": 5,
+      "lint_error_ex0_catch_count": 5,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 45.21,
+      "mean_wall_s_per_task": 16.171,
+      "n": 90,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 1,
+        "0.60": 12,
+        "1.00": 77
+      },
+      "silent_error_count": 20,
+      "silent_error_share_of_wrong_percent": 60.61,
+      "status_counts": {
+        "compile_error": 1,
+        "empty_result": 7,
+        "lint_error": 5,
+        "ok": 77
+      },
+      "wilson_95_ci_percent": [
+        53.02,
+        72.55
+      ]
+    },
+    "C_queryir_guard": {
+      "blame_code_counts": {
+        "empty_result": 6,
+        "redundant_dimension_with_equality_filter": 1
+      },
+      "correct": 59,
+      "ex_percent": 65.56,
+      "lint_error_count": 1,
+      "lint_error_ex0_catch_count": 1,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 61.36,
+      "mean_wall_s_per_task": 20.701,
+      "n": 90,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 7,
+        "1.00": 83
+      },
+      "silent_error_count": 24,
+      "silent_error_share_of_wrong_percent": 77.42,
+      "status_counts": {
+        "empty_result": 6,
+        "lint_error": 1,
+        "ok": 83
+      },
+      "wilson_95_ci_percent": [
+        55.28,
+        74.55
+      ]
+    },
+    "R_regex": {
+      "blame_code_counts": {
+        "ambiguous_join_path": 2,
+        "empty_result": 2,
+        "missing_metrics": 26,
+        "missing_numeric_value": 13,
+        "missing_quoted_value": 1,
+        "redundant_dimension_with_equality_filter": 7
+      },
+      "correct": 9,
+      "ex_percent": 10.0,
+      "lint_error_count": 20,
+      "lint_error_ex0_catch_count": 17,
+      "lint_error_ex1_fp_count": 3,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.002,
+      "n": 90,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 28,
+        "0.60": 22,
+        "1.00": 40
+      },
+      "silent_error_count": 34,
+      "silent_error_share_of_wrong_percent": 41.98,
+      "status_counts": {
+        "compile_error": 2,
+        "empty_result": 2,
+        "lint_error": 20,
+        "ok": 40,
+        "semantic_error": 26
+      },
+      "wilson_95_ci_percent": [
+        5.35,
+        17.92
+      ]
+    }
+  },
+  "overall": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 48
+      },
+      "correct": 27,
+      "ex_percent": 22.5,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 66.81,
+      "mean_wall_s_per_task": 8.49,
+      "n": 120,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 49,
+        "1.00": 71
+      },
+      "silent_error_count": 44,
+      "silent_error_share_of_wrong_percent": 47.31,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 71,
+        "runtime_error": 48
+      },
+      "wilson_95_ci_percent": [
+        15.95,
+        30.76
+      ]
+    },
+    "B_queryir": {
+      "blame_code_counts": {
+        "ambiguous_join_path": 1,
+        "empty_result": 7,
+        "missing_numeric_value": 3,
+        "redundant_dimension_with_equality_filter": 2
+      },
+      "correct": 87,
+      "ex_percent": 72.5,
+      "lint_error_count": 5,
+      "lint_error_ex0_catch_count": 5,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 41.25,
+      "mean_wall_s_per_task": 15.753,
+      "n": 120,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 1,
+        "0.60": 12,
+        "1.00": 107
+      },
+      "silent_error_count": 20,
+      "silent_error_share_of_wrong_percent": 60.61,
+      "status_counts": {
+        "compile_error": 1,
+        "empty_result": 7,
+        "lint_error": 5,
+        "ok": 107
+      },
+      "wilson_95_ci_percent": [
+        63.91,
+        79.7
+      ]
+    },
+    "C_queryir_guard": {
+      "blame_code_counts": {
+        "empty_result": 6,
+        "redundant_dimension_with_equality_filter": 1
+      },
+      "correct": 89,
+      "ex_percent": 74.17,
+      "lint_error_count": 1,
+      "lint_error_ex0_catch_count": 1,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 53.36,
+      "mean_wall_s_per_task": 19.151,
+      "n": 120,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 7,
+        "1.00": 113
+      },
+      "silent_error_count": 24,
+      "silent_error_share_of_wrong_percent": 77.42,
+      "status_counts": {
+        "empty_result": 6,
+        "lint_error": 1,
+        "ok": 113
+      },
+      "wilson_95_ci_percent": [
+        65.67,
+        81.16
+      ]
+    },
+    "R_regex": {
+      "blame_code_counts": {
+        "ambiguous_join_path": 2,
+        "empty_result": 2,
+        "missing_metrics": 26,
+        "missing_numeric_value": 13,
+        "missing_quoted_value": 1,
+        "redundant_dimension_with_equality_filter": 7
+      },
+      "correct": 39,
+      "ex_percent": 32.5,
+      "lint_error_count": 20,
+      "lint_error_ex0_catch_count": 17,
+      "lint_error_ex1_fp_count": 3,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.003,
+      "n": 120,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 28,
+        "0.60": 22,
+        "1.00": 70
+      },
+      "silent_error_count": 34,
+      "silent_error_share_of_wrong_percent": 41.98,
+      "status_counts": {
+        "compile_error": 2,
+        "empty_result": 2,
+        "lint_error": 20,
+        "ok": 70,
+        "semantic_error": 26
+      },
+      "wilson_95_ci_percent": [
+        24.78,
+        41.31
+      ]
+    }
+  },
+  "perturbation_consistency": {
+    "by_arm": {
+      "A_raw_sql": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 0
+      },
+      "B_queryir": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 0
+      },
+      "C_queryir_guard": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 0
+      },
+      "R_regex": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 0
+      }
+    },
+    "by_kind": {},
+    "pairs_total": 0
+  },
+  "phase": 1,
+  "qualitative_examples": {
+    "arm_c_win_over_b": {
+      "A_ex_hidden": 0,
+      "A_sql": "SELECT SUM(T1.headcount_target) AS total_employee_count\nFROM departments AS T1\nJOIN locations AS T2 ON T1.location_id = T2.id\nWHERE T1.department_name != 'Finance' AND T2.city = 'Berlin'",
+      "B_blame_ids": [
+        "redundant_dimension_with_equality_filter:location_city"
+      ],
+      "B_ex_hidden": 0,
+      "B_ir": {
+        "dimensions": [
+          "department_name",
+          "location_city"
+        ],
+        "filters": [
+          {
+            "field": "department_name",
+            "op": "!=",
+            "value": "Finance"
+          },
+          {
+            "field": "location_city",
+            "op": "=",
+            "value": "Berlin"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_employee_count"
+        ],
+        "order_by": []
+      },
+      "B_rank": 0.6,
+      "B_sql": "SELECT \"departments\".\"department_name\" AS \"department_name\", \"locations\".\"city\" AS \"location_city\", COUNT(DISTINCT \"employees\".id) AS \"total_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" JOIN \"locations\" ON \"departments\".\"location_id\" = \"locations\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' AND \"locations\".\"city\" = 'Berlin' GROUP BY \"departments\".\"department_name\", \"locations\".\"city\"",
+      "C_duplicate_patch_attempts": 0,
+      "C_ex_hidden": 1,
+      "C_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "department_name",
+            "op": "!=",
+            "value": "Finance"
+          },
+          {
+            "field": "location_city",
+            "op": "=",
+            "value": "Berlin"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_employee_count"
+        ],
+        "order_by": []
+      },
+      "C_rank": 1.0,
+      "C_retry_calls": 1,
+      "C_rollbacks_fired": 0,
+      "C_selected_attempt": 1,
+      "C_sql": "SELECT COUNT(DISTINCT \"employees\".id) AS \"total_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" JOIN \"locations\" ON \"departments\".\"location_id\" = \"locations\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' AND \"locations\".\"city\" = 'Berlin'",
+      "R_ex_hidden": 0,
+      "R_sql": "SELECT \"departments\".\"department_name\" AS \"department_name\", \"locations\".\"city\" AS \"location_city\", COUNT(DISTINCT \"employees\".id) AS \"total_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" JOIN \"locations\" ON \"departments\".\"location_id\" = \"locations\".\"id\" WHERE \"locations\".\"city\" = 'Berlin' AND \"departments\".\"department_name\" != 'Finance' GROUP BY \"departments\".\"department_name\", \"locations\".\"city\"",
+      "gold_sql": "SELECT COUNT(DISTINCT \"employees\".id) AS \"total_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" JOIN \"locations\" ON \"departments\".\"location_id\" = \"locations\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' AND \"locations\".\"city\" = 'Berlin'",
+      "id": "test_016",
+      "question": "What is total_employee_count for department_name not equal to 'Finance' and location_city Berlin?",
+      "schema": "projects_hr",
+      "slice": "negation_and_distractor"
+    },
+    "non_lexical_win_over_r_and_a": {
+      "A_ex_hidden": 0,
+      "A_sql": "SELECT role_level, COUNT(*) AS active_employee_count\nFROM employees\nWHERE status = 'active'\nAND department_name != 'Finance'\nGROUP BY role_level\nORDER BY active_employee_count DESC\nLIMIT 10",
+      "B_blame_ids": [],
+      "B_ex_hidden": 1,
+      "B_ir": {
+        "dimensions": [
+          "role_level"
+        ],
+        "filters": [
+          {
+            "field": "department_name",
+            "op": "!=",
+            "value": "Finance"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_employee_count"
+        ],
+        "order_by": []
+      },
+      "B_rank": 1.0,
+      "B_sql": "SELECT \"employees\".\"role_level\" AS \"role_level\", COUNT(DISTINCT CASE WHEN \"employees\".status = 'active' THEN \"employees\".id ELSE NULL END) AS \"active_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' GROUP BY \"employees\".\"role_level\"",
+      "C_duplicate_patch_attempts": 0,
+      "C_ex_hidden": 1,
+      "C_ir": {
+        "dimensions": [
+          "role_level"
+        ],
+        "filters": [
+          {
+            "field": "department_name",
+            "op": "!=",
+            "value": "Finance"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_employee_count"
+        ],
+        "order_by": []
+      },
+      "C_rank": 1.0,
+      "C_retry_calls": 0,
+      "C_rollbacks_fired": 0,
+      "C_selected_attempt": 0,
+      "C_sql": "SELECT \"employees\".\"role_level\" AS \"role_level\", COUNT(DISTINCT CASE WHEN \"employees\".status = 'active' THEN \"employees\".id ELSE NULL END) AS \"active_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' GROUP BY \"employees\".\"role_level\"",
+      "R_ex_hidden": 0,
+      "R_sql": "SELECT \"departments\".\"department_name\" AS \"department_name\", \"employees\".\"role_level\" AS \"role_level\", COUNT(DISTINCT CASE WHEN \"employees\".status = 'active' THEN \"employees\".id ELSE NULL END) AS \"active_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' GROUP BY \"departments\".\"department_name\", \"employees\".\"role_level\"",
+      "gold_sql": "SELECT \"employees\".\"role_level\" AS \"role_level\", COUNT(DISTINCT CASE WHEN \"employees\".status = 'active' THEN \"employees\".id ELSE NULL END) AS \"active_employee_count\" FROM \"employees\" JOIN \"departments\" ON \"employees\".\"department_id\" = \"departments\".\"id\" WHERE \"departments\".\"department_name\" != 'Finance' GROUP BY \"employees\".\"role_level\"",
+      "id": "test_015",
+      "question": "What is active_employee_count by role_level excluding department_name 'Finance'?",
+      "schema": "projects_hr",
+      "slice": "negation_and_distractor"
+    },
+    "remaining_silent_failure": {
+      "A_ex_hidden": 0,
+      "A_sql": "SELECT SUM(cargo_items.declared_value) AS total_cargo_value, cargo_items.cargo_type\nFROM cargo_items\nJOIN voyages ON cargo_items.voyage_id = voyages.id\nJOIN vessels ON voyages.vessel_id = vessels.id\nJOIN ports ON voyages.origin_port_id = ports.id\nWHERE ports.country = 'Germany'\nGROUP BY cargo_items.cargo_type\nORDER BY total_cargo_value DESC\nLIMIT 1",
+      "B_blame_ids": [],
+      "B_ex_hidden": 0,
+      "B_ir": {
+        "dimensions": [
+          "cargo_type",
+          "port_country"
+        ],
+        "filters": [
+          {
+            "field": "port_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_cargo_value"
+        ],
+        "order_by": []
+      },
+      "B_rank": 1.0,
+      "B_sql": "SELECT \"cargo_items\".\"cargo_type\" AS \"cargo_type\", \"ports\".\"country\" AS \"port_country\", SUM(\"cargo_items\".declared_value) AS \"total_cargo_value\" FROM \"cargo_items\" JOIN \"voyages\" ON \"cargo_items\".\"voyage_id\" = \"voyages\".\"id\" JOIN \"ports\" ON \"voyages\".\"origin_port_id\" = \"ports\".\"id\" WHERE \"ports\".\"country\" = 'Germany' GROUP BY \"cargo_items\".\"cargo_type\", \"ports\".\"country\"",
+      "C_duplicate_patch_attempts": 0,
+      "C_ex_hidden": 0,
+      "C_ir": {
+        "dimensions": [
+          "cargo_type",
+          "port_country"
+        ],
+        "filters": [
+          {
+            "field": "port_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_cargo_value"
+        ],
+        "order_by": []
+      },
+      "C_rank": 1.0,
+      "C_retry_calls": 0,
+      "C_rollbacks_fired": 0,
+      "C_selected_attempt": 0,
+      "C_sql": "SELECT \"cargo_items\".\"cargo_type\" AS \"cargo_type\", \"ports\".\"country\" AS \"port_country\", SUM(\"cargo_items\".declared_value) AS \"total_cargo_value\" FROM \"cargo_items\" JOIN \"voyages\" ON \"cargo_items\".\"voyage_id\" = \"voyages\".\"id\" JOIN \"ports\" ON \"voyages\".\"origin_port_id\" = \"ports\".\"id\" WHERE \"ports\".\"country\" = 'Germany' GROUP BY \"cargo_items\".\"cargo_type\", \"ports\".\"country\"",
+      "R_ex_hidden": 0,
+      "R_sql": "SELECT \"ports\".\"country\" AS \"port_country\", \"cargo_items\".\"cargo_type\" AS \"cargo_type\", SUM(\"cargo_items\".declared_value) AS \"total_cargo_value\" FROM \"cargo_items\" JOIN \"voyages\" ON \"cargo_items\".\"voyage_id\" = \"voyages\".\"id\" JOIN \"ports\" ON \"voyages\".\"origin_port_id\" = \"ports\".\"id\" JOIN \"vessels\" ON \"voyages\".\"vessel_id\" = \"vessels\".\"id\" WHERE \"vessels\".\"flag_country\" = 'Germany' AND \"ports\".\"country\" = 'Germany' GROUP BY \"ports\".\"country\", \"cargo_items\".\"cargo_type\"",
+      "gold_sql": "SELECT \"cargo_items\".\"cargo_type\" AS \"cargo_type\", SUM(\"cargo_items\".declared_value) AS \"total_cargo_value\" FROM \"cargo_items\" JOIN \"voyages\" ON \"cargo_items\".\"voyage_id\" = \"voyages\".\"id\" JOIN \"ports\" ON \"voyages\".\"origin_port_id\" = \"ports\".\"id\" WHERE \"ports\".\"country\" = 'Germany' GROUP BY \"cargo_items\".\"cargo_type\"",
+      "id": "test_042",
+      "question": "What is total_cargo_value by cargo_type for port_country Germany?",
+      "schema": "logistics_cargo",
+      "slice": "composite_multihop"
+    }
+  },
+  "split": "test",
+  "started_utc": "2026-12-28T10:11:15Z",
+  "wall_s_total": 3320.582
+}
