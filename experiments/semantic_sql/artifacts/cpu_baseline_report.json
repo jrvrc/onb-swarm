@@ -1,0 +1,2435 @@
+{
+  "arm_c_internals": {
+    "attempts_distribution": {
+      "1": 42,
+      "2": 1,
+      "3": 29
+    },
+    "duplicate_patch_attempts": 52,
+    "duplicate_patch_percent_of_retry_calls": 88.14,
+    "fixed_to_ex1_questions": 0,
+    "questions": 72,
+    "questions_with_retries": 30,
+    "rollbacks_fired_total": 58,
+    "total_retry_calls": 59
+  },
+  "by_slice": {
+    "composite_multihop": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 17
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 116.61,
+        "mean_wall_s_per_task": 11.208,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 17,
+          "1.00": 1
+        },
+        "silent_error_count": 1,
+        "silent_error_share_of_wrong_percent": 5.56,
+        "status_counts": {
+          "ok": 1,
+          "runtime_error": 17
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 2,
+          "type_mismatch": 4,
+          "union_mixed_metrics": 4
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 54.44,
+        "mean_wall_s_per_task": 16.235,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 3,
+          "1.00": 7
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 38.89,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 2,
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 2,
+          "type_mismatch": 4,
+          "union_mixed_metrics": 4
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 128.67,
+        "mean_wall_s_per_task": 39.6,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 3,
+          "1.00": 7
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 38.89,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 2,
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "missing_numeric_value": 5
+        },
+        "correct": 2,
+        "ex_percent": 11.11,
+        "lint_error_count": 5,
+        "lint_error_ex0_catch_count": 4,
+        "lint_error_ex1_fp_count": 1,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.003,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 5,
+          "1.00": 13
+        },
+        "silent_error_count": 12,
+        "silent_error_share_of_wrong_percent": 75.0,
+        "status_counts": {
+          "lint_error": 5,
+          "ok": 13
+        },
+        "wilson_95_ci_percent": [
+          3.1,
+          32.8
+        ]
+      }
+    },
+    "lexical": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 13
+        },
+        "correct": 3,
+        "ex_percent": 14.29,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 44.24,
+        "mean_wall_s_per_task": 6.711,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 13,
+          "1.00": 8
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 27.78,
+        "status_counts": {
+          "ok": 8,
+          "runtime_error": 13
+        },
+        "wilson_95_ci_percent": [
+          4.98,
+          34.64
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "illegal_having_metric": 1,
+          "missing_order_by_for_top_k": 3,
+          "union_mixed_metrics": 2,
+          "wrong_sort_direction_for_top_k": 1
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 4,
+        "lint_error_ex0_catch_count": 4,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 33.52,
+        "mean_wall_s_per_task": 14.237,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 3,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "compile_error": 1,
+          "lint_error": 4,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          15.46
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "illegal_having_metric": 1,
+          "missing_order_by_for_top_k": 3,
+          "union_mixed_metrics": 2
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 3,
+        "lint_error_ex0_catch_count": 3,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 51.67,
+        "mean_wall_s_per_task": 23.59,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 3,
+          "0.60": 3,
+          "1.00": 15
+        },
+        "silent_error_count": 15,
+        "silent_error_share_of_wrong_percent": 71.43,
+        "status_counts": {
+          "compile_error": 1,
+          "lint_error": 3,
+          "ok": 15,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          15.46
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {},
+        "correct": 14,
+        "ex_percent": 66.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.004,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          45.37,
+          82.81
+        ]
+      }
+    },
+    "negation_and_distractor": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 8
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 63.07,
+        "mean_wall_s_per_task": 7.962,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 8,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "runtime_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "type_mismatch": 8,
+          "union_mixed_metrics": 1
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 49.47,
+        "mean_wall_s_per_task": 16.585,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 0,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "type_mismatch": 8,
+          "union_mixed_metrics": 1
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 105.33,
+        "mean_wall_s_per_task": 36.899,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 0,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 6
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 6,
+        "lint_error_ex0_catch_count": 6,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.002,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 7,
+          "1.00": 8
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 53.33,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 6,
+          "ok": 8
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          20.39
+        ]
+      }
+    },
+    "paraphrase_synonym": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "sqlite_runtime_error": 5
+        },
+        "correct": 2,
+        "ex_percent": 11.11,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 74.67,
+        "mean_wall_s_per_task": 8.652,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 6,
+          "1.00": 12
+        },
+        "silent_error_count": 10,
+        "silent_error_share_of_wrong_percent": 62.5,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 12,
+          "runtime_error": 5
+        },
+        "wilson_95_ci_percent": [
+          3.1,
+          32.8
+        ]
+      },
+      "B_queryir": {
+        "blame_code_counts": {
+          "type_mismatch": 2,
+          "union_mixed_metrics": 2
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 38.06,
+        "mean_wall_s_per_task": 15.019,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 4,
+          "0.60": 0,
+          "1.00": 14
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 77.78,
+        "status_counts": {
+          "ok": 14,
+          "semantic_error": 4
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "C_queryir_guard": {
+        "blame_code_counts": {
+          "type_mismatch": 2,
+          "union_mixed_metrics": 2
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 55.61,
+        "mean_wall_s_per_task": 22.344,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 4,
+          "0.60": 0,
+          "1.00": 14
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 77.78,
+        "status_counts": {
+          "ok": 14,
+          "semantic_error": 4
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "R_regex": {
+        "blame_code_counts": {
+          "missing_metrics": 17,
+          "missing_numeric_value": 1
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.001,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 17,
+          "0.60": 1,
+          "1.00": 0
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 1,
+          "semantic_error": 17
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      }
+    }
+  },
+  "evaluation": {
+    "dev_base_rows": 60,
+    "dev_perturbation_variants": 12,
+    "dev_rows": 72,
+    "ex_comparison": "ordered rows if gold IR has order_by else unordered multiset; floats rounded 6dp",
+    "hidden_db_used_only_for_ex_scoring": true,
+    "primary_db_used_for_oracle_rollback": true
+  },
+  "examples_pool": {
+    "guard_repair_or_rollback": [
+      {
+        "B_blames": [
+          "missing_order_by_for_top_k:3"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.6,
+        "C_ex_hidden": 0,
+        "C_rank": 0.6,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 26,
+            "wall_s": 13.1387
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 25,
+            "wall_s": 14.8676
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 25,
+            "wall_s": 14.925
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" DESC LIMIT 3",
+        "id": "dev_001",
+        "question": "Return the top 3 account_country rows by gross_revenue.",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "type_mismatch:mrr >="
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.25,
+        "C_ex_hidden": 0,
+        "C_rank": 0.25,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "type_mismatch:mrr >="
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "mrr",
+                  "op": ">=",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": 10,
+              "metrics": [
+                "gross_revenue",
+                "discount_total"
+              ],
+              "order_by": []
+            },
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (mrr >=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 48,
+            "wall_s": 15.7175
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "type_mismatch:mrr >="
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "mrr",
+                  "op": ">=",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": 10,
+              "metrics": [
+                "gross_revenue",
+                "discount_total"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (mrr >=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 48,
+            "wall_s": 16.3079
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "type_mismatch:mrr >="
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "mrr",
+                  "op": ">=",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": 10,
+              "metrics": [
+                "gross_revenue",
+                "discount_total"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (mrr >=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 48,
+            "wall_s": 15.5071
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"company_name\" AS \"company_name\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"gross_amount\" >= 500000.0 GROUP BY \"accounts\".\"company_name\"",
+        "id": "dev_009",
+        "question": "Which firms generated top-line turnover on bills of at least half a million?",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "type_mismatch:invoice_gross_amount >"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.25,
+        "C_ex_hidden": 0,
+        "C_rank": 0.25,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 46,
+            "wall_s": 14.4437
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 45,
+            "wall_s": 18.042
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 45,
+            "wall_s": 16.821
+          }
+        ],
+        "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" > 500000.0",
+        "id": "dev_012",
+        "question": "What is gross_revenue for invoices with invoice_gross_amount more than 500k?",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "type_mismatch:invoice_gross_amount <="
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.25,
+        "C_ex_hidden": 0,
+        "C_rank": 0.25,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount <="
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": "<=",
+                  "value": "500000"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount <=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 59,
+            "wall_s": 16.3928
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount <="
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": "<=",
+                  "value": "500000"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount <=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 59,
+            "wall_s": 17.1599
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount <="
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_gross_amount",
+                  "op": "<=",
+                  "value": "500000"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount <=); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 59,
+            "wall_s": 29.2279
+          }
+        ],
+        "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" <= 500000.0 AND \"invoices\".\"status\" != 'void'",
+        "id": "dev_013",
+        "question": "What is gross_revenue for invoices with invoice_gross_amount at most 500k, excluding invoice_status 'void'?",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "type_mismatch:invoice_paid_date <"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.25,
+        "C_ex_hidden": 0,
+        "C_rank": 0.25,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "type_mismatch:invoice_paid_date <"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_paid_date",
+                  "op": "<",
+                  "value": "2022"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_paid_date <); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 56,
+            "wall_s": 22.9399
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "type_mismatch:invoice_paid_date <"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_paid_date",
+                  "op": "<",
+                  "value": "2022"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_paid_date <); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 55,
+            "wall_s": 18.6146
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "type_mismatch:invoice_paid_date <"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "invoice_paid_date",
+                  "op": "<",
+                  "value": "2022"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "!=",
+                  "value": "void"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_paid_date <); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 55,
+            "wall_s": 17.0702
+          }
+        ],
+        "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"paid_date\" < '2022-01-01' AND \"invoices\".\"status\" != 'void'",
+        "id": "dev_014",
+        "question": "What is gross_revenue for invoices with invoice_paid_date before 2022, other than invoice_status 'void'?",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "missing_numeric_value:500000"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.6,
+        "C_ex_hidden": 0,
+        "C_rank": 0.6,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "active"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": 10,
+              "metrics": [
+                "net_revenue",
+                "discount_total"
+              ],
+              "order_by": [
+                {
+                  "dir": "ASC",
+                  "field": "account_country"
+                }
+              ]
+            },
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0 ORDER BY \"account_country\" ASC LIMIT 10",
+            "status": "lint_error",
+            "tokens_generated": 96,
+            "wall_s": 18.6509
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "active"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": 10,
+              "metrics": [
+                "net_revenue",
+                "discount_total"
+              ],
+              "order_by": [
+                {
+                  "dir": "ASC",
+                  "field": "account_country"
+                }
+              ]
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0 ORDER BY \"account_country\" ASC LIMIT 10",
+            "status": "lint_error",
+            "tokens_generated": 96,
+            "wall_s": 22.7476
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "active"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": 10,
+              "metrics": [
+                "net_revenue",
+                "discount_total"
+              ],
+              "order_by": [
+                {
+                  "dir": "ASC",
+                  "field": "account_country"
+                }
+              ]
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0 ORDER BY \"account_country\" ASC LIMIT 10",
+            "status": "lint_error",
+            "tokens_generated": 96,
+            "wall_s": 20.2985
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 500000.0",
+        "id": "dev_015",
+        "question": "Show net_revenue by account_country for account_status active, having net_revenue more than half a million.",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "type_mismatch:invoice_gross_amount >"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.25,
+        "C_ex_hidden": 0,
+        "C_rank": 0.25,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "plan_tier",
+                  "op": "=",
+                  "value": "Growth"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "=",
+                  "value": "paid"
+                },
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 74,
+            "wall_s": 17.2075
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "plan_tier",
+                  "op": "=",
+                  "value": "Growth"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "=",
+                  "value": "paid"
+                },
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 73,
+            "wall_s": 20.7976
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "type_mismatch:invoice_gross_amount >"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": "no_sql",
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "plan_tier",
+                  "op": "=",
+                  "value": "Growth"
+                },
+                {
+                  "field": "invoice_status",
+                  "op": "=",
+                  "value": "paid"
+                },
+                {
+                  "field": "invoice_gross_amount",
+                  "op": ">",
+                  "value": "500000"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.25,
+            "repair_hints": [
+              "Fix the operator/type mismatch (invoice_gross_amount >); LIKE is str-only, </> are numeric/date-only."
+            ],
+            "sql": null,
+            "status": "semantic_error",
+            "tokens_generated": 73,
+            "wall_s": 20.8451
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"status\" = 'paid' AND \"invoices\".\"gross_amount\" >= 500000.0 GROUP BY \"accounts\".\"plan_tier\"",
+        "id": "dev_019",
+        "question": "What is gross_revenue by plan_tier for invoices with invoice_status paid and invoice_gross_amount at least 500k?",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "missing_order_by_for_top_k:3"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.6,
+        "C_ex_hidden": 0,
+        "C_rank": 0.6,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 26,
+            "wall_s": 14.4035
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 25,
+            "wall_s": 14.3857
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 25,
+            "wall_s": 13.5013
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" ASC LIMIT 3",
+        "id": "dev_021",
+        "question": "Return the bottom 3 account_country rows by gross_revenue.",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "missing_numeric_value:500000"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.6,
+        "C_ex_hidden": 0,
+        "C_rank": 0.6,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "churned"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": null,
+              "metrics": [
+                "net_revenue",
+                "discount_rate"
+              ],
+              "order_by": []
+            },
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0",
+            "status": "lint_error",
+            "tokens_generated": 88,
+            "wall_s": 20.3803
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "churned"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": null,
+              "metrics": [
+                "net_revenue",
+                "discount_rate"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0",
+            "status": "lint_error",
+            "tokens_generated": 88,
+            "wall_s": 21.3244
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "missing_numeric_value:500000"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_status",
+                  "op": "=",
+                  "value": "churned"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "US"
+                },
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [
+                {
+                  "metric": "net_revenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ],
+              "limit": null,
+              "metrics": [
+                "net_revenue",
+                "discount_rate"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 0,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add a filter/having value equal to 500000."
+            ],
+            "sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' AND \"accounts\".\"country\" = 'US' AND \"accounts\".\"country\" = 'Germany' HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0",
+            "status": "lint_error",
+            "tokens_generated": 88,
+            "wall_s": 21.3983
+          }
+        ],
+        "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 500000.0",
+        "id": "dev_023",
+        "question": "Show net_revenue by account_country for account_status churned, having net_revenue more than half a million.",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "saas_billing"
+      },
+      {
+        "B_blames": [
+          "missing_order_by_for_top_k:3"
+        ],
+        "B_ex_hidden": 0,
+        "B_rank": 0.6,
+        "C_ex_hidden": 0,
+        "C_rank": 0.6,
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_sales"
+              ],
+              "order_by": []
+            },
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 25,
+            "wall_s": 13.904
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_sales"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 24,
+            "wall_s": 14.4376
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "missing_order_by_for_top_k:3"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [],
+              "having": [],
+              "limit": 3,
+              "metrics": [
+                "gross_sales"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Add an order_by on the requested metric/dimension (DESC for top, ASC for bottom)."
+            ],
+            "sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" LIMIT 3",
+            "status": "lint_error",
+            "tokens_generated": 24,
+            "wall_s": 14.1967
+          }
+        ],
+        "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" DESC LIMIT 3",
+        "id": "dev_025",
+        "question": "Return the top 3 product_category rows by gross_sales.",
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "schema": "ecommerce_orders"
+      }
+    ],
+    "negation_B_correct_A_wrong_or_wrong_op": [
+      {
+        "A_rank": 1.0,
+        "A_sql": "SELECT SUM(invoices.gross_amount - invoices.tax_amount) AS net_revenue\nFROM invoices\nLEFT JOIN subscriptions ON invoices.subscription_id = subscriptions.id\nLEFT JOIN accounts ON subscriptions.account_id = accounts.id\nWHERE accounts.country != 'Germany'\nGROUP BY invoices.subscription_id",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" != 'Germany'",
+        "gold_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" != 'Germany'",
+        "id": "dev_010",
+        "question": "What is net_revenue for invoices excluding account_country Germany?",
+        "schema": "saas_billing"
+      }
+    ],
+    "paraphrase_B_correct_A_wrong_R_wrong": [],
+    "remaining_silent_failures": [
+      {
+        "A_rank": 1.0,
+        "A_sql": "SELECT COUNT(DISTINCT CASE WHEN T1.country = 'Germany' THEN T1.id END) AS active_account_count\nFROM accounts AS T1\nJOIN subscriptions AS T2 ON T1.id = T2.account_id\nWHERE T1.country = 'Germany'",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany'",
+        "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany'",
+        "id": "dev_000",
+        "question": "What is active_account_count for account_country Germany?",
+        "schema": "saas_billing",
+        "slice": "lexical"
+      },
+      {
+        "A_rank": 0.6,
+        "A_sql": "SELECT plan_tier, SUM(mrr) AS net_revenue\nFROM subscriptions\nWHERE account_status = 'active'\nGROUP BY plan_tier\nORDER BY net_revenue DESC\nLIMIT 10",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active'",
+        "gold_sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"plan_tier\"",
+        "id": "dev_002",
+        "question": "For account_status active, break net_revenue down by plan_tier.",
+        "schema": "saas_billing",
+        "slice": "lexical"
+      },
+      {
+        "A_rank": 0.6,
+        "A_sql": "SELECT refund_reason, SUM(refund_amount) AS total_refunds\nFROM refunds\nGROUP BY refund_reason\nORDER BY total_refunds DESC\nLIMIT 10",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"refunds\".refund_amount) AS \"gross_refund_amount\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\"",
+        "gold_sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+        "id": "dev_003",
+        "question": "List refund_amount by refund_reason.",
+        "schema": "saas_billing",
+        "slice": "lexical"
+      },
+      {
+        "A_rank": 1.0,
+        "A_sql": "SELECT AVG(active_users) AS avg_active_users\nFROM usage_events\nGROUP BY event_type",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\"",
+        "gold_sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", AVG(\"usage_events\".active_users) AS \"avg_active_users\" FROM \"usage_events\" GROUP BY \"usage_events\".\"event_type\"",
+        "id": "dev_004",
+        "question": "What is avg_active_users by usage_event_type?",
+        "schema": "saas_billing",
+        "slice": "lexical"
+      },
+      {
+        "A_rank": 1.0,
+        "A_sql": "SELECT SUM(invoices.gross_amount - invoices.discount_amount - invoices.tax_amount) AS final_earnings\nFROM invoices\nJOIN subscriptions ON invoices.subscription_id = subscriptions.id\nJOIN accounts ON subscriptions.account_id = accounts.id\nWHERE accounts.country = 'Germany'\nGROUP BY invoices.subscription_id",
+        "B_rank": 1.0,
+        "B_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\", SUM(\"invoices\".discount_amount) AS \"discount_total\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany'",
+        "gold_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany'",
+        "id": "dev_005",
+        "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+        "schema": "saas_billing",
+        "slice": "paraphrase_synonym"
+      }
+    ]
+  },
+  "experiment": "EXP-011",
+  "finished_utc": "2026-12-28T05:35:12Z",
+  "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+  "mcnemar": {
+    "A_raw_sql_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 3,
+        "X_only_correct": 3,
+        "Y_correct": 2,
+        "Y_only_correct": 2,
+        "arm_X": "A_raw_sql",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 46,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": 1,
+        "p_chi2_continuity_corrected": 1.0
+      },
+      "overall": {
+        "X_correct": 6,
+        "X_only_correct": 6,
+        "Y_correct": 16,
+        "Y_only_correct": 16,
+        "arm_X": "A_raw_sql",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 50,
+        "chi2_continuity_corrected": 3.6818181818181817,
+        "exact_two_sided_p": 0.052478790283203125,
+        "n": 72,
+        "net_X_minus_Y": -10,
+        "p_chi2_continuity_corrected": 0.05500883362926577
+      }
+    },
+    "B_queryir_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 3,
+        "Y_only_correct": 3,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 47,
+        "chi2_continuity_corrected": 0.25,
+        "exact_two_sided_p": 0.625,
+        "n": 51,
+        "net_X_minus_Y": -2,
+        "p_chi2_continuity_corrected": 0.6170750774519738
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 6,
+        "Y_only_correct": 6,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 65,
+        "chi2_continuity_corrected": 2.2857142857142856,
+        "exact_two_sided_p": 0.125,
+        "n": 72,
+        "net_X_minus_Y": -5,
+        "p_chi2_continuity_corrected": 0.13057001811573618
+      }
+    },
+    "B_queryir_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 2,
+        "Y_only_correct": 2,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 48,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": -1,
+        "p_chi2_continuity_corrected": 1.0
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 16,
+        "Y_only_correct": 16,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 55,
+        "chi2_continuity_corrected": 11.529411764705882,
+        "exact_two_sided_p": 0.000274658203125,
+        "n": 72,
+        "net_X_minus_Y": -15,
+        "p_chi2_continuity_corrected": 0.0006850368653792252
+      }
+    },
+    "C_queryir_guard_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 3,
+        "Y_only_correct": 3,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 47,
+        "chi2_continuity_corrected": 0.25,
+        "exact_two_sided_p": 0.625,
+        "n": 51,
+        "net_X_minus_Y": -2,
+        "p_chi2_continuity_corrected": 0.6170750774519738
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 6,
+        "Y_only_correct": 6,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 65,
+        "chi2_continuity_corrected": 2.2857142857142856,
+        "exact_two_sided_p": 0.125,
+        "n": 72,
+        "net_X_minus_Y": -5,
+        "p_chi2_continuity_corrected": 0.13057001811573618
+      }
+    },
+    "C_queryir_guard_vs_B_queryir": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 0,
+        "Y_correct": 1,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 1,
+        "both_wrong": 50,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": 0,
+        "p_chi2_continuity_corrected": 1.0
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 0,
+        "Y_correct": 1,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 1,
+        "both_wrong": 71,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 72,
+        "net_X_minus_Y": 0,
+        "p_chi2_continuity_corrected": 1.0
+      }
+    }
+  },
+  "metadata": {
+    "device": "cpu",
+    "kaggle_gpu_used": 0,
+    "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+    "max_tokens_single": 160,
+    "modal_spend_usd": 0.0,
+    "model_gguf": "/home/vm/.cache/exp010_blood/models/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "model_gguf_bytes": 1117320768,
+    "model_gguf_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "n_ctx": 4096,
+    "retry_max": 2,
+    "runtime": "/home/vm/repositories/open-neural-bus.cpp/build/onb-server",
+    "runtime_sha256": "aba3ce241add8f14c414c5c1394d971e6f4064e534ba463c158365d374d96795",
+    "seed": 42,
+    "temperature_retry": 0.2,
+    "temperature_single": 0.0,
+    "threads": 8
+  },
+  "non_lexical_combined": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 30
+      },
+      "correct": 3,
+      "ex_percent": 5.88,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 86.06,
+      "mean_wall_s_per_task": 9.351,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 31,
+        "1.00": 20
+      },
+      "silent_error_count": 17,
+      "silent_error_share_of_wrong_percent": 35.42,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 20,
+        "runtime_error": 30
+      },
+      "wilson_95_ci_percent": [
+        2.02,
+        15.92
+      ]
+    },
+    "B_queryir": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_numeric_value": 2,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 7
+      },
+      "correct": 1,
+      "ex_percent": 1.96,
+      "lint_error_count": 2,
+      "lint_error_ex0_catch_count": 2,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 47.2,
+      "mean_wall_s_per_task": 15.909,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 20,
+        "0.60": 3,
+        "1.00": 28
+      },
+      "silent_error_count": 27,
+      "silent_error_share_of_wrong_percent": 54.0,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 2,
+        "ok": 28,
+        "semantic_error": 20
+      },
+      "wilson_95_ci_percent": [
+        0.35,
+        10.3
+      ]
+    },
+    "C_queryir_guard": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_numeric_value": 2,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 7
+      },
+      "correct": 1,
+      "ex_percent": 1.96,
+      "lint_error_count": 2,
+      "lint_error_ex0_catch_count": 2,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 96.02,
+      "mean_wall_s_per_task": 32.715,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 20,
+        "0.60": 3,
+        "1.00": 28
+      },
+      "silent_error_count": 27,
+      "silent_error_share_of_wrong_percent": 54.0,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 2,
+        "ok": 28,
+        "semantic_error": 20
+      },
+      "wilson_95_ci_percent": [
+        0.35,
+        10.3
+      ]
+    },
+    "R_regex": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_metrics": 17,
+        "missing_numeric_value": 12
+      },
+      "correct": 2,
+      "ex_percent": 3.92,
+      "lint_error_count": 12,
+      "lint_error_ex0_catch_count": 11,
+      "lint_error_ex1_fp_count": 1,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.002,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 17,
+        "0.60": 13,
+        "1.00": 21
+      },
+      "silent_error_count": 20,
+      "silent_error_share_of_wrong_percent": 40.82,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 12,
+        "ok": 21,
+        "semantic_error": 17
+      },
+      "wilson_95_ci_percent": [
+        1.08,
+        13.22
+      ]
+    }
+  },
+  "not_label": "unconstrained Text-to-SQL",
+  "overall": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 43
+      },
+      "correct": 6,
+      "ex_percent": 8.33,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 73.86,
+      "mean_wall_s_per_task": 8.581,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 44,
+        "1.00": 28
+      },
+      "silent_error_count": 22,
+      "silent_error_share_of_wrong_percent": 33.33,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 28,
+        "runtime_error": 43
+      },
+      "wilson_95_ci_percent": [
+        3.88,
+        17.01
+      ]
+    },
+    "B_queryir": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "illegal_having_metric": 1,
+        "missing_numeric_value": 2,
+        "missing_order_by_for_top_k": 3,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 9,
+        "wrong_sort_direction_for_top_k": 1
+      },
+      "correct": 1,
+      "ex_percent": 1.39,
+      "lint_error_count": 6,
+      "lint_error_ex0_catch_count": 6,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 43.21,
+      "mean_wall_s_per_task": 15.421,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 23,
+        "0.60": 7,
+        "1.00": 42
+      },
+      "silent_error_count": 41,
+      "silent_error_share_of_wrong_percent": 57.75,
+      "status_counts": {
+        "compile_error": 1,
+        "empty_result": 1,
+        "lint_error": 6,
+        "ok": 42,
+        "semantic_error": 22
+      },
+      "wilson_95_ci_percent": [
+        0.25,
+        7.46
+      ]
+    },
+    "C_queryir_guard": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "illegal_having_metric": 1,
+        "missing_numeric_value": 2,
+        "missing_order_by_for_top_k": 3,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 9
+      },
+      "correct": 1,
+      "ex_percent": 1.39,
+      "lint_error_count": 5,
+      "lint_error_ex0_catch_count": 5,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 83.08,
+      "mean_wall_s_per_task": 30.054,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 23,
+        "0.60": 6,
+        "1.00": 43
+      },
+      "silent_error_count": 42,
+      "silent_error_share_of_wrong_percent": 59.15,
+      "status_counts": {
+        "compile_error": 1,
+        "empty_result": 1,
+        "lint_error": 5,
+        "ok": 43,
+        "semantic_error": 22
+      },
+      "wilson_95_ci_percent": [
+        0.25,
+        7.46
+      ]
+    },
+    "R_regex": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_metrics": 17,
+        "missing_numeric_value": 12
+      },
+      "correct": 16,
+      "ex_percent": 22.22,
+      "lint_error_count": 12,
+      "lint_error_ex0_catch_count": 11,
+      "lint_error_ex1_fp_count": 1,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.003,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 17,
+        "0.60": 13,
+        "1.00": 42
+      },
+      "silent_error_count": 27,
+      "silent_error_share_of_wrong_percent": 48.21,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 12,
+        "ok": 42,
+        "semantic_error": 17
+      },
+      "wilson_95_ci_percent": [
+        14.17,
+        33.09
+      ]
+    }
+  },
+  "perturbation_consistency": {
+    "by_arm": {
+      "A_raw_sql": {
+        "both_correct": 1,
+        "consistency_percent": 8.33,
+        "pairs": 12
+      },
+      "B_queryir": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 12
+      },
+      "C_queryir_guard": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 12
+      },
+      "R_regex": {
+        "both_correct": 3,
+        "consistency_percent": 25.0,
+        "pairs": 12
+      }
+    },
+    "by_kind": {
+      "paraphrase_invariance": {
+        "arms": {
+          "A_raw_sql": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "B_queryir": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "C_queryir_guard": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "R_regex": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          }
+        },
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "arms": {
+          "A_raw_sql": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "B_queryir": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "C_queryir_guard": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "R_regex": {
+            "both_correct": 3,
+            "consistency_percent": 100.0
+          }
+        },
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "arms": {
+          "A_raw_sql": {
+            "both_correct": 1,
+            "consistency_percent": 16.67
+          },
+          "B_queryir": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "C_queryir_guard": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          },
+          "R_regex": {
+            "both_correct": 0,
+            "consistency_percent": 0.0
+          }
+        },
+        "pairs": 6
+      }
+    },
+    "pairs_total": 12
+  },
+  "phase": 1,
+  "started_utc": "2026-12-28T04:48:48Z",
+  "wall_s_total": 2784.304
+}
