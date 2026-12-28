@@ -876,7 +876,8 @@ def test_repair_prompt_diagnostic_no_echo_and_positive_dimension_rule(layers):
     assert "The previous query attempt had a validation error:" in prompt
     assert "Error: redundant_dimension_with_equality_filter:account_country" in prompt
     assert "Correction guidance: Question filters account_country" in prompt
-    # Prompt framing uses positive/conditional rule wording.
+    # Base prompt uses the restored compact grounded wording (B_prev).
     base = build_queryir_prompt(layer, question)
-    assert "Leave 'dimensions': [] empty unless the question explicitly asks" in base
-    assert "never repeat a filter field in dimensions" not in base
+    assert "ONLY grouping keys ('by X', 'per X', 'break down by X'" in base
+    assert "never repeat a filter field in dimensions" in base
+    assert "What is patron_count for shelf_code A1" not in base
