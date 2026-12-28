@@ -24,12 +24,15 @@ from onb_swarm.semantic_sql import (  # noqa: E402
     IRValidationError,
     Metric,
     MetricComponent,
+    QUERYIR_FEWSHOT_TOY,
     RankRollback,
     SemanticGuardOracle,
     SemanticLayer,
     SemanticSQLError,
     Table,
+    TOP_LEVEL_IR_KEYS,
     build_queryir_gbnf,
+    build_queryir_prompt,
     compile_ir_to_sql,
     execute_select,
     extract_ir_regex,
@@ -462,3 +465,338 @@ def test_zero_schema_table_template_overlap_and_lexical_audit(
     assert audit["hidden_db_mutation_distinguishability"]["wrong_metric"][
         "distinguishability_percent"
     ] == 100.0
+
+
+# ---------------------------------------------------------------------------
+# EXP-011 Phase-1 fix: typed field-conditioned GBNF + compact grounded prompt
+# ---------------------------------------------------------------------------
+
+
+def _gbnf_read_literal(text: str, pos: int):
+    pos += 1
+    out = []
+    while pos < len(text):
+        ch = text[pos]
+        if ch == '"':
+            return "".join(out), pos + 1
+        if ch == "\\":
+            pos += 1
+            esc = text[pos]
+            if esc == "n":
+                out.append("\n")
+            elif esc == "r":
+                out.append("\r")
+            elif esc == "t":
+                out.append("\t")
+            elif esc == "x":
+                out.append(chr(int(text[pos + 1 : pos + 3], 16)))
+                pos += 2
+            else:
+                out.append(esc)
+            pos += 1
+        else:
+            out.append(ch)
+            pos += 1
+    raise ValueError("unterminated GBNF literal")
+
+
+def _gbnf_read_class(text: str, pos: int):
+    pos += 1
+    out = ["["]
+    while pos < len(text):
+        ch = text[pos]
+        if ch == "]":
+            out.append("]")
+            return "".join(out), pos + 1
+        if ch == "\\":
+            nxt = text[pos + 1]
+            if nxt == '"':
+                out.append('"')
+            elif nxt == "\\":
+                out.append("\\\\")
+            elif nxt in ("/",):
+                out.append(nxt)
+            elif nxt == "n":
+                out.append("\\n")
+            elif nxt == "t":
+                out.append("\\t")
+            elif nxt == "r":
+                out.append("\\r")
+            else:
+                out.append("\\" + nxt)
+            pos += 2
+        else:
+            out.append(ch)
+            pos += 1
+    raise ValueError("unterminated GBNF class")
+
+
+def _gbnf_tokenize(body: str):
+    toks = []
+    i = 0
+    while i < len(body):
+        ch = body[i]
+        if ch.isspace():
+            i += 1
+        elif ch == '"':
+            lit, i = _gbnf_read_literal(body, i)
+            toks.append(("lit", lit))
+        elif ch == "[":
+            cls, i = _gbnf_read_class(body, i)
+            toks.append(("class", cls))
+        elif ch in "()|?*+":
+            toks.append(("op", ch))
+            i += 1
+        elif ch.isalnum() or ch in "_-":
+            j = i
+            while j < len(body) and (body[j].isalnum() or body[j] in "_-"):
+                j += 1
+            toks.append(("ref", body[i:j]))
+            i = j
+        else:
+            raise ValueError(f"unsupported GBNF char {ch!r} in {body!r}")
+    return toks
+
+
+class _GbnfParser:
+    def __init__(self, toks):
+        self.toks = toks
+        self.i = 0
+
+    def peek(self):
+        return self.toks[self.i] if self.i < len(self.toks) else None
+
+    def take(self):
+        tok = self.toks[self.i]
+        self.i += 1
+        return tok
+
+    def parse_alt(self):
+        parts = [self.parse_seq()]
+        while self.peek() == ("op", "|"):
+            self.take()
+            parts.append(self.parse_seq())
+        return ("alt", parts) if len(parts) > 1 else parts[0]
+
+    def parse_seq(self):
+        items = []
+        while True:
+            tok = self.peek()
+            if tok is None or tok == ("op", "|") or tok == ("op", ")"):
+                break
+            items.append(self.parse_post())
+        if not items:
+            return ("seq", [])
+        return ("seq", items) if len(items) > 1 else items[0]
+
+    def parse_post(self):
+        atom = self.parse_atom()
+        tok = self.peek()
+        if tok is not None and tok[0] == "op" and tok[1] in "?*+":
+            self.take()
+            return ("post", tok[1], atom)
+        return atom
+
+    def parse_atom(self):
+        tok = self.take()
+        if tok == ("op", "("):
+            inner = self.parse_alt()
+            assert self.take() == ("op", ")")
+            return inner
+        if tok[0] in ("lit", "class", "ref"):
+            return tok
+        raise ValueError(f"unexpected GBNF token {tok!r}")
+
+
+def _gbnf_to_regex(grammar: str):
+    rules = {}
+    for line in grammar.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        name, body = line.split(" ::= ", 1)
+        rules[name.strip()] = _GbnfParser(_gbnf_tokenize(body)).parse_alt()
+    cache = {}
+
+    def expand_node(node, stack):
+        kind = node[0]
+        if kind == "lit":
+            return re.escape(node[1])
+        if kind == "class":
+            return node[1]
+        if kind == "ref":
+            name = node[1]
+            if name not in cache:
+                assert name not in stack, f"cyclic GBNF rule {name}"
+                cache[name] = expand_node(rules[name], stack + (name,))
+            return "(?:" + cache[name] + ")"
+        if kind == "seq":
+            return "".join(expand_node(x, stack) for x in node[1])
+        if kind == "alt":
+            return "(?:" + "|".join(expand_node(x, stack) for x in node[1]) + ")"
+        if kind == "post":
+            return "(?:" + expand_node(node[2], stack) + ")" + node[1]
+        raise ValueError(kind)
+
+    return re.compile(expand_node(rules["root"], ()))
+
+
+def _canonical_ir_json(ir: Dict[str, Any]) -> str:
+    ordered = {k: ir[k] for k in TOP_LEVEL_IR_KEYS}
+    ordered["filters"] = [
+        {"field": f["field"], "op": f["op"], "value": f["value"]}
+        for f in ir.get("filters", [])
+    ]
+    ordered["order_by"] = [
+        {"field": o["field"], "dir": o["dir"]} for o in ir.get("order_by", [])
+    ]
+    ordered["having"] = [
+        {"metric": h["metric"], "op": h["op"], "value": h["value"]}
+        for h in ir.get("having", [])
+    ]
+    return json.dumps(ordered, ensure_ascii=False, separators=(",", ":"))
+
+
+def test_typed_gbnf_enforces_field_types_and_ops(layers):
+    saas_re = _gbnf_to_regex(build_queryir_gbnf(layers["saas_billing"]))
+    base = {
+        "metrics": ["gross_revenue"],
+        "dimensions": [],
+        "filters": [],
+        "order_by": [],
+        "limit": None,
+        "having": [],
+    }
+
+    def matches(ir, regex=saas_re):
+        return bool(regex.fullmatch(_canonical_ir_json(ir)))
+
+    # int dimension (seats): JSON integer yes; quoted string or float rejected.
+    assert matches(dict(base, filters=[{"field": "seats", "op": "=", "value": 2021}]))
+    assert not matches(dict(base, filters=[{"field": "seats", "op": "=", "value": "2021"}]))
+    assert not matches(dict(base, filters=[{"field": "seats", "op": "=", "value": 2021.5}]))
+    # float dimension: JSON number (int or decimal) yes; quoted string rejected.
+    assert matches(
+        dict(base, filters=[{"field": "invoice_gross_amount", "op": ">=", "value": 500000}])
+    )
+    assert matches(
+        dict(base, filters=[{"field": "invoice_gross_amount", "op": ">=", "value": 0.5}])
+    )
+    assert not matches(
+        dict(base, filters=[{"field": "invoice_gross_amount", "op": ">=", "value": "500000"}])
+    )
+    # date dimension: quoted ISO date yes; partial/unquoted rejected.
+    assert matches(
+        dict(base, filters=[{"field": "invoice_issue_date", "op": "<", "value": "2022-01-01"}])
+    )
+    assert not matches(
+        dict(base, filters=[{"field": "invoice_issue_date", "op": "<", "value": "2022"}])
+    )
+    # str dimension: quoted string yes; incompatible operator rejected.
+    assert matches(
+        dict(base, filters=[{"field": "account_country", "op": "=", "value": "Germany"}])
+    )
+    assert matches(dict(base, filters=[{"field": "account_country", "op": "LIKE", "value": "Ger%"}]))
+    assert not matches(
+        dict(base, filters=[{"field": "account_country", "op": ">", "value": 5}])
+    )
+    assert not matches(
+        dict(base, filters=[{"field": "mrr", "op": "LIKE", "value": "x%"}])
+    )
+    # IN / BETWEEN typed lists.
+    assert matches(
+        dict(
+            base,
+            filters=[{"field": "account_country", "op": "IN", "value": ["Germany", "US"]}],
+        )
+    )
+    assert not matches(
+        dict(
+            base,
+            filters=[{"field": "account_country", "op": "IN", "value": [2021, 2022]}],
+        )
+    )
+    assert matches(
+        dict(
+            base,
+            filters=[{"field": "invoice_gross_amount", "op": "BETWEEN", "value": [100, 500]}],
+        )
+    )
+    assert not matches(
+        dict(
+            base,
+            filters=[{"field": "account_country", "op": "BETWEEN", "value": ["A", "B"]}],
+        )
+    )
+
+    # bool field: JSON true/false yes; quoted strings rejected.
+    eco_re = _gbnf_to_regex(build_queryir_gbnf(layers["ecommerce_orders"]))
+    eco_base = dict(base, metrics=["gross_sales"])
+    assert matches(
+        dict(
+            eco_base,
+            filters=[{"field": "product_active_flag", "op": "=", "value": True}],
+        ),
+        eco_re,
+    )
+    assert not matches(
+        dict(
+            eco_base,
+            filters=[{"field": "product_active_flag", "op": "=", "value": "true"}],
+        ),
+        eco_re,
+    )
+
+
+def test_gbnf_forbids_union_and_nonunion_metric_mix(layers):
+    sports_re = _gbnf_to_regex(build_queryir_gbnf(layers["sports_league"]))
+    base = {
+        "dimensions": [],
+        "filters": [],
+        "order_by": [],
+        "limit": None,
+        "having": [],
+    }
+
+    def matches(ir):
+        return bool(sports_re.fullmatch(_canonical_ir_json(ir)))
+
+    assert matches(dict(base, metrics=["total_games"]))
+    assert not matches(dict(base, metrics=["total_games", "total_points_scored"]))
+    assert not matches(dict(base, metrics=["total_points_scored", "total_games"]))
+    assert matches(dict(base, metrics=["total_points_scored", "gross_ticket_revenue"]))
+
+
+def test_all_192_gold_ir_match_typed_gbnf(layers, dev_rows, test_rows):
+    rows = dev_rows + test_rows
+    assert len(rows) == 192
+    cache = {}
+    for row in rows:
+        schema = row["schema"]
+        if schema not in cache:
+            cache[schema] = _gbnf_to_regex(build_queryir_gbnf(layers[schema]))
+        text = _canonical_ir_json(row["gold_ir"])
+        assert cache[schema].fullmatch(text), (row["id"], text)
+
+
+def test_fewshot_toy_example_zero_benchmark_leakage(layers):
+    all_names = set()
+    for layer in layers.values():
+        all_names.update(layer.tables)
+        all_names.update(layer.metrics)
+        all_names.update(layer.dimensions)
+        for table in layer.tables.values():
+            all_names.update(c.name for c in table.columns)
+    for name in sorted(all_names):
+        pattern = r"(?<![A-Za-z0-9_])" + re.escape(name) + r"(?![A-Za-z0-9_])"
+        assert not re.search(pattern, QUERYIR_FEWSHOT_TOY), name
+    # Full, untruncated schema names/types appear in the rendered prompt.
+    for layer in layers.values():
+        prompt = build_queryir_prompt(layer, "UNIQUE_TEST_QUESTION")
+        assert "UNIQUE_TEST_QUESTION" in prompt
+        assert QUERYIR_FEWSHOT_TOY in prompt
+        for metric in layer.metrics:
+            assert metric in prompt
+        for dim in layer.dimensions:
+            assert dim in prompt
+        assert "TABLES:" not in prompt

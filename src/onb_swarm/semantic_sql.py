@@ -1973,43 +1973,75 @@ def format_schema_ddl(layer: SemanticLayer) -> str:
 
 
 def format_semantic_layer_prompt(layer: SemanticLayer) -> str:
-    """Neutral schema/metric-layer text for the model (no test-question aliases)."""
+    """Compact neutral schema/metric-layer text for the model.
+
+    QueryIR only references declared metric/dimension names, so tables and FK
+    edges are omitted (the compiler resolves joins deterministically).  Names,
+    types, neutral descriptions and enum values are kept in full -- never
+    truncated.  No per-question aliases or benchmark-specific hints are added.
+    """
     lines: List[str] = []
     lines.append(f"SCHEMA: {layer.name}")
-    lines.append("TABLES:")
-    for table in layer.tables.values():
-        cols = ", ".join(
-            f"{c.name}:{c.type}" + (" PK" if c.primary_key else "") for c in table.columns
-        )
-        lines.append(f"- {table.name}({cols})")
-    lines.append("FOREIGN KEYS:")
-    for fk in layer.foreign_keys:
-        lines.append(f"- {fk.left_table}.{fk.left_column} -> {fk.right_table}.{fk.right_column}")
-    lines.append("METRICS (name: description):")
+    lines.append("METRICS (exact name: neutral description):")
     for metric in layer.metrics.values():
         lines.append(f"- {metric.name}: {metric.description}")
-    lines.append("DIMENSIONS (name: table.column type; description; enum values if any):")
+    lines.append("DIMENSIONS (exact name type; neutral description; enum values if any):")
     for dim in layer.dimensions.values():
         enum_txt = (
             f"; enum={{{', '.join(dim.enum_values)}}}" if dim.enum_values else ""
         )
-        lines.append(
-            f"- {dim.name}: {dim.table}.{dim.column} {dim.type}; {dim.description}{enum_txt}"
-        )
+        lines.append(f"- {dim.name} {dim.type}; {dim.description}{enum_txt}")
     return "\n".join(lines)
 
 
+# One-shot format illustration on a completely unrelated toy schema.  None of
+# these identifiers occurs in any benchmark schema/table/column/metric/dimension;
+# it teaches structural mapping only (subject -> metrics, grouping -> dimensions,
+# predicate -> typed filter), never a benchmark answer or alias.
+QUERYIR_FEWSHOT_TOY = (
+    "TOY FORMAT EXAMPLE (unrelated schema; format only):\n"
+    "metrics: loans_total (sum of loans), patron_count (distinct patrons)\n"
+    "dimensions: shelf_code str, active_patron_flag bool, loan_date date\n"
+    "Q: What is patron_count by shelf_code for active_patron_flag true?\n"
+    'J: {"metrics":["patron_count"],"dimensions":["shelf_code"],'
+    '"filters":[{"field":"active_patron_flag","op":"=","value":true}],'
+    '"order_by":[],"limit":null,"having":[]}\n'
+    "Q: Return the top 3 shelf_code rows by patron_count.\n"
+    'J: {"metrics":["patron_count"],"dimensions":["shelf_code"],'
+    '"filters":[],"order_by":[{"field":"patron_count","dir":"DESC"}],'
+    '"limit":3,"having":[]}\n'
+    "Q: Return the bottom 3 shelf_code rows by patron_count.\n"
+    'J: {"metrics":["patron_count"],"dimensions":["shelf_code"],'
+    '"filters":[],"order_by":[{"field":"patron_count","dir":"ASC"}],'
+    '"limit":3,"having":[]}'
+)
+
+
 def build_queryir_prompt(layer: SemanticLayer, question: str, *, gbnf: Optional[str] = None) -> str:
+    header = (
+        "Translate the business question into one compact closed-world QueryIR JSON object "
+        "for the Semantic-BI metric layer below. Use only declared metric and dimension names; "
+        "never invent names or SQL/prose/markdown. Key order: "
+        '{"metrics":[...],"dimensions":[...],"filters":[...],"order_by":[...],"limit":...,"having":[...]}.\n'
+        "Rules:\n"
+        "- metrics: exact listed metric answering the question (if a listed name appears literally, "
+        "copy it verbatim); one metric.\n"
+        "- dimensions: ONLY grouping keys ('by X', 'per X', 'break down by X', 'for each X', "
+        "'grouped by X'); else []. In 'What is <metric> for <dimension> <value>?', that field is "
+        "ONLY a filter; never repeat a filter field in dimensions.\n"
+        "- filters: predicates only (equals/excluding/before/after/at least/at most/threshold); "
+        "never put grouping dimensions in filters.\n"
+        "- typed filter values: int/float JSON number; bool true/false; date quoted YYYY-MM-DD; "
+        "str quoted string. ops: =, !=, <, <=, >, >=, IN, LIKE, BETWEEN; sort dir ASC/DESC.\n"
+        "- top N/highest/most/bottom N/lowest/least: MUST set order_by "
+        '[{"field":<metric or dimension>,"dir":"ASC" or "DESC"}] (DESC top/highest/most; '
+        "ASC bottom/lowest/least) and limit when N is given.\n"
+        "- ground years/quoted values/numeric thresholds in filters/having.\n\n"
+    )
     return (
-        "You translate a business question into a closed-world QueryIR JSON object for a "
-        "Semantic-BI metric layer. Use only declared metric and dimension names. "
-        "Do not invent columns or SQL. Return exactly one compact JSON object with keys in this order: "
-        '{"metrics":[...],"dimensions":[...],"filters":[...],"order_by":[...],"limit":...,"having":[...]}. '
-        "Filter ops: =, !=, <, <=, >, >=, IN, LIKE, BETWEEN. "
-        "Date values are YYYY-MM-DD strings. Sort dir must be ASC or DESC. "
-        "When a question asks for top N/highest/most/lowest/least, include order_by (and limit for top/bottom N). "
-        "Ground years, quoted values and numeric thresholds in filters/having. "
-        "Return only the JSON object, no prose and no markdown.\n\n"
+        header
+        + QUERYIR_FEWSHOT_TOY
+        + "\n\n"
         + format_semantic_layer_prompt(layer)
         + "\n\nQUESTION: "
         + question
@@ -2045,81 +2077,142 @@ def _json_lit_expr_parts() -> Tuple[str, str, str, str]:
 
 
 def build_queryir_gbnf(layer: SemanticLayer) -> str:
-    """Dynamic per-schema GBNF for the typed QueryIR JSON object.
+    """Dynamic per-schema, field-type-conditioned GBNF for QueryIR JSON.
 
-    Enumerates legal metric names, dimension names, operators and sort dirs;
-    fixes the top-level key order to keep GBNF small and deterministic.
+    * Enumerates legal metric/dimension names, operators and sort dirs.
+    * Fixes the top-level and entry key order for deterministic decoding.
+    * Dispatches filter entries by the selected dimension's declared type:
+      str -> quoted JSON string, int -> JSON integer, float -> JSON number,
+      date -> quoted ISO YYYY-MM-DD, bool -> true/false.  Operators are
+      restricted to the same legal families as ``validate_ir_detailed``.
+    * Allows a sole union_all metric (or 1-2 non-union metrics), forbidding
+      invalid union_all + non-union metric mixes in the grammar itself.
     """
     from onb_swarm.gbnf import gbnf_json_string_literal, gbnf_literal
 
-    def qlit(obj: Any) -> str:
-        return gbnf_literal(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
+    def qlit(value: str) -> str:
+        return gbnf_json_string_literal(value)
 
-    metric_lits = [gbnf_json_string_literal(m) for m in layer.metrics]
-    dim_lits = [gbnf_json_string_literal(d) for d in layer.dimensions]
-    filter_op_lits = [gbnf_json_string_literal(op) for op in FILTER_OPS]
-    having_op_lits = [gbnf_json_string_literal(op) for op in HAVING_OPS]
-    dir_lits = [gbnf_json_string_literal(d) for d in ("ASC", "DESC")]
+    dims_by_type: Dict[str, List[str]] = {
+        "str": [],
+        "int": [],
+        "float": [],
+        "date": [],
+        "bool": [],
+    }
+    for dim in layer.dimensions.values():
+        dims_by_type[dim.type].append(dim.name)
 
-    # Enum values present in the schema (typed categorical values).
-    enum_values: List[str] = []
-    for table in layer.tables.values():
-        for col in table.columns:
-            for value in col.enum_values:
-                if value not in enum_values:
-                    enum_values.append(value)
-    scalar_alts: List[str] = []
-    # numbers
-    scalar_alts.append("num-val")
-    # date values YYYY-MM-DD
-    scalar_alts.append("date-val")
-    if enum_values:
-        scalar_alts.append("str-enum")
-    scalar_alts.append("str-generic")
+    all_metrics = list(layer.metrics.values())
+    union_metrics = [m.name for m in all_metrics if m.family == "union_all"]
+    nonunion_metrics = [m.name for m in all_metrics if m.family != "union_all"]
+    metric_lits = [qlit(m) for m in layer.metrics]
+    dim_lits = [qlit(d) for d in layer.dimensions]
+    having_op_lits = [qlit(op) for op in HAVING_OPS]
+    dir_lits = [qlit(d) for d in ("ASC", "DESC")]
 
     lines: List[str] = []
     lines.append(_gbnf_rule("metric-name", metric_lits))
+    if union_metrics:
+        lines.append(_gbnf_rule("nonunion-metric-name", [qlit(m) for m in nonunion_metrics]))
+        lines.append(_gbnf_rule("union-metric-name", [qlit(m) for m in union_metrics]))
     lines.append(_gbnf_rule("dim-name", dim_lits))
     lines.append(_gbnf_rule("order-field", metric_lits + dim_lits))
-    lines.append(_gbnf_rule("filter-op", filter_op_lits))
     lines.append(_gbnf_rule("having-op", having_op_lits))
     lines.append(_gbnf_rule("sort-dir", dir_lits))
 
-    # Numeric, date and string literal rules.
+    # Operators grouped by legal value family.
+    lines.append(_gbnf_rule("op-eq", [qlit("="), qlit("!=")]))
+    lines.append(_gbnf_rule("op-cmp", [qlit("<"), qlit("<="), qlit(">"), qlit(">=")]))
+    lines.append(_gbnf_rule("op-in", [qlit("IN")]))
+    lines.append(_gbnf_rule("op-like", [qlit("LIKE")]))
+    lines.append(_gbnf_rule("op-between", [qlit("BETWEEN")]))
+
+    # Typed scalar literal rules.
+    lines.append('int-val ::= "-"? [0-9]+')
     lines.append('num-val ::= "-"? [0-9]+ ("." [0-9]+)?')
     lines.append(
         'date-val ::= "\\"" [0-9] [0-9] [0-9] [0-9] "-" [0-9] [0-9] "-" [0-9] [0-9] "\\""'
     )
+    lines.append('bool-val ::= "true" | "false"')
+    lines.append('str-val ::= "\\"" ([^"\\\\] | "\\\\" ["\\\\/bfnrt])* "\\""')
 
-    def json_string_rule(name: str, values: Sequence[str]) -> List[str]:
-        if not values:
-            return []
-        lits = [gbnf_json_string_literal(v) for v in values]
-        return [_gbnf_rule(name, lits)]
+    # Per-type non-empty arrays (for IN / BETWEEN).
+    for tname, elem in (
+        ("str", "str-val"),
+        ("int", "int-val"),
+        ("float", "num-val"),
+        ("date", "date-val"),
+        ("bool", "bool-val"),
+    ):
+        lines.append(
+            f'val-{tname}-list ::= "[" {elem} "]" | "[" {elem} "," {elem} "]" '
+            f'| "[" {elem} "," {elem} "," {elem} "]"'
+        )
+    for tname, elem in (("int", "int-val"), ("float", "num-val"), ("date", "date-val")):
+        lines.append(f'val-{tname}-between ::= "[" {elem} "," {elem} "]"')
 
-    lines.extend(json_string_rule("str-enum", enum_values))
-    # Generic quoted JSON string (escaped string characters) for free-form names.
-    lines.append('str-generic ::= "\\"" ([^"\\\\] | "\\\\" ["\\\\/bfnrt])* "\\""')
+    # Filter entries typed by dimension field; each entry embeds the field
+    # literal group, matching op group and matching typed value rule.
+    def entry_rule(name: str, field_rule: str, op_rule: str, value_rule: str) -> str:
+        pieces: List[str] = [
+            gbnf_literal('{"field":'),
+            field_rule,
+            gbnf_literal(',"op":'),
+            op_rule,
+            gbnf_literal(',"value":'),
+            value_rule,
+            gbnf_literal("}"),
+        ]
+        return name + " ::= " + " ".join(pieces)
 
-    scalar_rule = "scalar ::= " + " | ".join(scalar_alts)
-    lines.append(scalar_rule)
-    lines.append('arr-empty ::= "[]"')
-    lines.append('arr1 ::= "[" scalar "]"')
-    lines.append('arr2 ::= "[" scalar "," scalar "]"')
-    lines.append('arr3 ::= "[" scalar "," scalar "," scalar "]"')
-    lines.append("value ::= scalar | arr-empty | arr1 | arr2 | arr3")
-    lines.append('having-num ::= num-val')
-    lines.append('having-arr2 ::= "[" num-val "," num-val "]"')
-    lines.append("having-value ::= having-num | having-arr2")
+    filter_entry_rules: List[str] = []
+    for tname in ("str", "int", "float", "date", "bool"):
+        names = dims_by_type[tname]
+        if not names:
+            continue
+        field_rule = f"dim-{tname}"
+        lines.append(_gbnf_rule(field_rule, [qlit(n) for n in names]))
+        val_rule = "num-val" if tname == "float" else f"{tname}-val"
+        suffix = "val-" + tname
+        # equality / inequality
+        rname = f"filter-entry-{tname}-eq"
+        lines.append(entry_rule(rname, field_rule, "op-eq", val_rule))
+        filter_entry_rules.append(rname)
+        # IN
+        rname = f"filter-entry-{tname}-in"
+        lines.append(entry_rule(rname, field_rule, "op-in", f"{suffix}-list"))
+        filter_entry_rules.append(rname)
+        if tname == "str":
+            rname = "filter-entry-str-like"
+            lines.append(entry_rule(rname, field_rule, "op-like", val_rule))
+            filter_entry_rules.append(rname)
+        if tname in ("int", "float", "date"):
+            rname = f"filter-entry-{tname}-cmp"
+            lines.append(entry_rule(rname, field_rule, "op-cmp", val_rule))
+            filter_entry_rules.append(rname)
+            rname = f"filter-entry-{tname}-between"
+            lines.append(entry_rule(rname, field_rule, "op-between", f"{suffix}-between"))
+            filter_entry_rules.append(rname)
+    lines.append(_gbnf_rule("filter-entry", filter_entry_rules))
 
-    # Lists.
-    lines.append('metric-list ::= "[" metric-name "]" | "[" metric-name "," metric-name "]"')
+    # Metric lists: a sole union_all metric is legal; multi-metric lists may
+    # contain only non-union metrics (forbids union + non-union mixes).
+    if union_metrics:
+        lines.append(
+            'metric-list ::= "[" metric-name "]" | "[" nonunion-metric-name "," '
+            'nonunion-metric-name "]"'
+        )
+    else:
+        lines.append(
+            'metric-list ::= "[" metric-name "]" | "[" metric-name "," metric-name "]"'
+        )
     lines.append('dim-list ::= "[]" | "[" dim-name "]" | "[" dim-name "," dim-name "]"')
     lines.append('order-list ::= "[]" | "[" order-by-entry "]"')
     lines.append('having-list ::= "[]" | "[" having-entry "]"')
 
-    # Entries with ordered keys (punctuation/key literals + rule refs).
-    def entry_rule(name: str, parts: Sequence[Tuple[str, str]]) -> str:
+    # Other entries with ordered keys.
+    def keyed_entry(name: str, parts: Sequence[Tuple[str, str]]) -> str:
         pieces: List[str] = [gbnf_literal("{")]
         for i, (key, rule) in enumerate(parts):
             if i:
@@ -2129,12 +2222,12 @@ def build_queryir_gbnf(layer: SemanticLayer) -> str:
         pieces.append(gbnf_literal("}"))
         return name + " ::= " + " ".join(pieces)
 
+    lines.append(keyed_entry("order-by-entry", [("field", "order-field"), ("dir", "sort-dir")]))
+    lines.append('having-num ::= num-val')
+    lines.append('having-arr2 ::= "[" num-val "," num-val "]"')
+    lines.append("having-value ::= having-num | having-arr2")
     lines.append(
-        entry_rule("filter-entry", [("field", "dim-name"), ("op", "filter-op"), ("value", "value")])
-    )
-    lines.append(entry_rule("order-by-entry", [("field", "order-field"), ("dir", "sort-dir")]))
-    lines.append(
-        entry_rule(
+        keyed_entry(
             "having-entry",
             [("metric", "metric-name"), ("op", "having-op"), ("value", "having-value")],
         )
@@ -2145,7 +2238,6 @@ def build_queryir_gbnf(layer: SemanticLayer) -> str:
     )
     lines.append('limit-val ::= "null" | [1-9] [0-9]?')
 
-    # Root uses literal key punctuation; construct via concatenated literal/rule pieces.
     root_parts = [
         gbnf_literal('{"metrics":'),
         "metric-list",
@@ -2206,6 +2298,7 @@ __all__ = [
     "score_raw_sql",
     "format_schema_ddl",
     "format_semantic_layer_prompt",
+    "QUERYIR_FEWSHOT_TOY",
     "build_queryir_prompt",
     "build_raw_sql_prompt",
     "build_queryir_gbnf",
