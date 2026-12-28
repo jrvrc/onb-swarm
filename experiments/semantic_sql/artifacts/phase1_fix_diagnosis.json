@@ -1,0 +1,192 @@
+{
+  "new_gbnf_chars": {
+    "saas_billing": 6536
+  },
+  "new_gbnf_lines": {
+    "saas_billing": 55
+  },
+  "new_prompt_chars": {
+    "dev_000_saas_billing": 4720,
+    "dev_005_saas_billing": 4753
+  },
+  "old_arm_c": {
+    "diagnosis": "repair_prompt appends previous JSON immediately before final JSON: and only says \"Return a corrected...\" without forbidding verbatim copy; greedy-ish T=0.2 with strong prefix echo repeats same IR/SQL in 52/59 retries.",
+    "duplicate_patch_attempts": 52,
+    "duplicate_patch_percent": 88.14,
+    "fixed_to_ex1": 0,
+    "nonduplicate_ir_retry_ids": [
+      "dev_045",
+      "dev_053",
+      "dev_060",
+      "dev_065",
+      "dev_067",
+      "dev_070",
+      "dev_071"
+    ],
+    "questions_with_retries": 30,
+    "rollbacks_fired": 58,
+    "total_retry_calls": 59
+  },
+  "old_gbnf_chars": {
+    "saas_billing": 4069
+  },
+  "old_gbnf_lines": {
+    "saas_billing": 39
+  },
+  "old_metric_enum_order_probe": {
+    "dev_000_alphabetical_metric_order": "identical output",
+    "dev_000_original_metric_order": "{\"metrics\":[\"gross_revenue\",\"discount_total\"],\"dimensions\":[],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+    "dev_000_reversed_metric_order": "identical output"
+  },
+  "old_metric_freq_top10_per_schema": {
+    "ecommerce_orders": [
+      [
+        "gross_sales",
+        19
+      ],
+      [
+        "item_discount_total",
+        15
+      ],
+      [
+        "net_sales",
+        6
+      ],
+      [
+        "order_count",
+        3
+      ]
+    ],
+    "saas_billing": [
+      [
+        "gross_revenue",
+        16
+      ],
+      [
+        "discount_total",
+        11
+      ],
+      [
+        "net_revenue",
+        4
+      ],
+      [
+        "gross_refund_amount",
+        4
+      ],
+      [
+        "refund_amount",
+        3
+      ],
+      [
+        "discount_rate",
+        2
+      ],
+      [
+        "avg_invoice_value",
+        1
+      ]
+    ],
+    "sports_league": [
+      [
+        "gross_ticket_revenue",
+        18
+      ],
+      [
+        "net_ticket_revenue",
+        14
+      ],
+      [
+        "total_games",
+        10
+      ],
+      [
+        "total_points_scored",
+        3
+      ]
+    ]
+  },
+  "old_pred_dim_counts": {
+    "0": 72
+  },
+  "old_pred_metric_counts": {
+    "1": 15,
+    "2": 57
+  },
+  "old_prompt_chars": {
+    "dev_000_saas_billing": 4781,
+    "dev_005_saas_billing": 4814
+  },
+  "old_rank_by_slice": {
+    "composite_multihop": {
+      "0.25": 8,
+      "0.60": 3,
+      "1.00": 7
+    },
+    "lexical": {
+      "0.25": 3,
+      "0.60": 4,
+      "1.00": 14
+    },
+    "negation_and_distractor": {
+      "0.25": 8,
+      "1.00": 7
+    },
+    "paraphrase_synonym": {
+      "0.25": 4,
+      "1.00": 14
+    }
+  },
+  "old_timing": {
+    "A_raw_sql": {
+      "by_schema": {
+        "ecommerce_orders": {
+          "decode_ms": 3670.5,
+          "prefill_ms": 4003.2,
+          "tokens": 70.3
+        },
+        "saas_billing": {
+          "decode_ms": 5559.5,
+          "prefill_ms": 3932.8,
+          "tokens": 88.2
+        },
+        "sports_league": {
+          "decode_ms": 3420.5,
+          "prefill_ms": 5109.8,
+          "tokens": 63.0
+        }
+      },
+      "mean_decode_ms": 4216.82,
+      "mean_prefill_ms": 4348.59,
+      "mean_tokens": 73.86,
+      "mean_wall_s": 8.5812
+    },
+    "B_queryir": {
+      "by_schema": {
+        "ecommerce_orders": {
+          "decode_ms": 3218.6,
+          "prefill_ms": 11383.8,
+          "tokens": 43.4
+        },
+        "saas_billing": {
+          "decode_ms": 3859.7,
+          "prefill_ms": 11549.5,
+          "tokens": 46.7
+        },
+        "sports_league": {
+          "decode_ms": 2974.9,
+          "prefill_ms": 13222.5,
+          "tokens": 39.6
+        }
+      },
+      "mean_decode_ms": 3351.07,
+      "mean_prefill_ms": 12051.94,
+      "mean_tokens": 43.21,
+      "mean_wall_s": 15.4211
+    },
+    "ratio_B_over_A": {
+      "decode": 0.79,
+      "prefill": 2.77
+    }
+  }
+}

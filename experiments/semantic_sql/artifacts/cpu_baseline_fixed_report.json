@@ -1,0 +1,2371 @@
+{
+  "A": {
+    "by_slice": {
+      "composite_multihop": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 17
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 116.61,
+        "mean_wall_s_per_task": 11.208,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 17,
+          "1.00": 1
+        },
+        "silent_error_count": 1,
+        "silent_error_share_of_wrong_percent": 5.56,
+        "status_counts": {
+          "ok": 1,
+          "runtime_error": 17
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "lexical": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 13
+        },
+        "correct": 3,
+        "ex_percent": 14.29,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 44.24,
+        "mean_wall_s_per_task": 6.711,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 13,
+          "1.00": 8
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 27.78,
+        "status_counts": {
+          "ok": 8,
+          "runtime_error": 13
+        },
+        "wilson_95_ci_percent": [
+          4.98,
+          34.64
+        ]
+      },
+      "negation_and_distractor": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 8
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 63.07,
+        "mean_wall_s_per_task": 7.962,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 8,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "runtime_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "paraphrase_synonym": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "sqlite_runtime_error": 5
+        },
+        "correct": 2,
+        "ex_percent": 11.11,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 74.67,
+        "mean_wall_s_per_task": 8.652,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 6,
+          "1.00": 12
+        },
+        "silent_error_count": 10,
+        "silent_error_share_of_wrong_percent": 62.5,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 12,
+          "runtime_error": 5
+        },
+        "wilson_95_ci_percent": [
+          3.1,
+          32.8
+        ]
+      }
+    },
+    "non_lexical": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 30
+      },
+      "correct": 3,
+      "ex_percent": 5.88,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 86.06,
+      "mean_wall_s_per_task": 9.351,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 31,
+        "1.00": 20
+      },
+      "silent_error_count": 17,
+      "silent_error_share_of_wrong_percent": 35.42,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 20,
+        "runtime_error": 30
+      },
+      "wilson_95_ci_percent": [
+        2.02,
+        15.92
+      ]
+    },
+    "overall": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 43
+      },
+      "correct": 6,
+      "ex_percent": 8.33,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 73.86,
+      "mean_wall_s_per_task": 8.581,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 44,
+        "1.00": 28
+      },
+      "silent_error_count": 22,
+      "silent_error_share_of_wrong_percent": 33.33,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 28,
+        "runtime_error": 43
+      },
+      "wilson_95_ci_percent": [
+        3.88,
+        17.01
+      ]
+    }
+  },
+  "B_fixed": {
+    "by_slice": {
+      "composite_multihop": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 53.22,
+        "mean_wall_s_per_task": 17.908,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "lexical": {
+        "blame_code_counts": {},
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 34.29,
+        "mean_wall_s_per_task": 16.94,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      },
+      "negation_and_distractor": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1
+        },
+        "correct": 9,
+        "ex_percent": 60.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 48.27,
+        "mean_wall_s_per_task": 16.849,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 14
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 83.33,
+        "status_counts": {
+          "lint_error": 1,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          35.75,
+          80.18
+        ]
+      },
+      "paraphrase_synonym": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 40.56,
+        "mean_wall_s_per_task": 16.642,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 1,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      }
+    },
+    "non_lexical": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 27,
+      "ex_percent": 52.94,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 47.29,
+      "mean_wall_s_per_task": 17.15,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 7,
+        "1.00": 42
+      },
+      "silent_error_count": 15,
+      "silent_error_share_of_wrong_percent": 62.5,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 4,
+        "ok": 42,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        39.52,
+        65.95
+      ]
+    },
+    "overall": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 43.5,
+      "mean_wall_s_per_task": 17.088,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 7,
+        "1.00": 63
+      },
+      "silent_error_count": 21,
+      "silent_error_share_of_wrong_percent": 70.0,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 4,
+        "ok": 63,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    }
+  },
+  "B_fixed_dim_counts": {
+    "0": 11,
+    "1": 58,
+    "2": 3
+  },
+  "B_fixed_metric_counts": {
+    "1": 71,
+    "2": 1
+  },
+  "B_fixed_metric_freq_top10_per_schema": {
+    "ecommerce_orders": [
+      [
+        "gross_sales",
+        7
+      ],
+      [
+        "net_sales",
+        7
+      ],
+      [
+        "order_count",
+        3
+      ],
+      [
+        "refunded_return_amount",
+        2
+      ],
+      [
+        "active_product_count",
+        2
+      ],
+      [
+        "purchasing_customer_count",
+        1
+      ],
+      [
+        "avg_order_value",
+        1
+      ],
+      [
+        "item_return_rate",
+        1
+      ]
+    ],
+    "saas_billing": [
+      [
+        "gross_revenue",
+        8
+      ],
+      [
+        "net_revenue",
+        5
+      ],
+      [
+        "refund_amount",
+        4
+      ],
+      [
+        "active_account_count",
+        2
+      ],
+      [
+        "discount_rate",
+        2
+      ],
+      [
+        "total_api_calls",
+        2
+      ],
+      [
+        "avg_active_users",
+        1
+      ],
+      [
+        "paid_invoice_count",
+        1
+      ]
+    ],
+    "sports_league": [
+      [
+        "total_games",
+        6
+      ],
+      [
+        "net_ticket_revenue",
+        6
+      ],
+      [
+        "sponsorship_value",
+        3
+      ],
+      [
+        "avg_home_score",
+        2
+      ],
+      [
+        "active_player_count",
+        2
+      ],
+      [
+        "total_points_scored",
+        2
+      ],
+      [
+        "gross_ticket_revenue",
+        1
+      ],
+      [
+        "avg_player_salary",
+        1
+      ],
+      [
+        "avg_player_points",
+        1
+      ]
+    ]
+  },
+  "B_old": {
+    "by_slice": {
+      "composite_multihop": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 2,
+          "type_mismatch": 4,
+          "union_mixed_metrics": 4
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 54.44,
+        "mean_wall_s_per_task": 16.235,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 3,
+          "1.00": 7
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 38.89,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 2,
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "lexical": {
+        "blame_code_counts": {
+          "illegal_having_metric": 1,
+          "missing_order_by_for_top_k": 3,
+          "union_mixed_metrics": 2,
+          "wrong_sort_direction_for_top_k": 1
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 4,
+        "lint_error_ex0_catch_count": 4,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 33.52,
+        "mean_wall_s_per_task": 14.237,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 3,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "compile_error": 1,
+          "lint_error": 4,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          15.46
+        ]
+      },
+      "negation_and_distractor": {
+        "blame_code_counts": {
+          "type_mismatch": 8,
+          "union_mixed_metrics": 1
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 49.47,
+        "mean_wall_s_per_task": 16.585,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 8,
+          "0.60": 0,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "semantic_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "paraphrase_synonym": {
+        "blame_code_counts": {
+          "type_mismatch": 2,
+          "union_mixed_metrics": 2
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 38.06,
+        "mean_wall_s_per_task": 15.019,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 4,
+          "0.60": 0,
+          "1.00": 14
+        },
+        "silent_error_count": 14,
+        "silent_error_share_of_wrong_percent": 77.78,
+        "status_counts": {
+          "ok": 14,
+          "semantic_error": 4
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      }
+    },
+    "non_lexical": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_numeric_value": 2,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 7
+      },
+      "correct": 1,
+      "ex_percent": 1.96,
+      "lint_error_count": 2,
+      "lint_error_ex0_catch_count": 2,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 47.2,
+      "mean_wall_s_per_task": 15.909,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 20,
+        "0.60": 3,
+        "1.00": 28
+      },
+      "silent_error_count": 27,
+      "silent_error_share_of_wrong_percent": 54.0,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 2,
+        "ok": 28,
+        "semantic_error": 20
+      },
+      "wilson_95_ci_percent": [
+        0.35,
+        10.3
+      ]
+    },
+    "overall": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "illegal_having_metric": 1,
+        "missing_numeric_value": 2,
+        "missing_order_by_for_top_k": 3,
+        "type_mismatch": 14,
+        "union_mixed_metrics": 9,
+        "wrong_sort_direction_for_top_k": 1
+      },
+      "correct": 1,
+      "ex_percent": 1.39,
+      "lint_error_count": 6,
+      "lint_error_ex0_catch_count": 6,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 43.21,
+      "mean_wall_s_per_task": 15.421,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 23,
+        "0.60": 7,
+        "1.00": 42
+      },
+      "silent_error_count": 41,
+      "silent_error_share_of_wrong_percent": 57.75,
+      "status_counts": {
+        "compile_error": 1,
+        "empty_result": 1,
+        "lint_error": 6,
+        "ok": 42,
+        "semantic_error": 22
+      },
+      "wilson_95_ci_percent": [
+        0.25,
+        7.46
+      ]
+    }
+  },
+  "B_old_dim_counts": {
+    "0": 72
+  },
+  "B_old_metric_counts": {
+    "1": 15,
+    "2": 57
+  },
+  "B_old_metric_freq_top10_per_schema": {
+    "ecommerce_orders": [
+      [
+        "gross_sales",
+        19
+      ],
+      [
+        "item_discount_total",
+        15
+      ],
+      [
+        "net_sales",
+        6
+      ],
+      [
+        "order_count",
+        3
+      ]
+    ],
+    "saas_billing": [
+      [
+        "gross_revenue",
+        16
+      ],
+      [
+        "discount_total",
+        11
+      ],
+      [
+        "net_revenue",
+        4
+      ],
+      [
+        "gross_refund_amount",
+        4
+      ],
+      [
+        "refund_amount",
+        3
+      ],
+      [
+        "discount_rate",
+        2
+      ],
+      [
+        "avg_invoice_value",
+        1
+      ]
+    ],
+    "sports_league": [
+      [
+        "gross_ticket_revenue",
+        18
+      ],
+      [
+        "net_ticket_revenue",
+        14
+      ],
+      [
+        "total_games",
+        10
+      ],
+      [
+        "total_points_scored",
+        3
+      ]
+    ]
+  },
+  "C_fixed": {
+    "by_slice": {
+      "composite_multihop": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 90.11,
+        "mean_wall_s_per_task": 26.597,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "lexical": {
+        "blame_code_counts": {},
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 34.29,
+        "mean_wall_s_per_task": 16.94,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      },
+      "negation_and_distractor": {
+        "blame_code_counts": {},
+        "correct": 9,
+        "ex_percent": 60.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 54.6,
+        "mean_wall_s_per_task": 19.706,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 15
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          35.75,
+          80.18
+        ]
+      },
+      "paraphrase_synonym": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 60.22,
+        "mean_wall_s_per_task": 24.085,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 1,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      }
+    },
+    "non_lexical": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 27,
+      "ex_percent": 52.94,
+      "lint_error_count": 3,
+      "lint_error_ex0_catch_count": 3,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 69.12,
+      "mean_wall_s_per_task": 23.684,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 6,
+        "1.00": 43
+      },
+      "silent_error_count": 16,
+      "silent_error_share_of_wrong_percent": 66.67,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 3,
+        "ok": 43,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        39.52,
+        65.95
+      ]
+    },
+    "overall": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 3,
+      "lint_error_ex0_catch_count": 3,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 58.96,
+      "mean_wall_s_per_task": 21.717,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 6,
+        "1.00": 64
+      },
+      "silent_error_count": 22,
+      "silent_error_share_of_wrong_percent": 73.33,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 3,
+        "ok": 64,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    }
+  },
+  "C_fixed_dim_counts": {
+    "0": 11,
+    "1": 58,
+    "2": 3
+  },
+  "C_fixed_metric_counts": {
+    "1": 71,
+    "2": 1
+  },
+  "C_fixed_metric_freq_top10_per_schema": {
+    "ecommerce_orders": [
+      [
+        "gross_sales",
+        7
+      ],
+      [
+        "net_sales",
+        7
+      ],
+      [
+        "order_count",
+        3
+      ],
+      [
+        "refunded_return_amount",
+        2
+      ],
+      [
+        "active_product_count",
+        2
+      ],
+      [
+        "purchasing_customer_count",
+        1
+      ],
+      [
+        "avg_order_value",
+        1
+      ],
+      [
+        "item_return_rate",
+        1
+      ]
+    ],
+    "saas_billing": [
+      [
+        "gross_revenue",
+        8
+      ],
+      [
+        "net_revenue",
+        5
+      ],
+      [
+        "refund_amount",
+        4
+      ],
+      [
+        "active_account_count",
+        2
+      ],
+      [
+        "discount_rate",
+        2
+      ],
+      [
+        "total_api_calls",
+        2
+      ],
+      [
+        "avg_active_users",
+        1
+      ],
+      [
+        "paid_invoice_count",
+        1
+      ]
+    ],
+    "sports_league": [
+      [
+        "total_games",
+        6
+      ],
+      [
+        "net_ticket_revenue",
+        6
+      ],
+      [
+        "sponsorship_value",
+        3
+      ],
+      [
+        "avg_home_score",
+        2
+      ],
+      [
+        "active_player_count",
+        2
+      ],
+      [
+        "total_points_scored",
+        2
+      ],
+      [
+        "gross_ticket_revenue",
+        1
+      ],
+      [
+        "avg_player_salary",
+        1
+      ],
+      [
+        "avg_player_points",
+        1
+      ]
+    ]
+  },
+  "R": {
+    "by_slice": {
+      "composite_multihop": {
+        "blame_code_counts": {
+          "missing_numeric_value": 5
+        },
+        "correct": 2,
+        "ex_percent": 11.11,
+        "lint_error_count": 5,
+        "lint_error_ex0_catch_count": 4,
+        "lint_error_ex1_fp_count": 1,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.003,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 5,
+          "1.00": 13
+        },
+        "silent_error_count": 12,
+        "silent_error_share_of_wrong_percent": 75.0,
+        "status_counts": {
+          "lint_error": 5,
+          "ok": 13
+        },
+        "wilson_95_ci_percent": [
+          3.1,
+          32.8
+        ]
+      },
+      "lexical": {
+        "blame_code_counts": {},
+        "correct": 14,
+        "ex_percent": 66.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.004,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          45.37,
+          82.81
+        ]
+      },
+      "negation_and_distractor": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 6
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 6,
+        "lint_error_ex0_catch_count": 6,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.002,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 7,
+          "1.00": 8
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 53.33,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 6,
+          "ok": 8
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          20.39
+        ]
+      },
+      "paraphrase_synonym": {
+        "blame_code_counts": {
+          "missing_metrics": 17,
+          "missing_numeric_value": 1
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 0.0,
+        "mean_wall_s_per_task": 0.001,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 17,
+          "0.60": 1,
+          "1.00": 0
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 1,
+          "semantic_error": 17
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      }
+    },
+    "non_lexical": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_metrics": 17,
+        "missing_numeric_value": 12
+      },
+      "correct": 2,
+      "ex_percent": 3.92,
+      "lint_error_count": 12,
+      "lint_error_ex0_catch_count": 11,
+      "lint_error_ex1_fp_count": 1,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.002,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 17,
+        "0.60": 13,
+        "1.00": 21
+      },
+      "silent_error_count": 20,
+      "silent_error_share_of_wrong_percent": 40.82,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 12,
+        "ok": 21,
+        "semantic_error": 17
+      },
+      "wilson_95_ci_percent": [
+        1.08,
+        13.22
+      ]
+    },
+    "overall": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_metrics": 17,
+        "missing_numeric_value": 12
+      },
+      "correct": 16,
+      "ex_percent": 22.22,
+      "lint_error_count": 12,
+      "lint_error_ex0_catch_count": 11,
+      "lint_error_ex1_fp_count": 1,
+      "mean_tokens_per_task": 0.0,
+      "mean_wall_s_per_task": 0.003,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 17,
+        "0.60": 13,
+        "1.00": 42
+      },
+      "silent_error_count": 27,
+      "silent_error_share_of_wrong_percent": 48.21,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 12,
+        "ok": 42,
+        "semantic_error": 17
+      },
+      "wilson_95_ci_percent": [
+        14.17,
+        33.09
+      ]
+    }
+  },
+  "arm_c_internals": {
+    "attempts_distribution": {
+      "1": 63,
+      "3": 9
+    },
+    "duplicate_patch_attempts": 15,
+    "duplicate_patch_percent_of_retry_calls": 83.33,
+    "fixed_to_ex1_questions": 0,
+    "questions": 72,
+    "questions_with_retries": 9,
+    "rollbacks_fired_total": 17,
+    "total_retry_calls": 18
+  },
+  "examples": {
+    "dev_000": {
+      "B_fixed_blames": [],
+      "B_fixed_ex": 0,
+      "B_fixed_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "B_fixed_rank": 1.0,
+      "B_fixed_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+      "B_fixed_status": "ok",
+      "B_old_ex": 0,
+      "B_old_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue",
+          "discount_total"
+        ],
+        "order_by": []
+      },
+      "B_old_rank": 1.0,
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany'",
+      "question": "What is active_account_count for account_country Germany?",
+      "schema": "saas_billing",
+      "slice": "lexical"
+    },
+    "dev_005": {
+      "B_fixed_blames": [],
+      "B_fixed_ex": 0,
+      "B_fixed_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "B_fixed_rank": 1.0,
+      "B_fixed_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+      "B_fixed_status": "ok",
+      "B_old_ex": 0,
+      "B_old_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue",
+          "discount_total"
+        ],
+        "order_by": []
+      },
+      "B_old_rank": 1.0,
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "gold_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany'",
+      "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+      "schema": "saas_billing",
+      "slice": "paraphrase_synonym"
+    },
+    "dev_045": {
+      "B_fixed_blames": [],
+      "B_fixed_ex": 1,
+      "B_fixed_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "B_fixed_rank": 1.0,
+      "B_fixed_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" ASC LIMIT 3",
+      "B_fixed_status": "ok",
+      "B_old_ex": 0,
+      "B_old_ir": {
+        "dimensions": [],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "B_old_rank": 0.6,
+      "gold_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" ASC LIMIT 3",
+      "question": "Return the bottom 3 product_category rows by gross_sales.",
+      "schema": "ecommerce_orders",
+      "slice": "lexical"
+    },
+    "dev_053": {
+      "B_fixed_blames": [
+        "union_unmapped_dimension:home_team_name",
+        "union_unmapped_dimension:away_team_name"
+      ],
+      "B_fixed_ex": 0,
+      "B_fixed_ir": {
+        "dimensions": [
+          "home_team_name",
+          "away_team_name"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "B_fixed_rank": 0.25,
+      "B_fixed_sql": null,
+      "B_fixed_status": "semantic_error",
+      "B_old_ex": 0,
+      "B_old_ir": {
+        "dimensions": [],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_ticket_revenue",
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "B_old_rank": 0.25,
+      "gold_ir": {
+        "dimensions": [
+          "participating_team"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "gold_sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\"",
+      "question": "How many fixtures did each side appear in?",
+      "schema": "sports_league",
+      "slice": "paraphrase_synonym"
+    },
+    "dev_066": {
+      "B_fixed_blames": [
+        "empty_result"
+      ],
+      "B_fixed_ex": 0,
+      "B_fixed_ir": {
+        "dimensions": [
+          "player_position"
+        ],
+        "filters": [
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "guard"
+          },
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "forward"
+          },
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "center"
+          }
+        ],
+        "having": [
+          {
+            "metric": "avg_player_points",
+            "op": ">",
+            "value": 10
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "avg_player_points"
+        ],
+        "order_by": []
+      },
+      "B_fixed_rank": 0.6,
+      "B_fixed_sql": "SELECT \"players\".\"position\" AS \"player_position\", AVG(\"player_game_stats\".points) AS \"avg_player_points\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"position\" = 'guard' AND \"players\".\"position\" = 'forward' AND \"players\".\"position\" = 'center' GROUP BY \"players\".\"position\" HAVING AVG(\"player_game_stats\".points) > 10.0",
+      "B_fixed_status": "empty_result",
+      "B_old_ex": 0,
+      "B_old_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "player_position",
+            "op": ">",
+            "value": "10"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_ticket_revenue",
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "B_old_rank": 0.25,
+      "gold_ir": {
+        "dimensions": [
+          "player_position"
+        ],
+        "filters": [],
+        "having": [
+          {
+            "metric": "avg_player_points",
+            "op": ">",
+            "value": 10
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "avg_player_points"
+        ],
+        "order_by": []
+      },
+      "gold_sql": "SELECT \"players\".\"position\" AS \"player_position\", AVG(\"player_game_stats\".points) AS \"avg_player_points\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" GROUP BY \"players\".\"position\" HAVING AVG(\"player_game_stats\".points) > 10.0",
+      "question": "Break avg_player_points down by player_position, keeping only rows where avg_player_points > 10.",
+      "schema": "sports_league",
+      "slice": "composite_multihop"
+    }
+  },
+  "experiment": "EXP-011",
+  "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+  "lexical_first10": [
+    {
+      "decode_ms": 11043.8,
+      "ex": 0,
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "id": "dev_000",
+      "pred_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 15898.56,
+      "question": "What is active_account_count for account_country Germany?",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 3694.86,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "id": "dev_001",
+      "pred_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "prefill_ms": 12163.67,
+      "question": "Return the top 3 account_country rows by gross_revenue.",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 4009.75,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "plan_tier"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "id": "dev_002",
+      "pred_ir": {
+        "dimensions": [
+          "plan_tier"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 12251.68,
+      "question": "For account_status active, break net_revenue down by plan_tier.",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 2086.73,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "refund_reason"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "id": "dev_003",
+      "pred_ir": {
+        "dimensions": [
+          "refund_reason"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 11580.76,
+      "question": "List refund_amount by refund_reason.",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 2950.53,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "usage_event_type"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_active_users"
+        ],
+        "order_by": []
+      },
+      "id": "dev_004",
+      "pred_ir": {
+        "dimensions": [
+          "usage_event_type"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_active_users"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 12399.42,
+      "question": "What is avg_active_users by usage_event_type?",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 3718.42,
+      "ex": 0,
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "France"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "id": "dev_020",
+      "pred_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "France"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 13163.55,
+      "question": "What is active_account_count for account_country France?",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 2933.32,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "id": "dev_021",
+      "pred_ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "prefill_ms": 11914.81,
+      "question": "Return the bottom 3 account_country rows by gross_revenue.",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 3873.3,
+      "ex": 0,
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "order_count"
+        ],
+        "order_by": []
+      },
+      "id": "dev_024",
+      "pred_ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "order_count"
+        ],
+        "order_by": []
+      },
+      "prefill_ms": 13214.97,
+      "question": "What is order_count for customer_country Germany?",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 3021.33,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "id": "dev_025",
+      "pred_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "prefill_ms": 13140.26,
+      "question": "Return the top 3 product_category rows by gross_sales.",
+      "rank": 1.0
+    },
+    {
+      "decode_ms": 2973.98,
+      "ex": 1,
+      "gold_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "id": "dev_026",
+      "pred_ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "prefill_ms": 12962.09,
+      "question": "List gross_sales by product_category.",
+      "rank": 1.0
+    }
+  ],
+  "mcnemar": {
+    "A_raw_sql_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 3,
+        "X_only_correct": 3,
+        "Y_correct": 2,
+        "Y_only_correct": 2,
+        "arm_X": "A_raw_sql",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 46,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": 1
+      },
+      "overall": {
+        "X_correct": 6,
+        "X_only_correct": 6,
+        "Y_correct": 16,
+        "Y_only_correct": 16,
+        "arm_X": "A_raw_sql",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 50,
+        "exact_two_sided_p": 0.052478790283203125,
+        "n": 72,
+        "net_X_minus_Y": -10
+      }
+    },
+    "B_old_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 3,
+        "Y_only_correct": 3,
+        "arm_X": "B_old",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 47,
+        "exact_two_sided_p": 0.625,
+        "n": 51,
+        "net_X_minus_Y": -2
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 6,
+        "Y_only_correct": 6,
+        "arm_X": "B_old",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 0,
+        "both_wrong": 65,
+        "exact_two_sided_p": 0.125,
+        "n": 72,
+        "net_X_minus_Y": -5
+      }
+    },
+    "B_old_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 2,
+        "Y_only_correct": 2,
+        "arm_X": "B_old",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 48,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": -1
+      },
+      "overall": {
+        "X_correct": 1,
+        "X_only_correct": 1,
+        "Y_correct": 16,
+        "Y_only_correct": 16,
+        "arm_X": "B_old",
+        "arm_Y": "R_regex",
+        "both_correct": 0,
+        "both_wrong": 55,
+        "exact_two_sided_p": 0.000274658203125,
+        "n": 72,
+        "net_X_minus_Y": -15
+      }
+    },
+    "B_queryir_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 25,
+        "Y_correct": 3,
+        "Y_only_correct": 1,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 23,
+        "exact_two_sided_p": 8.046627044677734e-07,
+        "n": 51,
+        "net_X_minus_Y": 24
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 40,
+        "Y_correct": 6,
+        "Y_only_correct": 4,
+        "arm_X": "B_queryir",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 26,
+        "exact_two_sided_p": 1.7051434042514302e-08,
+        "n": 72,
+        "net_X_minus_Y": 36
+      }
+    },
+    "B_queryir_vs_B_old": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 27,
+        "Y_correct": 1,
+        "Y_only_correct": 1,
+        "arm_X": "B_queryir",
+        "arm_Y": "B_old",
+        "both_correct": 0,
+        "both_wrong": 23,
+        "exact_two_sided_p": 2.1606683731079102e-07,
+        "n": 51,
+        "net_X_minus_Y": 26
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 42,
+        "Y_correct": 1,
+        "Y_only_correct": 1,
+        "arm_X": "B_queryir",
+        "arm_Y": "B_old",
+        "both_correct": 0,
+        "both_wrong": 29,
+        "exact_two_sided_p": 1.000444171950221e-11,
+        "n": 72,
+        "net_X_minus_Y": 41
+      }
+    },
+    "B_queryir_vs_R_regex": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 26,
+        "Y_correct": 2,
+        "Y_only_correct": 1,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 1,
+        "both_wrong": 23,
+        "exact_two_sided_p": 4.172325134277344e-07,
+        "n": 51,
+        "net_X_minus_Y": 25
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 27,
+        "Y_correct": 16,
+        "Y_only_correct": 1,
+        "arm_X": "B_queryir",
+        "arm_Y": "R_regex",
+        "both_correct": 15,
+        "both_wrong": 29,
+        "exact_two_sided_p": 2.1606683731079102e-07,
+        "n": 72,
+        "net_X_minus_Y": 26
+      }
+    },
+    "C_queryir_guard_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 25,
+        "Y_correct": 3,
+        "Y_only_correct": 1,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 23,
+        "exact_two_sided_p": 8.046627044677734e-07,
+        "n": 51,
+        "net_X_minus_Y": 24
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 40,
+        "Y_correct": 6,
+        "Y_only_correct": 4,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 26,
+        "exact_two_sided_p": 1.7051434042514302e-08,
+        "n": 72,
+        "net_X_minus_Y": 36
+      }
+    },
+    "C_queryir_guard_vs_B_queryir": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 0,
+        "Y_correct": 27,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 27,
+        "both_wrong": 24,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": 0
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 0,
+        "Y_correct": 42,
+        "Y_only_correct": 0,
+        "arm_X": "C_queryir_guard",
+        "arm_Y": "B_queryir",
+        "both_correct": 42,
+        "both_wrong": 30,
+        "exact_two_sided_p": 1.0,
+        "n": 72,
+        "net_X_minus_Y": 0
+      }
+    }
+  },
+  "not_label": "unconstrained Text-to-SQL",
+  "perturbation_consistency": {
+    "A_raw_sql": {
+      "overall": {
+        "both_correct": 1,
+        "consistency_percent": 8.33,
+        "pairs": 12
+      },
+      "paraphrase_invariance": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "both_correct": 1,
+        "consistency_percent": 16.67,
+        "pairs": 6
+      }
+    },
+    "B_old": {
+      "overall": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 12
+      },
+      "paraphrase_invariance": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 6
+      }
+    },
+    "B_queryir": {
+      "overall": {
+        "both_correct": 4,
+        "consistency_percent": 33.33,
+        "pairs": 12
+      },
+      "paraphrase_invariance": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "both_correct": 3,
+        "consistency_percent": 100.0,
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "both_correct": 1,
+        "consistency_percent": 16.67,
+        "pairs": 6
+      }
+    },
+    "C_queryir_guard": {
+      "overall": {
+        "both_correct": 4,
+        "consistency_percent": 33.33,
+        "pairs": 12
+      },
+      "paraphrase_invariance": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "both_correct": 3,
+        "consistency_percent": 100.0,
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "both_correct": 1,
+        "consistency_percent": 16.67,
+        "pairs": 6
+      }
+    },
+    "R_regex": {
+      "overall": {
+        "both_correct": 3,
+        "consistency_percent": 25.0,
+        "pairs": 12
+      },
+      "paraphrase_invariance": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 3
+      },
+      "top_bottom_flip": {
+        "both_correct": 3,
+        "consistency_percent": 100.0,
+        "pairs": 3
+      },
+      "value_entity_swap": {
+        "both_correct": 0,
+        "consistency_percent": 0.0,
+        "pairs": 6
+      }
+    }
+  },
+  "phase": 1,
+  "section": "Phase-1 CPU root-cause fix and re-run",
+  "timing": {
+    "A_raw_sql": {
+      "mean_decode_ms": 4216.82,
+      "mean_prefill_ms": 4348.59,
+      "mean_tokens": 73.86,
+      "mean_wall_s": 8.5812,
+      "prefill_share": 0.5077
+    },
+    "B_fixed": {
+      "mean_decode_ms": 4085.66,
+      "mean_prefill_ms": 12985.23,
+      "mean_tokens": 43.5,
+      "mean_wall_s": 17.0884,
+      "prefill_share": 0.7607
+    },
+    "B_fixed_over_A_prefill_ratio": 2.99,
+    "B_old": {
+      "mean_decode_ms": 3351.07,
+      "mean_prefill_ms": 12051.94,
+      "mean_tokens": 43.21,
+      "mean_wall_s": 15.4211,
+      "prefill_share": 0.7824
+    },
+    "C_fixed": {
+      "mean_tokens": 58.96,
+      "mean_wall_s": 21.7167
+    }
+  }
+}

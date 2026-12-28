@@ -1,0 +1,489 @@
+[
+  {
+    "id": "dev_000",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "What is active_account_count for account_country Germany?",
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_account_count"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "active_account_count"
+      ],
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 0,
+    "hidden_error": null,
+    "tokens_generated": 40,
+    "prefill_ms": 12232.85,
+    "decode_ms": 4114.84,
+    "wall_s": 16.362,
+    "raw": "{\"metrics\":[\"active_account_count\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_001",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "Return the top 3 account_country rows by gross_revenue.",
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "gross_revenue"
+        }
+      ]
+    },
+    "pred_ir": {
+      "metrics": [
+        "gross_revenue"
+      ],
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "order_by": [
+        {
+          "field": "gross_revenue",
+          "dir": "DESC"
+        }
+      ],
+      "limit": 3,
+      "having": []
+    },
+    "pred_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" DESC LIMIT 3",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 37,
+    "prefill_ms": 11578.1,
+    "decode_ms": 3008.69,
+    "wall_s": 14.601,
+    "raw": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_revenue\",\"dir\":\"DESC\"}],\"limit\":3,\"having\":[]}"
+  },
+  {
+    "id": "dev_002",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "For account_status active, break net_revenue down by plan_tier.",
+    "gold_ir": {
+      "dimensions": [
+        "plan_tier"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "net_revenue"
+      ],
+      "dimensions": [
+        "plan_tier"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"plan_tier\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 41,
+    "prefill_ms": 11726.22,
+    "decode_ms": 3776.14,
+    "wall_s": 15.52,
+    "raw": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"plan_tier\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_003",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "List refund_amount by refund_reason.",
+    "gold_ir": {
+      "dimensions": [
+        "refund_reason"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refund_amount"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "refund_amount"
+      ],
+      "dimensions": [
+        "refund_reason"
+      ],
+      "filters": [],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 26,
+    "prefill_ms": 11496.46,
+    "decode_ms": 2067.76,
+    "wall_s": 13.579,
+    "raw": "{\"metrics\":[\"refund_amount\"],\"dimensions\":[\"refund_reason\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_004",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "What is avg_active_users by usage_event_type?",
+    "gold_ir": {
+      "dimensions": [
+        "usage_event_type"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_active_users"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "avg_active_users"
+      ],
+      "dimensions": [
+        "usage_event_type"
+      ],
+      "filters": [],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", AVG(\"usage_events\".active_users) AS \"avg_active_users\" FROM \"usage_events\" GROUP BY \"usage_events\".\"event_type\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 28,
+    "prefill_ms": 11494.7,
+    "decode_ms": 2225.92,
+    "wall_s": 13.734,
+    "raw": "{\"metrics\":[\"avg_active_users\"],\"dimensions\":[\"usage_event_type\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_020",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "What is active_account_count for account_country France?",
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_account_count"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "active_account_count"
+      ],
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'France' GROUP BY \"accounts\".\"country\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 0,
+    "hidden_error": null,
+    "tokens_generated": 40,
+    "prefill_ms": 12019.55,
+    "decode_ms": 3417.08,
+    "wall_s": 15.453,
+    "raw": "{\"metrics\":[\"active_account_count\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"France\"}],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_021",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "question": "Return the bottom 3 account_country rows by gross_revenue.",
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": [
+        {
+          "dir": "ASC",
+          "field": "gross_revenue"
+        }
+      ]
+    },
+    "pred_ir": {
+      "metrics": [
+        "gross_revenue"
+      ],
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "order_by": [
+        {
+          "field": "gross_revenue",
+          "dir": "ASC"
+        }
+      ],
+      "limit": 3,
+      "having": []
+    },
+    "pred_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" ASC LIMIT 3",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 37,
+    "prefill_ms": 12179.01,
+    "decode_ms": 4125.35,
+    "wall_s": 16.32,
+    "raw": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_revenue\",\"dir\":\"ASC\"}],\"limit\":3,\"having\":[]}"
+  },
+  {
+    "id": "dev_024",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "question": "What is order_count for customer_country Germany?",
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "order_count"
+      ],
+      "dimensions": [
+        "customer_country"
+      ],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "order_by": [],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"customers\".\"country\" AS \"customer_country\", COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"customers\".\"country\"",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 0,
+    "hidden_error": null,
+    "tokens_generated": 39,
+    "prefill_ms": 13461.45,
+    "decode_ms": 4161.12,
+    "wall_s": 17.638,
+    "raw": "{\"metrics\":[\"order_count\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}"
+  },
+  {
+    "id": "dev_025",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "question": "Return the top 3 product_category rows by gross_sales.",
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "gross_sales"
+        }
+      ]
+    },
+    "pred_ir": {
+      "metrics": [
+        "gross_sales"
+      ],
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "order_by": [
+        {
+          "field": "gross_sales",
+          "dir": "DESC"
+        }
+      ],
+      "limit": 3,
+      "having": []
+    },
+    "pred_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" DESC LIMIT 3",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 35,
+    "prefill_ms": 13401.87,
+    "decode_ms": 3286.57,
+    "wall_s": 16.705,
+    "raw": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_sales\",\"dir\":\"DESC\"}],\"limit\":3,\"having\":[]}"
+  },
+  {
+    "id": "dev_026",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "question": "List gross_sales by product_category.",
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "pred_ir": {
+      "metrics": [
+        "gross_sales"
+      ],
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "order_by": [
+        {
+          "field": "gross_sales",
+          "dir": "DESC"
+        }
+      ],
+      "limit": null,
+      "having": []
+    },
+    "pred_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" DESC",
+    "rank": 1.0,
+    "status": "ok",
+    "blame_ids": [],
+    "ex_hidden": 1,
+    "hidden_error": null,
+    "tokens_generated": 35,
+    "prefill_ms": 12419.96,
+    "decode_ms": 3011.48,
+    "wall_s": 15.446,
+    "raw": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_sales\",\"dir\":\"DESC\"}],\"limit\":null,\"having\":[]}"
+  }
+]
