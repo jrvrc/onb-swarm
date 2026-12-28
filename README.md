@@ -12,15 +12,15 @@ Headline certified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swa
 
 ### Benchmark summary (verified at artifact level)
 
-| Benchmark / Experiment | Setting | Result | Verdict |
+| Benchmark / Experiment | Arms tested | Winner / result | Verdict |
 | :--- | :--- | :--- | :--- |
-| **ZebraLogicBench** (EXP-001, n=1,000) | 4-role swarm, frozen `Qwen2.5-1.5B-Instruct` | **91.7%** (917/1,000) vs 88.6% single / 89.8% best-of-N (`p = 7.84e-07`) | Positive — deterministic Z3 oracle |
-| **FOLIO 1.5B** (EXP-002..004) | 4-role FOL loop, frozen `Qwen2.5-1.5B-Instruct` | 36.9% / 35.5% vs frozen Direct 45.3% | Negative — silent Z3/pragmatics gaps |
-| **FOLIO Dory2.0-4B** (EXP-005..007) | Coda-LoRA formalizers/verifier | Direct `k=4` **59.6%** (121/203); coda-LoRA arms 40.4–41.4% (`p <= 2.2e-4`) | Negative — Verifier gate failed |
-| **Python bug-fix** (EXP-008, n=12) | CPU 3-role surgical swarm, 1.5B Q4_K_M | 4/12 (33.3%) vs single 3/12 (25.0%), `p = 1.0` | Negative / inconclusive |
-| **EXP-009 Raw Text-to-SQL** | Unified `RoleSpec` swarm, schema-disjoint `gretelai/synthetic_text_to_sql` | v1 test `130/200 (65.0%)` tie vs Arm 1 (`0/0`, `p=1.0`); v2 **`HOLD AT GATE`** | **Diagnostic / negative result** |
-| **EXP-010 Blood** | separate branch `exp/exp010-blood` | — | **IN PROGRESS (unmerged)** |
-| **EXP-011 Semantic-BI** | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` | Sealed test **Arm C 89/120 (74.17%)** & Arm B 87/120 (72.50%) vs raw SQL 27/120 (22.50%), `p = 6.39e-15`; regex 39/120 (32.50%), `p = 8.14e-13` | **Verified — positive vs raw SQL/regex; Arm C best, C vs B non-significant (`p = 0.50`)** |
+| **ZebraLogicBench** (EXP-001, n=1,000) | Arm 1 single cartridge; Arm 2 matched best-of-N; Arm 3 4-role swarm | **Winner: Arm 3 — 91.7% (917/1,000)** vs Arm 2 89.8% / Arm 1 88.6% (`p = 7.84e-07` vs Arm 1; `p = 0.001878` vs Arm 2) | Positive — deterministic Z3 oracle |
+| **FOLIO 1.5B** (EXP-002..004) | Direct; CoT; Arm 1 single; Arm 2 best-of-N; Arm 3 4-role FOL loop (EXP-004 Arm 1 only) | **Winner: frozen Direct 45.3%** > CoT 42.9% > Arm 3 36.9% > Arm 1/Arm 2 35.5% | Negative — silent Z3/pragmatics gaps |
+| **FOLIO Dory2.0-4B** (EXP-005..007) | Direct `k=4`; Formalizer+Z3 `k=2`/`k=4`; CoT; EXP-007 coda-LoRA Arms 1–4 | **Winner: frozen Direct `k=4` 59.6% (121/203)**; coda-LoRA arms 40.4–41.4% (`p <= 2.2e-4` vs Direct) | Negative — Verifier gate failed |
+| **Python bug-fix** (EXP-008, n=12) | Arm 1 single iterative; Arm 2 best-of-N clones; Arm 3 3-role surgical swarm | **Tie: Arm 3 4/12 (33.3%) = Arm 2 4/12 (33.3%)** > Arm 1 3/12 (25.0%), `p = 1.0` | Negative / inconclusive |
+| **EXP-009 Raw Text-to-SQL** | v1: Arm 0 bare base; Arm 1 single Proposer; Arm 2 best-of-N `k=4`; Arm 3 RoleSpec swarm. v2: gate only (no Arm 3 test) | **Winner: Arm 2 135/200 (67.5%)** > Arm 1 130/200 = Arm 3 130/200 (65.0%) > Arm 0 129/200 (64.5%); Arm 3 tied Arm 1 (`0/0`, `p=1.0`); v2 **`HOLD AT GATE`** | **Diagnostic / negative result** |
+| **EXP-010 Blood** | — (separate branch `exp/exp010-blood`) | Not run / unmerged | **IN PROGRESS (unmerged)** |
+| **EXP-011 Semantic-BI** (sealed test n=120) | Arm R regex; Arm A raw SQL; Arm B QueryIR + typed GBNF; Arm C B + guard/rollback (Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`) | **Winner: Arm C — 89/120 (74.17%)** > Arm B 87/120 (72.50%) >> Arm R 39/120 (32.50%) > Arm A 27/120 (22.50%); C vs A `p = 6.39e-15`, C vs R `p = 8.14e-13`; C vs B `+2/0`, `p = 0.50` non-significant | **Verified — positive vs raw SQL/regex; Arm C best, C vs B non-significant** |
 
 ### When `onb-swarm` Wins — three laws
 
