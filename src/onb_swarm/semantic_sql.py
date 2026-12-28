@@ -1493,6 +1493,38 @@ def run_lints(question: str, ir: Mapping[str, Any], layer: SemanticLayer) -> Lis
                         f"superlative {token!r} expects order_by {expected_dir}",
                     )
                 )
+
+    # 6) redundant grouping dimension when a question filters that dimension to
+    # a single value and never asks for a breakdown.  High precision: requires
+    # the equality-filter + grouping-dimension overlap.  0/192 gold rows have a
+    # dimension in both dimensions and an '=' filter.
+    dims = ir.get("dimensions", []) or []
+    if dims:
+        eq_fields = {
+            flt.get("field")
+            for flt in (ir.get("filters", []) or [])
+            if isinstance(flt, Mapping) and flt.get("op") == "="
+        }
+        q_padded = " " + str(question).lower() + " "
+        grouping_cues = (
+            " by ",
+            " per ",
+            " for each",
+            " breakdown ",
+            " breakdown by",
+            " grouped by",
+        )
+        has_grouping_cue = any(cue in q_padded for cue in grouping_cues)
+        if not has_grouping_cue:
+            for dim_name in dims:
+                if isinstance(dim_name, str) and dim_name in eq_fields:
+                    findings.append(
+                        LintFinding(
+                            f"redundant_dimension_with_equality_filter:{dim_name}",
+                            f"Question filters {dim_name} to a single value without asking "
+                            f"for a breakdown. Remove {dim_name} from 'dimensions'.",
+                        )
+                    )
     return findings
 
 
@@ -1557,6 +1589,11 @@ def repair_hint_for_blame(blame_id: str, layer: Optional[SemanticLayer] = None) 
         return "Remove unknown top-level keys; allowed keys are metrics, dimensions, filters, order_by, limit, having."
     if code.startswith("missing_quoted_value"):
         return "Ground quoted literals in filters."
+    if code == "redundant_dimension_with_equality_filter":
+        return (
+            f"Question filters {arg} to a single value without asking for a breakdown. "
+            f"Remove {arg} from 'dimensions'."
+        )
     return f"Fix {blame_id}."
 
 
@@ -2006,6 +2043,11 @@ QUERYIR_FEWSHOT_TOY = (
     'J: {"metrics":["patron_count"],"dimensions":["shelf_code"],'
     '"filters":[{"field":"active_patron_flag","op":"=","value":true}],'
     '"order_by":[],"limit":null,"having":[]}\n'
+    "Q: What is patron_count for shelf_code A1 and active_patron_flag true?\n"
+    'J: {"metrics":["patron_count"],"dimensions":[],'
+    '"filters":[{"field":"shelf_code","op":"=","value":"A1"},'
+    '{"field":"active_patron_flag","op":"=","value":true}],'
+    '"order_by":[],"limit":null,"having":[]}\n'
     "Q: Return the top 3 shelf_code rows by patron_count.\n"
     'J: {"metrics":["patron_count"],"dimensions":["shelf_code"],'
     '"filters":[],"order_by":[{"field":"patron_count","dir":"DESC"}],'
@@ -2026,11 +2068,12 @@ def build_queryir_prompt(layer: SemanticLayer, question: str, *, gbnf: Optional[
         "Rules:\n"
         "- metrics: exact listed metric answering the question (if a listed name appears literally, "
         "copy it verbatim); one metric.\n"
-        "- dimensions: ONLY grouping keys ('by X', 'per X', 'break down by X', 'for each X', "
-        "'grouped by X'); else []. In 'What is <metric> for <dimension> <value>?', that field is "
-        "ONLY a filter; never repeat a filter field in dimensions.\n"
+        "- dimensions: Leave 'dimensions': [] empty unless the question explicitly asks for a "
+        "breakdown using grouping words like 'by', 'per', 'for each', 'each', or "
+        "'top/bottom N by <dim>'. If the question asks for a metric for a specific filter "
+        "(e.g. 'for Germany'), put it in 'filters' and leave 'dimensions': [].\n"
         "- filters: predicates only (equals/excluding/before/after/at least/at most/threshold); "
-        "never put grouping dimensions in filters.\n"
+        "a field used in a predicate lives in 'filters' only.\n"
         "- typed filter values: int/float JSON number; bool true/false; date quoted YYYY-MM-DD; "
         "str quoted string. ops: =, !=, <, <=, >, >=, IN, LIKE, BETWEEN; sort dir ASC/DESC.\n"
         "- top N/highest/most/bottom N/lowest/least: MUST set order_by "
@@ -2047,6 +2090,35 @@ def build_queryir_prompt(layer: SemanticLayer, question: str, *, gbnf: Optional[
         + question
         + "\nJSON:"
     )
+
+
+def build_queryir_repair_prompt(
+    layer: SemanticLayer,
+    question: str,
+    blame_ids: Sequence[str],
+    hints: Sequence[str],
+) -> str:
+    """Build a diagnostic retry prompt without echoing the prior failing JSON.
+
+    The previous attempt's output is intentionally omitted: placing it right
+    before the completion marker primes small models to copy it verbatim.
+    """
+    base = build_queryir_prompt(layer, question)
+    lines = ["The previous query attempt had a validation error:"]
+    if blame_ids:
+        for blame, hint in zip(blame_ids, hints):
+            lines.append(f"Error: {blame}")
+            lines.append(f"Correction guidance: {hint}")
+    else:
+        lines.append("Error: validation_error")
+        lines.append("Correction guidance: satisfy every QueryIR rule above.")
+    diagnostic = (
+        "\n".join(lines)
+        + "\n\nGenerate the corrected QueryIR JSON adhering to the guidance above:\nJSON:"
+    )
+    if base.endswith("JSON:"):
+        return base[: -len("JSON:")] + diagnostic
+    return base + "\n" + diagnostic
 
 
 def build_raw_sql_prompt(layer: SemanticLayer, question: str) -> str:
@@ -2300,6 +2372,7 @@ __all__ = [
     "format_semantic_layer_prompt",
     "QUERYIR_FEWSHOT_TOY",
     "build_queryir_prompt",
+    "build_queryir_repair_prompt",
     "build_raw_sql_prompt",
     "build_queryir_gbnf",
     "extract_ir_regex",

@@ -1,0 +1,886 @@
+{
+  "n_silent": 21,
+  "primary_counts": {
+    "A": 14,
+    "B": 2,
+    "C": 2,
+    "D": 3
+  },
+  "primary_percent": {
+    "A": 66.67,
+    "B": 9.52,
+    "C": 9.52,
+    "D": 14.29
+  },
+  "any_flag_counts": {
+    "A": 18,
+    "B": 2,
+    "C": 2,
+    "D": 3
+  },
+  "any_flag_percent": {
+    "A": 85.71,
+    "B": 9.52,
+    "C": 9.52,
+    "D": 14.29
+  },
+  "rows": [
+    {
+      "id": "dev_000",
+      "schema": "saas_billing",
+      "slice": "lexical",
+      "question": "What is active_account_count for account_country Germany?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "account_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "active_account_count"
+      ],
+      "gold_metrics": [
+        "active_account_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_005",
+      "schema": "saas_billing",
+      "slice": "paraphrase_synonym",
+      "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "account_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "net_revenue"
+      ],
+      "gold_metrics": [
+        "net_revenue"
+      ],
+      "pred_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_010",
+      "schema": "saas_billing",
+      "slice": "negation_and_distractor",
+      "question": "What is net_revenue for invoices excluding account_country Germany?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "account_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "net_revenue"
+      ],
+      "gold_metrics": [
+        "net_revenue"
+      ],
+      "pred_filters": [
+        {
+          "field": "account_country",
+          "op": "!=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "account_country",
+          "op": "!=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_011",
+      "schema": "saas_billing",
+      "slice": "negation_and_distractor",
+      "question": "What is total_api_calls for usage_event_type other than export?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "usage_event_type"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "total_api_calls"
+      ],
+      "gold_metrics": [
+        "total_api_calls"
+      ],
+      "pred_filters": [
+        {
+          "field": "usage_event_type",
+          "op": "!=",
+          "value": "export"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "usage_event_type",
+          "op": "!=",
+          "value": "export"
+        }
+      ]
+    },
+    {
+      "id": "dev_020",
+      "schema": "saas_billing",
+      "slice": "lexical",
+      "question": "What is active_account_count for account_country France?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "account_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "active_account_count"
+      ],
+      "gold_metrics": [
+        "active_account_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "France"
+        }
+      ]
+    },
+    {
+      "id": "dev_024",
+      "schema": "ecommerce_orders",
+      "slice": "lexical",
+      "question": "What is order_count for customer_country Germany?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "order_count"
+      ],
+      "gold_metrics": [
+        "order_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_029",
+      "schema": "ecommerce_orders",
+      "slice": "paraphrase_synonym",
+      "question": "How much did the business keep after markdowns and merchandise sent back?",
+      "primary_category": "D",
+      "flags": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": true
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [],
+      "gold_dims": [],
+      "pred_metrics": [
+        "net_sales"
+      ],
+      "gold_metrics": [
+        "net_sales"
+      ],
+      "pred_filters": [
+        {
+          "field": "return_resolution",
+          "op": "=",
+          "value": "refunded"
+        },
+        {
+          "field": "return_reason",
+          "op": "=",
+          "value": "wrong_item"
+        }
+      ],
+      "gold_filters": []
+    },
+    {
+      "id": "dev_030",
+      "schema": "ecommerce_orders",
+      "slice": "paraphrase_synonym",
+      "question": "How many purchases were placed by shoppers from Germany?",
+      "primary_category": "C",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": false,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "purchasing_customer_count"
+      ],
+      "gold_metrics": [
+        "order_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_031",
+      "schema": "ecommerce_orders",
+      "slice": "paraphrase_synonym",
+      "question": "How much did merchandise bring in on purchase lines with more than a dozen pieces?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "product_name"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "gross_sales"
+      ],
+      "gold_metrics": [
+        "gross_sales"
+      ],
+      "pred_filters": [
+        {
+          "field": "item_quantity",
+          "op": ">",
+          "value": 12
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "item_quantity",
+          "op": ">",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "dev_032",
+      "schema": "ecommerce_orders",
+      "slice": "paraphrase_synonym",
+      "question": "How much turnover came from purchases placed before 2022?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "customer_name"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "gross_sales"
+      ],
+      "gold_metrics": [
+        "gross_sales"
+      ],
+      "pred_filters": [
+        {
+          "field": "order_date",
+          "op": "<",
+          "value": "2022-01-01"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "order_date",
+          "op": "<",
+          "value": "2022-01-01"
+        }
+      ]
+    },
+    {
+      "id": "dev_036",
+      "schema": "ecommerce_orders",
+      "slice": "negation_and_distractor",
+      "question": "What is order_count for customer_segment vip, excluding order_status 'canceled'?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "customer_segment"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "order_count"
+      ],
+      "gold_metrics": [
+        "order_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_segment",
+          "op": "=",
+          "value": "vip"
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "canceled"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_segment",
+          "op": "=",
+          "value": "vip"
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "canceled"
+        }
+      ]
+    },
+    {
+      "id": "dev_037",
+      "schema": "ecommerce_orders",
+      "slice": "negation_and_distractor",
+      "question": "What is avg_order_value for orders with order_total_value under 500k and order_status not shipped?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "order_status"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "avg_order_value"
+      ],
+      "gold_metrics": [
+        "avg_order_value"
+      ],
+      "pred_filters": [
+        {
+          "field": "order_total_value",
+          "op": "<",
+          "value": 500000
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "shipped"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "order_total_value",
+          "op": "<",
+          "value": 500000
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "shipped"
+        }
+      ]
+    },
+    {
+      "id": "dev_041",
+      "schema": "ecommerce_orders",
+      "slice": "composite_multihop",
+      "question": "For customer_country Germany, break net_sales down by order_status.",
+      "primary_category": "B",
+      "flags": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": false,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [
+        "order_status"
+      ],
+      "pred_metrics": [
+        "net_sales"
+      ],
+      "gold_metrics": [
+        "net_sales"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_044",
+      "schema": "ecommerce_orders",
+      "slice": "lexical",
+      "question": "What is order_count for customer_country France?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "order_count"
+      ],
+      "gold_metrics": [
+        "order_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ]
+    },
+    {
+      "id": "dev_046",
+      "schema": "ecommerce_orders",
+      "slice": "paraphrase_synonym",
+      "question": "How many acquisitions were made by purchasers located in Germany?",
+      "primary_category": "C",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": true,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": false,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "active_product_count"
+      ],
+      "gold_metrics": [
+        "order_count"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ]
+    },
+    {
+      "id": "dev_047",
+      "schema": "ecommerce_orders",
+      "slice": "composite_multihop",
+      "question": "For customer_country France, break net_sales down by order_status.",
+      "primary_category": "B",
+      "flags": {
+        "A": true,
+        "B": true,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": false,
+      "pred_dims": [
+        "customer_country"
+      ],
+      "gold_dims": [
+        "order_status"
+      ],
+      "pred_metrics": [
+        "net_sales"
+      ],
+      "gold_metrics": [
+        "net_sales"
+      ],
+      "pred_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ]
+    },
+    {
+      "id": "dev_048",
+      "schema": "sports_league",
+      "slice": "lexical",
+      "question": "What is avg_home_score for conference East?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "conference"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "avg_home_score"
+      ],
+      "gold_metrics": [
+        "avg_home_score"
+      ],
+      "pred_filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "East"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "East"
+        }
+      ]
+    },
+    {
+      "id": "dev_054",
+      "schema": "sports_league",
+      "slice": "paraphrase_synonym",
+      "question": "How much admission income remained after money handed back to holders?",
+      "primary_category": "D",
+      "flags": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": true
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [],
+      "gold_dims": [],
+      "pred_metrics": [
+        "net_ticket_revenue"
+      ],
+      "gold_metrics": [
+        "net_ticket_revenue"
+      ],
+      "pred_filters": [
+        {
+          "field": "ticket_status",
+          "op": "=",
+          "value": "sold"
+        }
+      ],
+      "gold_filters": []
+    },
+    {
+      "id": "dev_055",
+      "schema": "sports_league",
+      "slice": "paraphrase_synonym",
+      "question": "How much did gate receipts earn during Q4 2021?",
+      "primary_category": "D",
+      "flags": {
+        "A": false,
+        "B": false,
+        "C": false,
+        "D": true
+      },
+      "redundant_eq": false,
+      "no_grouping_cue": true,
+      "pred_dims": [],
+      "gold_dims": [],
+      "pred_metrics": [
+        "gross_ticket_revenue"
+      ],
+      "gold_metrics": [
+        "gross_ticket_revenue"
+      ],
+      "pred_filters": [
+        {
+          "field": "season_year",
+          "op": "=",
+          "value": 2021
+        },
+        {
+          "field": "game_status",
+          "op": "=",
+          "value": "completed"
+        },
+        {
+          "field": "game_date",
+          "op": "BETWEEN",
+          "value": [
+            "2021-10-01",
+            "2021-12-31"
+          ]
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "ticket_sale_date",
+          "op": "BETWEEN",
+          "value": [
+            "2021-10-01",
+            "2021-12-31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev_060",
+      "schema": "sports_league",
+      "slice": "negation_and_distractor",
+      "question": "What is avg_player_salary for players with player_active_flag true and player_salary more than 500k?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "player_active_flag",
+        "player_salary"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "avg_player_salary"
+      ],
+      "gold_metrics": [
+        "avg_player_salary"
+      ],
+      "pred_filters": [
+        {
+          "field": "player_active_flag",
+          "op": "=",
+          "value": true
+        },
+        {
+          "field": "player_salary",
+          "op": ">",
+          "value": 500000
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "player_active_flag",
+          "op": "=",
+          "value": true
+        },
+        {
+          "field": "player_salary",
+          "op": ">",
+          "value": 500000
+        }
+      ]
+    },
+    {
+      "id": "dev_068",
+      "schema": "sports_league",
+      "slice": "lexical",
+      "question": "What is avg_home_score for conference West?",
+      "primary_category": "A",
+      "flags": {
+        "A": true,
+        "B": false,
+        "C": false,
+        "D": false
+      },
+      "redundant_eq": true,
+      "no_grouping_cue": true,
+      "pred_dims": [
+        "conference"
+      ],
+      "gold_dims": [],
+      "pred_metrics": [
+        "avg_home_score"
+      ],
+      "gold_metrics": [
+        "avg_home_score"
+      ],
+      "pred_filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "West"
+        }
+      ],
+      "gold_filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "West"
+        }
+      ]
+    }
+  ]
+}

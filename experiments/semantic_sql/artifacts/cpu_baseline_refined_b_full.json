@@ -1,0 +1,4535 @@
+[
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "decode_ms": 2937.34,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_account_count\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 13784.91,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+      ],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+      "status": "lint_error",
+      "tokens_generated": 40,
+      "wall_s": 16.7373
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_account_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany'",
+    "id": "dev_000",
+    "pair_id": "saas_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is active_account_count for account_country Germany?",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2393.01,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_revenue\",\"dir\":\"DESC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11828.11,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" DESC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 37,
+      "wall_s": 14.2348
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "gross_revenue"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" DESC LIMIT 3",
+    "id": "dev_001",
+    "pair_id": "saas_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the top 3 account_country rows by gross_revenue.",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3048.96,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "plan_tier"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"plan_tier\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11719.53,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"plan_tier\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 14.7821
+    },
+    "gold_ir": {
+      "dimensions": [
+        "plan_tier"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"plan_tier\"",
+    "id": "dev_002",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "For account_status active, break net_revenue down by plan_tier.",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1668.2,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "refund_reason"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"refund_amount\"],\"dimensions\":[\"refund_reason\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11631.97,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+      "status": "ok",
+      "tokens_generated": 26,
+      "wall_s": 13.3137
+    },
+    "gold_ir": {
+      "dimensions": [
+        "refund_reason"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refund_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+    "id": "dev_003",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "List refund_amount by refund_reason.",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1811.38,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "usage_event_type"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_active_users"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_active_users\"],\"dimensions\":[\"usage_event_type\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11796.89,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", AVG(\"usage_events\".active_users) AS \"avg_active_users\" FROM \"usage_events\" GROUP BY \"usage_events\".\"event_type\"",
+      "status": "ok",
+      "tokens_generated": 28,
+      "wall_s": 13.6223
+    },
+    "gold_ir": {
+      "dimensions": [
+        "usage_event_type"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_active_users"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", AVG(\"usage_events\".active_users) AS \"avg_active_users\" FROM \"usage_events\" GROUP BY \"usage_events\".\"event_type\"",
+    "id": "dev_004",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is avg_active_users by usage_event_type?",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "decode_ms": 3036.38,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11866.24,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+      ],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+      "status": "lint_error",
+      "tokens_generated": 40,
+      "wall_s": 14.916
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany'",
+    "id": "dev_005",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1696.64,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "refund_reason"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"refund_amount\"],\"dimensions\":[\"refund_reason\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 12047.58,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+      "status": "ok",
+      "tokens_generated": 26,
+      "wall_s": 13.7575
+    },
+    "gold_ir": {
+      "dimensions": [
+        "refund_reason"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refund_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+    "id": "dev_006",
+    "pair_id": "saas_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "How much cash was returned to unhappy buyers, grouped by why it was given back?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3697.08,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_created_date"
+        ],
+        "filters": [
+          {
+            "field": "account_created_date",
+            "op": "<",
+            "value": "2022-01-01"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"account_created_date\"],\"filters\":[{\"field\":\"account_created_date\",\"op\":\"<\",\"value\":\"2022-01-01\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 8,
+      "prefill_ms": 11893.25,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"created_date\" AS \"account_created_date\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"created_date\" < '2022-01-01' GROUP BY \"accounts\".\"created_date\"",
+      "status": "ok",
+      "tokens_generated": 51,
+      "wall_s": 15.604
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "invoice_issue_date",
+          "op": "<",
+          "value": "2022-01-01"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"issue_date\" < '2022-01-01'",
+    "id": "dev_007",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much top-line turnover was booked before 2022?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2980.64,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "discount_rate"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"discount_rate\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11715.4,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 39,
+      "wall_s": 14.71
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "discount_rate"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\"",
+    "id": "dev_008",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What share of billed charges was given up as a price concession?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "missing_numeric_value:500000"
+      ],
+      "decode_ms": 3090.18,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "company_name"
+        ],
+        "filters": [
+          {
+            "field": "mrr",
+            "op": ">",
+            "value": 0.5
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"company_name\"],\"filters\":[{\"field\":\"mrr\",\"op\":\">\",\"value\":0.5}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 14,
+      "prefill_ms": 11695.45,
+      "rank": 0.6,
+      "repair_hints": [
+        "Add a filter/having value equal to 500000."
+      ],
+      "sql": "SELECT \"accounts\".\"company_name\" AS \"company_name\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"subscriptions\".\"mrr\" > 0.5 GROUP BY \"accounts\".\"company_name\"",
+      "status": "lint_error",
+      "tokens_generated": 42,
+      "wall_s": 14.7994
+    },
+    "gold_ir": {
+      "dimensions": [
+        "company_name"
+      ],
+      "filters": [
+        {
+          "field": "invoice_gross_amount",
+          "op": ">=",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"company_name\" AS \"company_name\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"gross_amount\" >= 500000.0 GROUP BY \"accounts\".\"company_name\"",
+    "id": "dev_009",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Which firms generated top-line turnover on bills of at least half a million?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3046.4,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "!=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"!=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11812.62,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" != 'Germany' GROUP BY \"accounts\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 14.8726
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "!=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" != 'Germany'",
+    "id": "dev_010",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is net_revenue for invoices excluding account_country Germany?",
+    "schema": "saas_billing",
+    "slice": "negation_and_distractor",
+    "template_id": "saas_neg_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3146.06,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "usage_event_type"
+        ],
+        "filters": [
+          {
+            "field": "usage_event_type",
+            "op": "!=",
+            "value": "export"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_api_calls"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_api_calls\"],\"dimensions\":[\"usage_event_type\"],\"filters\":[{\"field\":\"usage_event_type\",\"op\":\"!=\",\"value\":\"export\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11668.21,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", SUM(\"usage_events\".api_calls) AS \"total_api_calls\" FROM \"usage_events\" WHERE \"usage_events\".\"event_type\" != 'export' GROUP BY \"usage_events\".\"event_type\"",
+      "status": "ok",
+      "tokens_generated": 42,
+      "wall_s": 14.828
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "usage_event_type",
+          "op": "!=",
+          "value": "export"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_api_calls"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"usage_events\".api_calls) AS \"total_api_calls\" FROM \"usage_events\" WHERE \"usage_events\".\"event_type\" != 'export'",
+    "id": "dev_011",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is total_api_calls for usage_event_type other than export?",
+    "schema": "saas_billing",
+    "slice": "negation_and_distractor",
+    "template_id": "saas_neg_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3692.53,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "invoice_gross_amount"
+        ],
+        "filters": [
+          {
+            "field": "invoice_gross_amount",
+            "op": ">",
+            "value": 500000
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"invoice_gross_amount\"],\"filters\":[{\"field\":\"invoice_gross_amount\",\"op\":\">\",\"value\":500000}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 19,
+      "prefill_ms": 11831.81,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"invoices\".\"gross_amount\" AS \"invoice_gross_amount\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" > 500000.0 GROUP BY \"invoices\".\"gross_amount\"",
+      "status": "ok",
+      "tokens_generated": 49,
+      "wall_s": 15.538
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "invoice_gross_amount",
+          "op": ">",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" > 500000.0",
+    "id": "dev_012",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_revenue for invoices with invoice_gross_amount more than 500k?",
+    "schema": "saas_billing",
+    "slice": "negation_and_distractor",
+    "template_id": "saas_neg_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4924.01,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "invoice_gross_amount"
+        ],
+        "filters": [
+          {
+            "field": "invoice_gross_amount",
+            "op": "<=",
+            "value": 500000
+          },
+          {
+            "field": "invoice_status",
+            "op": "!=",
+            "value": "void"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"invoice_gross_amount\"],\"filters\":[{\"field\":\"invoice_gross_amount\",\"op\":\"<=\",\"value\":500000},{\"field\":\"invoice_status\",\"op\":\"!=\",\"value\":\"void\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 9,
+      "prefill_ms": 11863.41,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"invoices\".\"gross_amount\" AS \"invoice_gross_amount\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" <= 500000.0 AND \"invoices\".\"status\" != 'void' GROUP BY \"invoices\".\"gross_amount\"",
+      "status": "ok",
+      "tokens_generated": 63,
+      "wall_s": 16.8012
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "invoice_gross_amount",
+          "op": "<=",
+          "value": 500000
+        },
+        {
+          "field": "invoice_status",
+          "op": "!=",
+          "value": "void"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"gross_amount\" <= 500000.0 AND \"invoices\".\"status\" != 'void'",
+    "id": "dev_013",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_revenue for invoices with invoice_gross_amount at most 500k, excluding invoice_status 'void'?",
+    "schema": "saas_billing",
+    "slice": "negation_and_distractor",
+    "template_id": "saas_neg_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 5111.0,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "invoice_issue_date",
+          "invoice_status"
+        ],
+        "filters": [
+          {
+            "field": "invoice_paid_date",
+            "op": "<",
+            "value": "2022-01-01"
+          },
+          {
+            "field": "invoice_status",
+            "op": "!=",
+            "value": "void"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"invoice_issue_date\",\"invoice_status\"],\"filters\":[{\"field\":\"invoice_paid_date\",\"op\":\"<\",\"value\":\"2022-01-01\"},{\"field\":\"invoice_status\",\"op\":\"!=\",\"value\":\"void\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 11,
+      "prefill_ms": 11938.42,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"invoices\".\"issue_date\" AS \"invoice_issue_date\", \"invoices\".\"status\" AS \"invoice_status\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"paid_date\" < '2022-01-01' AND \"invoices\".\"status\" != 'void' GROUP BY \"invoices\".\"issue_date\", \"invoices\".\"status\"",
+      "status": "ok",
+      "tokens_generated": 67,
+      "wall_s": 17.0635
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "invoice_paid_date",
+          "op": "<",
+          "value": "2022-01-01"
+        },
+        {
+          "field": "invoice_status",
+          "op": "!=",
+          "value": "void"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" WHERE \"invoices\".\"paid_date\" < '2022-01-01' AND \"invoices\".\"status\" != 'void'",
+    "id": "dev_014",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_revenue for invoices with invoice_paid_date before 2022, other than invoice_status 'void'?",
+    "schema": "saas_billing",
+    "slice": "negation_and_distractor",
+    "template_id": "saas_neg_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "missing_numeric_value:500000"
+      ],
+      "decode_ms": 6289.72,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          },
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          },
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [
+          {
+            "metric": "net_revenue",
+            "op": ">",
+            "value": 5000000
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"},{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"},{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[{\"metric\":\"net_revenue\",\"op\":\">\",\"value\":5000000}]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 11858.11,
+      "rank": 0.6,
+      "repair_hints": [
+        "Add a filter/having value equal to 500000."
+      ],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' AND \"accounts\".\"status\" = 'active' AND \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0",
+      "status": "lint_error",
+      "tokens_generated": 85,
+      "wall_s": 18.161
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "having": [
+        {
+          "metric": "net_revenue",
+          "op": ">",
+          "value": 500000
+        }
+      ],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 500000.0",
+    "id": "dev_015",
+    "pair_id": "saas_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "Show net_revenue by account_country for account_status active, having net_revenue more than half a million.",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3007.4,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "invoice_status",
+            "op": "=",
+            "value": "paid"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"refund_amount\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"invoice_status\",\"op\":\"=\",\"value\":\"paid\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11769.28,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" JOIN \"invoices\" ON \"refunds\".\"invoice_id\" = \"invoices\".\"id\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"status\" = 'paid' GROUP BY \"accounts\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 39,
+      "wall_s": 14.7904
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "invoice_status",
+          "op": "=",
+          "value": "paid"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refund_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" JOIN \"invoices\" ON \"refunds\".\"invoice_id\" = \"invoices\".\"id\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"status\" = 'paid' GROUP BY \"accounts\".\"country\"",
+    "id": "dev_016",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is refund_amount by account_country for invoices with invoice_status paid?",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2932.97,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "discount_rate"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"discount_rate\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11734.41,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 39,
+      "wall_s": 14.6808
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "discount_rate"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", (1.0 * SUM(\"invoices\".discount_amount)) / NULLIF(SUM(\"invoices\".gross_amount), 0) AS \"discount_rate\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"accounts\".\"country\"",
+    "id": "dev_017",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "For account_status active, break discount_rate down by account_country.",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3060.57,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "usage_event_type"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "active"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_api_calls"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_api_calls\"],\"dimensions\":[\"usage_event_type\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"active\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11911.01,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", SUM(\"usage_events\".api_calls) AS \"total_api_calls\" FROM \"usage_events\" JOIN \"subscriptions\" ON \"usage_events\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"usage_events\".\"event_type\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 14.9852
+    },
+    "gold_ir": {
+      "dimensions": [
+        "usage_event_type"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "active"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_api_calls"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"usage_events\".\"event_type\" AS \"usage_event_type\", SUM(\"usage_events\".api_calls) AS \"total_api_calls\" FROM \"usage_events\" JOIN \"subscriptions\" ON \"usage_events\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'active' GROUP BY \"usage_events\".\"event_type\"",
+    "id": "dev_018",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is total_api_calls by usage_event_type for account_status active?",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4753.31,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "plan_tier"
+        ],
+        "filters": [
+          {
+            "field": "invoice_status",
+            "op": "=",
+            "value": "paid"
+          },
+          {
+            "field": "invoice_gross_amount",
+            "op": ">",
+            "value": 500000
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"plan_tier\"],\"filters\":[{\"field\":\"invoice_status\",\"op\":\"=\",\"value\":\"paid\"},{\"field\":\"invoice_gross_amount\",\"op\":\">\",\"value\":500000}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11918.36,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"status\" = 'paid' AND \"invoices\".\"gross_amount\" > 500000.0 GROUP BY \"accounts\".\"plan_tier\"",
+      "status": "ok",
+      "tokens_generated": 61,
+      "wall_s": 16.6845
+    },
+    "gold_ir": {
+      "dimensions": [
+        "plan_tier"
+      ],
+      "filters": [
+        {
+          "field": "invoice_status",
+          "op": "=",
+          "value": "paid"
+        },
+        {
+          "field": "invoice_gross_amount",
+          "op": ">=",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"plan_tier\" AS \"plan_tier\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"invoices\".\"status\" = 'paid' AND \"invoices\".\"gross_amount\" >= 500000.0 GROUP BY \"accounts\".\"plan_tier\"",
+    "id": "dev_019",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_revenue by plan_tier for invoices with invoice_status paid and invoice_gross_amount at least 500k?",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "decode_ms": 2999.66,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "France"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_account_count\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"France\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11680.17,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+      ],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'France' GROUP BY \"accounts\".\"country\"",
+      "status": "lint_error",
+      "tokens_generated": 40,
+      "wall_s": 14.6934
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "account_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_account_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'France'",
+    "id": "dev_020",
+    "pair_id": "saas_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is active_account_count for account_country France?",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_01v",
+    "variant_of": "saas_lex_01"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2350.37,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_revenue"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_revenue"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"gross_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_revenue\",\"dir\":\"ASC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11858.51,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" ASC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 37,
+      "wall_s": 14.2223
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_revenue"
+      ],
+      "order_by": [
+        {
+          "dir": "ASC",
+          "field": "gross_revenue"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) AS \"gross_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" GROUP BY \"accounts\".\"country\" ORDER BY \"gross_revenue\" ASC LIMIT 3",
+    "id": "dev_021",
+    "pair_id": "saas_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the bottom 3 account_country rows by gross_revenue.",
+    "schema": "saas_billing",
+    "slice": "lexical",
+    "template_id": "saas_lex_02v",
+    "variant_of": "saas_lex_02"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3466.51,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "refund_reason"
+        ],
+        "filters": [
+          {
+            "field": "refund_reason",
+            "op": "=",
+            "value": "dissatisfaction"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "paid_invoice_count",
+          "refund_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"paid_invoice_count\",\"refund_amount\"],\"dimensions\":[\"refund_reason\"],\"filters\":[{\"field\":\"refund_reason\",\"op\":\"=\",\"value\":\"dissatisfaction\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11743.44,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", COUNT(CASE WHEN \"invoices\".status = 'paid' THEN 1 ELSE NULL END) AS \"paid_invoice_count\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"invoices\" JOIN \"refunds\" ON \"invoices\".\"id\" = \"refunds\".\"invoice_id\" WHERE \"refunds\".\"reason_code\" = 'dissatisfaction' GROUP BY \"refunds\".\"reason_code\"",
+      "status": "ok",
+      "tokens_generated": 46,
+      "wall_s": 15.2236
+    },
+    "gold_ir": {
+      "dimensions": [
+        "refund_reason"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refund_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"refunds\".\"reason_code\" AS \"refund_reason\", SUM(CASE WHEN \"refunds\".status = 'approved' THEN \"refunds\".refund_amount ELSE 0 END) AS \"refund_amount\" FROM \"refunds\" GROUP BY \"refunds\".\"reason_code\"",
+    "id": "dev_022",
+    "pair_id": "saas_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "For each explanation code, how much payout went back to dissatisfied purchasers?",
+    "schema": "saas_billing",
+    "slice": "paraphrase_synonym",
+    "template_id": "saas_para_02v",
+    "variant_of": "saas_para_02"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "missing_numeric_value:500000"
+      ],
+      "decode_ms": 5540.49,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "account_country"
+        ],
+        "filters": [
+          {
+            "field": "account_status",
+            "op": "=",
+            "value": "churned"
+          },
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "account_country"
+          }
+        ],
+        "having": [
+          {
+            "metric": "net_revenue",
+            "op": ">",
+            "value": 5000000
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_revenue\"],\"dimensions\":[\"account_country\"],\"filters\":[{\"field\":\"account_status\",\"op\":\"=\",\"value\":\"churned\"},{\"field\":\"account_country\",\"op\":\"=\",\"value\":\"account_country\"}],\"order_by\":[],\"limit\":null,\"having\":[{\"metric\":\"net_revenue\",\"op\":\">\",\"value\":5000000}]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 11929.46,
+      "rank": 0.6,
+      "repair_hints": [
+        "Add a filter/having value equal to 500000."
+      ],
+      "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' AND \"accounts\".\"country\" = 'account_country' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 5000000.0",
+      "status": "lint_error",
+      "tokens_generated": 75,
+      "wall_s": 17.4838
+    },
+    "gold_ir": {
+      "dimensions": [
+        "account_country"
+      ],
+      "filters": [
+        {
+          "field": "account_status",
+          "op": "=",
+          "value": "churned"
+        }
+      ],
+      "having": [
+        {
+          "metric": "net_revenue",
+          "op": ">",
+          "value": 500000
+        }
+      ],
+      "limit": null,
+      "metrics": [
+        "net_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"status\" = 'churned' GROUP BY \"accounts\".\"country\" HAVING SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) > 500000.0",
+    "id": "dev_023",
+    "pair_id": "saas_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "Show net_revenue by account_country for account_status churned, having net_revenue more than half a million.",
+    "schema": "saas_billing",
+    "slice": "composite_multihop",
+    "template_id": "saas_comp_01v",
+    "variant_of": "saas_comp_01"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "decode_ms": 2939.19,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "order_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"order_count\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11889.62,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters customer_country to a single value without asking for a breakdown. Remove customer_country from 'dimensions'."
+      ],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"customers\".\"country\"",
+      "status": "lint_error",
+      "tokens_generated": 39,
+      "wall_s": 14.8425
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany'",
+    "id": "dev_024",
+    "pair_id": "ecom_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is order_count for customer_country Germany?",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2258.54,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_sales\",\"dir\":\"DESC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11901.17,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" DESC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 35,
+      "wall_s": 14.1732
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "gross_sales"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" DESC LIMIT 3",
+    "id": "dev_025",
+    "pair_id": "ecom_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the top 3 product_category rows by gross_sales.",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1713.16,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 5,
+      "prefill_ms": 11863.45,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 26,
+      "wall_s": 13.5905
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\"",
+    "id": "dev_026",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "List gross_sales by product_category.",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1696.39,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "sales_channel"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"sales_channel\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11927.84,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"orders\".\"channel\" AS \"sales_channel\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" GROUP BY \"orders\".\"channel\"",
+      "status": "ok",
+      "tokens_generated": 26,
+      "wall_s": 13.6381
+    },
+    "gold_ir": {
+      "dimensions": [
+        "sales_channel"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"orders\".\"channel\" AS \"sales_channel\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" GROUP BY \"orders\".\"channel\"",
+    "id": "dev_027",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Report net_sales by sales_channel.",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1790.02,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "return_resolution"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refunded_return_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"refunded_return_amount\"],\"dimensions\":[\"return_resolution\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11943.43,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"returns\".\"resolution\" AS \"return_resolution\", SUM(CASE WHEN \"returns\".resolution = 'refunded' THEN \"returns\".return_amount ELSE 0 END) AS \"refunded_return_amount\" FROM \"returns\" GROUP BY \"returns\".\"resolution\"",
+      "status": "ok",
+      "tokens_generated": 28,
+      "wall_s": 13.7471
+    },
+    "gold_ir": {
+      "dimensions": [
+        "return_resolution"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refunded_return_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"returns\".\"resolution\" AS \"return_resolution\", SUM(CASE WHEN \"returns\".resolution = 'refunded' THEN \"returns\".return_amount ELSE 0 END) AS \"refunded_return_amount\" FROM \"returns\" GROUP BY \"returns\".\"resolution\"",
+    "id": "dev_028",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is refunded_return_amount by return_resolution?",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4467.18,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country",
+          "product_category"
+        ],
+        "filters": [
+          {
+            "field": "return_resolution",
+            "op": "=",
+            "value": "refunded"
+          },
+          {
+            "field": "return_reason",
+            "op": "=",
+            "value": "wrong_item"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"customer_country\",\"product_category\"],\"filters\":[{\"field\":\"return_resolution\",\"op\":\"=\",\"value\":\"refunded\"},{\"field\":\"return_reason\",\"op\":\"=\",\"value\":\"wrong_item\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11906.07,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"returns\" ON \"order_items\".\"id\" = \"returns\".\"order_item_id\" WHERE \"returns\".\"resolution\" = 'refunded' AND \"returns\".\"reason\" = 'wrong_item' GROUP BY \"customers\".\"country\", \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 57,
+      "wall_s": 16.3874
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\"",
+    "id": "dev_029",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much did the business keep after markdowns and merchandise sent back?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3114.78,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "purchasing_customer_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"purchasing_customer_count\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11870.32,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", COUNT(DISTINCT \"orders\".customer_id) AS \"purchasing_customer_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"customers\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 42,
+      "wall_s": 14.999
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany'",
+    "id": "dev_030",
+    "pair_id": "ecom_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "How many purchases were placed by shoppers from Germany?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3040.42,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_name"
+        ],
+        "filters": [
+          {
+            "field": "item_quantity",
+            "op": ">",
+            "value": 12
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_name\"],\"filters\":[{\"field\":\"item_quantity\",\"op\":\">\",\"value\":12}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 15,
+      "prefill_ms": 12026.93,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"product_name\" AS \"product_name\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" WHERE \"order_items\".\"quantity\" > 12 GROUP BY \"products\".\"product_name\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 15.0807
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "item_quantity",
+          "op": ">",
+          "value": 12
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" WHERE \"order_items\".\"quantity\" > 12",
+    "id": "dev_031",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much did merchandise bring in on purchase lines with more than a dozen pieces?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3493.15,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "order_date",
+            "op": "<",
+            "value": "2022-01-01"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"order_date\",\"op\":\"<\",\"value\":\"2022-01-01\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11892.13,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"orders\".\"order_date\" < '2022-01-01' GROUP BY \"customers\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 48,
+      "wall_s": 15.3991
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "order_date",
+          "op": "<",
+          "value": "2022-01-01"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"order_date\" < '2022-01-01'",
+    "id": "dev_032",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much turnover came from purchases placed before 2022?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1731.99,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_product_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_product_count\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 5,
+      "prefill_ms": 11836.68,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", COUNT(DISTINCT CASE WHEN \"products\".active_flag = 1 THEN \"products\".id ELSE NULL END) AS \"active_product_count\" FROM \"products\" GROUP BY \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 27,
+      "wall_s": 13.5825
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_product_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"products\".active_flag = 1 THEN \"products\".id ELSE NULL END) AS \"active_product_count\" FROM \"products\"",
+    "id": "dev_033",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How many catalogue entries are currently offered for sale?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3023.58,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "order_status"
+        ],
+        "filters": [
+          {
+            "field": "order_status",
+            "op": "!=",
+            "value": "canceled"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"order_status\"],\"filters\":[{\"field\":\"order_status\",\"op\":\"!=\",\"value\":\"canceled\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11894.75,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"orders\".\"order_status\" AS \"order_status\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"order_status\" != 'canceled' GROUP BY \"orders\".\"order_status\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 14.9318
+    },
+    "gold_ir": {
+      "dimensions": [
+        "order_status"
+      ],
+      "filters": [
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "canceled"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"orders\".\"order_status\" AS \"order_status\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"order_status\" != 'canceled' GROUP BY \"orders\".\"order_status\"",
+    "id": "dev_034",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Report net_sales by order_status, omitting 'canceled'.",
+    "schema": "ecommerce_orders",
+    "slice": "negation_and_distractor",
+    "template_id": "ecom_neg_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3386.23,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [
+          {
+            "field": "order_total_value",
+            "op": ">",
+            "value": 500000
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[{\"field\":\"order_total_value\",\"op\":\">\",\"value\":500000}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 5,
+      "prefill_ms": 12023.48,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"order_total\" > 500000.0 GROUP BY \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 45,
+      "wall_s": 15.4234
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [
+        {
+          "field": "order_total_value",
+          "op": ">=",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"order_total\" >= 500000.0 GROUP BY \"products\".\"category\"",
+    "id": "dev_035",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_sales by product_category for orders with order_total_value at least 500k?",
+    "schema": "ecommerce_orders",
+    "slice": "negation_and_distractor",
+    "template_id": "ecom_neg_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:customer_segment"
+      ],
+      "decode_ms": 4162.7,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_segment"
+        ],
+        "filters": [
+          {
+            "field": "customer_segment",
+            "op": "=",
+            "value": "vip"
+          },
+          {
+            "field": "order_status",
+            "op": "!=",
+            "value": "canceled"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "order_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"order_count\"],\"dimensions\":[\"customer_segment\"],\"filters\":[{\"field\":\"customer_segment\",\"op\":\"=\",\"value\":\"vip\"},{\"field\":\"order_status\",\"op\":\"!=\",\"value\":\"canceled\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11919.42,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters customer_segment to a single value without asking for a breakdown. Remove customer_segment from 'dimensions'."
+      ],
+      "sql": "SELECT \"customers\".\"segment\" AS \"customer_segment\", COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'vip' AND \"orders\".\"order_status\" != 'canceled' GROUP BY \"customers\".\"segment\"",
+      "status": "lint_error",
+      "tokens_generated": 53,
+      "wall_s": 16.0962
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_segment",
+          "op": "=",
+          "value": "vip"
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "canceled"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'vip' AND \"orders\".\"order_status\" != 'canceled'",
+    "id": "dev_036",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is order_count for customer_segment vip, excluding order_status 'canceled'?",
+    "schema": "ecommerce_orders",
+    "slice": "negation_and_distractor",
+    "template_id": "ecom_neg_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4638.45,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "order_status"
+        ],
+        "filters": [
+          {
+            "field": "order_total_value",
+            "op": "<",
+            "value": 500000
+          },
+          {
+            "field": "order_status",
+            "op": "!=",
+            "value": "shipped"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_order_value"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_order_value\"],\"dimensions\":[\"order_status\"],\"filters\":[{\"field\":\"order_total_value\",\"op\":\"<\",\"value\":500000},{\"field\":\"order_status\",\"op\":\"!=\",\"value\":\"shipped\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11996.51,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"orders\".\"order_status\" AS \"order_status\", AVG(\"orders\".order_total) AS \"avg_order_value\" FROM \"orders\" WHERE \"orders\".\"order_total\" < 500000.0 AND \"orders\".\"order_status\" != 'shipped' GROUP BY \"orders\".\"order_status\"",
+      "status": "ok",
+      "tokens_generated": 60,
+      "wall_s": 16.6483
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "order_total_value",
+          "op": "<",
+          "value": 500000
+        },
+        {
+          "field": "order_status",
+          "op": "!=",
+          "value": "shipped"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_order_value"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT AVG(\"orders\".order_total) AS \"avg_order_value\" FROM \"orders\" WHERE \"orders\".\"order_total\" < 500000.0 AND \"orders\".\"order_status\" != 'shipped'",
+    "id": "dev_037",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is avg_order_value for orders with order_total_value under 500k and order_status not shipped?",
+    "schema": "ecommerce_orders",
+    "slice": "negation_and_distractor",
+    "template_id": "ecom_neg_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3063.5,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "return_resolution"
+        ],
+        "filters": [
+          {
+            "field": "return_resolution",
+            "op": "!=",
+            "value": "rejected"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "refunded_return_amount"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"refunded_return_amount\"],\"dimensions\":[\"return_resolution\"],\"filters\":[{\"field\":\"return_resolution\",\"op\":\"!=\",\"value\":\"rejected\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11910.73,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"returns\".\"resolution\" AS \"return_resolution\", SUM(CASE WHEN \"returns\".resolution = 'refunded' THEN \"returns\".return_amount ELSE 0 END) AS \"refunded_return_amount\" FROM \"returns\" WHERE \"returns\".\"resolution\" != 'rejected' GROUP BY \"returns\".\"resolution\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 14.9881
+    },
+    "gold_ir": {
+      "dimensions": [
+        "return_resolution"
+      ],
+      "filters": [
+        {
+          "field": "return_resolution",
+          "op": "!=",
+          "value": "rejected"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "refunded_return_amount"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"returns\".\"resolution\" AS \"return_resolution\", SUM(CASE WHEN \"returns\".resolution = 'refunded' THEN \"returns\".return_amount ELSE 0 END) AS \"refunded_return_amount\" FROM \"returns\" WHERE \"returns\".\"resolution\" != 'rejected' GROUP BY \"returns\".\"resolution\"",
+    "id": "dev_038",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is refunded_return_amount by return_resolution other than 'rejected'?",
+    "schema": "ecommerce_orders",
+    "slice": "negation_and_distractor",
+    "template_id": "ecom_neg_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "empty_result"
+      ],
+      "decode_ms": 6053.17,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_segment",
+            "op": "=",
+            "value": "vip"
+          },
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "US"
+          },
+          {
+            "field": "customer_segment",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [
+          {
+            "metric": "net_sales",
+            "op": ">",
+            "value": 1000
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_segment\",\"op\":\"=\",\"value\":\"vip\"},{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"US\"},{\"field\":\"customer_segment\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[{\"metric\":\"net_sales\",\"op\":\">\",\"value\":1000}]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 12101.02,
+      "rank": 0.6,
+      "repair_hints": [
+        "Fix empty_result."
+      ],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'vip' AND \"customers\".\"country\" = 'US' AND \"customers\".\"segment\" = 'Germany' GROUP BY \"customers\".\"country\" HAVING SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) > 1000.0",
+      "status": "empty_result",
+      "tokens_generated": 80,
+      "wall_s": 18.1678
+    },
+    "gold_ir": {
+      "dimensions": [
+        "customer_country"
+      ],
+      "filters": [
+        {
+          "field": "customer_segment",
+          "op": "=",
+          "value": "vip"
+        }
+      ],
+      "having": [
+        {
+          "metric": "net_sales",
+          "op": ">",
+          "value": 1000
+        }
+      ],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"customers\".\"country\" AS \"customer_country\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'vip' GROUP BY \"customers\".\"country\" HAVING SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) > 1000.0",
+    "id": "dev_039",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Show net_sales by customer_country for customer_segment vip, having net_sales > 1000.",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3029.0,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [
+          {
+            "field": "product_active_flag",
+            "op": "=",
+            "value": true
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "item_return_rate"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"item_return_rate\"],\"dimensions\":[\"product_category\"],\"filters\":[{\"field\":\"product_active_flag\",\"op\":\"=\",\"value\":true}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 11997.4,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", (1.0 * SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END)) / NULLIF(SUM(\"order_items\".quantity * \"order_items\".unit_price), 0) AS \"item_return_rate\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" WHERE \"products\".\"active_flag\" = 1 GROUP BY \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 15.0389
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [
+        {
+          "field": "product_active_flag",
+          "op": "=",
+          "value": true
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "item_return_rate"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", (1.0 * SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END)) / NULLIF(SUM(\"order_items\".quantity * \"order_items\".unit_price), 0) AS \"item_return_rate\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" WHERE \"products\".\"active_flag\" = 1 GROUP BY \"products\".\"category\"",
+    "id": "dev_040",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is item_return_rate by product_category for product_active_flag true?",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2942.66,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11886.38,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"customers\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 39,
+      "wall_s": 14.8427
+    },
+    "gold_ir": {
+      "dimensions": [
+        "order_status"
+      ],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"orders\".\"order_status\" AS \"order_status\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"orders\".\"order_status\"",
+    "id": "dev_041",
+    "pair_id": "ecom_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "For customer_country Germany, break net_sales down by order_status.",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3612.81,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [
+          {
+            "field": "customer_segment",
+            "op": "=",
+            "value": "retail"
+          }
+        ],
+        "having": [],
+        "limit": 5,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "net_sales"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[{\"field\":\"customer_segment\",\"op\":\"=\",\"value\":\"retail\"}],\"order_by\":[{\"field\":\"net_sales\",\"dir\":\"DESC\"}],\"limit\":5,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11889.71,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'retail' GROUP BY \"products\".\"category\" ORDER BY \"net_sales\" DESC LIMIT 5",
+      "status": "ok",
+      "tokens_generated": 49,
+      "wall_s": 15.516
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [
+        {
+          "field": "customer_segment",
+          "op": "=",
+          "value": "retail"
+        }
+      ],
+      "having": [],
+      "limit": 5,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "net_sales"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"segment\" = 'retail' GROUP BY \"products\".\"category\" ORDER BY \"net_sales\" DESC LIMIT 5",
+    "id": "dev_042",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Return the top 5 product_category rows by net_sales for customer_segment retail.",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4153.98,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [
+          {
+            "field": "sales_channel",
+            "op": "=",
+            "value": "mobile"
+          },
+          {
+            "field": "order_status",
+            "op": "=",
+            "value": "delivered"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[{\"field\":\"sales_channel\",\"op\":\"=\",\"value\":\"mobile\"},{\"field\":\"order_status\",\"op\":\"=\",\"value\":\"delivered\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 11886.17,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"channel\" = 'mobile' AND \"orders\".\"order_status\" = 'delivered' GROUP BY \"products\".\"category\"",
+      "status": "ok",
+      "tokens_generated": 53,
+      "wall_s": 16.0538
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [
+        {
+          "field": "sales_channel",
+          "op": "=",
+          "value": "mobile"
+        },
+        {
+          "field": "order_status",
+          "op": "=",
+          "value": "delivered"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" WHERE \"orders\".\"channel\" = 'mobile' AND \"orders\".\"order_status\" = 'delivered' GROUP BY \"products\".\"category\"",
+    "id": "dev_043",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is gross_sales by product_category for sales_channel mobile and order_status delivered?",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "decode_ms": 2944.61,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "France"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "order_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"order_count\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"France\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 12008.43,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters customer_country to a single value without asking for a breakdown. Remove customer_country from 'dimensions'."
+      ],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'France' GROUP BY \"customers\".\"country\"",
+      "status": "lint_error",
+      "tokens_generated": 39,
+      "wall_s": 14.9671
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'France'",
+    "id": "dev_044",
+    "pair_id": "ecom_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is order_count for customer_country France?",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_01v",
+    "variant_of": "ecom_lex_01"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2256.86,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "product_category"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "gross_sales"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "gross_sales"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"gross_sales\"],\"dimensions\":[\"product_category\"],\"filters\":[],\"order_by\":[{\"field\":\"gross_sales\",\"dir\":\"ASC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 11914.56,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" ASC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 35,
+      "wall_s": 14.1855
+    },
+    "gold_ir": {
+      "dimensions": [
+        "product_category"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "gross_sales"
+      ],
+      "order_by": [
+        {
+          "dir": "ASC",
+          "field": "gross_sales"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"products\".\"category\" AS \"product_category\", SUM(\"order_items\".quantity * \"order_items\".unit_price) AS \"gross_sales\" FROM \"order_items\" JOIN \"products\" ON \"order_items\".\"product_id\" = \"products\".\"id\" GROUP BY \"products\".\"category\" ORDER BY \"gross_sales\" ASC LIMIT 3",
+    "id": "dev_045",
+    "pair_id": "ecom_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the bottom 3 product_category rows by gross_sales.",
+    "schema": "ecommerce_orders",
+    "slice": "lexical",
+    "template_id": "ecom_lex_02v",
+    "variant_of": "ecom_lex_02"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3223.46,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_product_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_product_count\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"Germany\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11864.19,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", COUNT(DISTINCT CASE WHEN \"products\".active_flag = 1 THEN \"products\".id ELSE NULL END) AS \"active_product_count\" FROM \"products\" JOIN \"order_items\" ON \"products\".\"id\" = \"order_items\".\"product_id\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany' GROUP BY \"customers\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 44,
+      "wall_s": 15.1015
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "Germany"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "order_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(1) AS \"order_count\" FROM \"orders\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'Germany'",
+    "id": "dev_046",
+    "pair_id": "ecom_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "How many acquisitions were made by purchasers located in Germany?",
+    "schema": "ecommerce_orders",
+    "slice": "paraphrase_synonym",
+    "template_id": "ecom_para_02v",
+    "variant_of": "ecom_para_02"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2945.89,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "customer_country"
+        ],
+        "filters": [
+          {
+            "field": "customer_country",
+            "op": "=",
+            "value": "France"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_sales"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_sales\"],\"dimensions\":[\"customer_country\"],\"filters\":[{\"field\":\"customer_country\",\"op\":\"=\",\"value\":\"France\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 11996.61,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"customers\".\"country\" AS \"customer_country\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'France' GROUP BY \"customers\".\"country\"",
+      "status": "ok",
+      "tokens_generated": 39,
+      "wall_s": 14.9555
+    },
+    "gold_ir": {
+      "dimensions": [
+        "order_status"
+      ],
+      "filters": [
+        {
+          "field": "customer_country",
+          "op": "=",
+          "value": "France"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_sales"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"orders\".\"order_status\" AS \"order_status\", SUM(\"order_items\".quantity * \"order_items\".unit_price) - SUM(\"order_items\".item_discount) - SUM(CASE WHEN \"order_items\".item_status = 'returned' THEN \"order_items\".quantity * \"order_items\".unit_price ELSE 0 END) AS \"net_sales\" FROM \"order_items\" JOIN \"orders\" ON \"order_items\".\"order_id\" = \"orders\".\"id\" JOIN \"customers\" ON \"orders\".\"customer_id\" = \"customers\".\"id\" WHERE \"customers\".\"country\" = 'France' GROUP BY \"orders\".\"order_status\"",
+    "id": "dev_047",
+    "pair_id": "ecom_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "For customer_country France, break net_sales down by order_status.",
+    "schema": "ecommerce_orders",
+    "slice": "composite_multihop",
+    "template_id": "ecom_comp_03v",
+    "variant_of": "ecom_comp_03"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "decode_ms": 2855.61,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "conference"
+        ],
+        "filters": [
+          {
+            "field": "conference",
+            "op": "=",
+            "value": "East"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_home_score"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_home_score\"],\"dimensions\":[\"conference\"],\"filters\":[{\"field\":\"conference\",\"op\":\"=\",\"value\":\"East\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 13123.4,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters conference to a single value without asking for a breakdown. Remove conference from 'dimensions'."
+      ],
+      "sql": "SELECT \"teams\".\"conference\" AS \"conference\", AVG(\"games\".home_score) AS \"avg_home_score\" FROM \"games\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'East' GROUP BY \"teams\".\"conference\"",
+      "status": "lint_error",
+      "tokens_generated": 38,
+      "wall_s": 15.9939
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "East"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_home_score"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT AVG(\"games\".home_score) AS \"avg_home_score\" FROM \"games\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'East'",
+    "id": "dev_048",
+    "pair_id": "sports_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is avg_home_score for conference East?",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2394.22,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "participating_team"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": [
+          {
+            "dir": "DESC",
+            "field": "total_games"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"participating_team\"],\"filters\":[],\"order_by\":[{\"field\":\"total_games\",\"dir\":\"DESC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 13109.08,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\" ORDER BY \"total_games\" DESC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 37,
+      "wall_s": 15.517
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": [
+        {
+          "dir": "DESC",
+          "field": "total_games"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\" ORDER BY \"total_games\" DESC LIMIT 3",
+    "id": "dev_049",
+    "pair_id": "sports_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the top 3 participating_team rows by total_games.",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1826.09,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "ticket_channel"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"ticket_channel\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 13033.21,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"tickets\".\"channel\" AS \"ticket_channel\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" GROUP BY \"tickets\".\"channel\"",
+      "status": "ok",
+      "tokens_generated": 28,
+      "wall_s": 14.8735
+    },
+    "gold_ir": {
+      "dimensions": [
+        "ticket_channel"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"tickets\".\"channel\" AS \"ticket_channel\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" GROUP BY \"tickets\".\"channel\"",
+    "id": "dev_050",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Break net_ticket_revenue down by ticket_channel.",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1881.75,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "sponsor_tier"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "sponsorship_value"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"sponsorship_value\"],\"dimensions\":[\"sponsor_tier\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 13042.73,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"sponsorships\".\"tier\" AS \"sponsor_tier\", SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\" GROUP BY \"sponsorships\".\"tier\"",
+      "status": "ok",
+      "tokens_generated": 29,
+      "wall_s": 14.938
+    },
+    "gold_ir": {
+      "dimensions": [
+        "sponsor_tier"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "sponsorship_value"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"sponsorships\".\"tier\" AS \"sponsor_tier\", SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\" GROUP BY \"sponsorships\".\"tier\"",
+    "id": "dev_051",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Report sponsorship_value by sponsor_tier.",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1759.93,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "player_position"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_player_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_player_count\"],\"dimensions\":[\"player_position\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 5,
+      "prefill_ms": 13116.14,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"players\".\"position\" AS \"player_position\", COUNT(DISTINCT CASE WHEN \"players\".active_flag = 1 THEN \"players\".id ELSE NULL END) AS \"active_player_count\" FROM \"players\" GROUP BY \"players\".\"position\"",
+      "status": "ok",
+      "tokens_generated": 27,
+      "wall_s": 14.8893
+    },
+    "gold_ir": {
+      "dimensions": [
+        "player_position"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_player_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"players\".\"position\" AS \"player_position\", COUNT(DISTINCT CASE WHEN \"players\".active_flag = 1 THEN \"players\".id ELSE NULL END) AS \"active_player_count\" FROM \"players\" GROUP BY \"players\".\"position\"",
+    "id": "dev_052",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Break active_player_count down by player_position.",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "union_unmapped_dimension:home_team_name",
+        "union_unmapped_dimension:away_team_name"
+      ],
+      "decode_ms": 2021.17,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": "no_sql",
+      "ir": {
+        "dimensions": [
+          "home_team_name",
+          "away_team_name"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"home_team_name\",\"away_team_name\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 13087.32,
+      "rank": 0.25,
+      "repair_hints": [
+        "For a UNION ALL metric use only dimensions mapped by every union branch.",
+        "For a UNION ALL metric use only dimensions mapped by every union branch."
+      ],
+      "sql": null,
+      "status": "semantic_error",
+      "tokens_generated": 31,
+      "wall_s": 15.1225
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\"",
+    "id": "dev_053",
+    "pair_id": "sports_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "How many fixtures did each side appear in?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3115.89,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "venue_city"
+        ],
+        "filters": [
+          {
+            "field": "ticket_status",
+            "op": "=",
+            "value": "sold"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"venue_city\"],\"filters\":[{\"field\":\"ticket_status\",\"op\":\"=\",\"value\":\"sold\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 13019.52,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"games\".\"venue_city\" AS \"venue_city\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" WHERE \"tickets\".\"status\" = 'sold' GROUP BY \"games\".\"venue_city\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 16.1491
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\"",
+    "id": "dev_054",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much admission income remained after money handed back to holders?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:season_year",
+        "redundant_dimension_with_equality_filter:game_status"
+      ],
+      "decode_ms": 4545.44,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "season_year",
+          "game_status"
+        ],
+        "filters": [
+          {
+            "field": "season_year",
+            "op": "=",
+            "value": 2021
+          },
+          {
+            "field": "game_status",
+            "op": "=",
+            "value": "completed"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "gross_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"gross_ticket_revenue\"],\"dimensions\":[\"season_year\",\"game_status\"],\"filters\":[{\"field\":\"season_year\",\"op\":\"=\",\"value\":2021},{\"field\":\"game_status\",\"op\":\"=\",\"value\":\"completed\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 13175.17,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters season_year to a single value without asking for a breakdown. Remove season_year from 'dimensions'.",
+        "Question filters game_status to a single value without asking for a breakdown. Remove game_status from 'dimensions'."
+      ],
+      "sql": "SELECT \"games\".\"season_year\" AS \"season_year\", \"games\".\"game_status\" AS \"game_status\", SUM(\"tickets\".price * \"tickets\".quantity) AS \"gross_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" WHERE \"games\".\"season_year\" = 2021 AND \"games\".\"game_status\" = 'completed' GROUP BY \"games\".\"season_year\", \"games\".\"game_status\"",
+      "status": "lint_error",
+      "tokens_generated": 60,
+      "wall_s": 17.7343
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "ticket_sale_date",
+          "op": "BETWEEN",
+          "value": [
+            "2021-10-01",
+            "2021-12-31"
+          ]
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "gross_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"tickets\".price * \"tickets\".quantity) AS \"gross_ticket_revenue\" FROM \"tickets\" WHERE \"tickets\".\"sale_date\" BETWEEN '2021-10-01' AND '2021-12-31'",
+    "id": "dev_055",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much did gate receipts earn during Q4 2021?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1571.49,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_player_count"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"active_player_count\"],\"dimensions\":[],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 13025.22,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT COUNT(DISTINCT CASE WHEN \"players\".active_flag = 1 THEN \"players\".id ELSE NULL END) AS \"active_player_count\" FROM \"players\"",
+      "status": "ok",
+      "tokens_generated": 25,
+      "wall_s": 14.6104
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "active_player_count"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT COUNT(DISTINCT CASE WHEN \"players\".active_flag = 1 THEN \"players\".id ELSE NULL END) AS \"active_player_count\" FROM \"players\"",
+    "id": "dev_056",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How many roster members are currently eligible?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 1600.7,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "sponsorship_value"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"sponsorship_value\"],\"dimensions\":[],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 12991.42,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\"",
+      "status": "ok",
+      "tokens_generated": 26,
+      "wall_s": 14.6063
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "sponsorship_value"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\"",
+    "id": "dev_057",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "How much corporate backing money was pledged?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3100.21,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "player_position"
+        ],
+        "filters": [
+          {
+            "field": "player_position",
+            "op": "!=",
+            "value": "center"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_points_scored"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_points_scored\"],\"dimensions\":[\"player_position\"],\"filters\":[{\"field\":\"player_position\",\"op\":\"!=\",\"value\":\"center\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 13155.41,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"players\".\"position\" AS \"player_position\", SUM(\"player_game_stats\".points) AS \"total_points_scored\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"position\" != 'center' GROUP BY \"players\".\"position\"",
+      "status": "ok",
+      "tokens_generated": 41,
+      "wall_s": 16.2694
+    },
+    "gold_ir": {
+      "dimensions": [
+        "player_position"
+      ],
+      "filters": [
+        {
+          "field": "player_position",
+          "op": "!=",
+          "value": "center"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_points_scored"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"players\".\"position\" AS \"player_position\", SUM(\"player_game_stats\".points) AS \"total_points_scored\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"position\" != 'center' GROUP BY \"players\".\"position\"",
+    "id": "dev_058",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Break total_points_scored down by player_position, omitting 'center'.",
+    "schema": "sports_league",
+    "slice": "negation_and_distractor",
+    "template_id": "sports_neg_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "missing_numeric_value:500000"
+      ],
+      "decode_ms": 3533.16,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "player_salary"
+        ],
+        "filters": [
+          {
+            "field": "player_salary",
+            "op": ">",
+            "value": 5000000
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_points_scored"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_points_scored\"],\"dimensions\":[\"player_salary\"],\"filters\":[{\"field\":\"player_salary\",\"op\":\">\",\"value\":5000000}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 13134.18,
+      "rank": 0.6,
+      "repair_hints": [
+        "Add a filter/having value equal to 500000."
+      ],
+      "sql": "SELECT \"players\".\"salary\" AS \"player_salary\", SUM(\"player_game_stats\".points) AS \"total_points_scored\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"salary\" > 5000000.0 GROUP BY \"players\".\"salary\"",
+      "status": "lint_error",
+      "tokens_generated": 47,
+      "wall_s": 16.6811
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "player_salary",
+          "op": ">=",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_points_scored"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT SUM(\"player_game_stats\".points) AS \"total_points_scored\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"salary\" >= 500000.0",
+    "id": "dev_059",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is total_points_scored for player_salary at least half a million?",
+    "schema": "sports_league",
+    "slice": "negation_and_distractor",
+    "template_id": "sports_neg_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:player_active_flag"
+      ],
+      "decode_ms": 4832.27,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "player_active_flag",
+          "player_salary"
+        ],
+        "filters": [
+          {
+            "field": "player_active_flag",
+            "op": "=",
+            "value": true
+          },
+          {
+            "field": "player_salary",
+            "op": ">",
+            "value": 500000
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_player_salary"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_player_salary\"],\"dimensions\":[\"player_active_flag\",\"player_salary\"],\"filters\":[{\"field\":\"player_active_flag\",\"op\":\"=\",\"value\":true},{\"field\":\"player_salary\",\"op\":\">\",\"value\":500000}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 9,
+      "prefill_ms": 13286.13,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters player_active_flag to a single value without asking for a breakdown. Remove player_active_flag from 'dimensions'."
+      ],
+      "sql": "SELECT \"players\".\"active_flag\" AS \"player_active_flag\", \"players\".\"salary\" AS \"player_salary\", AVG(\"players\".salary) AS \"avg_player_salary\" FROM \"players\" WHERE \"players\".\"active_flag\" = 1 AND \"players\".\"salary\" > 500000.0 GROUP BY \"players\".\"active_flag\", \"players\".\"salary\"",
+      "status": "lint_error",
+      "tokens_generated": 63,
+      "wall_s": 18.1323
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "player_active_flag",
+          "op": "=",
+          "value": true
+        },
+        {
+          "field": "player_salary",
+          "op": ">",
+          "value": 500000
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_player_salary"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT AVG(\"players\".salary) AS \"avg_player_salary\" FROM \"players\" WHERE \"players\".\"active_flag\" = 1 AND \"players\".\"salary\" > 500000.0",
+    "id": "dev_060",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is avg_player_salary for players with player_active_flag true and player_salary more than 500k?",
+    "schema": "sports_league",
+    "slice": "negation_and_distractor",
+    "template_id": "sports_neg_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3256.01,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "sponsor_tier"
+        ],
+        "filters": [
+          {
+            "field": "sponsor_tier",
+            "op": "!=",
+            "value": "bronze"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "sponsorship_value"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"sponsorship_value\"],\"dimensions\":[\"sponsor_tier\"],\"filters\":[{\"field\":\"sponsor_tier\",\"op\":\"!=\",\"value\":\"bronze\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 13157.67,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"sponsorships\".\"tier\" AS \"sponsor_tier\", SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\" WHERE \"sponsorships\".\"tier\" != 'bronze' GROUP BY \"sponsorships\".\"tier\"",
+      "status": "ok",
+      "tokens_generated": 44,
+      "wall_s": 16.4273
+    },
+    "gold_ir": {
+      "dimensions": [
+        "sponsor_tier"
+      ],
+      "filters": [
+        {
+          "field": "sponsor_tier",
+          "op": "!=",
+          "value": "bronze"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "sponsorship_value"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"sponsorships\".\"tier\" AS \"sponsor_tier\", SUM(\"sponsorships\".annual_value) AS \"sponsorship_value\" FROM \"sponsorships\" WHERE \"sponsorships\".\"tier\" != 'bronze' GROUP BY \"sponsorships\".\"tier\"",
+    "id": "dev_061",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Report sponsorship_value by sponsor_tier, omitting 'bronze'.",
+    "schema": "sports_league",
+    "slice": "negation_and_distractor",
+    "template_id": "sports_neg_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3194.06,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "ticket_channel"
+        ],
+        "filters": [
+          {
+            "field": "ticket_status",
+            "op": "!=",
+            "value": "canceled"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"ticket_channel\"],\"filters\":[{\"field\":\"ticket_status\",\"op\":\"!=\",\"value\":\"canceled\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 13257.83,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"tickets\".\"channel\" AS \"ticket_channel\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" WHERE \"tickets\".\"status\" != 'canceled' GROUP BY \"tickets\".\"channel\"",
+      "status": "ok",
+      "tokens_generated": 42,
+      "wall_s": 16.4652
+    },
+    "gold_ir": {
+      "dimensions": [
+        "ticket_channel"
+      ],
+      "filters": [
+        {
+          "field": "ticket_status",
+          "op": "!=",
+          "value": "canceled"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"tickets\".\"channel\" AS \"ticket_channel\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" WHERE \"tickets\".\"status\" != 'canceled' GROUP BY \"tickets\".\"channel\"",
+    "id": "dev_062",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Break net_ticket_revenue down by ticket_channel, omitting ticket_status 'canceled'.",
+    "schema": "sports_league",
+    "slice": "negation_and_distractor",
+    "template_id": "sports_neg_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3241.1,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "participating_team"
+        ],
+        "filters": [
+          {
+            "field": "season_year",
+            "op": "=",
+            "value": 2021
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"participating_team\"],\"filters\":[{\"field\":\"season_year\",\"op\":\"=\",\"value\":2021}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 13211.52,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"participating_team\", \"season_year\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", \"season_year\" AS \"season_year\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"season_year\" = 2021 UNION ALL SELECT \"away_team\" AS \"participating_team\", \"season_year\" AS \"season_year\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"season_year\" = 2021) AS \"__union_metric\" GROUP BY \"participating_team\", \"season_year\"",
+      "status": "ok",
+      "tokens_generated": 44,
+      "wall_s": 16.4657
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [
+        {
+          "field": "season_year",
+          "op": "=",
+          "value": 2021
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"participating_team\", \"season_year\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", \"season_year\" AS \"season_year\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"season_year\" = 2021 UNION ALL SELECT \"away_team\" AS \"participating_team\", \"season_year\" AS \"season_year\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"season_year\" = 2021) AS \"__union_metric\" GROUP BY \"participating_team\", \"season_year\"",
+    "id": "dev_063",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Show total_games by participating_team for season_year 2021.",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_01",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3030.24,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "conference"
+        ],
+        "filters": [
+          {
+            "field": "game_status",
+            "op": "=",
+            "value": "completed"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"conference\"],\"filters\":[{\"field\":\"game_status\",\"op\":\"=\",\"value\":\"completed\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 2,
+      "prefill_ms": 13201.59,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"teams\".\"conference\" AS \"conference\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"games\".\"game_status\" = 'completed' GROUP BY \"teams\".\"conference\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 16.2457
+    },
+    "gold_ir": {
+      "dimensions": [
+        "conference"
+      ],
+      "filters": [
+        {
+          "field": "game_status",
+          "op": "=",
+          "value": "completed"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"teams\".\"conference\" AS \"conference\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"games\".\"game_status\" = 'completed' GROUP BY \"teams\".\"conference\"",
+    "id": "dev_064",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "What is net_ticket_revenue by conference for games with game_status completed?",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_02",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3228.7,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "participating_team"
+        ],
+        "filters": [
+          {
+            "field": "game_status",
+            "op": "IN",
+            "value": [
+              "completed",
+              "scheduled"
+            ]
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"participating_team\"],\"filters\":[{\"field\":\"game_status\",\"op\":\"IN\",\"value\":[\"completed\",\"scheduled\"]}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 12,
+      "prefill_ms": 13107.28,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"participating_team\", \"game_status\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", \"game_status\" AS \"game_status\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"game_status\" IN ('completed', 'scheduled') UNION ALL SELECT \"away_team\" AS \"participating_team\", \"game_status\" AS \"game_status\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"game_status\" IN ('completed', 'scheduled')) AS \"__union_metric\" GROUP BY \"participating_team\", \"game_status\"",
+      "status": "ok",
+      "tokens_generated": 43,
+      "wall_s": 16.3498
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [
+        {
+          "field": "game_status",
+          "op": "IN",
+          "value": [
+            "completed",
+            "scheduled"
+          ]
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"participating_team\", \"game_status\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", \"game_status\" AS \"game_status\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"game_status\" IN ('completed', 'scheduled') UNION ALL SELECT \"away_team\" AS \"participating_team\", \"game_status\" AS \"game_status\", (1) AS \"__metric_value\" FROM \"games\" WHERE \"game_status\" IN ('completed', 'scheduled')) AS \"__union_metric\" GROUP BY \"participating_team\", \"game_status\"",
+    "id": "dev_065",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Show total_games by participating_team for game_status in completed or scheduled.",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_03",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "empty_result"
+      ],
+      "decode_ms": 5999.89,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "player_position"
+        ],
+        "filters": [
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "guard"
+          },
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "forward"
+          },
+          {
+            "field": "player_position",
+            "op": "=",
+            "value": "center"
+          }
+        ],
+        "having": [
+          {
+            "metric": "avg_player_points",
+            "op": ">",
+            "value": 10
+          }
+        ],
+        "limit": null,
+        "metrics": [
+          "avg_player_points"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_player_points\"],\"dimensions\":[\"player_position\"],\"filters\":[{\"field\":\"player_position\",\"op\":\"=\",\"value\":\"guard\"},{\"field\":\"player_position\",\"op\":\"=\",\"value\":\"forward\"},{\"field\":\"player_position\",\"op\":\"=\",\"value\":\"center\"}],\"order_by\":[],\"limit\":null,\"having\":[{\"metric\":\"avg_player_points\",\"op\":\">\",\"value\":10}]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 13264.39,
+      "rank": 0.6,
+      "repair_hints": [
+        "Fix empty_result."
+      ],
+      "sql": "SELECT \"players\".\"position\" AS \"player_position\", AVG(\"player_game_stats\".points) AS \"avg_player_points\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" WHERE \"players\".\"position\" = 'guard' AND \"players\".\"position\" = 'forward' AND \"players\".\"position\" = 'center' GROUP BY \"players\".\"position\" HAVING AVG(\"player_game_stats\".points) > 10.0",
+      "status": "empty_result",
+      "tokens_generated": 80,
+      "wall_s": 19.2775
+    },
+    "gold_ir": {
+      "dimensions": [
+        "player_position"
+      ],
+      "filters": [],
+      "having": [
+        {
+          "metric": "avg_player_points",
+          "op": ">",
+          "value": 10
+        }
+      ],
+      "limit": null,
+      "metrics": [
+        "avg_player_points"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"players\".\"position\" AS \"player_position\", AVG(\"player_game_stats\".points) AS \"avg_player_points\" FROM \"player_game_stats\" JOIN \"players\" ON \"player_game_stats\".\"player_id\" = \"players\".\"id\" GROUP BY \"players\".\"position\" HAVING AVG(\"player_game_stats\".points) > 10.0",
+    "id": "dev_066",
+    "pair_id": null,
+    "pair_kind": null,
+    "question": "Break avg_player_points down by player_position, keeping only rows where avg_player_points > 10.",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_04",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 2982.74,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "team_label"
+        ],
+        "filters": [
+          {
+            "field": "conference",
+            "op": "=",
+            "value": "East"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"team_label\"],\"filters\":[{\"field\":\"conference\",\"op\":\"=\",\"value\":\"East\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 4,
+      "prefill_ms": 13140.68,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"teams\".\"team_name\" AS \"team_label\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'East' GROUP BY \"teams\".\"team_name\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 16.1376
+    },
+    "gold_ir": {
+      "dimensions": [
+        "team_label"
+      ],
+      "filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "East"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"teams\".\"team_name\" AS \"team_label\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'East' GROUP BY \"teams\".\"team_name\"",
+    "id": "dev_067",
+    "pair_id": "sports_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "For conference East, break net_ticket_revenue down by team_label.",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_05",
+    "variant_of": null
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "decode_ms": 3486.64,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "conference"
+        ],
+        "filters": [
+          {
+            "field": "conference",
+            "op": "=",
+            "value": "West"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "avg_home_score"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"avg_home_score\"],\"dimensions\":[\"conference\"],\"filters\":[{\"field\":\"conference\",\"op\":\"=\",\"value\":\"West\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 1,
+      "prefill_ms": 14232.05,
+      "rank": 0.6,
+      "repair_hints": [
+        "Question filters conference to a single value without asking for a breakdown. Remove conference from 'dimensions'."
+      ],
+      "sql": "SELECT \"teams\".\"conference\" AS \"conference\", AVG(\"games\".home_score) AS \"avg_home_score\" FROM \"games\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'West' GROUP BY \"teams\".\"conference\"",
+      "status": "lint_error",
+      "tokens_generated": 38,
+      "wall_s": 17.7323
+    },
+    "gold_ir": {
+      "dimensions": [],
+      "filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "West"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "avg_home_score"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT AVG(\"games\".home_score) AS \"avg_home_score\" FROM \"games\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'West'",
+    "id": "dev_068",
+    "pair_id": "sports_pair_01",
+    "pair_kind": "value_entity_swap",
+    "question": "What is avg_home_score for conference West?",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_01v",
+    "variant_of": "sports_lex_01"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 3892.38,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "participating_team"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": 3,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": [
+          {
+            "dir": "ASC",
+            "field": "total_games"
+          }
+        ]
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"participating_team\"],\"filters\":[],\"order_by\":[{\"field\":\"total_games\",\"dir\":\"ASC\"}],\"limit\":3,\"having\":[]}",
+      "pred_row_count_hidden": 3,
+      "prefill_ms": 13850.29,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\" ORDER BY \"total_games\" ASC LIMIT 3",
+      "status": "ok",
+      "tokens_generated": 37,
+      "wall_s": 17.759
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": 3,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": [
+        {
+          "dir": "ASC",
+          "field": "total_games"
+        }
+      ]
+    },
+    "gold_sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\" ORDER BY \"total_games\" ASC LIMIT 3",
+    "id": "dev_069",
+    "pair_id": "sports_pair_02",
+    "pair_kind": "top_bottom_flip",
+    "question": "Return the bottom 3 participating_team rows by total_games.",
+    "schema": "sports_league",
+    "slice": "lexical",
+    "template_id": "sports_lex_02v",
+    "variant_of": "sports_lex_02"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [
+        "union_unmapped_dimension:home_team_name",
+        "union_unmapped_dimension:away_team_name"
+      ],
+      "decode_ms": 2898.92,
+      "ex_hidden": 0,
+      "generation_error": null,
+      "hidden_error": "no_sql",
+      "ir": {
+        "dimensions": [
+          "home_team_name",
+          "away_team_name"
+        ],
+        "filters": [],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "total_games"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"total_games\"],\"dimensions\":[\"home_team_name\",\"away_team_name\"],\"filters\":[],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 0,
+      "prefill_ms": 15301.87,
+      "rank": 0.25,
+      "repair_hints": [
+        "For a UNION ALL metric use only dimensions mapped by every union branch.",
+        "For a UNION ALL metric use only dimensions mapped by every union branch."
+      ],
+      "sql": null,
+      "status": "semantic_error",
+      "tokens_generated": 31,
+      "wall_s": 18.2196
+    },
+    "gold_ir": {
+      "dimensions": [
+        "participating_team"
+      ],
+      "filters": [],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "total_games"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"participating_team\", SUM(\"__metric_value\") AS \"total_games\" FROM (SELECT \"home_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\" UNION ALL SELECT \"away_team\" AS \"participating_team\", (1) AS \"__metric_value\" FROM \"games\") AS \"__union_metric\" GROUP BY \"participating_team\"",
+    "id": "dev_070",
+    "pair_id": "sports_pair_03",
+    "pair_kind": "paraphrase_invariance",
+    "question": "How many matches included each side?",
+    "schema": "sports_league",
+    "slice": "paraphrase_synonym",
+    "template_id": "sports_para_01v",
+    "variant_of": "sports_para_01"
+  },
+  {
+    "B_queryir": {
+      "blame_ids": [],
+      "decode_ms": 4707.77,
+      "ex_hidden": 1,
+      "generation_error": null,
+      "hidden_error": null,
+      "ir": {
+        "dimensions": [
+          "team_label"
+        ],
+        "filters": [
+          {
+            "field": "conference",
+            "op": "=",
+            "value": "West"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_ticket_revenue"
+        ],
+        "order_by": []
+      },
+      "output_text": "{\"metrics\":[\"net_ticket_revenue\"],\"dimensions\":[\"team_label\"],\"filters\":[{\"field\":\"conference\",\"op\":\"=\",\"value\":\"West\"}],\"order_by\":[],\"limit\":null,\"having\":[]}",
+      "pred_row_count_hidden": 5,
+      "prefill_ms": 14106.39,
+      "rank": 1.0,
+      "repair_hints": [],
+      "sql": "SELECT \"teams\".\"team_name\" AS \"team_label\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'West' GROUP BY \"teams\".\"team_name\"",
+      "status": "ok",
+      "tokens_generated": 40,
+      "wall_s": 18.8344
+    },
+    "gold_ir": {
+      "dimensions": [
+        "team_label"
+      ],
+      "filters": [
+        {
+          "field": "conference",
+          "op": "=",
+          "value": "West"
+        }
+      ],
+      "having": [],
+      "limit": null,
+      "metrics": [
+        "net_ticket_revenue"
+      ],
+      "order_by": []
+    },
+    "gold_sql": "SELECT \"teams\".\"team_name\" AS \"team_label\", SUM(\"tickets\".price * \"tickets\".quantity) - SUM(CASE WHEN \"tickets\".status = 'refunded' THEN \"tickets\".price * \"tickets\".quantity ELSE 0 END) AS \"net_ticket_revenue\" FROM \"tickets\" JOIN \"games\" ON \"tickets\".\"game_id\" = \"games\".\"id\" JOIN \"teams\" ON \"games\".\"home_team_id\" = \"teams\".\"id\" WHERE \"teams\".\"conference\" = 'West' GROUP BY \"teams\".\"team_name\"",
+    "id": "dev_071",
+    "pair_id": "sports_pair_04",
+    "pair_kind": "value_entity_swap",
+    "question": "For conference West, break net_ticket_revenue down by team_label.",
+    "schema": "sports_league",
+    "slice": "composite_multihop",
+    "template_id": "sports_comp_05v",
+    "variant_of": "sports_comp_05"
+  }
+]

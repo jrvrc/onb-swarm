@@ -33,6 +33,7 @@ from onb_swarm.semantic_sql import (  # noqa: E402
     TOP_LEVEL_IR_KEYS,
     build_queryir_gbnf,
     build_queryir_prompt,
+    build_queryir_repair_prompt,
     compile_ir_to_sql,
     execute_select,
     extract_ir_regex,
@@ -800,3 +801,82 @@ def test_fewshot_toy_example_zero_benchmark_leakage(layers):
         for dim in layer.dimensions:
             assert dim in prompt
         assert "TABLES:" not in prompt
+
+
+def test_redundant_dimension_with_equality_filter_lint(layers, tmp_path):
+    layer = layers["saas_billing"]
+    question = "What is active_account_count for account_country Germany?"
+    ir = {
+        "metrics": ["active_account_count"],
+        "dimensions": ["account_country"],
+        "filters": [{"field": "account_country", "op": "=", "value": "Germany"}],
+        "order_by": [],
+        "limit": None,
+        "having": [],
+    }
+    findings = run_lints(question, ir, layer)
+    ids = [f.blame_id for f in findings]
+    assert ids == ["redundant_dimension_with_equality_filter:account_country"]
+    # Oracle ranks this as a 0.60 lint error and surfaces actionable guidance.
+    oracle = SemanticGuardOracle(layer)
+    res = oracle.score(question, ir, _db("saas_billing", tmp_path))
+    assert res.rank == 0.60
+    assert res.blame_ids == ids
+    assert "Remove account_country from 'dimensions'" in res.repair_hints[0]
+
+    # Grouping cue suppresses the lint even with an equality filter present.
+    grouped_findings = run_lints(
+        "Show gross_revenue by account_country for account_country Germany?",
+        dict(ir, metrics=["gross_revenue"]),
+        layer,
+    )
+    assert "redundant_dimension_with_equality_filter:account_country" not in [
+        f.blame_id for f in grouped_findings
+    ]
+    # Non-equality filter is not caught by this equality-only lint.
+    neq = dict(
+        ir,
+        filters=[{"field": "account_country", "op": "!=", "value": "Germany"}],
+    )
+    neq_ids = [f.blame_id for f in run_lints(question, neq, layer)]
+    assert "redundant_dimension_with_equality_filter:account_country" not in neq_ids
+
+
+def test_redundant_dimension_lint_zero_fp_on_all_192_gold(layers, dev_rows, test_rows):
+    rows = dev_rows + test_rows
+    assert len(rows) == 192
+    fp = []
+    for row in rows:
+        findings = run_lints(row["question"], row["gold_ir"], layers[row["schema"]])
+        for finding in findings:
+            if finding.blame_id.startswith(
+                "redundant_dimension_with_equality_filter:"
+            ):
+                fp.append((row["id"], finding.blame_id))
+    assert fp == []
+
+
+def test_repair_prompt_diagnostic_no_echo_and_positive_dimension_rule(layers):
+    layer = layers["saas_billing"]
+    question = "What is active_account_count for account_country Germany?"
+    previous = '{"metrics":["active_account_count"],"dimensions":["account_country"]}'
+    prompt = build_queryir_repair_prompt(
+        layer,
+        question,
+        ["redundant_dimension_with_equality_filter:account_country"],
+        [
+            "Question filters account_country to a single value without asking for a "
+            "breakdown. Remove account_country from 'dimensions'."
+        ],
+    )
+    assert previous not in prompt
+    assert prompt.endswith(
+        "Generate the corrected QueryIR JSON adhering to the guidance above:\nJSON:"
+    )
+    assert "The previous query attempt had a validation error:" in prompt
+    assert "Error: redundant_dimension_with_equality_filter:account_country" in prompt
+    assert "Correction guidance: Question filters account_country" in prompt
+    # Prompt framing uses positive/conditional rule wording.
+    base = build_queryir_prompt(layer, question)
+    assert "Leave 'dimensions': [] empty unless the question explicitly asks" in base
+    assert "never repeat a filter field in dimensions" not in base

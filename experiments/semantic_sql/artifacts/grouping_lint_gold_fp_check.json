@@ -1,0 +1,8 @@
+{
+  "gold_rows_checked": 192,
+  "lint_false_positives": 0,
+  "lint_false_positive_percent": 0.0,
+  "oracle_rank_1_gold": 192,
+  "oracle_rank_1_gold_percent": 100.0,
+  "fp_examples": []
+}
