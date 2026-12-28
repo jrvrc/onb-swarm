@@ -135,7 +135,10 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   0..27), and consolidated `out/phase2_summary.json`. The runner removes the
   optional Kaggle `torchao 0.10.0` (incompatible with PEFT's LoRA dispatch,
   not used by unquantized LoRA); `phase2_train.py` also has a defensive PEFT
-  dispatch override for the same environment issue.
+  dispatch override for the same environment issue. Gate 0 checks true base
+  weights are `float16` separately from PEFT's standard `float32` LoRA adapter
+  weights; CUDA uses `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` to keep
+  T4 reserved-memory headroom.
 - Uploaded dataset files: `train_syntax_cpt.jsonl`, `train_tasks_v2.jsonl`,
   `dev.jsonl`, `split_manifest_v2.json`, `token_counts.json`,
   `phase2_train.py` + `phase2_source_manifest.json`; **`test.jsonl` is not

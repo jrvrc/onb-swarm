@@ -31,6 +31,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+# Reduce CUDA caching-allocator fragmentation on 15 GB T4s (must be set before
+# torch initializes CUDA; harmless on CPU/tests).
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 import torch
 
 SCHEMA = "onb.blood_phase2.v1"
@@ -497,16 +501,27 @@ def measure_idle_drift(
 
 
 def model_dtypes(model: torch.nn.Module) -> Dict[str, Any]:
-    base = model.get_base_model() if hasattr(model, "get_base_model") else model
-    base_dtypes = sorted({str(p.dtype).replace("torch.", "") for p in base.parameters()})
-    adapter_dtypes = sorted(
-        {
-            str(p.dtype).replace("torch.", "")
-            for p in model.parameters()
-            if p.requires_grad
-        }
-    )
-    return {"base_dtypes": base_dtypes, "adapter_dtypes": adapter_dtypes}
+    """Report true base-weight dtypes separately from LoRA adapter dtypes.
+
+    PEFT keeps LoRA A/B parameters float32 under fp16 AMP even though the base
+    model weights are float16, so inspect parameter names rather than treating
+    adapter tensors as base weights.
+    """
+    base_non_lora: set[str] = set()
+    adapter: set[str] = set()
+    all_dtypes: set[str] = set()
+    for name, param in model.named_parameters():
+        dtype_name = str(param.dtype).replace("torch.", "")
+        all_dtypes.add(dtype_name)
+        if "lora_" in name:
+            adapter.add(dtype_name)
+        else:
+            base_non_lora.add(dtype_name)
+    return {
+        "base_dtypes": sorted(base_non_lora),
+        "adapter_dtypes": sorted(adapter),
+        "all_parameter_dtypes": sorted(all_dtypes),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1729,6 +1744,8 @@ def run_full_training(
             "peak_vram_gb": float(_peak_vram_gb(device)),
             "loss_curve_path": str(loss_a),
         }
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
 
         last_stage_name = "stage_a_cpt"
         last_stage_dir = stage_a_dir
@@ -1854,6 +1871,8 @@ def run_full_training(
 
         # ---- Dev greedy generation ----
         # Generation is only attempted from a successfully saved/usable model.
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
         if not skip_dev_generation:
             dev_path = Path(dev_path_override or (data_dir / "dev.jsonl"))
             try:

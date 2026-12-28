@@ -381,6 +381,7 @@ def main() -> int:
         base_env["PYTHONUNBUFFERED"] = "1"
         base_env["TOKENIZERS_PARALLELISM"] = "false"
         base_env["HF_HUB_DISABLE_TELEMETRY"] = "1"
+        base_env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
         def env_for_gpu(gpu_index: int) -> Dict[str, str]:
             env = dict(base_env)

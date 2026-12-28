@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 import torch
+import torch.nn as nn
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT / "src") not in sys.path:
@@ -388,3 +389,17 @@ def test_phase2_wall_clock_deadline_stops_gracefully(qwen_tokenizer, tmp_path):
     assert "stage_b_sft" not in result["stages"]
     assert (out_dir / "stage_a_cpt" / "adapter_model.safetensors").is_file()
     assert (out_dir / "stage_a_cpt" / "manifest.json").is_file()
+
+
+def test_phase2_model_dtypes_separates_base_from_lora_adapter():
+    class _Fake(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.base = nn.Linear(4, 4).half()
+            self.lora_A = nn.Parameter(torch.zeros(2, 4, dtype=torch.float32))
+
+    fake = _Fake()
+    info = p2.model_dtypes(fake)
+    assert info["base_dtypes"] == ["float16"]
+    assert info["adapter_dtypes"] == ["float32"]
+    assert info["all_parameter_dtypes"] == ["float16", "float32"]
