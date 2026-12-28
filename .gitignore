@@ -23,6 +23,8 @@ checkpoints/
 *.pt
 *.pth
 *.bin
+*.gguf
+*.safetensors
 
 # Hugging Face / transformers cache
 .huggingface/
@@ -37,9 +39,12 @@ Thumbs.db
 *.swp
 *.swo
 
-# Local scratch
+# Local scratch / caches / databases
 *.log
 tmp/
+*.sqlite
+*.sqlite3
+*.db
 
 # EXP-009 generated datasets / adapters / cartridges (never commit weights or
 # large datasets)

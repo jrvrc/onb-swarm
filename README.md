@@ -8,7 +8,25 @@
 
 Headline certified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swarm** over `onb.blackboard.v1` on **one frozen `Qwen/Qwen2.5-1.5B-Instruct` host** across all **1,000 `ZebraLogicBench grid_mode` puzzles** — jumping from a single-cartridge baseline **88.6% → 89.8% matched best-of-N → 91.7% four-role swarm** (beating `o1-full` `81.0%`) while keeping `0.000000%` idle drift and safety invariants intact.
 
-📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for pre-registered protocols, verified metrics, negative results, honest compute parity, safety invariants, and exact spend per experiment.
+📓 **Lab log:** see [`EXPERIMENTS.md`](EXPERIMENTS.md) for pre-registered protocols, verified metrics, negative results, honest compute parity, safety invariants, and exact spend per experiment (full EXP-009 v1/v2 tables in [`experiments.md`](experiments.md)).
+
+### Benchmark summary (verified at artifact level)
+
+| Benchmark / Experiment | Setting | Result | Verdict |
+| :--- | :--- | :--- | :--- |
+| **ZebraLogicBench** (EXP-001, n=1,000) | 4-role swarm, frozen `Qwen2.5-1.5B-Instruct` | **91.7%** (917/1,000) vs 88.6% single / 89.8% best-of-N (`p = 7.84e-07`) | Positive — deterministic Z3 oracle |
+| **FOLIO 1.5B** (EXP-002..004) | 4-role FOL loop, frozen `Qwen2.5-1.5B-Instruct` | 36.9% / 35.5% vs frozen Direct 45.3% | Negative — silent Z3/pragmatics gaps |
+| **FOLIO Dory2.0-4B** (EXP-005..007) | Coda-LoRA formalizers/verifier | Direct `k=4` **59.6%** (121/203); coda-LoRA arms 40.4–41.4% (`p <= 2.2e-4`) | Negative — Verifier gate failed |
+| **Python bug-fix** (EXP-008, n=12) | CPU 3-role surgical swarm, 1.5B Q4_K_M | 4/12 (33.3%) vs single 3/12 (25.0%), `p = 1.0` | Negative / inconclusive |
+| **EXP-009 Raw Text-to-SQL** | Unified `RoleSpec` swarm, schema-disjoint `gretelai/synthetic_text_to_sql` | v1 test `130/200 (65.0%)` tie vs Arm 1 (`0/0`, `p=1.0`); v2 **`HOLD AT GATE`** | **Diagnostic / negative result** |
+| **EXP-010 Blood** | separate branch `exp/exp010-blood` | — | **IN PROGRESS (unmerged)** |
+| **EXP-011 Semantic-BI** | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` | Sealed test **89/120 (74.17%)** vs raw SQL 27/120 (22.50%), `p = 6.39e-15`; regex 39/120 (32.50%), `p = 8.14e-13` | **Verified — Semantic-BI (Zero-LoRA)** |
+
+### When `onb-swarm` Wins — three laws
+
+1. **Capability Floor (`≥ ~50%`):** below ~50% single-pass accuracy, compound errors overwhelm verifiers (Python bug-fix 1.5B: 25–33%; raw Text-to-SQL failures are dominated by silent wrong results).
+2. **Deterministic / Non-Silent Oracle:** exact checkers (`Z3`, typed SQL compiler + zero-FP lints, `pytest`, compilers) make zero-FP repair safe; silent errors (FOLIO `Uncertain`, raw-SQL `exec_ok` wrong results) starve repair loops (EXP-009: 82.5% of unseen-schema failures were silent `exec_ok`; EXP-011: typed QueryIR compiler rejects invalid IR and its grouping lint has `0/192` gold and `0/141` model-output false positives).
+3. **Learned-Verifier Break-Even Law:** without a deterministic oracle, net Swarm gain requires `TPR / FPR > (p_regress · N_1) / (p_fix · N_0)`; EXP-009 v2 measured ~`5.0×` required, leaving only ~`+0.4%` net headroom.
 
 ---
 
@@ -30,7 +48,7 @@ Running multiple prompted agents on top of **one** frozen `vLLM` or `llama.cpp` 
 
 ![onb-swarm cartridge training and auto-switching pipeline](docs/swarm_pipeline.svg)
 
-*Note on current repo status:* in the certified ZebraLogic pipeline, role training (`train_adapters_modal.py`), CPU GGUF export (`open-neural-bus.cpp/scripts/export_cartridge.py`), and cartridge-switching execution (`orchestrator.py` / `run_zebralogic_cpp_smoke.py`) are implemented; unifying arbitrary custom roles behind one generic `RoleSpec` auto-train + auto-switch driver (alongside `EscalationPolicy` and `open-neural-bus.cpp` `CppServerBackend`) is the ongoing SDK refactoring.
+*Note on current repo status:* role training (`train_adapters_modal.py`), CPU GGUF export (`open-neural-bus.cpp/scripts/export_cartridge.py`), cartridge-switching execution (`orchestrator.py` / `run_zebralogic_cpp_smoke.py`), and the generic `RoleSpec` auto-train + auto-switch driver (`src/onb_swarm/pipeline.py`, EXP-009) are implemented. EXP-009 remains labeled experimental / negative-result, not a production bundle.
 
 ### When to use (and when *not* to force formalization)
 
@@ -85,6 +103,17 @@ The `917/1,000` run exposed one initially-solved regression (`lgp-test-2x5-9`: `
 
 ---
 
+## Semantic-BI (`NL → typed QueryIR → deterministic SQL`, Zero-LoRA CPU)
+
+The code lives directly in the repo — **no separate bundle or adapter download is required**:
+
+- **Core module:** [`src/onb_swarm/semantic_sql.py`](src/onb_swarm/semantic_sql.py) — `SemanticLayer`, field-typed QueryIR GBNF (`build_queryir_gbnf`), `validate_ir` / `compile_ir_to_sql`, deterministic `SemanticGuardOracle` (lints, `0.00/0.25/0.60/1.00` ranks + blame IDs), `run_lints`, and regex baseline `extract_ir_regex`.
+- **Evaluation runner:** [`experiments/semantic_sql/scripts/run_test_eval.py`](experiments/semantic_sql/scripts/run_test_eval.py) (4 arms R/A/B/C on frozen CPU fixtures; `run_cpu_baseline.py` for `dev`).
+- **Sealed test report:** [`experiments/semantic_sql/artifacts/test_eval_report.md`](experiments/semantic_sql/artifacts/test_eval_report.md); benchmark design/limits in [`experiments/semantic_sql/README.md`](experiments/semantic_sql/README.md).
+- **Honest label:** **Semantic-BI** (`NL → typed QueryIR → deterministic SQL`), **not** unconstrained Text-to-SQL. On sealed `test` (n=120, 5 unseen schemas, frozen `3adfdf3`), Arm C scored **89/120 (74.17%)** vs raw SQL Arm A **27/120 (22.50%)** (`p = 6.39e-15`) and regex Arm R **39/120 (32.50%)** (`p = 8.14e-13`); Arm C vs Arm B QueryIR was `+2/0, p = 0.50` (the dev `+7/0` gain did not replicate statistically).
+
+---
+
 ## Package layout
 
 ```text
@@ -101,6 +130,9 @@ src/onb_swarm/
   fol_compiler.py   safe FOL JSON-AST compiler + Z3 3-way entailment + gold parser
   fol_loop.py       4-role FOLIO verification loop over onb.blackboard.v1
   dory2_fork.py     coda-only Dory2.0-4B adapter isolation
+  semantic_sql.py   typed Semantic-BI QueryIR -> deterministic SQL compiler + guard oracle
+  sql_oracle.py     read-only SQL sanity/rank oracle (EXP-009)
+  pipeline.py       unified RoleSpec auto-train/auto-switch swarm pipeline (EXP-009)
 scripts/analyze_mcnemar.py
 experiments/zebralogic_swarm/
   artifacts/        certified 1,000-puzzle report/cases/McNemar/adapters summary
@@ -109,10 +141,14 @@ experiments/zebralogic_swarm/
                     train_adapters_modal.py
 experiments/folio_loop/  EXP-002..007 FOLIO verification loop & Dory2.0-4B
                           (negative/bounded results; see RESULTS.md + EXPERIMENTS.md)
+experiments/semantic_sql/ EXP-011 Semantic-BI benchmark, CPU runner & sealed test report
+                          (Zero-LoRA; code/data in repo, no adapter bundle)
+experiments/text2sql_swarm/ EXP-009 raw Text-to-SQL audit/code (experimental /
+                            negative result; adapters not committed)
 tests/              standalone CPU pytest suite
 ```
 
-*(Note: additional CPU tools/demos added on `main` — `escalation.py`, `oracle.py`, `schema_repair.py`, `code_oracle.py`, `cpp_backend.py`, `gbnf.py`, `bench_stats.py`, `trace_replay.py`, `byzantine_demo.py`, `bundle_check.py`, `arg_order_check.py` — integrate here once branches are merged.)*
+*(Additional CPU tools on `main` — `escalation.py`, `oracle.py`, `schema_repair.py`, `code_oracle.py`, `cpp_backend.py`, `gbnf.py`, `bench_stats.py`, `trace_replay.py`, `byzantine_demo.py`, `bundle_check.py`, `arg_order_check.py` — remain available alongside the merged experiment modules.)*
 
 LoRA adapters total **3.4 MB** (well under 25 MB) as standard `r=8` PEFT `adapter_model.safetensors` + configs/manifests. No monorepo imports are required: the package only imports public `onb` modules (`onb.blackboard`, `onb.trace`, `onb.backends`, `onb.tool`, `onb.grounding`, `onb.sync`, `onb.fork`).
 
@@ -169,10 +205,10 @@ result = run_swarm_puzzle(
 
 ### Completed open-domain FOL studies (`EXP-002..007`)
 - **1.5B FOLIO (`EXP-002..004`):** raising Formalizer A to 384 tokens lifted dev parse pass `77.0% → 93.2%` (`95.7%` val) and active upper-layer prefill lifted dev verifier rejection `47.9% → 58.3%` at `4.7%` FA, yet Arm 1 scored **`35.5%`** vs. frozen Direct **`45.3%`** (`p = 0.0953`) due to unstated commonsense bridges (`70.4%` `Uncertain`) and polarity inversions; see `EXPERIMENTS.md` EXP-004.
-- **Dory2.0-4B coda-LoRA FOLIO (`EXP-005–007`):** frozen Direct `k=4` scored **`121/203 (59.6%)`**; EXP-007 coda-LoRA solved formal syntax (`Formalizer A/B 99.7% / 99.1%`, `0` arity errors, Verifier `r8 e2 74.26%` / `r16 e2 AUC 0.950273`), yet explicit failed-gate eval scored **`40.4%–41.4%`** across Arms 1–4 (`p <= 2.2e-4` vs. Direct). Full provenance and adapters live in `experiments/folio_loop/exp007_dory2/`, `EXPERIMENTS.md`, and `experiments/folio_loop/RESULTS.md`.
+- **Dory2.0-4B coda-LoRA FOLIO (`EXP-005–007`):** frozen Direct `k=4` scored **`121/203 (59.6%)`**; EXP-007 coda-LoRA solved formal syntax (`Formalizer A/B 99.7% / 99.1%`, `0` arity errors, Verifier `r8 e2 74.26%` / `r16 e2 AUC 0.950273`), yet explicit failed-gate eval scored **`40.4%–41.4%`** across Arms 1–4 (`p <= 2.2e-4` vs. Direct). Full provenance and adapters live on branch `exp/dory2-cpu-prep` (`experiments/folio_loop/exp007_dory2/`) and in `EXPERIMENTS.md` and `experiments/folio_loop/RESULTS.md`.
 
 ### Next directions
-1. **Unify `RoleSpec` auto-train → auto-switch pipeline:** package training, GGUF/vLLM export, and deterministic role switching into one general driver (and test Text-to-SQL / code benchmarks on `50–65%` coder bases).
+1. **Harden the `RoleSpec` auto-train → auto-switch pipeline (`src/onb_swarm/pipeline.py`):** improve on-policy verifier calibration and repair data after EXP-009's `HOLD AT GATE`, and test code/text benchmarks on higher-capability coder bases before any production claim.
 2. **Full 1,000-puzzle ZebraLogic swarm on `open-neural-bus[vllm]` `v1.2.1` (`onb.vllm_loop`):** verify `~91.7%` parity and wall-clock speedup with CUDA graphs ON.
 3. **Live-LLM Byzantine swarm (`onb.sync.v1` + `open-neural-bus.cpp`):** run 4 isolated peer processes sharing one `onb-server` (`~2.2 GB` RAM) with an active poisoned peer.
 

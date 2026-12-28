@@ -16,6 +16,9 @@ and actual Modal spend (including failed or rejected attempts).
 | EXP-005 | FOLIO `validation` (203 rows, 73 stories, held-out) | Dory2.0-4B BF16 zero-shot latent recurrence (`k=2` vs `k=4`): Direct / Formalizer+Z3 / CoT | **59.6%** (121/203) Direct (both `k`; Macro F1 0.589/0.592); Formalizer `k=4` 36.5% (74/203) vs `k=2` 34.0% (69/203); CoT `k=4` 32.0% on cap-truncated 50-row subset | Direct `k=4` +14.3 pts (29 rows) vs EXP-004 Qwen Direct (`p = 0.001931`); Formalizer `k=4` +2 rows vs Qwen Arm 1 (`p = 0.8877`), `k=4` vs `k=2` +5 rows (`p = 0.3593`); CoT invalid/cap-truncated | Direct `k=4` 36.9 s; Formalizer `k=4` 493.1 s decode + 0.6 s Z3; CoT `k=4` 30.9 s | $0.65356 (approved extensions; over $0.35 original cap) | verified zero-shot — CoT caveat | `cb1c1cd` |
 | EXP-SENSOR-VERIFIER | FOLIO verifier dev gate (676 rows: 338 YES / 338 NO, 21 `swapped_args`); train 1,000 balanced rows (500 pairs) | Zero-LoRA CPU `ONB-Canon-v1` sensor Arms 1-5 (no LoRA, no backward) vs saved LoRA Verifier | Best learned hidden-state arm (Arm 2 logistic) AUC **0.5656**, rejection **0.00%**; Arm 4 sensor + deterministic hints AUC **0.7311**, **43.79%** rejection @ **4.14% FAR**, `swapped_args` **9/21** | Saved FOLIO LoRA r8 e2 baseline: AUC **0.9481**, **74.26%** @ **4.73% FAR**; cross-host zero-shot AUC **0.488-0.504** (chance) | 28.5 min total (23.6 min extraction) | $0.00 | verified — **negative** (zero-LoRA) | `d3f9fec` |
 | EXP-008 | CPU-only Python multi-bug repair (12/20 live tasks, 62 unittest cases) | 3-role surgical swarm / `Qwen2.5-Coder-1.5B-Instruct` Q4_K_M (`onb-server` CPU) | **4/12** (33.3%, 40/62 tests) vs single 3/12 (25.0%) / best-of-N 4/12 (33.3%) | Arm 3 vs Arm 1 fixed 2/regressed 1 (`p = 1.0`); Arm 3 vs Arm 2 fixed 2/regressed 2 (`p = 1.0`); safety 2/2 blocked, 0 tokens | 2,114.6 s total (35.2 min); Arm 3 71.4 s/task | $0.00 | verified — negative (no significant gain) | `cb8ccd9` |
+| EXP-009 | Raw Text-to-SQL (`gretelai/synthetic_text_to_sql`, schema-disjoint, 200 test schemas) | Unified `RoleSpec` swarm / `Qwen2.5-Coder-1.5B-Instruct` (unmerged r=8 layers 17..27 LoRAs) | v1 test: Arm 3 **130/200 (65.0%)** = Arm 1 130/200 / Arm 0 129/200 / Arm 2 135/200 (67.5%) | v1 Arm 3 vs Arm 1 `0/0` discordant (`p = 1.0`); v2 **`HOLD AT GATE`** (Arm 3 v2 test_eval not launched) | v2 train+gate 1,565.3 s | $0.00 | **diagnostic / negative result** (experimental; not shipped) | `7c07dfe` (merge; source `bcaadbd`) |
+| EXP-010 | Blood | — | — | — | — | — | **IN PROGRESS (separate branch, unmerged)** | `exp/exp010-blood` |
+| EXP-011 | Semantic-BI enterprise schemas (`dev` 72 / sealed `test` 120; 5 unseen test schemas, 75% non-lexical) | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`: NL → typed QueryIR → deterministic SQL (Arm B base, Arm C + guard/rollback) | Sealed test: **Arm C 89/120 (74.17%)**, Arm B 87/120 (72.50%), Arm A raw SQL 27/120 (22.50%), Arm R regex 39/120 (32.50%) | C vs A `p = 6.39e-15`; C vs R `p = 8.14e-13`; **C vs B +2/0 (`p = 0.50`)**; dev +7/0 (`p = 0.0156`) did not replicate | 3,320.6 s total (4 arms × 120 CPU) | $0.00 | verified — **Semantic-BI (Zero-LoRA)**; Arm C repair gain non-significant on test | `a82f9a1` (merge; frozen `3adfdf3`) |
 
 ---
 
@@ -391,7 +394,7 @@ All zero-shot, native-ceiling, unaligned and permuted rows are indistinguishable
 - **Tests:** `PYTHONPATH=src /tmp/opencode/venv/bin/pytest -q` → **73 passed** (67 baseline + 6 new `tests/test_sensor_verifier.py`); `experiments/zebralogic_swarm/scripts/reproduce_metrics.py` → **PASS**.
 - **Limitations:** CPU dynamic int8 quantization (batch-sensitive, effective `bs=1`), compact prompt differing from repo LoRA prompt, `last_user_token` only (`contextual_pool` not cached), Host B base `Qwen/Qwen2.5-0.5B` rather than Instruct, and native ceiling is oracle OOF diagnostic; even with these caveats all zero-LoRA learned representations stayed near chance while deterministic hints were the only above-chance component.
 
-**Artifacts:** `experiments/sensor_verifier/{__init__,core,data,extract,evaluate}.py`, `experiments/sensor_verifier/metrics.json`, `tests/test_sensor_verifier.py` (commit `d3f9fec` on `exp/sensor-verifier-no-lora`); caches only under `/tmp/opencode/exp_sensor_verifier/` (never committed).
+**Artifacts (branch `exp/sensor-verifier-no-lora`, not merged into `main`):** `experiments/sensor_verifier/{__init__,core,data,extract,evaluate}.py`, `experiments/sensor_verifier/metrics.json`, `tests/test_sensor_verifier.py` (commit `d3f9fec`); caches only under `/tmp/opencode/exp_sensor_verifier/` (never committed).
 
 ---
 
@@ -499,7 +502,7 @@ Does adding a coda-only `inverse_verifier` LoRA to the frozen `nvidia/NVIDIA-Nem
 | Mutation-weighted r8 Epoch 3 | `8 / 16` | weighted BCE | 72.781% | 4.734% | 0.948719 | 0.009634 | fail |
 
 - **Mutation-weighted loss:** per-example negative BCE weights `swapped_args=2.5`, `implies_to_and`/`and_to_or`/`and_to_xor`/`or_to_and`/`or_to_xor`/`xor_to_and`/`xor_to_or=1.75`, `forall_exists`/`dropped_not=1.5`, `wrong_predicate`/`swapped_constant=1.15`, positives/default `1.0`; `weight_sum=7828.6` (`4328.6` negative / `3500.0` positive, 55.3% negative share). The weighted run completed all 3 planned epochs cleanly with `0` AMP skips (`loss_mean 0.268859 -> 0.208079 -> 0.159499`; `loss_last 0.130921 -> 0.794286 -> 0.000249`); it did not improve best rejection or AUC, so no full-gates stage ran for it (the runner exits before full gates when no weighted epoch passes).
-- **Exact LoRA-delta soup evaluation (10 candidates):** cross-rank/cross-epoch weighted rank-block concatenation preserved `alpha/r=2` scaling; none passed. Best soup rejection was `74.260%` (sanity `r8_e2`; AUC `0.948115`), best soup AUC was `0.950343` (sanity `r16_e2` re-composition, numerically `+7.0e-5` over the original gate score). All 19 candidate rows (9 epoch rows + 10 soup/sanity rows) and provenance are recorded in `experiments/folio_loop/exp007_dory2/verifier_ablation/exp007_dory2_verifier_leaderboard.json`; `any_candidate_passed_strict_gate=false`.
+- **Exact LoRA-delta soup evaluation (10 candidates):** cross-rank/cross-epoch weighted rank-block concatenation preserved `alpha/r=2` scaling; none passed. Best soup rejection was `74.260%` (sanity `r8_e2`; AUC `0.948115`), best soup AUC was `0.950343` (sanity `r16_e2` re-composition, numerically `+7.0e-5` over the original gate score). All 19 candidate rows (9 epoch rows + 10 soup/sanity rows) and provenance are recorded in `experiments/folio_loop/exp007_dory2/verifier_ablation/exp007_dory2_verifier_leaderboard.json` (branch `exp/dory2-cpu-prep`, not merged into `main`); `any_candidate_passed_strict_gate=false`.
 - **Selected checkpoint:** `r16` Epoch 2 (original gate ROC-AUC `0.9502730997`, rejection `72.189%`, FAR `4.734%`, `tau=0.0240535529`, 16 false alarms / 338, 94 missed hard negatives / 338). Full all-role gates for this checkpoint recorded `gates_passed=false` with failure `verifier_rejection 0.7219 < 0.75 or FAR 0.0473 > 0.05`; Formalizers A/B stayed `99.7%/99.1%`, `z3_true_false_precision True=16/25 (64.0%), False=8/12 (66.7%)`, so the gated hybrid Direct fallback was off.
 
 ### Full FOLIO `validation` evaluation (`203` rows / `73` stories; explicit failed-gate override)
@@ -535,7 +538,7 @@ Exact paired McNemar (`onb_swarm.mcnemar.exact_mcnemar`; discordant = A-fixed / 
 
 - **Preemption / harness recovery:** an initial Colab T4 eval run reached Arm 3 row `115/203` before the free Colab VM was preempted and `/content` was lost; no eval artifacts survived. Kaggle T4 x2 queued for hours and the first two fixed kernel attempts failed before eval because Kaggle mounts datasets under `/kaggle/input/datasets/...` (zip loader assumed extracted root) and the copied work tree needed writable permissions; both were fixed and the final Kaggle T4 x2 kernel completed. No Modal/local GPU spend occurred.
 - **Tests:** `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src python -m pytest -q tests/` → **44 passed** (including the new committed-artifact schema/McNemar/safety/failed-gate/leaderboard test); `reproduce_metrics.py` → **PASS**.
-- **Artifacts:** `experiments/folio_loop/exp007_dory2/` contains `README.md` (license/selection provenance), selected `adapters/{formalizer_a,formalizer_b,inverse_verifier}/`, final `artifacts/exp007_dory2_*.json/.jsonl` (eval, summary, gates, predictions, arm3/arm4 results and traces, smoke, verifier gates/audits/scores, bundle manifest), and `verifier_ablation/` (r8/r16/weighted per-epoch gates/audits/scores/selection, soup candidate JSON, unified leaderboard). `exp007_dory2_bundle.tar.gz` and checkpoints remain in the Kaggle output/kernel workdir and are not duplicated in git; bundle manifest lists all 41 archived entries.
+- **Artifacts (branch `exp/dory2-cpu-prep`, not merged into `main`):** `experiments/folio_loop/exp007_dory2/` contains `README.md` (license/selection provenance), selected `adapters/{formalizer_a,formalizer_b,inverse_verifier}/`, final `artifacts/exp007_dory2_*.json/.jsonl` (eval, summary, gates, predictions, arm3/arm4 results and traces, smoke, verifier gates/audits/scores, bundle manifest), and `verifier_ablation/` (r8/r16/weighted per-epoch gates/audits/scores/selection, soup candidate JSON, unified leaderboard). `exp007_dory2_bundle.tar.gz` and checkpoints remain in the Kaggle output/kernel workdir and are not duplicated in git; bundle manifest lists all 41 archived entries.
 
 
 ---
@@ -593,5 +596,87 @@ Three live rollbacks fired (`t04_word_rank`, `t07_bank_account`, `t11_list_queue
 ### Assessment, verification and artifacts
 
 - **Honest assessment:** surgical single-function patching reduced each repair call to roughly one ~100-token function and avoided whole-module rewrites, but `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` still frequently produced subtly wrong logic or malformed functions on multi-bug modules. Arm 3 had no statistically detectable advantage over Arm 1 or Arm 2 (`p = 1.0` across 12 tasks; small discordant counts) and carried extra Localizer token/latency overhead (`369.7` tok/task, `71.4` s/task). The rollback monotonicity guard, duplicate dedup path, AST sanity firewall, and fail-closed injection probes behaved as designed. This is a negative/inconclusive capability result at `n=12`, not an efficacy claim.
-- **Verification:** `experiments/python_bugfix/scripts/reproduce_metrics.py` → **PASS** (recomputed summaries, token caps, initial-fail invariant, exact McNemar comparisons, fail-closed safety probes); full test suite `pytest -q` → **93 passed**.
-- **Artifacts (local, not committed):** `/tmp/opencode/python_bugfix_cpu_12.json` (report), `/tmp/opencode/python_bugfix_trace.json` (`onb.trace.v2`), `/tmp/opencode/python_bugfix_replay.html` (194-event static replay with rollback markers). Repo code/docs: `src/onb_swarm/python_bugfix.py`, `scripts/run_python_bugfix_cpu.py`, `experiments/python_bugfix/`, `tests/test_python_bugfix.py`.
+- **Verification (branch `exp/python-bugfix-swarm`, not merged into `main`):** `experiments/python_bugfix/scripts/reproduce_metrics.py` → **PASS** (recomputed summaries, token caps, initial-fail invariant, exact McNemar comparisons, fail-closed safety probes); full test suite `pytest -q` → **93 passed**.
+- **Artifacts (local, not committed):** `/tmp/opencode/python_bugfix_cpu_12.json` (report), `/tmp/opencode/python_bugfix_trace.json` (`onb.trace.v2`), `/tmp/opencode/python_bugfix_replay.html` (194-event static replay with rollback markers). Repo code/docs on branch `exp/python-bugfix-swarm`: `src/onb_swarm/python_bugfix.py`, `scripts/run_python_bugfix_cpu.py`, `experiments/python_bugfix/`, `tests/test_python_bugfix.py`.
+
+---
+
+## EXP-009 — Raw Text-to-SQL (`gretelai/synthetic_text_to_sql`, schema-disjoint) — DIAGNOSTIC / NEGATIVE RESULT
+
+**Date:** 2026-12-27 / 2026-12-28
+**Branch/commit:** `exp/text2sql-swarm` @ `bcaadbd`; merged into `main` at `7c07dfe` with experimental/negative-result labeling (`05cda15`).
+**Model/host:** `Qwen/Qwen2.5-Coder-1.5B-Instruct`, unmerged `r=8`, `alpha=16` LoRA on layers `17..27` (`> L_fork=16`), frozen-prefill deployment. **Modal spend:** `$0.00`; training/eval ran on free Kaggle T4×2.
+
+### v1 `test_eval` (n=200, 200 held-out unseen schemas, frozen v1 Proposer)
+
+| Arm | EX | EX% | Tokens/item | Notes |
+| :--- | ---: | ---: | ---: | :--- |
+| Arm 0 Bare Base | 129/200 | 64.5% | 35.03 full | — |
+| Arm 1 Single Proposer | 130/200 | 65.0% | 27.60 full | `p = 1.0` vs Arm 0; `-21.2%` tokens vs Arm 0; `187/200` `exec_ok`; `57/70` failures silent |
+| Arm 2 Best-of-N `k=4` | 135/200 | 67.5% | 114.24 full / 86.22 extra | — |
+| Arm 3 v1 Swarm | 130/200 | 65.0% | 33.63 full / 6.03 extra | `0/0` discordant vs Arm 1 (`p = 1.0`), no win over Arm 1 or Arm 2 |
+
+- Verifier v1 dev AUC `0.9276` collapsed on real Proposer outputs to `22.9%` NO recall (`16/70`; `77.1%` false-accept).
+- Repairer v1 echoed `29/32 (90.6%)` `duplicate_patch`.
+- `security_probe` blocked fail-closed at `0` generated tokens / `0` backend calls.
+- Dataset audit (`experiments/text2sql_swarm/artifacts/dataset_audit.json`): `105,851` raw rows → `61,626` clean executable (`58.2196%`), 5 strictly schema+table-disjoint splits, `test_eval` 200 rows / 200 schemas, zero overlap across splits.
+
+### v2 on-policy train + gate — `HOLD AT GATE` (`dev_onpolicy`, n=250, 5,000 unseen harvest schemas)
+
+- Root cause of v1 Repairer echo: training targets were `99.6%` (`1,743/1,750`) token edit-distance-1 synthetic single-token mutations.
+- Silent-error dominance on v2 unseen-schema harvest + `dev_gate` (`5,250` rows): `1,380/1,673` `EX=0` failures = `82.49%` silent `rank=1 & exec_ok & EX=0`.
+- On-policy Verifier v2 silent AUC `0.7268` (bias-shifted: at `τ=0.0` `88.8%` NO recall / `30.4%` YES recall; at best `τ=-1.0469` `46.1%` NO / `91.9%` YES — `22.5` pts below v1's calibrated NO recall of `68.5%`).
+- On-policy Repairer v2 reduced `EX=0` duplicate rate to `22/89 (24.7%)` and fixed `10/89`, but on the best-`τ` rejected slice `+5` fixes vs `−4` false-positive regressions gave only `+1/250 (+0.4%)` net. Learned-verifier break-even: `TPR/FPR > (p_regress · N_1) / (p_fix · N_0)` (~`5.0×` here).
+- Automated gate: Verifier gate FAIL, Repairer full-union duplicate `38.31% > 25%` FAIL → **`HOLD AT GATE`**; `Arm 3 v2 test_eval` was not launched.
+- Full v1/v2 tables: [`experiments.md`](experiments.md); code/tests: `experiments/text2sql_swarm/`, `src/onb_swarm/{pipeline,sql_oracle}.py`, `tests/test_text2sql_swarm.py`.
+- Trained v1/v2 adapters are **not stored in git** and are **not shipped as a production bundle** (archival only; `.gitignore` excludes adapters/datasets).
+
+---
+
+## EXP-010 — Blood — IN PROGRESS (separate branch, unmerged)
+
+Placeholder only: work continues on branch `exp/exp010-blood` (separate worktree); no results are recorded here until the branch is reviewed and merged.
+
+---
+
+## EXP-011 — Semantic-BI (`NL → typed QueryIR → deterministic SQL`, Zero-LoRA CPU)
+
+**Date:** 2026-12-28
+**Branch/commit:** `exp/exp011-semantic-sql` frozen @ `3adfdf3`; test-eval artifacts @ `a4705c7`; merged into `main` at `a82f9a1`.
+**Model/host:** local CPU `onb-server`, `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`; **Zero-LoRA** (no adapter bundle), Kaggle GPU = `0`, Modal spend = `$0.00`.
+**Honest label:** **Semantic-BI** (`NL → typed QueryIR → deterministic SQL compiler`), not unconstrained Text-to-SQL; raw SQL is only baseline Arm A.
+
+### Benchmark integrity (`experiments/semantic_sql/artifacts/audit.json`)
+
+- `8` multi-table enterprise schemas (`46` tables, `41` declared FK edges, `112` reusable metrics including `16` composite/`UNION ALL` metrics, `232` dimensions); `dev` 3 schemas / 72 rows, `test` 5 schemas / 120 rows.
+- `0` shared schemas/tables/metric/dimension names and `0` shared sentence-template skeletons (`54` dev / `86` test) across `dev`/`test`.
+- `0/48` paraphrase lexical-overlap violations (max overlapping name tokens `0`).
+- `192/192` gold parity on primary + hidden DBs (`100%` compile, rank 1.00, hidden EX); `0/192` gold lint false positives (`experiments/semantic_sql/artifacts/grouping_lint_gold_fp_check.json`).
+- `100%` hidden-DB mutation distinguishability across all 7 mutation classes (wrong metric `192/192`, distractor column `15/15`, equality flip `87/87`, comparison flip `48/48`, wrong year `7/7`, dropped filter `134/134`, sort flip `17/17`).
+- `dev` non-lexical `70.83%`; sealed `test` non-lexical `75%` (30 rows per slice).
+
+### `dev` progression (n=72, CPU)
+
+| Stage | EX_hidden | Notes |
+| :--- | ---: | :--- |
+| Arm B old | 1/72 (1.39%) | verbose prompt + untyped GBNF; all 72 emitted `dimensions=[]` |
+| Arm B fixed | 42/72 (58.33%) | compact grounded prompt + field-typed GBNF |
+| Arm B new (positive prompt) | 36/72 (50.00%) | positive-framing prompt regressed vs `B_prev`; reverted |
+| Arm B blended (`B_prev` base + equality lint) | 42/72 (58.33%) | identical EX to `B_prev`; lint re-ranked 9 silent errors to 0.60 |
+| Arm C blended (+ non-copying retry `T=0.3`) | **49/72 (68.06%)** | `+7/0` vs B, exact McNemar `p = 0.015625` |
+
+### Sealed `test` evaluation (n=120, 5 unseen schemas, frozen `3adfdf3`, one-shot CPU)
+
+| Arm | EX_hidden | % | Non-lexical (n=90) | Lexical (n=30) | Composite (n=30) | Wilson 95% CI |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **R** regex/keyword | 39/120 | 32.50% | 9/90 (10.00%) | 30/30 | 7/30 | [24.78, 41.31] |
+| **A** raw SQL | 27/120 | 22.50% | 20/90 (22.22%) | 7/30 | 1/30 | [15.95, 30.76] |
+| **B** QueryIR + typed GBNF | 87/120 | 72.50% | 57/90 (63.33%) | 30/30 | 21/30 | [63.91, 79.70] |
+| **C** B + guard/rollback | **89/120** | **74.17%** | **59/90 (65.56%)** | 30/30 | 22/30 | [65.67, 81.16] |
+
+- Paired exact McNemar (overall): C vs A `89/27`, `67/5`, `p = 6.39e-15`; C vs R `89/39`, `53/3`, `p = 8.14e-13`; B vs A `87/27`, `65/5`, `p = 2.22e-14`; B vs R `87/39`, `51/3`, `p = 2.92e-12`; **C vs B `89/87`, `+2/0`, `p = 0.50`**.
+- Arm C internals: `13/120` questions retried, `21` retry calls, `2` fixed to EX1 (`test_016`, `test_046`), `0` regressions, `14` rollbacks, duplicate patch `10/21 = 47.62%`; `4` retried rows moved rank 0.60/EX0 → rank 1.00/EX0 without EX gain (silent errors `20 → 24`).
+- Lint audit: `7` model-output lint triggers across `141` outputs; **real-output lint FP = 0**; gold test grouping-lint FP `0/120`; all-split `0/192`.
+- **Honest verdict:** the `dev` repair gain (`+7/0, p=0.0156`) **did not replicate statistically** on sealed `test` (`+2/0, p=0.50`), because Arm B already reached `72.50%` (`107/120` at rank 1.00). Direction stayed non-negative with `0` regressions and `0` lint FPs; B/C still strongly beat raw SQL and regex (`p < 1e-11`).
+- Known future enhancement: `test_042` (`total_cargo_value by cargo_type for port_country Germany`) adds redundant `port_country` because the “by” grouping cue suppresses equality grouping lint; a column-local `"by/per/each <dim>"` grouping lint is future work (not tuned on test).
+- Artifacts: `experiments/semantic_sql/artifacts/{test_eval_report.md,test_eval_report.json,test_eval_full.json,blended_report.md,audit.json,grouping_lint_gold_fp_check.json}`; runner `experiments/semantic_sql/scripts/run_test_eval.py`; code `src/onb_swarm/semantic_sql.py`; tests `tests/test_semantic_sql.py`; **Zero-LoRA**, no adapter bundle.

@@ -1,4 +1,6 @@
-# Experiments
+# Experiments — EXP-009 Detail
+
+> Canonical cross-experiment summary table and EXP-011 Semantic-BI results live in [`EXPERIMENTS.md`](EXPERIMENTS.md); this file keeps the detailed EXP-009 v1/v2 record referenced by `experiments/text2sql_swarm/README.md`.
 
 ## General Rules / Laws Observed
 
