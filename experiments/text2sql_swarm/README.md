@@ -1,7 +1,12 @@
 # EXP-009 — Unified `RoleSpec` Auto-Train/Auto-Switch Swarm (Text-to-SQL)
 
-Branch: `exp/text2sql-swarm` (off `main`). Zero Modal spend; Phase 1 is CPU-only
-and **stops before Kaggle GPU execution**.
+Branch: `exp/text2sql-swarm` (merged into `main`). Zero Modal spend.
+**Status: experimental / negative-result** — not a default or production
+Text-to-SQL bundle. v1 `test_eval`: Arm 3 Swarm tied Arm 1 at `130/200`
+(`0/0` discordant, not a win over Arm 1 or Arm 2); v1 Repairer collapsed to
+echo. v2 Verifier/Repairer training completed on-policy, but the automated
+gate decision is **`HOLD AT GATE`** and Arm 3 v2 `test_eval` was not launched.
+Full v1/v2 results are recorded in `experiments.md`.
 
 Base host: **`Qwen/Qwen2.5-Coder-1.5B-Instruct`** (Apache-2.0, 28 layers,
 `d=1536`). Training scope: unmerged `r=8`, `alpha=16`, `q_proj`/`v_proj`
@@ -81,4 +86,5 @@ Rough one-epoch estimates on free Kaggle T4×2 (1.5B, `bs=2`, `grad_accum=4`,
 | **Total eval wall-clock** | **~40–70 min** |
 
 Run `--stage smoke` on T4×2 first (1 step/role + 1 item) before full `train` /
-`eval`. Full benchmark results are not yet produced.
+`eval`. Estimated timings above are historical planning notes; actual v1/v2
+results and the v2 `HOLD AT GATE` decision are in `experiments.md`.
