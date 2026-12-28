@@ -123,7 +123,7 @@ def find_data_dir() -> Path:
     )
 
 
-def verify_dataset(data_dir: Path) -> Dict[str, Any]:
+def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
     manifest_path = data_dir / "phase3a_source_manifest.json"
     manifest = read_json(manifest_path)
     if not manifest:
@@ -139,31 +139,51 @@ def verify_dataset(data_dir: Path) -> Dict[str, Any]:
             raise RuntimeError(f"SEALED test file present in dataset: {p}")
     files = manifest.get("uploaded_files") or {}
     verified: Dict[str, Any] = {}
+    if logical_root.exists():
+        shutil.rmtree(logical_root)
+    logical_root.mkdir(parents=True, exist_ok=True)
     for name, info in files.items():
-        path = data_dir / str(name)
+        logical_name = str(name)
+        if (
+            logical_name.startswith("/")
+            or ".." in Path(logical_name).parts
+            or logical_name in ("test.jsonl", "test.json")
+        ):
+            raise RuntimeError(f"unsafe logical dataset path: {logical_name}")
+        staged_name = str((info or {}).get("staged_name") or logical_name)
+        if "/" in staged_name or staged_name in ("test.jsonl", "test.json"):
+            raise RuntimeError(f"unsafe staged dataset filename: {staged_name}")
+        path = data_dir / staged_name
         if not path.is_file():
-            raise RuntimeError(f"missing uploaded file: {name}")
+            raise RuntimeError(f"missing uploaded file: {staged_name} (logical {logical_name})")
         actual = sha256_file(path)
         expected = str((info or {}).get("sha256") or "")
         if actual != expected:
-            raise RuntimeError(f"hash mismatch for {name}: {actual} != {expected}")
-        verified[name] = {"sha256": actual, "bytes": int(path.stat().st_size)}
+            raise RuntimeError(f"hash mismatch for {logical_name}: {actual} != {expected}")
+        dest = logical_root / logical_name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.symlink_to(path)
+        verified[logical_name] = {
+            "sha256": actual,
+            "bytes": int(path.stat().st_size),
+            "staged_name": staged_name,
+        }
     if "test.jsonl" in verified or "test.json" in verified:
         raise RuntimeError("test file present in verified manifest; refusing")
-    dev_sha = sha256_file(data_dir / "dev.jsonl")
+    dev_sha = sha256_file(logical_root / "dev.jsonl")
     if dev_sha != EXPECTED_DEV_SHA256:
         raise RuntimeError(f"dev.jsonl hash mismatch: {dev_sha}")
-    rich_sha = sha256_file(data_dir / "dev_rich_ctx.jsonl")
+    rich_sha = sha256_file(logical_root / "dev_rich_ctx.jsonl")
     if rich_sha != str((files.get("dev_rich_ctx.jsonl") or {}).get("sha256") or ""):
         raise RuntimeError("dev_rich_ctx.jsonl hash mismatch")
     for arm, expected_sha in EXPECTED_ADAPTER_SHA.items():
-        adapter = data_dir / arm / "stage_b_sft" / "adapter_model.safetensors"
+        adapter = logical_root / arm / "stage_b_sft" / "adapter_model.safetensors"
         actual = sha256_file(adapter)
         if actual != expected_sha:
             raise RuntimeError(f"{arm} adapter SHA mismatch: {actual} != {expected_sha}")
     rich_rows = [
         json.loads(line)
-        for line in (data_dir / "dev_rich_ctx.jsonl").read_text(encoding="utf-8").splitlines()
+        for line in (logical_root / "dev_rich_ctx.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
     if len(rich_rows) != 40:
@@ -174,6 +194,7 @@ def verify_dataset(data_dir: Path) -> Dict[str, Any]:
     return {
         "manifest": manifest,
         "verified_files": verified,
+        "logical_root": str(logical_root),
         "dev_sha256": dev_sha,
         "dev_rich_sha256": rich_sha,
         "dev_rich_rows": len(rich_rows),
@@ -466,10 +487,13 @@ def main() -> int:
         summary["gpu"]["transformers"] = transformers.__version__
         summary["gpu"]["peft"] = peft_version
 
-        data_dir = find_data_dir()
-        log(f"data_dir={data_dir}")
-        verification = verify_dataset(data_dir)
+        input_data_dir = find_data_dir()
+        log(f"input_data_dir={input_data_dir}")
+        data_dir = Path("/tmp/exp010_phase3a_dataset_recon")
+        verification = verify_dataset(input_data_dir, data_dir)
+        log(f"reconstructed logical dataset dir={data_dir}")
         summary["dataset"] = {
+            "input_data_dir": str(input_data_dir),
             "data_dir": str(data_dir),
             "source_commit": verification["manifest"].get("source_commit"),
             "dev_sha256": verification["dev_sha256"],

@@ -151,13 +151,21 @@ def main(argv=None) -> int:
 
     uploaded_files = {}
 
+    def flat_name(rel: str) -> str:
+        # Kaggle dataset uploads are kept completely flat (no directory-mode
+        # archives); nested logical paths are encoded in the staged filename
+        # and reconstructed/linked by the kernel runner after hash checks.
+        return rel.replace("/", "__")
+
     def add_file(rel_dest: str, src: Path) -> None:
-        dest = dataset_dir / rel_dest
+        staged = flat_name(rel_dest)
+        dest = dataset_dir / staged
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
-        if dest.name == "test.jsonl" or dest.name == "test.json":
+        if dest.name in ("test.jsonl", "test.json"):
             raise SystemExit(f"refusing to stage sealed test file: {rel_dest}")
         uploaded_files[rel_dest] = {
+            "staged_name": staged,
             "sha256": sha256_file(dest),
             "bytes": int(dest.stat().st_size),
         }
@@ -173,6 +181,7 @@ def main(argv=None) -> int:
         dataset_dir / "phase3a_blood_oracle.py",
     )
     uploaded_files["phase3a_blood_oracle.py"] = {
+        "staged_name": "phase3a_blood_oracle.py",
         "sha256": sha256_file(dataset_dir / "phase3a_blood_oracle.py"),
         "bytes": int((dataset_dir / "phase3a_blood_oracle.py").stat().st_size),
     }
@@ -197,17 +206,22 @@ def main(argv=None) -> int:
         pkg_dir = blood_repo / prefix
         files = package_sandbox_files({"prefix": prefix, "dir": pkg_dir}, blood_repo)
         for rel, text in files.items():
-            dest = dataset_dir / "blood_repo" / prefix / rel
+            key = f"blood_repo/{prefix}/{rel}"
+            staged = flat_name(key)
+            dest = dataset_dir / staged
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding="utf-8")
-            key = f"blood_repo/{prefix}/{rel}"
             uploaded_files[key] = {
+                "staged_name": staged,
                 "sha256": sha256_file(dest),
                 "bytes": int(dest.stat().st_size),
             }
 
     if (dataset_dir / "test.jsonl").exists():
         raise SystemExit("test.jsonl unexpectedly present in dataset dir")
+    subdirs = [p for p in dataset_dir.iterdir() if p.is_dir()]
+    if subdirs:
+        raise SystemExit(f"dataset dir must be flat; found directories: {subdirs}")
 
     metadata = {
         "title": "onb-exp010-blood-phase3a-ctx",
@@ -239,6 +253,7 @@ def main(argv=None) -> int:
         "adapter_model_sha256": EXPECTED_ADAPTER_SHA,
         "uploaded_files": uploaded_files,
         "uploaded_file_names": sorted(uploaded_files),
+        "flat_staging": True,
         "excluded_files": ["test.jsonl", "test.json", "train.jsonl"],
         "test_jsonl_uploaded": False,
         "sealed_hashes": {"dev.jsonl": dev_sha, "test.jsonl": test_sha},
@@ -287,7 +302,9 @@ def main(argv=None) -> int:
     print(f"uploaded_file_count={len(uploaded_files)}")
     for name in sorted(uploaded_files):
         info = uploaded_files[name]
-        print(f"  uploaded {name}: {info['bytes']} bytes sha256={info['sha256']}")
+        print(
+            f"  uploaded {name} -> {info['staged_name']}: {info['bytes']} bytes sha256={info['sha256']}"
+        )
     print(f"runner_sha256={sha256_file(runner_path)}")
     print(f"test.jsonl uploaded: False (absent from {dataset_dir})")
     return 0
