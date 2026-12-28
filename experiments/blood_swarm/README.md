@@ -112,7 +112,7 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   stale Rust patterns (`<'a>`, `-> impl Trait`) **0**.
 - Phase 2 GPU training was **not** launched.
 
-## Phase 2 — unattended Kaggle T4×2 training (prepared, private)
+## Phase 2 — unattended Kaggle T4×2 training (completed, private)
 
 - `phase2_train.py` — self-contained trainer: Stage A CPT (all-token causal loss
   on `train_syntax_cpt.jsonl`, 2,398,444 tokens/epoch, 3 chunks truncated by
@@ -151,3 +151,47 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   frozen-prefix no-grad, IDLE drift 0.0, target-only masks, verified filter,
   AMP guard fail-fast, graceful deadline, adapter save/reload, greedy dev
   generation.
+
+### Phase 2 run results (Kaggle T4×2, kernel v3, source commit `d62f642`)
+
+- Kernel `jrvrc123/onb-swarm-exp010-blood-train` finished **`COMPLETE`** in
+  **9.09h** (`32,722s`, including Gate 0 + arm B calibration). Gate 0
+  (`arm_a_fork`) and calibration (`arm_b_full`) passed all checks; projected
+  max arm runtime was **8.02h < 9.0h**, so CPT stayed at **2 epochs** (no trim).
+  Neither arm reached the 9.5h deadline (`wall_clock_stopped=false`).
+- Both arms completed `rc=0` with Stage A CPT 2 epochs / Stage B SFT 1 epoch on
+  the 5,567 verified tasks (261 unverified skipped, 0 overlong):
+  - `arm_a_fork` (layers 14..27, 36.93M trainable): wall **6.09h**
+    (`21,931s`), peak VRAM **9.73 GB**, CPT optimizer-step mean loss
+    `1.323 → 0.880`, SFT mean loss `0.851 → 0.772`.
+  - `arm_b_full` (layers 0..27, 73.86M trainable): wall **8.82h**
+    (`31,762s`), peak VRAM **10.40 GB**, CPT optimizer-step mean loss
+    `1.323 → 0.786`, SFT mean loss `0.804 → 0.712`.
+  - Both: base weights `float16`, LoRA adapters standard PEFT `float32`;
+    `GradScaler` stayed at `128.0` with **0** NaN/Inf/floor hits or skipped
+    steps; IDLE drift **0.0**; exact LoRA layer scope (`0` out-of-scope params);
+    saved adapter SHA256 verified against stage manifests.
+- Local `BloodOracle` dev scoring (all 40 dev tasks; gold sanity 40/40 rank
+  1.00; `artifacts/phase2_dev_scoring.json`):
+
+| Metric | `arm_a_fork` | `arm_b_full` |
+| :--- | ---: | ---: |
+| Rank `0.00` | 3 | 4 |
+| Rank `0.25` | 31 | 24 |
+| Rank `0.60` | 1 | 2 |
+| Rank `1.00` | 5 | 10 |
+| Compile rate (`>=0.60`) | 15.0% | 30.0% |
+| Full pass rate (`==1.00`) | 12.5% | 25.0% |
+
+- Paired per-task: `arm_b_full` wins **8**, `arm_a_fork` wins **4**, ties
+  **28**. On the 20-task subset scored by the CPU zero-shot baseline, full pass
+  rates are: base Q4 **10%**, base+SKILL.md **5%**, `arm_a_fork` **15%**,
+  `arm_b_full` **20%** (compile rates 15% / 10% / 20% / 30%).
+- Caveat: the SFT epoch ends with a 7-microbatch partial accumulation window
+  that is not flushed (695 optimizer steps vs 696 projected; 0.13% of SFT
+  tasks forwarded/backwarded without an applied update). CPT has no remainder
+  (3,096 microbatches / 8 = 387 exact steps).
+- `test.jsonl` was never uploaded/trained/evaluated; sealed split hashes
+  remain `10c263b1…` (`dev`) / `f04ae148…` (`test`). Full Kaggle output copy:
+  `/home/vm/.cache/exp010_phase2_final/`; trimmed summary:
+  `artifacts/phase2_run_summary.json`. Modal spend `$0.00`.
