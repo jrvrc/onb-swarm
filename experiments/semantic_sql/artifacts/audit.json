@@ -1,0 +1,679 @@
+{
+  "dev": {
+    "base_n": 60,
+    "n": 72,
+    "perturbation_variants_n": 12,
+    "schema_counts": {
+      "ecommerce_orders": 24,
+      "saas_billing": 24,
+      "sports_league": 24
+    },
+    "slice_counts": {
+      "composite_multihop": 18,
+      "lexical": 21,
+      "negation_and_distractor": 15,
+      "paraphrase_synonym": 18
+    }
+  },
+  "distractor_pairs": {
+    "ecommerce_orders": [
+      [
+        "gross_sales",
+        "net_sales"
+      ],
+      [
+        "refunded_return_amount",
+        "requested_return_amount"
+      ],
+      [
+        "order_date",
+        "shipped_date"
+      ],
+      [
+        "order_date",
+        "delivered_date"
+      ],
+      [
+        "active_product_count",
+        "registered_product_count"
+      ],
+      [
+        "purchasing_customer_count",
+        "registered_customer_count"
+      ],
+      [
+        "list_price",
+        "cost_price"
+      ]
+    ],
+    "healthcare_appointments": [
+      [
+        "total_billed_amount",
+        "total_allowed_amount"
+      ],
+      [
+        "net_collected_amount",
+        "total_billed_amount"
+      ],
+      [
+        "appointment_date",
+        "scheduled_date"
+      ],
+      [
+        "claim_submitted_date",
+        "claim_paid_date"
+      ],
+      [
+        "completed_appointments",
+        "canceled_appointments"
+      ],
+      [
+        "active_patient_count",
+        "registered_patient_count"
+      ],
+      [
+        "active_provider_count",
+        "registered_provider_count"
+      ]
+    ],
+    "logistics_cargo": [
+      [
+        "total_cargo_value",
+        "net_cargo_value"
+      ],
+      [
+        "total_claims_amount",
+        "approved_claims_amount"
+      ],
+      [
+        "insured_cargo_value",
+        "total_cargo_value"
+      ],
+      [
+        "departure_date",
+        "arrival_date"
+      ],
+      [
+        "completed_voyage_count",
+        "delayed_voyage_count"
+      ],
+      [
+        "active_vessel_count",
+        "registered_vessel_count"
+      ],
+      [
+        "safety_incident_count",
+        "critical_incident_count"
+      ]
+    ],
+    "projects_hr": [
+      [
+        "department_budget_total",
+        "total_project_budget"
+      ],
+      [
+        "active_employee_count",
+        "terminated_employee_count"
+      ],
+      [
+        "active_employee_count",
+        "total_employee_count"
+      ],
+      [
+        "project_start_date",
+        "project_end_date"
+      ],
+      [
+        "hire_date",
+        "termination_date"
+      ],
+      [
+        "approved_expense_total",
+        "submitted_expense_total"
+      ],
+      [
+        "project_budget_value",
+        "project_actual_cost"
+      ],
+      [
+        "active_project_count",
+        "total_project_count"
+      ]
+    ],
+    "saas_billing": [
+      [
+        "gross_revenue",
+        "net_revenue"
+      ],
+      [
+        "refund_amount",
+        "gross_refund_amount"
+      ],
+      [
+        "invoice_issue_date",
+        "invoice_due_date"
+      ],
+      [
+        "invoice_issue_date",
+        "invoice_paid_date"
+      ],
+      [
+        "active_account_count",
+        "registered_account_count"
+      ],
+      [
+        "mrr",
+        "invoice_gross_amount"
+      ]
+    ],
+    "sports_league": [
+      [
+        "gross_ticket_revenue",
+        "net_ticket_revenue"
+      ],
+      [
+        "sponsorship_value",
+        "gold_sponsor_value"
+      ],
+      [
+        "game_date",
+        "ticket_sale_date"
+      ],
+      [
+        "active_player_count",
+        "registered_player_count"
+      ],
+      [
+        "home_team_name",
+        "away_team_name"
+      ],
+      [
+        "home_score",
+        "away_score"
+      ]
+    ],
+    "support_tickets": [
+      [
+        "resolved_ticket_count",
+        "reopened_ticket_count"
+      ],
+      [
+        "reopened_ticket_count",
+        "ticket_count"
+      ],
+      [
+        "ticket_created_date",
+        "first_response_date"
+      ],
+      [
+        "ticket_created_date",
+        "resolved_date"
+      ],
+      [
+        "total_logged_minutes",
+        "billable_minutes"
+      ],
+      [
+        "active_client_count",
+        "registered_client_count"
+      ]
+    ],
+    "university_enrollments": [
+      [
+        "gross_tuition_revenue",
+        "net_tuition_revenue"
+      ],
+      [
+        "total_scholarship_amount",
+        "renewed_scholarship_amount"
+      ],
+      [
+        "renewed_scholarship_amount",
+        "need_based_scholarship_amount"
+      ],
+      [
+        "enrollment_year",
+        "award_year"
+      ],
+      [
+        "active_student_count",
+        "registered_student_count"
+      ],
+      [
+        "completed_enrollments",
+        "withdrawn_enrollments"
+      ],
+      [
+        "campus_city",
+        "campus_name"
+      ]
+    ]
+  },
+  "expressivity_limits": [
+    "No window functions (e.g. ROW_NUMBER, LAG, running totals, percentiles).",
+    "No correlated or scalar subqueries inside QueryIR filters/having.",
+    "No arbitrary ad-hoc expressions, DISTINCT projections, or CASE expressions authored by the model.",
+    "No UNION/INTERSECT/EXCEPT authored by the model; only pre-declared schema UNION ALL metrics are allowed.",
+    "No HAVING on dimensions and no nested aggregate expressions.",
+    "No joins beyond the declared FK graph (disconnected tables fail closed; no Cartesian products).",
+    "No free-form SQL from the model; QueryIR is closed-world and rejects unknown keys/metrics/dimensions.",
+    "No output/display formatting, aliases, or multi-statement queries."
+  ],
+  "gbnf_grammar_sha256": {
+    "ecommerce_orders": "41c35b7dc697fbe5fbd467c0d141d7812ff8fbd3f6fd95992616681fda370002",
+    "healthcare_appointments": "63101e5bcbd4dc6fa5a02d1cfadbd8f4b4d4a8d830ef7ac7b4c952b9bae6dcf4",
+    "logistics_cargo": "f8074f92e4649657150769b2802ea13165ce26b500680654046f459cabac0362",
+    "projects_hr": "1464b084aa1bf7de9c892a424a4990aeceb15d6dcd1c465cb2c4a799849167fc",
+    "saas_billing": "662e6a70af604c546f3f253dcd52ca54ded9545d5b28e49e0e0845e5b633ebdb",
+    "sports_league": "e6cba6f5dffea888a25acdb4fc6a9a6a8cb88608cc43b79c96d196acd3e517ba",
+    "support_tickets": "fc13b5feeb86ffb1f8017f62dcdf49a26ebd9dd569b5086c763073915f121b41",
+    "university_enrollments": "e375f175360b43f6b0dd8c636446d8a241574ec1e1d875d6dd8914cedabe6e90"
+  },
+  "gold_invariants": {
+    "gold_hidden_exec_percent": 100.0,
+    "gold_ir_compile_ok_percent": 100.0,
+    "gold_oracle_rank_1_percent": 100.0,
+    "gold_primary_exec_percent": 100.0,
+    "lint_fp_on_gold_percent": 0.0,
+    "n_rows": 192
+  },
+  "hidden_db_mutation_distinguishability": {
+    "dropped_filter": {
+      "applicable": 134,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 134,
+      "exec_error": 0
+    },
+    "flip_comparison": {
+      "applicable": 48,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 48,
+      "exec_error": 0
+    },
+    "flip_equality": {
+      "applicable": 87,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 87,
+      "exec_error": 0
+    },
+    "flip_sort": {
+      "applicable": 17,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 17,
+      "exec_error": 0
+    },
+    "wrong_distractor_column": {
+      "applicable": 15,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 15,
+      "exec_error": 0
+    },
+    "wrong_metric": {
+      "applicable": 192,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 192,
+      "exec_error": 0
+    },
+    "wrong_year": {
+      "applicable": 7,
+      "compile_error": 0,
+      "distinguishability_percent": 100.0,
+      "distinguished": 7,
+      "exec_error": 0
+    }
+  },
+  "label": "Semantic-BI (NL -> typed QueryIR -> deterministic SQL compiler)",
+  "non_lexical_share_dev_percent": 70.83,
+  "non_lexical_share_test_percent": 75.0,
+  "not": "unconstrained Text-to-SQL",
+  "paraphrase_lexical_overlap": {
+    "max_overlap_tokens": 0,
+    "n_paraphrase_questions": 48,
+    "violations": []
+  },
+  "schema_name_overlap_dev_test": [],
+  "schemas": {
+    "ecommerce_orders": {
+      "composite_metrics": [
+        "net_sales",
+        "item_return_rate"
+      ],
+      "dimensions": 28,
+      "foreign_keys": 4,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/ecommerce_orders_hidden.sqlite",
+        "row_counts": {
+          "customers": 19,
+          "order_items": 34,
+          "orders": 33,
+          "products": 20,
+          "returns": 33
+        },
+        "schema": "ecommerce_orders",
+        "sha256": "a1e14e6780606b9fb2f09f8fe905ce799c31ed1880a6ae2df48e66373e2cb02f",
+        "variant": "hidden"
+      },
+      "metrics": 15,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/ecommerce_orders_primary.sqlite",
+        "row_counts": {
+          "customers": 15,
+          "order_items": 26,
+          "orders": 25,
+          "products": 16,
+          "returns": 25
+        },
+        "schema": "ecommerce_orders",
+        "sha256": "1a2d1c914cdd09fe0053f4f273a80592d0c5bee93a6545feeadde1809a0a47fa",
+        "variant": "primary"
+      },
+      "tables": 5
+    },
+    "healthcare_appointments": {
+      "composite_metrics": [
+        "net_collected_amount",
+        "collection_rate"
+      ],
+      "dimensions": 30,
+      "foreign_keys": 5,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/healthcare_appointments_hidden.sqlite",
+        "row_counts": {
+          "appointments": 32,
+          "billing_claims": 33,
+          "clinics": 18,
+          "patients": 20,
+          "prescriptions": 33,
+          "providers": 32
+        },
+        "schema": "healthcare_appointments",
+        "sha256": "c41d46eda1b1d3f73180e8361c589dcbb027cf9af8afbd46e8d6d04aa502d1ea",
+        "variant": "hidden"
+      },
+      "metrics": 15,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/healthcare_appointments_primary.sqlite",
+        "row_counts": {
+          "appointments": 24,
+          "billing_claims": 25,
+          "clinics": 14,
+          "patients": 16,
+          "prescriptions": 25,
+          "providers": 24
+        },
+        "schema": "healthcare_appointments",
+        "sha256": "cfbeace59d8b5372ed23a7e66ed7456e419321ee6e5243af4b5242eb5f9c5c24",
+        "variant": "primary"
+      },
+      "tables": 6
+    },
+    "logistics_cargo": {
+      "composite_metrics": [
+        "net_cargo_value",
+        "insured_cargo_share"
+      ],
+      "dimensions": 29,
+      "foreign_keys": 5,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/logistics_cargo_hidden.sqlite",
+        "row_counts": {
+          "cargo_items": 33,
+          "claims": 32,
+          "ports": 19,
+          "safety_incidents": 33,
+          "vessels": 20,
+          "voyages": 33
+        },
+        "schema": "logistics_cargo",
+        "sha256": "1ec747886d99a012eb4aa674a58241e077e2ae7ecdca2c404a270ddb2153d154",
+        "variant": "hidden"
+      },
+      "metrics": 15,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/logistics_cargo_primary.sqlite",
+        "row_counts": {
+          "cargo_items": 25,
+          "claims": 24,
+          "ports": 15,
+          "safety_incidents": 25,
+          "vessels": 16,
+          "voyages": 25
+        },
+        "schema": "logistics_cargo",
+        "sha256": "1422f3f204d6000ff99275a397c35422959efa70eb1996712e1859095fe1b584",
+        "variant": "primary"
+      },
+      "tables": 6
+    },
+    "projects_hr": {
+      "composite_metrics": [
+        "net_project_variance",
+        "budget_utilization_ratio"
+      ],
+      "dimensions": 30,
+      "foreign_keys": 6,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/projects_hr_hidden.sqlite",
+        "row_counts": {
+          "assignments": 34,
+          "departments": 32,
+          "employees": 33,
+          "expenses": 34,
+          "locations": 18,
+          "projects": 33
+        },
+        "schema": "projects_hr",
+        "sha256": "48c968521581f292278040b139ae2cf375d5ef175d98d87edfb85df115234a45",
+        "variant": "hidden"
+      },
+      "metrics": 12,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/projects_hr_primary.sqlite",
+        "row_counts": {
+          "assignments": 26,
+          "departments": 24,
+          "employees": 25,
+          "expenses": 26,
+          "locations": 14,
+          "projects": 25
+        },
+        "schema": "projects_hr",
+        "sha256": "7e7651751b6295fd999efaa9c894e11fa34f55747fe2ca239423c56018cff53d",
+        "variant": "primary"
+      },
+      "tables": 6
+    },
+    "saas_billing": {
+      "composite_metrics": [
+        "net_revenue",
+        "discount_rate"
+      ],
+      "dimensions": 27,
+      "foreign_keys": 4,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/saas_billing_hidden.sqlite",
+        "row_counts": {
+          "accounts": 18,
+          "invoices": 32,
+          "refunds": 32,
+          "subscriptions": 33,
+          "usage_events": 34
+        },
+        "schema": "saas_billing",
+        "sha256": "1813f51603d53311a99d3e7fc498d83fb9c9d367c6b884c7aec10f5e2f5b6796",
+        "variant": "hidden"
+      },
+      "metrics": 13,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/saas_billing_primary.sqlite",
+        "row_counts": {
+          "accounts": 14,
+          "invoices": 24,
+          "refunds": 24,
+          "subscriptions": 25,
+          "usage_events": 26
+        },
+        "schema": "saas_billing",
+        "sha256": "1c92a7b3b54b474050c4e81df08db829de992297cfdbd2fc7c8a246016cd9b48",
+        "variant": "primary"
+      },
+      "tables": 5
+    },
+    "sports_league": {
+      "composite_metrics": [
+        "total_games",
+        "net_ticket_revenue"
+      ],
+      "dimensions": 30,
+      "foreign_keys": 6,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/sports_league_hidden.sqlite",
+        "row_counts": {
+          "games": 32,
+          "player_game_stats": 32,
+          "players": 32,
+          "sponsorships": 33,
+          "teams": 19,
+          "tickets": 32
+        },
+        "schema": "sports_league",
+        "sha256": "cb9818bef94d193a9b049b809ff3ba74cd73d10279ce1c9a8c3c5fdd4fe4a60a",
+        "variant": "hidden"
+      },
+      "metrics": 14,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/sports_league_primary.sqlite",
+        "row_counts": {
+          "games": 24,
+          "player_game_stats": 24,
+          "players": 24,
+          "sponsorships": 25,
+          "teams": 15,
+          "tickets": 24
+        },
+        "schema": "sports_league",
+        "sha256": "c0e347af793dbb80156abdac521d165162c40930addb19ce8692b10130de6d6d",
+        "variant": "primary"
+      },
+      "tables": 6
+    },
+    "support_tickets": {
+      "composite_metrics": [
+        "sla_breach_rate",
+        "unbilled_labor_cost"
+      ],
+      "dimensions": 30,
+      "foreign_keys": 6,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/support_tickets_hidden.sqlite",
+        "row_counts": {
+          "agents": 18,
+          "clients": 19,
+          "sla_events": 34,
+          "support_cases": 32,
+          "ticket_messages": 34,
+          "time_entries": 33
+        },
+        "schema": "support_tickets",
+        "sha256": "02499003e3302e6b38abd5e954d8f569a056b364e3684a349361939af9763ad7",
+        "variant": "hidden"
+      },
+      "metrics": 14,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/support_tickets_primary.sqlite",
+        "row_counts": {
+          "agents": 14,
+          "clients": 15,
+          "sla_events": 26,
+          "support_cases": 24,
+          "ticket_messages": 26,
+          "time_entries": 25
+        },
+        "schema": "support_tickets",
+        "sha256": "23c7009e4afb51f1b69f018cf9045135fc17ca9f426f089fd0975be1b1db61f6",
+        "variant": "primary"
+      },
+      "tables": 6
+    },
+    "university_enrollments": {
+      "composite_metrics": [
+        "completion_rate",
+        "net_tuition_revenue"
+      ],
+      "dimensions": 28,
+      "foreign_keys": 5,
+      "hidden_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/university_enrollments_hidden.sqlite",
+        "row_counts": {
+          "campuses": 19,
+          "courses": 33,
+          "enrollments": 32,
+          "programs": 34,
+          "scholarships": 32,
+          "students": 20
+        },
+        "schema": "university_enrollments",
+        "sha256": "3c3ecb4b71073eaa2a7fdb26490f22df0aca673fb16d2ca11b8298feff212c22",
+        "variant": "hidden"
+      },
+      "metrics": 14,
+      "primary_db": {
+        "path": "/home/vm/repositories/onb-swarm-semantic-sql/experiments/semantic_sql/artifacts/dbs/university_enrollments_primary.sqlite",
+        "row_counts": {
+          "campuses": 15,
+          "courses": 25,
+          "enrollments": 24,
+          "programs": 26,
+          "scholarships": 24,
+          "students": 16
+        },
+        "schema": "university_enrollments",
+        "sha256": "b42895d3f72531e4ba4b7896085567f8498c0eb9521340bbbf0c5036cae06142",
+        "variant": "primary"
+      },
+      "tables": 6
+    }
+  },
+  "slice_share_dev_percent": {
+    "composite_multihop": 25.0,
+    "lexical": 29.17,
+    "negation_and_distractor": 20.83,
+    "paraphrase_synonym": 25.0
+  },
+  "slice_share_test_percent": {
+    "composite_multihop": 25.0,
+    "lexical": 25.0,
+    "negation_and_distractor": 25.0,
+    "paraphrase_synonym": 25.0
+  },
+  "template_skeleton_overlap": {
+    "dev_unique_skeletons": 54,
+    "shared_count": 0,
+    "shared_skeletons": [],
+    "test_unique_skeletons": 86
+  },
+  "test": {
+    "base_n": 120,
+    "n": 120,
+    "perturbation_variants_n": 0,
+    "schema_counts": {
+      "healthcare_appointments": 24,
+      "logistics_cargo": 24,
+      "projects_hr": 24,
+      "support_tickets": 24,
+      "university_enrollments": 24
+    },
+    "slice_counts": {
+      "composite_multihop": 30,
+      "lexical": 30,
+      "negation_and_distractor": 30,
+      "paraphrase_synonym": 30
+    }
+  }
+}

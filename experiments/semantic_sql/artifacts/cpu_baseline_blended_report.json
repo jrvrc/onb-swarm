@@ -1,0 +1,2584 @@
+{
+  "arm_c_internals": {
+    "attempts_distribution": {
+      "1": 54,
+      "2": 8,
+      "3": 10
+    },
+    "duplicate_patch_attempts": 13,
+    "duplicate_patch_percent_of_retry_calls": 46.43,
+    "fixed_to_ex1_questions": 7,
+    "questions_with_retries": 18,
+    "rollbacks_fired_total": 17,
+    "total_retry_calls": 28
+  },
+  "by_slice": {
+    "composite_multihop": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 17
+        },
+        "correct": 0,
+        "ex_percent": 0.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 116.61,
+        "mean_wall_s_per_task": 11.208,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 17,
+          "1.00": 1
+        },
+        "silent_error_count": 1,
+        "silent_error_share_of_wrong_percent": 5.56,
+        "status_counts": {
+          "ok": 1,
+          "runtime_error": 17
+        },
+        "wilson_95_ci_percent": [
+          0.0,
+          17.59
+        ]
+      },
+      "B_blended": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 53.22,
+        "mean_wall_s_per_task": 15.133,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "B_new": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 51.56,
+        "mean_wall_s_per_task": 16.371,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "B_prev": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 53.22,
+        "mean_wall_s_per_task": 17.908,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "C_blended": {
+        "blame_code_counts": {
+          "empty_result": 1
+        },
+        "correct": 14,
+        "ex_percent": 77.78,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 74.0,
+        "mean_wall_s_per_task": 19.996,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 17
+        },
+        "silent_error_count": 3,
+        "silent_error_share_of_wrong_percent": 75.0,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 17
+        },
+        "wilson_95_ci_percent": [
+          54.79,
+          91.0
+        ]
+      },
+      "C_new": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 86.94,
+        "mean_wall_s_per_task": 25.736,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      },
+      "C_prev": {
+        "blame_code_counts": {
+          "empty_result": 2,
+          "missing_numeric_value": 2
+        },
+        "correct": 12,
+        "ex_percent": 66.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 90.11,
+        "mean_wall_s_per_task": 26.597,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 4,
+          "1.00": 14
+        },
+        "silent_error_count": 2,
+        "silent_error_share_of_wrong_percent": 33.33,
+        "status_counts": {
+          "empty_result": 2,
+          "lint_error": 2,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          43.75,
+          83.72
+        ]
+      }
+    },
+    "lexical": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 13
+        },
+        "correct": 3,
+        "ex_percent": 14.29,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 44.24,
+        "mean_wall_s_per_task": 6.711,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 13,
+          "1.00": 8
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 27.78,
+        "status_counts": {
+          "ok": 8,
+          "runtime_error": 13
+        },
+        "wilson_95_ci_percent": [
+          4.98,
+          34.64
+        ]
+      },
+      "B_blended": {
+        "blame_code_counts": {
+          "redundant_dimension_with_equality_filter": 6
+        },
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 6,
+        "lint_error_ex0_catch_count": 6,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 34.29,
+        "mean_wall_s_per_task": 13.429,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 6,
+          "1.00": 15
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 6,
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      },
+      "B_new": {
+        "blame_code_counts": {
+          "redundant_dimension_with_equality_filter": 6
+        },
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 6,
+        "lint_error_ex0_catch_count": 6,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 33.86,
+        "mean_wall_s_per_task": 14.879,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 6,
+          "1.00": 15
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 6,
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      },
+      "B_prev": {
+        "blame_code_counts": {},
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 34.29,
+        "mean_wall_s_per_task": 16.94,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      },
+      "C_blended": {
+        "blame_code_counts": {
+          "redundant_dimension_with_equality_filter": 2
+        },
+        "correct": 19,
+        "ex_percent": 90.48,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 52.38,
+        "mean_wall_s_per_task": 20.5,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 2,
+          "1.00": 19
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 2,
+          "ok": 19
+        },
+        "wilson_95_ci_percent": [
+          71.09,
+          97.35
+        ]
+      },
+      "C_new": {
+        "blame_code_counts": {
+          "redundant_dimension_with_equality_filter": 1
+        },
+        "correct": 20,
+        "ex_percent": 95.24,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 46.38,
+        "mean_wall_s_per_task": 20.531,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 20
+        },
+        "silent_error_count": 0,
+        "silent_error_share_of_wrong_percent": 0.0,
+        "status_counts": {
+          "lint_error": 1,
+          "ok": 20
+        },
+        "wilson_95_ci_percent": [
+          77.33,
+          99.15
+        ]
+      },
+      "C_prev": {
+        "blame_code_counts": {},
+        "correct": 15,
+        "ex_percent": 71.43,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 34.29,
+        "mean_wall_s_per_task": 16.94,
+        "n": 21,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 21
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 21
+        },
+        "wilson_95_ci_percent": [
+          50.04,
+          86.19
+        ]
+      }
+    },
+    "negation_and_distractor": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "sqlite_runtime_error": 8
+        },
+        "correct": 1,
+        "ex_percent": 6.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 63.07,
+        "mean_wall_s_per_task": 7.962,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 8,
+          "1.00": 7
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 42.86,
+        "status_counts": {
+          "ok": 7,
+          "runtime_error": 8
+        },
+        "wilson_95_ci_percent": [
+          1.19,
+          29.82
+        ]
+      },
+      "B_blended": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 2
+        },
+        "correct": 9,
+        "ex_percent": 60.0,
+        "lint_error_count": 3,
+        "lint_error_ex0_catch_count": 3,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 48.27,
+        "mean_wall_s_per_task": 14.811,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 3,
+          "1.00": 12
+        },
+        "silent_error_count": 3,
+        "silent_error_share_of_wrong_percent": 50.0,
+        "status_counts": {
+          "lint_error": 3,
+          "ok": 12
+        },
+        "wilson_95_ci_percent": [
+          35.75,
+          80.18
+        ]
+      },
+      "B_new": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 2
+        },
+        "correct": 6,
+        "ex_percent": 40.0,
+        "lint_error_count": 3,
+        "lint_error_ex0_catch_count": 3,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 49.13,
+        "mean_wall_s_per_task": 16.078,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 3,
+          "1.00": 12
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "lint_error": 3,
+          "ok": 12
+        },
+        "wilson_95_ci_percent": [
+          19.82,
+          64.25
+        ]
+      },
+      "B_prev": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1
+        },
+        "correct": 9,
+        "ex_percent": 60.0,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 48.27,
+        "mean_wall_s_per_task": 16.849,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 1,
+          "1.00": 14
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 83.33,
+        "status_counts": {
+          "lint_error": 1,
+          "ok": 14
+        },
+        "wilson_95_ci_percent": [
+          35.75,
+          80.18
+        ]
+      },
+      "C_blended": {
+        "blame_code_counts": {},
+        "correct": 10,
+        "ex_percent": 66.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 58.73,
+        "mean_wall_s_per_task": 18.105,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 15
+        },
+        "silent_error_count": 5,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          41.71,
+          84.82
+        ]
+      },
+      "C_new": {
+        "blame_code_counts": {},
+        "correct": 7,
+        "ex_percent": 46.67,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 58.73,
+        "mean_wall_s_per_task": 19.864,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 15
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          24.81,
+          69.88
+        ]
+      },
+      "C_prev": {
+        "blame_code_counts": {},
+        "correct": 9,
+        "ex_percent": 60.0,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 54.6,
+        "mean_wall_s_per_task": 19.706,
+        "n": 15,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 0,
+          "1.00": 15
+        },
+        "silent_error_count": 6,
+        "silent_error_share_of_wrong_percent": 100.0,
+        "status_counts": {
+          "ok": 15
+        },
+        "wilson_95_ci_percent": [
+          35.75,
+          80.18
+        ]
+      }
+    },
+    "paraphrase_synonym": {
+      "A_raw_sql": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "sqlite_runtime_error": 5
+        },
+        "correct": 2,
+        "ex_percent": 11.11,
+        "lint_error_count": 0,
+        "lint_error_ex0_catch_count": 0,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 74.67,
+        "mean_wall_s_per_task": 8.652,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 0,
+          "0.60": 6,
+          "1.00": 12
+        },
+        "silent_error_count": 10,
+        "silent_error_share_of_wrong_percent": 62.5,
+        "status_counts": {
+          "empty_result": 1,
+          "ok": 12,
+          "runtime_error": 5
+        },
+        "wilson_95_ci_percent": [
+          3.1,
+          32.8
+        ]
+      },
+      "B_blended": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 40.56,
+        "mean_wall_s_per_task": 13.928,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 3,
+          "1.00": 13
+        },
+        "silent_error_count": 7,
+        "silent_error_share_of_wrong_percent": 58.33,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 2,
+          "ok": 13,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      },
+      "B_new": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 3,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 3,
+        "ex_percent": 16.67,
+        "lint_error_count": 3,
+        "lint_error_ex0_catch_count": 3,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 39.78,
+        "mean_wall_s_per_task": 15.333,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 3,
+          "1.00": 13
+        },
+        "silent_error_count": 10,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "lint_error": 3,
+          "ok": 13,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          5.84,
+          39.22
+        ]
+      },
+      "B_prev": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 40.56,
+        "mean_wall_s_per_task": 16.642,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 1,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      },
+      "C_blended": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 61.28,
+        "mean_wall_s_per_task": 22.084,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "lint_error": 2,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      },
+      "C_new": {
+        "blame_code_counts": {
+          "missing_numeric_value": 1,
+          "redundant_dimension_with_equality_filter": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 3,
+        "ex_percent": 16.67,
+        "lint_error_count": 2,
+        "lint_error_ex0_catch_count": 2,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 59.22,
+        "mean_wall_s_per_task": 24.556,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 11,
+        "silent_error_share_of_wrong_percent": 73.33,
+        "status_counts": {
+          "lint_error": 2,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          5.84,
+          39.22
+        ]
+      },
+      "C_prev": {
+        "blame_code_counts": {
+          "empty_result": 1,
+          "missing_numeric_value": 1,
+          "union_unmapped_dimension": 4
+        },
+        "correct": 6,
+        "ex_percent": 33.33,
+        "lint_error_count": 1,
+        "lint_error_ex0_catch_count": 1,
+        "lint_error_ex1_fp_count": 0,
+        "mean_tokens_per_task": 60.22,
+        "mean_wall_s_per_task": 24.085,
+        "n": 18,
+        "rank_breakdown": {
+          "0.00": 0,
+          "0.25": 2,
+          "0.60": 2,
+          "1.00": 14
+        },
+        "silent_error_count": 8,
+        "silent_error_share_of_wrong_percent": 66.67,
+        "status_counts": {
+          "empty_result": 1,
+          "lint_error": 1,
+          "ok": 14,
+          "semantic_error": 2
+        },
+        "wilson_95_ci_percent": [
+          16.28,
+          56.25
+        ]
+      }
+    }
+  },
+  "category_a_new_wins": [
+    "dev_000",
+    "dev_020",
+    "dev_024",
+    "dev_036",
+    "dev_044"
+  ],
+  "category_a_rows": [
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 1,
+      "C_blended_selected_attempt": 1,
+      "fixed_to_ex1": 1,
+      "id": "dev_000",
+      "question": "What is active_account_count for account_country Germany?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "C_blended_retry_calls": 2,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_005",
+      "question": "What was the final earnings figure after reductions and levies for firms based in Germany?"
+    },
+    {
+      "B_blended_blames": [],
+      "B_blended_ex": 0,
+      "B_blended_rank": 1.0,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 0,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_010",
+      "question": "What is net_revenue for invoices excluding account_country Germany?"
+    },
+    {
+      "B_blended_blames": [],
+      "B_blended_ex": 0,
+      "B_blended_rank": 1.0,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 0,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_011",
+      "question": "What is total_api_calls for usage_event_type other than export?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 1,
+      "C_blended_selected_attempt": 1,
+      "fixed_to_ex1": 1,
+      "id": "dev_020",
+      "question": "What is active_account_count for account_country France?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 2,
+      "C_blended_selected_attempt": 2,
+      "fixed_to_ex1": 1,
+      "id": "dev_024",
+      "question": "What is order_count for customer_country Germany?"
+    },
+    {
+      "B_blended_blames": [],
+      "B_blended_ex": 0,
+      "B_blended_rank": 1.0,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 0,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_031",
+      "question": "How much did merchandise bring in on purchase lines with more than a dozen pieces?"
+    },
+    {
+      "B_blended_blames": [],
+      "B_blended_ex": 0,
+      "B_blended_rank": 1.0,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 0,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_032",
+      "question": "How much turnover came from purchases placed before 2022?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_segment"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 1,
+      "C_blended_selected_attempt": 1,
+      "fixed_to_ex1": 1,
+      "id": "dev_036",
+      "question": "What is order_count for customer_segment vip, excluding order_status 'canceled'?"
+    },
+    {
+      "B_blended_blames": [],
+      "B_blended_ex": 0,
+      "B_blended_rank": 1.0,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 0,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_037",
+      "question": "What is avg_order_value for orders with order_total_value under 500k and order_status not shipped?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 2,
+      "C_blended_selected_attempt": 2,
+      "fixed_to_ex1": 1,
+      "id": "dev_044",
+      "question": "What is order_count for customer_country France?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "C_blended_retry_calls": 2,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_048",
+      "question": "What is avg_home_score for conference East?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:player_active_flag"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "C_blended_retry_calls": 1,
+      "C_blended_selected_attempt": 1,
+      "fixed_to_ex1": 0,
+      "id": "dev_060",
+      "question": "What is avg_player_salary for players with player_active_flag true and player_salary more than 500k?"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "C_blended_retry_calls": 2,
+      "C_blended_selected_attempt": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_068",
+      "question": "What is avg_home_score for conference West?"
+    }
+  ],
+  "examples": {
+    "dev_000": {
+      "B_blended": {
+        "blame_ids": [
+          "redundant_dimension_with_equality_filter:account_country"
+        ],
+        "ex_hidden": 0,
+        "ir": {
+          "dimensions": [
+            "account_country"
+          ],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "active_account_count"
+          ],
+          "order_by": []
+        },
+        "rank": 0.6
+      },
+      "B_prev": {
+        "blame_ids": [],
+        "ex_hidden": 0,
+        "ir": {
+          "dimensions": [
+            "account_country"
+          ],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "active_account_count"
+          ],
+          "order_by": []
+        },
+        "rank": 1.0
+      },
+      "C_blended": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "redundant_dimension_with_equality_filter:account_country"
+            ],
+            "ex_hidden": 0,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [
+                "account_country"
+              ],
+              "filters": [
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "active_account_count"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+            ],
+            "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+            "status": "lint_error",
+            "tokens_generated": 40,
+            "wall_s": 15.4724
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [],
+            "ex_hidden": 1,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [],
+              "filters": [
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "active_account_count"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 1.0,
+            "repair_hints": [],
+            "sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany'",
+            "status": "ok",
+            "tokens_generated": 38,
+            "wall_s": 14.508
+          }
+        ],
+        "blame_ids": [],
+        "duplicate_patch_attempts": 0,
+        "ex_hidden": 1,
+        "ir": {
+          "dimensions": [],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "active_account_count"
+          ],
+          "order_by": []
+        },
+        "rank": 1.0,
+        "retry_calls": 1,
+        "rollbacks_fired": 0,
+        "selected_attempt": 1,
+        "sql": "SELECT COUNT(DISTINCT CASE WHEN \"accounts\".status = 'active' THEN \"accounts\".id ELSE NULL END) AS \"active_account_count\" FROM \"accounts\" WHERE \"accounts\".\"country\" = 'Germany'"
+      },
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "active_account_count"
+        ],
+        "order_by": []
+      },
+      "id": "dev_000",
+      "question": "What is active_account_count for account_country Germany?",
+      "slice": "lexical"
+    },
+    "dev_005": {
+      "B_blended": {
+        "blame_ids": [
+          "redundant_dimension_with_equality_filter:account_country"
+        ],
+        "ex_hidden": 0,
+        "ir": {
+          "dimensions": [
+            "account_country"
+          ],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "net_revenue"
+          ],
+          "order_by": []
+        },
+        "rank": 0.6
+      },
+      "B_prev": {
+        "blame_ids": [],
+        "ex_hidden": 0,
+        "ir": {
+          "dimensions": [
+            "account_country"
+          ],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "net_revenue"
+          ],
+          "order_by": []
+        },
+        "rank": 1.0
+      },
+      "C_blended": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "blame_ids": [
+              "redundant_dimension_with_equality_filter:account_country"
+            ],
+            "ex_hidden": 0,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [
+                "account_country"
+              ],
+              "filters": [
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "net_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+            ],
+            "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+            "status": "lint_error",
+            "tokens_generated": 40,
+            "wall_s": 13.2796
+          },
+          {
+            "attempt": 1,
+            "blame_ids": [
+              "redundant_dimension_with_equality_filter:account_country"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [
+                "account_country"
+              ],
+              "filters": [
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "net_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+            ],
+            "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+            "status": "lint_error",
+            "tokens_generated": 40,
+            "wall_s": 14.5575
+          },
+          {
+            "attempt": 2,
+            "blame_ids": [
+              "redundant_dimension_with_equality_filter:account_country"
+            ],
+            "ex_hidden": 0,
+            "generation_error": null,
+            "hidden_error": null,
+            "ir": {
+              "dimensions": [
+                "account_country"
+              ],
+              "filters": [
+                {
+                  "field": "account_country",
+                  "op": "=",
+                  "value": "Germany"
+                }
+              ],
+              "having": [],
+              "limit": null,
+              "metrics": [
+                "net_revenue"
+              ],
+              "order_by": []
+            },
+            "pred_row_count_hidden": 1,
+            "rank": 0.6,
+            "repair_hints": [
+              "Question filters account_country to a single value without asking for a breakdown. Remove account_country from 'dimensions'."
+            ],
+            "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\"",
+            "status": "lint_error",
+            "tokens_generated": 40,
+            "wall_s": 14.4815
+          }
+        ],
+        "blame_ids": [
+          "redundant_dimension_with_equality_filter:account_country"
+        ],
+        "duplicate_patch_attempts": 2,
+        "ex_hidden": 0,
+        "ir": {
+          "dimensions": [
+            "account_country"
+          ],
+          "filters": [
+            {
+              "field": "account_country",
+              "op": "=",
+              "value": "Germany"
+            }
+          ],
+          "having": [],
+          "limit": null,
+          "metrics": [
+            "net_revenue"
+          ],
+          "order_by": []
+        },
+        "rank": 0.6,
+        "retry_calls": 2,
+        "rollbacks_fired": 2,
+        "selected_attempt": 0,
+        "sql": "SELECT \"accounts\".\"country\" AS \"account_country\", SUM(\"invoices\".gross_amount) - SUM(\"invoices\".discount_amount) + SUM(\"invoices\".tax_amount) AS \"net_revenue\" FROM \"invoices\" JOIN \"subscriptions\" ON \"invoices\".\"subscription_id\" = \"subscriptions\".\"id\" JOIN \"accounts\" ON \"subscriptions\".\"account_id\" = \"accounts\".\"id\" WHERE \"accounts\".\"country\" = 'Germany' GROUP BY \"accounts\".\"country\""
+      },
+      "gold_ir": {
+        "dimensions": [],
+        "filters": [
+          {
+            "field": "account_country",
+            "op": "=",
+            "value": "Germany"
+          }
+        ],
+        "having": [],
+        "limit": null,
+        "metrics": [
+          "net_revenue"
+        ],
+        "order_by": []
+      },
+      "id": "dev_005",
+      "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+      "slice": "paraphrase_synonym"
+    }
+  },
+  "experiment": "EXP-011",
+  "flips_B_prev_to_B_blended": {
+    "gains": [],
+    "losses": []
+  },
+  "flips_B_prev_to_C_blended": {
+    "gains": [
+      "dev_000",
+      "dev_015",
+      "dev_020",
+      "dev_023",
+      "dev_024",
+      "dev_036",
+      "dev_044"
+    ],
+    "losses": []
+  },
+  "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+  "mcnemar": {
+    "B_blended_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 25,
+        "Y_correct": 3,
+        "Y_only_correct": 1,
+        "arm_X": "B_blended",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 23,
+        "chi2_continuity_corrected": 20.346153846153847,
+        "exact_two_sided_p": 8.046627044677734e-07,
+        "n": 51,
+        "net_X_minus_Y": 24,
+        "p_chi2_continuity_corrected": 6.462284982453707e-06
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 40,
+        "Y_correct": 6,
+        "Y_only_correct": 4,
+        "arm_X": "B_blended",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 26,
+        "chi2_continuity_corrected": 27.84090909090909,
+        "exact_two_sided_p": 1.7051434042514302e-08,
+        "n": 72,
+        "net_X_minus_Y": 36,
+        "p_chi2_continuity_corrected": 1.3171148389122394e-07
+      }
+    },
+    "B_blended_vs_B_new": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 6,
+        "Y_correct": 21,
+        "Y_only_correct": 0,
+        "arm_X": "B_blended",
+        "arm_Y": "B_new",
+        "both_correct": 21,
+        "both_wrong": 24,
+        "chi2_continuity_corrected": 4.166666666666667,
+        "exact_two_sided_p": 0.03125,
+        "n": 51,
+        "net_X_minus_Y": 6,
+        "p_chi2_continuity_corrected": 0.041226833337163676
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 6,
+        "Y_correct": 36,
+        "Y_only_correct": 0,
+        "arm_X": "B_blended",
+        "arm_Y": "B_new",
+        "both_correct": 36,
+        "both_wrong": 30,
+        "chi2_continuity_corrected": 4.166666666666667,
+        "exact_two_sided_p": 0.03125,
+        "n": 72,
+        "net_X_minus_Y": 6,
+        "p_chi2_continuity_corrected": 0.041226833337163676
+      }
+    },
+    "B_blended_vs_B_prev": {
+      "non_lexical": {
+        "X_correct": 27,
+        "X_only_correct": 0,
+        "Y_correct": 27,
+        "Y_only_correct": 0,
+        "arm_X": "B_blended",
+        "arm_Y": "B_prev",
+        "both_correct": 27,
+        "both_wrong": 24,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 51,
+        "net_X_minus_Y": 0,
+        "p_chi2_continuity_corrected": 1.0
+      },
+      "overall": {
+        "X_correct": 42,
+        "X_only_correct": 0,
+        "Y_correct": 42,
+        "Y_only_correct": 0,
+        "arm_X": "B_blended",
+        "arm_Y": "B_prev",
+        "both_correct": 42,
+        "both_wrong": 30,
+        "chi2_continuity_corrected": 0.0,
+        "exact_two_sided_p": 1.0,
+        "n": 72,
+        "net_X_minus_Y": 0,
+        "p_chi2_continuity_corrected": 1.0
+      }
+    },
+    "C_blended_vs_A_raw_sql": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 28,
+        "Y_correct": 3,
+        "Y_only_correct": 1,
+        "arm_X": "C_blended",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 2,
+        "both_wrong": 20,
+        "chi2_continuity_corrected": 23.310344827586206,
+        "exact_two_sided_p": 1.1175870895385742e-07,
+        "n": 51,
+        "net_X_minus_Y": 27,
+        "p_chi2_continuity_corrected": 1.3785655170023444e-06
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 45,
+        "Y_correct": 6,
+        "Y_only_correct": 2,
+        "arm_X": "C_blended",
+        "arm_Y": "A_raw_sql",
+        "both_correct": 4,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 37.53191489361702,
+        "exact_two_sided_p": 1.6044054973463062e-11,
+        "n": 72,
+        "net_X_minus_Y": 43,
+        "p_chi2_continuity_corrected": 8.992939488730413e-10
+      }
+    },
+    "C_blended_vs_B_blended": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 3,
+        "Y_correct": 27,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_blended",
+        "both_correct": 27,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 1.3333333333333333,
+        "exact_two_sided_p": 0.25,
+        "n": 51,
+        "net_X_minus_Y": 3,
+        "p_chi2_continuity_corrected": 0.2482130789899236
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 7,
+        "Y_correct": 42,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_blended",
+        "both_correct": 42,
+        "both_wrong": 23,
+        "chi2_continuity_corrected": 5.142857142857143,
+        "exact_two_sided_p": 0.015625,
+        "n": 72,
+        "net_X_minus_Y": 7,
+        "p_chi2_continuity_corrected": 0.023342202012890816
+      }
+    },
+    "C_blended_vs_B_new": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 9,
+        "Y_correct": 21,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_new",
+        "both_correct": 21,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 7.111111111111111,
+        "exact_two_sided_p": 0.00390625,
+        "n": 51,
+        "net_X_minus_Y": 9,
+        "p_chi2_continuity_corrected": 0.007660761135179472
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 13,
+        "Y_correct": 36,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_new",
+        "both_correct": 36,
+        "both_wrong": 23,
+        "chi2_continuity_corrected": 11.076923076923077,
+        "exact_two_sided_p": 0.000244140625,
+        "n": 72,
+        "net_X_minus_Y": 13,
+        "p_chi2_continuity_corrected": 0.000874087211298474
+      }
+    },
+    "C_blended_vs_B_prev": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 3,
+        "Y_correct": 27,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_prev",
+        "both_correct": 27,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 1.3333333333333333,
+        "exact_two_sided_p": 0.25,
+        "n": 51,
+        "net_X_minus_Y": 3,
+        "p_chi2_continuity_corrected": 0.2482130789899236
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 7,
+        "Y_correct": 42,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "B_prev",
+        "both_correct": 42,
+        "both_wrong": 23,
+        "chi2_continuity_corrected": 5.142857142857143,
+        "exact_two_sided_p": 0.015625,
+        "n": 72,
+        "net_X_minus_Y": 7,
+        "p_chi2_continuity_corrected": 0.023342202012890816
+      }
+    },
+    "C_blended_vs_C_new": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 8,
+        "Y_correct": 22,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "C_new",
+        "both_correct": 22,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 6.125,
+        "exact_two_sided_p": 0.0078125,
+        "n": 51,
+        "net_X_minus_Y": 8,
+        "p_chi2_continuity_corrected": 0.013328328780817557
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 8,
+        "Y_correct": 42,
+        "Y_only_correct": 1,
+        "arm_X": "C_blended",
+        "arm_Y": "C_new",
+        "both_correct": 41,
+        "both_wrong": 22,
+        "chi2_continuity_corrected": 4.0,
+        "exact_two_sided_p": 0.0390625,
+        "n": 72,
+        "net_X_minus_Y": 7,
+        "p_chi2_continuity_corrected": 0.045500263896358396
+      }
+    },
+    "C_blended_vs_C_prev": {
+      "non_lexical": {
+        "X_correct": 30,
+        "X_only_correct": 3,
+        "Y_correct": 27,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "C_prev",
+        "both_correct": 27,
+        "both_wrong": 21,
+        "chi2_continuity_corrected": 1.3333333333333333,
+        "exact_two_sided_p": 0.25,
+        "n": 51,
+        "net_X_minus_Y": 3,
+        "p_chi2_continuity_corrected": 0.2482130789899236
+      },
+      "overall": {
+        "X_correct": 49,
+        "X_only_correct": 7,
+        "Y_correct": 42,
+        "Y_only_correct": 0,
+        "arm_X": "C_blended",
+        "arm_Y": "C_prev",
+        "both_correct": 42,
+        "both_wrong": 23,
+        "chi2_continuity_corrected": 5.142857142857143,
+        "exact_two_sided_p": 0.015625,
+        "n": 72,
+        "net_X_minus_Y": 7,
+        "p_chi2_continuity_corrected": 0.023342202012890816
+      }
+    }
+  },
+  "non_lexical": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 30
+      },
+      "correct": 3,
+      "ex_percent": 5.88,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 86.06,
+      "mean_wall_s_per_task": 9.351,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 31,
+        "1.00": 20
+      },
+      "silent_error_count": 17,
+      "silent_error_share_of_wrong_percent": 35.42,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 20,
+        "runtime_error": 30
+      },
+      "wilson_95_ci_percent": [
+        2.02,
+        15.92
+      ]
+    },
+    "B_blended": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "redundant_dimension_with_equality_filter": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 27,
+      "ex_percent": 52.94,
+      "lint_error_count": 7,
+      "lint_error_ex0_catch_count": 7,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 47.29,
+      "mean_wall_s_per_task": 14.613,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 10,
+        "1.00": 39
+      },
+      "silent_error_count": 12,
+      "silent_error_share_of_wrong_percent": 50.0,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 7,
+        "ok": 39,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        39.52,
+        65.95
+      ]
+    },
+    "B_new": {
+      "blame_code_counts": {
+        "empty_result": 2,
+        "missing_numeric_value": 4,
+        "redundant_dimension_with_equality_filter": 5,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 21,
+      "ex_percent": 41.18,
+      "lint_error_count": 8,
+      "lint_error_ex0_catch_count": 8,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 46.69,
+      "mean_wall_s_per_task": 15.918,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 10,
+        "1.00": 39
+      },
+      "silent_error_count": 18,
+      "silent_error_share_of_wrong_percent": 60.0,
+      "status_counts": {
+        "empty_result": 2,
+        "lint_error": 8,
+        "ok": 39,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        28.75,
+        54.83
+      ]
+    },
+    "B_prev": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 27,
+      "ex_percent": 52.94,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 47.29,
+      "mean_wall_s_per_task": 17.15,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 7,
+        "1.00": 42
+      },
+      "silent_error_count": 15,
+      "silent_error_share_of_wrong_percent": 62.5,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 4,
+        "ok": 42,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        39.52,
+        65.95
+      ]
+    },
+    "C_blended": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_numeric_value": 1,
+        "redundant_dimension_with_equality_filter": 1,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 30,
+      "ex_percent": 58.82,
+      "lint_error_count": 2,
+      "lint_error_ex0_catch_count": 2,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 65.02,
+      "mean_wall_s_per_task": 20.177,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 3,
+        "1.00": 46
+      },
+      "silent_error_count": 16,
+      "silent_error_share_of_wrong_percent": 76.19,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 2,
+        "ok": 46,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        45.17,
+        71.25
+      ]
+    },
+    "C_new": {
+      "blame_code_counts": {
+        "empty_result": 2,
+        "missing_numeric_value": 3,
+        "redundant_dimension_with_equality_filter": 1,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 22,
+      "ex_percent": 43.14,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 68.86,
+      "mean_wall_s_per_task": 23.592,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 6,
+        "1.00": 43
+      },
+      "silent_error_count": 21,
+      "silent_error_share_of_wrong_percent": 72.41,
+      "status_counts": {
+        "empty_result": 2,
+        "lint_error": 4,
+        "ok": 43,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        30.5,
+        56.73
+      ]
+    },
+    "C_prev": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 27,
+      "ex_percent": 52.94,
+      "lint_error_count": 3,
+      "lint_error_ex0_catch_count": 3,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 69.12,
+      "mean_wall_s_per_task": 23.684,
+      "n": 51,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 6,
+        "1.00": 43
+      },
+      "silent_error_count": 16,
+      "silent_error_share_of_wrong_percent": 66.67,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 3,
+        "ok": 43,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        39.52,
+        65.95
+      ]
+    }
+  },
+  "not_label": "unconstrained Text-to-SQL",
+  "overall": {
+    "A_raw_sql": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "sqlite_runtime_error": 43
+      },
+      "correct": 6,
+      "ex_percent": 8.33,
+      "lint_error_count": 0,
+      "lint_error_ex0_catch_count": 0,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 73.86,
+      "mean_wall_s_per_task": 8.581,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 0,
+        "0.60": 44,
+        "1.00": 28
+      },
+      "silent_error_count": 22,
+      "silent_error_share_of_wrong_percent": 33.33,
+      "status_counts": {
+        "empty_result": 1,
+        "ok": 28,
+        "runtime_error": 43
+      },
+      "wilson_95_ci_percent": [
+        3.88,
+        17.01
+      ]
+    },
+    "B_blended": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "redundant_dimension_with_equality_filter": 9,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 13,
+      "lint_error_ex0_catch_count": 13,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 43.5,
+      "mean_wall_s_per_task": 14.267,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 16,
+        "1.00": 54
+      },
+      "silent_error_count": 12,
+      "silent_error_share_of_wrong_percent": 40.0,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 13,
+        "ok": 54,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    },
+    "B_new": {
+      "blame_code_counts": {
+        "empty_result": 2,
+        "missing_numeric_value": 4,
+        "redundant_dimension_with_equality_filter": 11,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 36,
+      "ex_percent": 50.0,
+      "lint_error_count": 14,
+      "lint_error_ex0_catch_count": 14,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 42.94,
+      "mean_wall_s_per_task": 15.615,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 16,
+        "1.00": 54
+      },
+      "silent_error_count": 18,
+      "silent_error_share_of_wrong_percent": 50.0,
+      "status_counts": {
+        "empty_result": 2,
+        "lint_error": 14,
+        "ok": 54,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        38.75,
+        61.25
+      ]
+    },
+    "B_prev": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 4,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 43.5,
+      "mean_wall_s_per_task": 17.088,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 7,
+        "1.00": 63
+      },
+      "silent_error_count": 21,
+      "silent_error_share_of_wrong_percent": 70.0,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 4,
+        "ok": 63,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    },
+    "C_blended": {
+      "blame_code_counts": {
+        "empty_result": 1,
+        "missing_numeric_value": 1,
+        "redundant_dimension_with_equality_filter": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 49,
+      "ex_percent": 68.06,
+      "lint_error_count": 4,
+      "lint_error_ex0_catch_count": 4,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 61.33,
+      "mean_wall_s_per_task": 20.271,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 5,
+        "1.00": 65
+      },
+      "silent_error_count": 16,
+      "silent_error_share_of_wrong_percent": 69.57,
+      "status_counts": {
+        "empty_result": 1,
+        "lint_error": 4,
+        "ok": 65,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        56.61,
+        77.67
+      ]
+    },
+    "C_new": {
+      "blame_code_counts": {
+        "empty_result": 2,
+        "missing_numeric_value": 3,
+        "redundant_dimension_with_equality_filter": 2,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 5,
+      "lint_error_ex0_catch_count": 5,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 62.31,
+      "mean_wall_s_per_task": 22.699,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 7,
+        "1.00": 63
+      },
+      "silent_error_count": 21,
+      "silent_error_share_of_wrong_percent": 70.0,
+      "status_counts": {
+        "empty_result": 2,
+        "lint_error": 5,
+        "ok": 63,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    },
+    "C_prev": {
+      "blame_code_counts": {
+        "empty_result": 3,
+        "missing_numeric_value": 3,
+        "union_unmapped_dimension": 4
+      },
+      "correct": 42,
+      "ex_percent": 58.33,
+      "lint_error_count": 3,
+      "lint_error_ex0_catch_count": 3,
+      "lint_error_ex1_fp_count": 0,
+      "mean_tokens_per_task": 58.96,
+      "mean_wall_s_per_task": 21.717,
+      "n": 72,
+      "rank_breakdown": {
+        "0.00": 0,
+        "0.25": 2,
+        "0.60": 6,
+        "1.00": 64
+      },
+      "silent_error_count": 22,
+      "silent_error_share_of_wrong_percent": 73.33,
+      "status_counts": {
+        "empty_result": 3,
+        "lint_error": 3,
+        "ok": 64,
+        "semantic_error": 2
+      },
+      "wilson_95_ci_percent": [
+        46.81,
+        69.01
+      ]
+    }
+  },
+  "retried_rows": [
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 1,
+      "id": "dev_000",
+      "question": "What is active_account_count for account_country Germany?",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "duplicate_patch_attempts": 2,
+      "fixed_to_ex1": 0,
+      "id": "dev_005",
+      "question": "What was the final earnings figure after reductions and levies for firms based in Germany?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "paraphrase_synonym"
+    },
+    {
+      "B_blended_blames": [
+        "missing_numeric_value:500000"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_009",
+      "question": "Which firms generated top-line turnover on bills of at least half a million?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "paraphrase_synonym"
+    },
+    {
+      "B_blended_blames": [
+        "missing_numeric_value:500000"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 1,
+      "id": "dev_015",
+      "question": "Show net_revenue by account_country for account_status active, having net_revenue more than half a million.",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "composite_multihop"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:account_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 1,
+      "id": "dev_020",
+      "question": "What is active_account_count for account_country France?",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "empty_result"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_022",
+      "question": "For each explanation code, how much payout went back to dissatisfied purchasers?",
+      "retry_calls": 2,
+      "rollbacks_fired": 1,
+      "selected_attempt": 2,
+      "slice": "paraphrase_synonym"
+    },
+    {
+      "B_blended_blames": [
+        "missing_numeric_value:500000"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 1,
+      "id": "dev_023",
+      "question": "Show net_revenue by account_country for account_status churned, having net_revenue more than half a million.",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "composite_multihop"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 1,
+      "fixed_to_ex1": 1,
+      "id": "dev_024",
+      "question": "What is order_count for customer_country Germany?",
+      "retry_calls": 2,
+      "rollbacks_fired": 1,
+      "selected_attempt": 2,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_segment"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 1,
+      "id": "dev_036",
+      "question": "What is order_count for customer_segment vip, excluding order_status 'canceled'?",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "negation_and_distractor"
+    },
+    {
+      "B_blended_blames": [
+        "empty_result"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_039",
+      "question": "Show net_sales by customer_country for customer_segment vip, having net_sales > 1000.",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "composite_multihop"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:customer_country"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 1,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 1,
+      "fixed_to_ex1": 1,
+      "id": "dev_044",
+      "question": "What is order_count for customer_country France?",
+      "retry_calls": 2,
+      "rollbacks_fired": 1,
+      "selected_attempt": 2,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "duplicate_patch_attempts": 2,
+      "fixed_to_ex1": 0,
+      "id": "dev_048",
+      "question": "What is avg_home_score for conference East?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "union_unmapped_dimension:home_team_name",
+        "union_unmapped_dimension:away_team_name"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.25,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.25,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.25,
+      "duplicate_patch_attempts": 2,
+      "fixed_to_ex1": 0,
+      "id": "dev_053",
+      "question": "How many fixtures did each side appear in?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "paraphrase_synonym"
+    },
+    {
+      "B_blended_blames": [
+        "missing_numeric_value:500000"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_059",
+      "question": "What is total_points_scored for player_salary at least half a million?",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "negation_and_distractor"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:player_active_flag"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 1.0,
+      "duplicate_patch_attempts": 0,
+      "fixed_to_ex1": 0,
+      "id": "dev_060",
+      "question": "What is avg_player_salary for players with player_active_flag true and player_salary more than 500k?",
+      "retry_calls": 1,
+      "rollbacks_fired": 0,
+      "selected_attempt": 1,
+      "slice": "negation_and_distractor"
+    },
+    {
+      "B_blended_blames": [
+        "empty_result"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.6,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "duplicate_patch_attempts": 1,
+      "fixed_to_ex1": 0,
+      "id": "dev_066",
+      "question": "Break avg_player_points down by player_position, keeping only rows where avg_player_points > 10.",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "composite_multihop"
+    },
+    {
+      "B_blended_blames": [
+        "redundant_dimension_with_equality_filter:conference"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.6,
+      "B_prev_ex": 0,
+      "B_prev_rank": 1.0,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.6,
+      "duplicate_patch_attempts": 2,
+      "fixed_to_ex1": 0,
+      "id": "dev_068",
+      "question": "What is avg_home_score for conference West?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "lexical"
+    },
+    {
+      "B_blended_blames": [
+        "union_unmapped_dimension:home_team_name",
+        "union_unmapped_dimension:away_team_name"
+      ],
+      "B_blended_ex": 0,
+      "B_blended_rank": 0.25,
+      "B_prev_ex": 0,
+      "B_prev_rank": 0.25,
+      "C_blended_ex": 0,
+      "C_blended_rank": 0.25,
+      "duplicate_patch_attempts": 2,
+      "fixed_to_ex1": 0,
+      "id": "dev_070",
+      "question": "How many matches included each side?",
+      "retry_calls": 2,
+      "rollbacks_fired": 2,
+      "selected_attempt": 0,
+      "slice": "paraphrase_synonym"
+    }
+  ],
+  "section": "Path A prompt-blend evaluation (restored B_prev prompt + typed GBNF + redundant-dim lint + non-copying T=0.3 repair)",
+  "timing_B_blended": {
+    "mean_decode_ms": 3170.8,
+    "mean_prefill_ms": 11082.2,
+    "prefill_share": 0.7775
+  }
+}

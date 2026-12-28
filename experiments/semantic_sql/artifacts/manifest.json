@@ -1,0 +1,127 @@
+{
+  "counts": {
+    "dev": 72,
+    "test": 120
+  },
+  "dev_schemas": [
+    "saas_billing",
+    "ecommerce_orders",
+    "sports_league"
+  ],
+  "experiment": "EXP-011",
+  "expressivity_limits": [
+    "No window functions (e.g. ROW_NUMBER, LAG, running totals, percentiles).",
+    "No correlated or scalar subqueries inside QueryIR filters/having.",
+    "No arbitrary ad-hoc expressions, DISTINCT projections, or CASE expressions authored by the model.",
+    "No UNION/INTERSECT/EXCEPT authored by the model; only pre-declared schema UNION ALL metrics are allowed.",
+    "No HAVING on dimensions and no nested aggregate expressions.",
+    "No joins beyond the declared FK graph (disconnected tables fail closed; no Cartesian products).",
+    "No free-form SQL from the model; QueryIR is closed-world and rejects unknown keys/metrics/dimensions.",
+    "No output/display formatting, aliases, or multi-statement queries."
+  ],
+  "files": {
+    "artifacts/audit.json": {
+      "bytes": 18888,
+      "sha256": "e62123115eaf9b422137a4db9ec76c3315156ab7d2614deb53752e44416ff172"
+    },
+    "artifacts/cpu_baseline_full.json": {
+      "bytes": 504794,
+      "sha256": "d8b3d9ea8187021cad292c6bc690f166495a2519025a9d1d1572f20f38f10247"
+    },
+    "artifacts/cpu_baseline_report.json": {
+      "bytes": 79604,
+      "sha256": "0405c0e8cd0e87e889585de17a8e37797a661eeb5d2ff5e4053edcfa29adb43a"
+    },
+    "artifacts/dbs/ecommerce_orders_hidden.sqlite": {
+      "bytes": 24576,
+      "sha256": "a1e14e6780606b9fb2f09f8fe905ce799c31ed1880a6ae2df48e66373e2cb02f"
+    },
+    "artifacts/dbs/ecommerce_orders_primary.sqlite": {
+      "bytes": 24576,
+      "sha256": "1a2d1c914cdd09fe0053f4f273a80592d0c5bee93a6545feeadde1809a0a47fa"
+    },
+    "artifacts/dbs/healthcare_appointments_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "c41d46eda1b1d3f73180e8361c589dcbb027cf9af8afbd46e8d6d04aa502d1ea"
+    },
+    "artifacts/dbs/healthcare_appointments_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "cfbeace59d8b5372ed23a7e66ed7456e419321ee6e5243af4b5242eb5f9c5c24"
+    },
+    "artifacts/dbs/logistics_cargo_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "1ec747886d99a012eb4aa674a58241e077e2ae7ecdca2c404a270ddb2153d154"
+    },
+    "artifacts/dbs/logistics_cargo_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "1422f3f204d6000ff99275a397c35422959efa70eb1996712e1859095fe1b584"
+    },
+    "artifacts/dbs/projects_hr_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "48c968521581f292278040b139ae2cf375d5ef175d98d87edfb85df115234a45"
+    },
+    "artifacts/dbs/projects_hr_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "7e7651751b6295fd999efaa9c894e11fa34f55747fe2ca239423c56018cff53d"
+    },
+    "artifacts/dbs/saas_billing_hidden.sqlite": {
+      "bytes": 24576,
+      "sha256": "1813f51603d53311a99d3e7fc498d83fb9c9d367c6b884c7aec10f5e2f5b6796"
+    },
+    "artifacts/dbs/saas_billing_primary.sqlite": {
+      "bytes": 24576,
+      "sha256": "1c92a7b3b54b474050c4e81df08db829de992297cfdbd2fc7c8a246016cd9b48"
+    },
+    "artifacts/dbs/sports_league_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "cb9818bef94d193a9b049b809ff3ba74cd73d10279ce1c9a8c3c5fdd4fe4a60a"
+    },
+    "artifacts/dbs/sports_league_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "c0e347af793dbb80156abdac521d165162c40930addb19ce8692b10130de6d6d"
+    },
+    "artifacts/dbs/support_tickets_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "02499003e3302e6b38abd5e954d8f569a056b364e3684a349361939af9763ad7"
+    },
+    "artifacts/dbs/support_tickets_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "23c7009e4afb51f1b69f018cf9045135fc17ca9f426f089fd0975be1b1db61f6"
+    },
+    "artifacts/dbs/university_enrollments_hidden.sqlite": {
+      "bytes": 28672,
+      "sha256": "3c3ecb4b71073eaa2a7fdb26490f22df0aca673fb16d2ca11b8298feff212c22"
+    },
+    "artifacts/dbs/university_enrollments_primary.sqlite": {
+      "bytes": 28672,
+      "sha256": "b42895d3f72531e4ba4b7896085567f8498c0eb9521340bbbf0c5036cae06142"
+    },
+    "artifacts/dev.jsonl": {
+      "bytes": 76903,
+      "sha256": "b3afad3f7abdb7ee2952e24a23c2831bc10c67e4c84a5222921eb7c595e7b1b0"
+    },
+    "artifacts/phase1_report.md": {
+      "bytes": 11718,
+      "sha256": "c912963ad5a2f90d4a3bc64cfb5e862be24420ef0b508fad21003642fe634850"
+    },
+    "artifacts/schemas.json": {
+      "bytes": 200920,
+      "sha256": "669b22df51da3ea39645f79a5ba3c370dab533e8702509e268a7f1063c914181"
+    },
+    "artifacts/test.jsonl": {
+      "bytes": 120341,
+      "sha256": "f88b3f1ce3db4740c6c0b1c7b01faec3d823c044c3f0696b1f8665fdd1d8cee7"
+    }
+  },
+  "label": "Semantic-BI (NL -> QueryIR -> SQL)",
+  "note": "No per-question answer metrics or paraphrase aliases are embedded in schema prompts.",
+  "phase": 1,
+  "split_policy": "schema-disjoint and phrasing-template-disjoint; dev=3 schemas, test=5 schemas",
+  "test_schemas": [
+    "projects_hr",
+    "logistics_cargo",
+    "healthcare_appointments",
+    "university_enrollments",
+    "support_tickets"
+  ]
+}
