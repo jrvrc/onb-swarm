@@ -195,3 +195,77 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   remain `10c263b1…` (`dev`) / `f04ae148…` (`test`). Full Kaggle output copy:
   `/home/vm/.cache/exp010_phase2_final/`; trimmed summary:
   `artifacts/phase2_run_summary.json`. Modal spend `$0.00`.
+
+## Phase 2.5 — CPU diagnostic audit (`dev`, n=40; `test.jsonl` sealed)
+
+Read-only CPU audit committed at `34cd38d9`: `artifacts/phase2_error_audit.json`
+/ `.md` and `scripts/audit_phase2_errors.py`. Key findings: 23/30 (76.7%)
+failing `arm_b_full` dev tasks had gold-referenced package helper declarations
+missing from the prompt (28/40 across all dev; not token-cap truncation; max
+prompt 1,634 < 1,800); all 24/24 `arm_b` and 31/31 `arm_a` rank-0.25 failures
+had exactly one blocking diagnostic; 5/30 failures hit `max_tokens=640`.
+Recommended richer non-cheating helper-signature context first, then
+zero-training BloodOracle repair loop.
+
+## Phase 3a — non-cheating helper context + zero-training BloodOracle repair (completed)
+
+- `phase3a.py` — non-cheating selector: reads only whitelisted task metadata
+  and pinned package sources; air-gaps the target function body region in the
+  target source file before parsing and excludes the target item; emits
+  signature/type-only declarations prioritizing same-file declarations then
+  sibling package modules ranked by non-cheating cross-file reference
+  centrality. Never reads `gold_body`; unit test proves
+  `selector(stub_body) == selector(gold_body)` and a source-body sentinel
+  mutation changes nothing.
+- `scripts/build_phase3a_context.py` — writes local `dev_rich_ctx.jsonl` (no
+  gold fields) and `artifacts/phase3a_context_audit.{json,md}`. Extra helper
+  section cap 1,500 tokens; rich prompt p50/p90/max **2358 / 2993 / 3071**
+  tokens (base 988.5 / 1560.1 / 1634). Post-hoc coverage: **28/40 -> 28/28**
+  tasks with any previously missing helper now visible (27/28 all, 59/60
+  symbols = 98.3%); **0** target-body leaks.
+- `phase3a_eval.py` + `kaggle_phase3a_runner.py` + `scripts/prepare_phase3a_kaggle.py`
+  — private DEV-only dataset `jrvrc123/onb-exp010-blood-phase3a-ctx` (flat
+  staged files; verified hashes; no test file) and kernel
+  `jrvrc123/onb-swarm-exp010-phase3a-dev` (T4×2, 2.0h wall cap). Reuses exact
+  saved Phase 2 Stage-B adapters (SHA256 verified); downloads + verifies pinned
+  Blood v0.0.25 inside kernel; `BloodOracle --engine vm` preflight passes.
+  Greedy pass-1 at `max_new_tokens=1024`; up to 2 repair retries at `T=0.3`,
+  non-copying diagnostic prompt (blame_id/file:line:col/message/hint only, no
+  previous code), `rollback_on_regress`; optional `arm_b_full` old-prompt 1024
+  control.
+- Kernel run **`COMPLETE`** in **0.997h** (`3,588.2s`); local pinned
+  BloodOracle re-scoring had **0** in-kernel vs local mismatches (gold sanity
+  40/40 rank 1.00). Report: `artifacts/phase3a_dev_report.{json,md}`
+  (script `scripts/score_phase3a_dev.py`).
+
+| Setting (`dev`, n=40) | 0.00 | 0.25 | 0.60 | 1.00 | Compile >=0.60 | Full pass |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `arm_a_fork` Phase 2 old prompt (640) | 3 | 31 | 1 | 5 | 15.0% | 12.5% |
+| `arm_b_full` Phase 2 old prompt (640) | 4 | 24 | 2 | 10 | 30.0% | 25.0% |
+| `arm_a_fork` rich single pass (1024, greedy) | 10 | 19 | 3 | 8 | 27.5% | 20.0% |
+| `arm_b_full` rich single pass (1024, greedy) | 6 | 25 | 2 | 7 | 22.5% | 17.5% |
+| `arm_a_fork` rich + BloodOracle loop (<=2 retries) | 1 | 25 | 4 | 10 | 35.0% | 25.0% |
+| `arm_b_full` rich + BloodOracle loop (<=2 retries) | 1 | 24 | 3 | 12 | 37.5% | 30.0% |
+| `arm_b_full` CONTROL old prompt (1024, no repair) | 5 | 23 | 2 | 10 | 30.0% | 25.0% |
+
+- Paired exact two-sided McNemar: rich single vs Phase 2 old full pass
+  `arm_a` 8 vs 5 (p=0.508), `arm_b` 7 vs 10 (p=0.453); repair loop vs rich
+  single full pass `arm_a` 10 vs 8 (p=0.500), `arm_b` 12 vs 7 (p=0.0625;
+  compile 15 vs 9 p=0.03125); `arm_b` vs `arm_a` rich single full pass p=1.0,
+  rich repair p=0.727. Control 1024 vs old 640: identical 10/40 (p=1.0) — the
+  decode-budget raise alone did not help; rich context reduced truncations but
+  hurt `arm_b` pass1 (needs prompt-format training/inference alignment).
+- Repair loop: `arm_a`/`arm_b` triggered 32/33 tasks, 63/65 retry calls,
+  0.0% duplicate patches, fixed-to-compile (0.25 -> >=0.60) 2/6, fixed-to-pass
+  2/5, rollbacks fired 7/4, **0 regressions** (final never below pass1).
+- Remaining buckets after repair (`arm_a` / `arm_b`): A 3/3, B 17/17, C 4/4,
+  D 2/1, E 4/3. Best arm still **12/40 = 30.0%** full pass (below 50%
+  threshold). Recommendation: **do not unlock sealed `test.jsonl` yet**; do a
+  short SFT refresh on the richer helper-signature prompt format and/or an
+  on-policy `Repairer` cartridge for residual failures (B dominant, 17/28 on
+  `arm_b`).
+- Kaggle GPU quota: **16.82h used / 13.18h remaining -> 17.82h used / 12.18h
+  remaining** (delta **1.00h**, kernel wall 0.997h). Zero training; adapters
+  untouched; Modal spend **$0.00**; `test.jsonl` never uploaded/loaded/parsed/
+  trained/evaluated (SHA256 `f04ae148…` unchanged); `dev.jsonl` unchanged
+  `10c263b1…`; EXP-009 and `main` untouched.

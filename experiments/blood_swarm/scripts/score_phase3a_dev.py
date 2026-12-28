@@ -287,6 +287,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         for arm in ARMS
     }
 
+    def phase2_bucket_for(tid: str) -> Optional[str]:
+        if tid in PHASE2_BUCKET_MAP:
+            return PHASE2_BUCKET_MAP[tid]
+        # Phase 2.5 assigned all remaining arm_b failures to bucket B.
+        if float(old_ranks["arm_b_full"].get(tid, 1.0)) < 1.0:
+            return "B"
+        return None
+
     # Local rescoring of every pulled run.
     run_specs = {
         "arm_a_fork_rich_repair": ("arm_a_fork", out_root / "arm_a_fork" / "rich_repair"),
@@ -591,7 +599,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     "failure_codes": [str(f.get("code")) for f in failures],
                     "best_retry_index": int(rec.get("best_retry_index") or 0),
                     "final_hit_max_new_tokens": bool(rec.get("final_hit_max_new_tokens")),
-                    "phase2_bucket": PHASE2_BUCKET_MAP.get(tid),
+                    "phase2_bucket": phase2_bucket_for(tid),
                     "missing_before": audit_by_id.get(tid, {}).get("missing_gold_decls_before") or [],
                     "covered_after_rich": audit_by_id.get(tid, {}).get("covered_gold_decls") or [],
                     "previously_missing_visible_in_rich": audit_by_id.get(tid, {}).get("missing_gold_decls_after") == [],
@@ -657,8 +665,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ("arm_b_full", p1_b, fin_b),
         ("arm_a_fork", p1_a, fin_a),
     ):
-        for tid in sorted(dev_by):
-            if float(p1_map[tid]["rank"]) < 1.0 and float(fin_map[tid]["final_rank"]) > float(p1_map[tid]["rank"]) + 1e-9:
+        # Prefer a retry that reaches full pass; otherwise any rank improvement.
+        candidates = [
+            tid
+            for tid in sorted(dev_by)
+            if float(p1_map[tid]["rank"]) < 1.0
+            and float(fin_map[tid]["final_rank"]) > float(p1_map[tid]["rank"]) + 1e-9
+        ]
+        candidates.sort(
+            key=lambda tid: (
+                0 if abs(float(fin_map[tid]["final_rank"]) - 1.0) < 1e-9 else 1,
+                tid,
+            )
+        )
+        for tid in candidates:
+            if True:
                 retry_win = {
                     "kind": "bloodoracle_retry_win",
                     "arm": arm,
@@ -697,7 +718,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 "rollbacks_fired": int(fin_b[tid].get("rollbacks_fired") or 0),
                 "duplicate_patches": int(fin_b[tid].get("duplicate_patches") or 0),
                 "final_hit_max_new_tokens": bool(fin_b[tid].get("final_hit_max_new_tokens")),
-                "phase2_bucket": PHASE2_BUCKET_MAP.get(tid),
+                "phase2_bucket": phase2_bucket_for(tid),
                 "missing_before": audit_by_id[tid]["missing_gold_decls_before"],
                 "covered_after_rich": audit_by_id[tid]["covered_gold_decls"],
             }
@@ -826,12 +847,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         f"symbols **{cov['missing_helper_symbols_now_visible']}/{cov['missing_helper_symbols_before']}** ({100*cov['symbol_coverage_fraction']:.1f}%)."
     )
     md.append(
-        f"- Prompt tokens (helper section only, cap 1500): p50 **{pt['rich_p50']:.1f}** / p90 **{pt['rich_p90']:.1f}** / max **{pt['rich_max']}** "
-        f"(base p50 {pt['base_p50']:.1f}, p90 {pt['base_p90']:.1f}, max {pt['base_max']}; extra p50 {pt['extra_p50']:.1f}, p90 {pt['extra_p90']:.1f}, max {pt['extra_max']}).\n"
+        f"- Prompt tokens (Qwen tokenizer, prompt only): **rich p50 {pt['rich_p50']:.1f} / p90 {pt['rich_p90']:.1f} / max {pt['rich_max']}** "
+        f"(base p50 {pt['base_p50']:.1f}, p90 {pt['base_p90']:.1f}, max {pt['base_max']}; "
+        f"extra helper section cap 1500 -> p50 {pt['extra_p50']:.1f}, p90 {pt['extra_p90']:.1f}, max {pt['extra_max']}).\n"
     )
 
     md.append("## 2. Main comparison (`dev`, n=40)\n")
-    md.append("| Setting | 0.00 | 0.25 | 0.60 | 1.00 | Compile >=0.60 | Full pass 1.00 | Pass compile-only (29) | Pass compile+test (11) | Truncation hit max |")
+    md.append("| Setting | 0.00 | 0.25 | 0.60 | 1.00 | Compile >=0.60 | Full pass 1.00 | Full pass compile-only (29) | Full pass compile+test (11) | Truncation hit max |")
     md.append("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for arm in ARMS:
         md.append(fmt_stats_row(f"`{arm}` — Phase 2 old prompt (640 tok)", old_stats[arm], trunc_hint="hit_max_new_tokens_count"))
