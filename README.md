@@ -20,7 +20,7 @@ Headline certified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swa
 | **Python bug-fix** (EXP-008, n=12) | CPU 3-role surgical swarm, 1.5B Q4_K_M | 4/12 (33.3%) vs single 3/12 (25.0%), `p = 1.0` | Negative / inconclusive |
 | **EXP-009 Raw Text-to-SQL** | Unified `RoleSpec` swarm, schema-disjoint `gretelai/synthetic_text_to_sql` | v1 test `130/200 (65.0%)` tie vs Arm 1 (`0/0`, `p=1.0`); v2 **`HOLD AT GATE`** | **Diagnostic / negative result** |
 | **EXP-010 Blood** | separate branch `exp/exp010-blood` | — | **IN PROGRESS (unmerged)** |
-| **EXP-011 Semantic-BI** | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` | Sealed test **89/120 (74.17%)** vs raw SQL 27/120 (22.50%), `p = 6.39e-15`; regex 39/120 (32.50%), `p = 8.14e-13` | **Verified — Semantic-BI (Zero-LoRA)** |
+| **EXP-011 Semantic-BI** | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M` | Sealed test **Arm C 89/120 (74.17%)** & Arm B 87/120 (72.50%) vs raw SQL 27/120 (22.50%), `p = 6.39e-15`; regex 39/120 (32.50%), `p = 8.14e-13` | **Verified — positive vs raw SQL/regex; Arm C best, C vs B non-significant (`p = 0.50`)** |
 
 ### When `onb-swarm` Wins — three laws
 
@@ -110,7 +110,7 @@ The code lives directly in the repo — **no separate bundle or adapter download
 - **Core module:** [`src/onb_swarm/semantic_sql.py`](src/onb_swarm/semantic_sql.py) — `SemanticLayer`, field-typed QueryIR GBNF (`build_queryir_gbnf`), `validate_ir` / `compile_ir_to_sql`, deterministic `SemanticGuardOracle` (lints, `0.00/0.25/0.60/1.00` ranks + blame IDs), `run_lints`, and regex baseline `extract_ir_regex`.
 - **Evaluation runner:** [`experiments/semantic_sql/scripts/run_test_eval.py`](experiments/semantic_sql/scripts/run_test_eval.py) (4 arms R/A/B/C on frozen CPU fixtures; `run_cpu_baseline.py` for `dev`).
 - **Sealed test report:** [`experiments/semantic_sql/artifacts/test_eval_report.md`](experiments/semantic_sql/artifacts/test_eval_report.md); benchmark design/limits in [`experiments/semantic_sql/README.md`](experiments/semantic_sql/README.md).
-- **Honest label:** **Semantic-BI** (`NL → typed QueryIR → deterministic SQL`), **not** unconstrained Text-to-SQL. On sealed `test` (n=120, 5 unseen schemas, frozen `3adfdf3`), Arm C scored **89/120 (74.17%)** vs raw SQL Arm A **27/120 (22.50%)** (`p = 6.39e-15`) and regex Arm R **39/120 (32.50%)** (`p = 8.14e-13`); Arm C vs Arm B QueryIR was `+2/0, p = 0.50` (the dev `+7/0` gain did not replicate statistically).
+- **Honest label:** **Semantic-BI** (`NL → typed QueryIR → deterministic SQL`), **not** unconstrained Text-to-SQL. **Positive vs raw SQL/regex; Arm C best but C vs B non-significant.** On sealed `test` (n=120, 5 unseen schemas, frozen `3adfdf3`), Arm C scored **89/120 (74.17%)** and Arm B **87/120 (72.50%)** vs raw SQL Arm A **27/120 (22.50%)** (`p = 6.39e-15`) and regex Arm R **39/120 (32.50%)** (`p = 8.14e-13`); Arm C vs Arm B QueryIR was `+2/0, p = 0.50` (the dev `+7/0` gain did not replicate statistically).
 
 ---
 
