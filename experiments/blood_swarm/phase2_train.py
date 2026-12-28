@@ -301,6 +301,41 @@ def build_lora_config(
     )
 
 
+def _neutralize_incompatible_torchao() -> None:
+    """PEFT 0.21 may raise if an old optional torchao is installed.
+
+    Unquantized LoRA does not need torchao; override PEFT's availability check
+    for that dispatch path when the installed version is below the minimum.
+    """
+    try:
+        from importlib import metadata as importlib_metadata
+
+        try:
+            torchao_version = importlib_metadata.version("torchao")
+        except Exception:
+            return
+        try:
+            from packaging.version import parse as _parse_version
+
+            too_old = _parse_version(torchao_version) < _parse_version("0.16.0")
+        except Exception:
+            too_old = True
+        if not too_old:
+            return
+        import peft.import_utils as _peft_import_utils
+
+        _peft_import_utils.is_torchao_available = lambda: False
+        try:
+            import peft.tuners.lora.torchao as _peft_lora_torchao
+
+            if hasattr(_peft_lora_torchao, "is_torchao_available"):
+                _peft_lora_torchao.is_torchao_available = lambda: False
+        except Exception:
+            pass
+    except Exception:
+        return
+
+
 def apply_lora(
     model: torch.nn.Module,
     *,
@@ -313,17 +348,21 @@ def apply_lora(
 ):
     from peft import get_peft_model
 
+    _neutralize_incompatible_torchao()
     config = build_lora_config(
         layers=layers,
         lora_rank=lora_rank,
         lora_alpha=lora_alpha,
         lora_dropout=lora_dropout,
     )
-    peft_model = get_peft_model(
-        model,
-        config,
-        autocast_adapter_dtype=autocast_adapter_dtype,
-    )
+    try:
+        peft_model = get_peft_model(
+            model,
+            config,
+            autocast_adapter_dtype=autocast_adapter_dtype,
+        )
+    except TypeError:  # older PEFT without autocast_adapter_dtype kwarg
+        peft_model = get_peft_model(model, config)
     if gradient_checkpointing:
         try:
             peft_model.gradient_checkpointing_enable(

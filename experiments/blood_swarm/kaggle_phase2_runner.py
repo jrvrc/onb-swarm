@@ -316,6 +316,35 @@ def main() -> int:
             log(summary["error"])
             return 1
 
+        # The Kaggle Python 3.13 image ships torchao 0.10.0 which PEFT 0.21
+        # rejects as incompatible (>0.16 required) during LoRA dispatch.  It is
+        # not used by this unquantized LoRA run, so remove the optional package
+        # before launching any subprocess (phase2_train has a defensive patch
+        # too in case uninstall is unavailable).
+        try:
+            from importlib import metadata as importlib_metadata
+
+            torchao_version = importlib_metadata.version("torchao")
+        except Exception:
+            torchao_version = None
+        if torchao_version:
+            log(
+                f"found optional torchao={torchao_version} incompatible with peft; "
+                "uninstalling torchao (not needed for unquantized LoRA)"
+            )
+            rc = subprocess.run(
+                [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"],
+                check=False,
+            ).returncode
+            summary.setdefault("env_fixes", []).append(
+                {
+                    "action": "pip_uninstall_torchao",
+                    "version": str(torchao_version),
+                    "returncode": int(rc),
+                }
+            )
+            log(f"torchao uninstall rc={rc}")
+
         # Ensure PEFT is importable before launching any subprocess.
         try:
             import peft  # noqa: F401

@@ -132,7 +132,10 @@ Manifest: `artifacts/split_manifest_v2.json` (local data under `data/`, git-igno
   drift/loss failure), arm_b_full 10-step throughput calibration on GPU 1,
   `>9.0h` projected-runtime CPT 2→1 epoch trim rule, parallel isolated
   subprocesses (`arm_a_fork` GPU 0 layers 14..27, `arm_b_full` GPU 1 layers
-  0..27), and consolidated `out/phase2_summary.json`.
+  0..27), and consolidated `out/phase2_summary.json`. The runner removes the
+  optional Kaggle `torchao 0.10.0` (incompatible with PEFT's LoRA dispatch,
+  not used by unquantized LoRA); `phase2_train.py` also has a defensive PEFT
+  dispatch override for the same environment issue.
 - Uploaded dataset files: `train_syntax_cpt.jsonl`, `train_tasks_v2.jsonl`,
   `dev.jsonl`, `split_manifest_v2.json`, `token_counts.json`,
   `phase2_train.py` + `phase2_source_manifest.json`; **`test.jsonl` is not
