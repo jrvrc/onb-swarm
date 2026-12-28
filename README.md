@@ -57,35 +57,6 @@ Running multiple prompted agents on top of **one** frozen `vLLM` or `llama.cpp` 
 
 ---
 
-## Headline results — ZebraLogicBench (`n = 1,000`, one frozen `1.5B` host)
-
-| Arm | Correct | Acc | Small | Medium | Large | X-Large | Pair | Value | Per-clue final | Full-run tok/item | Extra decode tokens | GPU wall |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Arm 1** single cartridge `v7.1` (saved, zero GPU re-spend) | 886 | 88.6% | 311/320 | 265/280 | 172/200 | **138/200 (69.0%)** | 30/41 | 856/959 | 10,209/10,388 | `221.408` | `221,408` total (`210,214` base + `11,194` repair) | 2006.4 s saved |
-| **Arm 2** matched-compute best-of-N Parser A clones (`T=0.4`, Z3 `unique_sat`/majority) | 898 | 89.8% | 313/320 | 268/280 | 177/200 | **140/200 (70.0%)** | 30/41 | 868/959 | 10,222/10,388 | `246.425` | `36,211` extra / cap `36,214` (`126.1`/XL item) | 240.6 s |
-| **Arm 3** 4-role pheromone swarm (Parser A → Inverse Verifier → Canonical Rewriter → Parser B) | **917** | **91.7%** | 312/320 | 270/280 | 181/200 | **154/200 (77.0%)** | 31/41 | 886/959 | **10,230/10,388 (98.48%)** | `246.428` | **`36,214` extra** (`112.3`/XL item; rewriter `17,019` + Parser B `19,195`) | **525.1 s** |
-
-- **Token accounting:** Arm 1's `221,408` total is initial Parser-A base (`210,214`) + saved repair (`11,194`). Arms 2 & 3 `extra_decode_tokens` (`36,211` / `36,214`) are incremental tokens over that `210,214` base (`246,425` / `246,428` full-run total). On X-Large (`n=200`), Arm 3 used **10.9% fewer extra tokens** than Arm 2 (`112.345` vs. `126.075` extra tok/item).
-- **Failure taxonomy (`wrong_solution`):** `10 → 9 → 3`; **`under_constrained`:** `54 → 44 → 34`; `unsat`: `50 → 49 → 46`. Arm 3 solved **5/10** Arm-1 `wrong_solution` cases.
-- **Non-unique rescues:** **28/31** newly solved non-unique puzzles came from `Canonical Rewriter + Parser B` (**3** from original-text Parser B; 78 non-unique puzzles remain unsolved).
-- **Unique-sat protection:** 789 untouched skips (788 correct), **67 rollback-preserved**, 33 accepted alternatives; **3,695 `onb.trace.v2` spans** all carrying `role`, `round`, `pheromone_delta`, `rollback`.
-- **Reproducible artifacts:** `experiments/zebralogic_swarm/artifacts/swarm_zebralogic1000_modal.{json,cases.jsonl,md}`, `swarm_zebralogic1000_mcnemar.json`, `swarm_adapters_training_summary.json`.
-
-### Exact McNemar significance (discordant pairs = A-only correct / B-only correct)
-
-| Comparison (Arm A vs Arm B) | Correct A vs B | Discordant (fixed / regressed) | Net | Exact two-sided p | Continuity χ² (df=1) | p (χ²) |
-| :--- | :---: | :---: | ---: | ---: | ---: | ---: |
-| Arm 3 vs Arm 1 — overall (1,000) | 917 vs 886 | 41 (36 / 5) | +31 | **7.84157e-07** | 21.951 | 2.79669e-06 |
-| Arm 3 vs Arm 1 — X-Large (200) | 154 vs 138 | 18 (17 / 1) | +16 | **0.000144958** | 12.500 | 0.000406952 |
-| Arm 3 vs Arm 2 — overall (1,000) | 917 vs 898 | 35 (27 / 8) | +19 | **0.00187823** | 9.257 | 0.00234579 |
-| Arm 3 vs Arm 2 — X-Large (200) | 154 vs 140 | 14 (14 / 0) | +14 | **0.00012207** | 12.071 | 0.000512005 |
-| Arm 2 vs Arm 1 — overall (1,000) | 898 vs 886 | 14 (13 / 1) | +12 | **0.00183105** | 8.643 | 0.00328346 |
-| Arm 2 vs Arm 1 — X-Large (200) | 140 vs 138 | 4 (3 / 1) | +2 | 0.625 | 0.250 | 0.617075 |
-
-**Honest compute parity note:** Extra decode tokens were matched (`36,211` vs `36,214`), **not** total FLOPs—Arm 3 also ran `Inverse Verifier` forward scoring over all `10,388` clues (`11,338` total forward calls, `525.1 s` vs. `240.6 s`, **2.18×** wall time).
-
----
-
 ## Key engineering findings
 
 ### 1. Frozen-prefill vs. full-sequence Verifier mismatch
