@@ -55,12 +55,22 @@ def verdict_error_count(verdict: Any) -> int:
     """Structured error count used by the monotonic equal-rank acceptance rule."""
     fb = _feedback(verdict)
     stage = str(fb.get("stage") or "").lower()
+    # A verified/clean verdict may still carry non-error lint findings (warnings
+    # or advice) in feedback; those are not errors.
+    if fb.get("ok") is True:
+        return 0
     if isinstance(fb.get("diagnostics"), list):
         return int(len(fb.get("diagnostics") or []))
     if isinstance(fb.get("failures"), list) and fb.get("failures"):
         return int(len(fb.get("failures") or []))
     if isinstance(fb.get("findings"), list) and fb.get("findings"):
-        return int(len(fb.get("findings") or []))
+        # Only error-severity findings count when the verdict is not ok.
+        error_findings = [
+            f for f in fb.get("findings") or []
+            if isinstance(f, Mapping)
+            and str(f.get("severity") or "").lower() in ("error", "lint_error")
+        ]
+        return int(len(error_findings) or len(fb.get("findings") or []))
     if stage == "test":
         for key in ("failed", "refused"):
             try:
@@ -74,8 +84,6 @@ def verdict_error_count(verdict: Any) -> int:
             return int(fb.get("errors") or 0)
         except (TypeError, ValueError):
             return 0
-    if fb.get("ok") is True:
-        return 0
     if fb.get("error"):
         return 1
     return 0
@@ -164,6 +172,7 @@ class _Candidate:
             "file": self.file,
             "line": int(self.line),
             "col": int(self.col),
+            "char_offset": int(self.char_offset),
             "old_text": self.old_text,
             "new_text": self.new_text,
             "detail": self.detail,

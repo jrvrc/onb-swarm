@@ -903,15 +903,16 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     )
     lines.append("")
     lines.append(
-        "| Arm | Bucket B + extra diagnostics | Coverage ≥1 sig | Hint target Hit@8 | Gold target Hit@8 | Gold missing Hit@8 | Token mean/p90/max |"
+        "| Arm | Bucket B + extra diagnostics | Coverage ≥1 sig | Hint target Hit@8 | Gold target Hit@8 | Token mean/p90/max |"
     )
-    lines.append("| :--- | ---: | ---: | ---: | ---: | ---: | :---: |")
+    lines.append("| :--- | ---: | ---: | ---: | ---: | :---: |")
     for arm, a in sa["arms"].items():
         lines.append(
             f"| `{arm}` | {a['diagnostics_audited']} (B={len(a['bucket_b_task_ids'])}, extra={len(a['extra_task_ids'])}) | "
-            f"{a['coverage_pct']:.1f}% | {a['hint_target_hit_at_8']}/{a['hint_target_diagnostics']} "
+            f"{a['coverage_pct']:.1f}% (API {a.get('api_coverage_pct', 0.0):.1f}%) | "
+            f"{a['hint_target_hit_at_8']}/{a['hint_target_diagnostics']} "
             f"({a['hint_target_recall_pct']:.1f}%) | {a['gold_target_hit_at_8']}/{a['gold_target_tasks']} "
-            f"({a['gold_target_recall_pct']:.1f}%) | — | {a['token_mean']}/{a['token_p90']}/{a['token_max']} |"
+            f"({a['gold_target_recall_pct']:.1f}%) | {a['token_mean']}/{a['token_p90']}/{a['token_max']} |"
         )
     lines.append("")
     lines.append("### Concrete lookup examples")
@@ -1037,7 +1038,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 old = str(trace.get("old_text") or "")
                 new = str(trace.get("new_text") or "")
                 if before_body:
-                    pos = before_body.find(old)
+                    pos = int(trace.get("char_offset", -1))
+                    if pos < 0 or before_body[pos : pos + len(old)] != old:
+                        pos = before_body.find(old)
                     bsnip = (
                         before_body[max(0, pos - 50) : pos + len(old) + 70]
                         if pos >= 0
@@ -1114,10 +1117,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 "name": "arm_b_full_p3b (primary)",
                 "pipeline": "rich single → +blood_autofix → if rank<1.00: rich + BloodSymbolIndex top-8 block + BloodOracle ≤3 retries → final +blood_autofix",
                 "rationale": (
-                    "Best Phase 3b dev arm (14/40 pass, 18/40 compile); autofix is 0-LLM "
-                    "and strictly monotonic; SymbolIndex adds compact ~tens-to-~250-token "
-                    "API signatures with strong hint/gold Hit@8. Record single, +autofix, "
-                    "and full repaired metrics for decomposition."
+                    "Best Phase 3b dev arm (14/40 pass, 18/40 compile; dev autofix adds "
+                    "+1 compile/+1 pass, 0 regressions); autofix is 0-LLM and strictly "
+                    "monotonic; SymbolIndex has 100% compiler-hint target Hit@8 and compact "
+                    "≤255-token blocks (gold-any recall is lower, so use it conditionally "
+                    "on hint/name-relevant retries). Record single, +autofix, and full "
+                    "repaired metrics for decomposition."
                 ),
             },
             {

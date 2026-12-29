@@ -395,6 +395,22 @@ def test_autofix_multi_step_safe_chain():
     assert [t["accepted"] for t in result.trace] == [True, True]
 
 
+def test_autofix_verified_with_warning_findings_counts_zero_errors():
+    verified = Verdict(
+        status="verified",
+        rank=1.0,
+        feedback={
+            "stage": "compile",
+            "ok": True,
+            "findings": [
+                {"severity": "warning", "rule": "unused_local"},
+                {"severity": "advice", "rule": "manual_for_else"},
+            ],
+        },
+    )
+    assert verdict_error_count(verified) == 0
+
+
 def test_autofix_sandbox_isolation_oracle(oracle, tmp_path):
     prefix = "namespace t;\npub struct N { pub s: str }\npub fn keep(note: N) -> N"
     task, source, check_fn = _make_compiler_case(oracle, prefix, "note")
