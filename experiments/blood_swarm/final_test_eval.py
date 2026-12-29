@@ -32,7 +32,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-THIS_DIR = Path(__file__).resolve().parent
+THIS_DIR = Path(__file__).absolute().parent
 for _p in (str(THIS_DIR), str(THIS_DIR.parent.parent / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
