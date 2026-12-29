@@ -481,9 +481,15 @@ split included; adapter weights remain outside git):
 | [onb-swarm-blood-fork](https://huggingface.co/jrvr16f84/onb-swarm-blood-fork) | `arm_a_fork_p3b` / 14..27 | `147,744,416` / `6dc5e9323a2fb3a9dadde2ed850fb0eba56e7b3ad1ecf77f0e54435ae7880df1` | `b1c2427a21141a882d23bd5c1cd3c0ed72b1c3a9` |
 
 Both are listed in the [ONB Federated Cartridges collection](https://huggingface.co/collections/jrvr16f84/open-neural-bus-onb-federated-cartridges-6b26bab9b00bd45ef85c6bcd)
-and contain `adapter_model.safetensors`, `adapter_config.json`, `manifest.json`,
-`bundle_manifest.json`, a model card (`README.md`), `LICENSE`,
+and contain `adapter_model.safetensors`, `adapter.gguf`, `adapter_config.json`,
+`manifest.json`, `bundle_manifest.json`, a model card (`README.md`), `LICENSE`,
 `THIRD_PARTY_NOTICES.md`, `SHA256SUMS`, and `.gitattributes`. Both passed local
 `check_bundle --require-adapter-only --check-hashes --max-weight-mb 350`
 validation with 0 errors/0 warnings; local upload staging copies were removed
 after upload verification.
+
+**Live hot-swap Space:** [onb-blood-hotswap-space](https://huggingface.co/spaces/jrvr16f84/onb-blood-hotswap-space)
+is a CPU-only Gradio demo showing one frozen `Qwen2.5-Coder-1.5B-Instruct
+Q4_K_M` trunk in `open-neural-bus.cpp` hot-swapping `OFF` ↔ Blood `fork`/`full`
+via `adapter.gguf` (`Base weights reloaded: NO`) with live `BloodOracle`
+verdicts and the deterministic repair loop.
