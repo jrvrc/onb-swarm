@@ -644,7 +644,7 @@ Three live rollbacks fired (`t04_word_rank`, `t07_bank_account`, `t11_list_queue
 
 - Brand-new December 2026 language **Blood `v0.0.25`** (upstream commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`, 2026-12-26, MIT); pinned binary SHA256 `1b4f8035…92de`; `0%` pretraining exposure in `Qwen2.5-Coder-1.5B-Instruct`.
 - Strictly package-disjoint splits: `train_tasks_v2` **5,828** tasks / **5,567** verified (261 unverified skipped; 14.04M tokens); `train_syntax_cpt` **1,548** chunks / **2,396,899** tokens (**2.40M**); `dev` **40** tasks / **2** packages; sealed `test` **102** tasks / **7** packages (**87** compile-only + **15** compile+test).
-- Zero-leak: `selector(stub) == selector(gold)` **102/102 PASS**; target-body leaks **0**; `test_rich_ctx` contains no gold fields; local pinned BloodOracle re-verification of all saved outputs (`1,434` bodies: Base 306, arm_a 572, arm_b 556) had **0 mismatches**; `test.jsonl` `f04ae148…` and `dev.jsonl` `10c263b1…` unchanged; Phase 3b adapters `6dc5e932…` / `f224295b…` verified unchanged and stored **outside git**.
+- Zero-leak: `selector(stub) == selector(gold)` **102/102 PASS**; target-body leaks **0**; `test_rich_ctx` contains no gold fields; local pinned BloodOracle re-verification of all saved outputs (`1,434` bodies: Base 306, arm_a 572, arm_b 556) had **0 mismatches**; `test.jsonl` `f04ae148…` and `dev.jsonl` `10c263b1…` unchanged; Phase 3b adapters `6dc5e932…` / `f224295b…` verified unchanged and published as adapter-only PEFT bundles on Hugging Face (not stored in git).
 
 ### Phase 1 CPU baseline (`dev` 20-task slice; Q4_K_M greedy)
 
@@ -673,7 +673,11 @@ Three live rollbacks fired (`t04_word_rank`, `t07_bank_account`, `t11_list_queue
   - Trained **single-pass alone was NOT significant vs Base** (`p = 0.815` `arm_a`, `p = 0.503` `arm_b`) — **cartridge + deterministic oracle loop together** drove the **2.25×–3.1×** jump over Base.
   - `arm_b_full` vs `arm_a_fork` final: `25` vs `18` pass (**`p = 0.230`**), `29` vs `22` compile (**`p = 0.265`**) — **not significant at n=102**; depth (`0..13`) is confounded with `2×` trainable params.
   - `blood_autofix` accepted **0** fixes on `test` (`11/11` non-improving edits — 8 `arm_a`, 3 `arm_b` — strictly rolled back, **0 regressions**); `BloodSymbolIndex` delivered **100%** compiler-hint Hit@8 (`49/49` `arm_a`, `31/31` `arm_b`; injected blocks mean **199.1 / 206.0** tokens, max **254 / 253**).
-  - Repair loop: `arm_a` 92 triggered / 266 calls / 42 rollbacks / **0 regressions** / **0.0%** dupes (`0/266`) / 32 improved; `arm_b` 90 / 250 / 36 / **0** / **0.0%** (`0/250`) / 27 improved. Trained adapters remain stored **outside git** (no weights committed).
+  - Repair loop: `arm_a` 92 triggered / 266 calls / 42 rollbacks / **0 regressions** / **0.0%** dupes (`0/266`) / 32 improved; `arm_b` 90 / 250 / 36 / **0** / **0.0%** (`0/250`) / 27 improved. Trained adapters remain **outside git** (no weights committed); released adapter-only PEFT bundles are listed below.
+- **Hugging Face adapter bundles (released):**
+  - [`jrvr16f84/onb-swarm-blood-full`](https://huggingface.co/jrvr16f84/onb-swarm-blood-full) — `arm_b_full_p3b` (layers 0..27), repo commit `663b3a4e…`, `adapter_model.safetensors` `295,488,936` bytes SHA256 `f224295b8267dd1ef133dc8aad7fc2defbe320601eb1516a2c7e6896b3f31b5e`.
+  - [`jrvr16f84/onb-swarm-blood-fork`](https://huggingface.co/jrvr16f84/onb-swarm-blood-fork) — `arm_a_fork_p3b` (layers 14..27), repo commit `b1c2427a…`, `adapter_model.safetensors` `147,744,416` bytes SHA256 `6dc5e9323a2fb3a9dadde2ed850fb0eba56e7b3ad1ecf77f0e54435ae7880df1`.
+  - Both are public, adapter-only PEFT LoRA bundles (Apache-2.0; config, manifests, model card, licenses/notices, `SHA256SUMS`, `.gitattributes`) and are listed in the [ONB Federated Cartridges collection](https://huggingface.co/collections/jrvr16f84/open-neural-bus-onb-federated-cartridges-6b26bab9b00bd45ef85c6bcd).
 - **Artifacts:** `experiments/blood_swarm/artifacts/final_test_report.{json,md}`, earlier phase reports under `experiments/blood_swarm/artifacts/`; code `experiments/blood_swarm/` and reusable deterministic tools `src/onb_swarm/{blood_oracle,blood_autofix,blood_symbol_index}.py`; tests `tests/test_blood_*.py` (full main suite **163 passed, 9 skipped**).
 
 ---

@@ -468,3 +468,22 @@ zero-training BloodOracle repair loop.
   arm_a, p≤0.00024 arm_b). Frozen one-shot sealed-test eval complete with 0
   local mismatches, 0 final/autofix regressions, zero target-body leaks, Modal
   `$0.00`; READY to merge `exp/exp010-blood`.
+
+## Released adapter bundles (Hugging Face)
+
+The frozen Phase 3b final adapters are published as public adapter-only PEFT
+LoRA bundles (Apache-2.0; no base weights, Blood toolchain, datasets or test
+split included; adapter weights remain outside git):
+
+| Bundle | Arm / layers | Adapter bytes / SHA256 | HF repo commit |
+| :--- | :--- | :--- | :--- |
+| [onb-swarm-blood-full](https://huggingface.co/jrvr16f84/onb-swarm-blood-full) | `arm_b_full_p3b` / 0..27 | `295,488,936` / `f224295b8267dd1ef133dc8aad7fc2defbe320601eb1516a2c7e6896b3f31b5e` | `663b3a4e90d19d56749ff6f7e3ad6831247ec2ee` |
+| [onb-swarm-blood-fork](https://huggingface.co/jrvr16f84/onb-swarm-blood-fork) | `arm_a_fork_p3b` / 14..27 | `147,744,416` / `6dc5e9323a2fb3a9dadde2ed850fb0eba56e7b3ad1ecf77f0e54435ae7880df1` | `b1c2427a21141a882d23bd5c1cd3c0ed72b1c3a9` |
+
+Both are listed in the [ONB Federated Cartridges collection](https://huggingface.co/collections/jrvr16f84/open-neural-bus-onb-federated-cartridges-6b26bab9b00bd45ef85c6bcd)
+and contain `adapter_model.safetensors`, `adapter_config.json`, `manifest.json`,
+`bundle_manifest.json`, a model card (`README.md`), `LICENSE`,
+`THIRD_PARTY_NOTICES.md`, `SHA256SUMS`, and `.gitattributes`. Both passed local
+`check_bundle --require-adapter-only --check-hashes --max-weight-mb 350`
+validation with 0 errors/0 warnings; local upload staging copies were removed
+after upload verification.
