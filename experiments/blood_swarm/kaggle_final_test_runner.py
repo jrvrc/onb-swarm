@@ -162,6 +162,7 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         raise RuntimeError(f"manifest n_test != {EXPECTED_N_TEST}")
     files = manifest.get("uploaded_files") or {}
     verified: Dict[str, Any] = {}
+    std_extracted_dir: Optional[Path] = None
     if logical_root.exists():
         shutil.rmtree(logical_root)
     logical_root.mkdir(parents=True, exist_ok=True)
@@ -177,6 +178,23 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
             raise RuntimeError(f"unsafe staged dataset filename: {staged_name}")
         path = data_dir / staged_name
         if not path.is_file():
+            # Kaggle may auto-extract an uploaded .tar.gz into a same-stem dir.
+            if logical_name == "blood_repo_std.tar.gz":
+                extracted = data_dir / "blood_repo_std"
+                if extracted.is_dir():
+                    std_extracted_dir = extracted
+                    verified[logical_name] = {
+                        "sha256": "stacked_dir_auto_extracted",
+                        "bytes": int(
+                            sum(
+                                p.stat().st_size
+                                for p in extracted.rglob("*")
+                                if p.is_file()
+                            )
+                        ),
+                        "staged_name": "blood_repo_std/ (Kaggle auto-extracted)",
+                    }
+                    continue
             raise RuntimeError(
                 f"missing uploaded file: {staged_name} (logical {logical_name})"
             )
@@ -203,7 +221,6 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         "phase2_train.py",
         "dataset.py",
         "phase3c_tools.py",
-        "blood_repo_std.tar.gz",
         "onb_swarm/__init__.py",
         "onb_swarm/oracle.py",
         "onb_swarm/blood_oracle.py",
@@ -212,30 +229,62 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
     ):
         if not (logical_root / required).exists():
             raise RuntimeError(f"missing required logical dataset file: {required}")
-    # Extract bundled std/ production sources into logical blood_repo/std.
+    std_hashes = manifest.get("std_source_files_sha256") or {}
+    expected_std_count = int(manifest.get("std_source_file_count") or 0)
+    if not isinstance(std_hashes, dict) or len(std_hashes) != expected_std_count or expected_std_count <= 0:
+        raise RuntimeError("manifest std source hash map missing/invalid")
     std_dest = logical_root / "blood_repo" / "std"
     if std_dest.exists():
         shutil.rmtree(std_dest)
     std_dest.mkdir(parents=True, exist_ok=True)
     std_tar = logical_root / "blood_repo_std.tar.gz"
-    with tarfile.open(std_tar, "r:gz") as tf:
-        members = tf.getmembers()
-        for member in members:
-            name = member.name
+    if std_tar.is_file():
+        expected_tar_sha = str(manifest.get("std_sources_tar_gz_sha256") or "")
+        if sha256_file(std_tar) != expected_tar_sha:
+            raise RuntimeError("std_sources tar.gz SHA mismatch")
+        with tarfile.open(std_tar, "r:gz") as tf:
+            for member in tf.getmembers():
+                name = member.name
+                if (
+                    member.isfile() is False
+                    or name.startswith("/")
+                    or ".." in Path(name).parts
+                    or Path(name).suffix != ".blood"
+                ):
+                    raise RuntimeError(f"unsafe/non-blood std tar member: {name}")
+            tf.extractall(std_dest)
+    elif std_extracted_dir is not None:
+        for rel, expected_sha in std_hashes.items():
+            rel_s = str(rel)
             if (
-                member.isfile() is False
-                or name.startswith("/")
-                or ".." in Path(name).parts
-                or Path(name).suffix != ".blood"
+                rel_s.startswith("/")
+                or ".." in Path(rel_s).parts
+                or Path(rel_s).suffix != ".blood"
             ):
-                raise RuntimeError(f"unsafe/non-blood std tar member: {name}")
-        tf.extractall(std_dest)
-    expected_std_count = int(manifest.get("std_source_file_count") or 0)
+                raise RuntimeError(f"unsafe std source path: {rel_s}")
+            src = std_extracted_dir / rel_s
+            if not src.is_file():
+                raise RuntimeError(f"missing auto-extracted std source: {rel_s}")
+            actual = sha256_file(src)
+            if actual != str(expected_sha):
+                raise RuntimeError(
+                    f"std source hash mismatch for {rel_s}: {actual} != {expected_sha}"
+                )
+            dest = std_dest / rel_s
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(src)
+    else:
+        raise RuntimeError("std sources missing (neither tar nor auto-extracted dir)")
     actual_std_count = sum(1 for p in std_dest.rglob("*.blood") if p.is_file())
-    if expected_std_count <= 0 or actual_std_count != expected_std_count:
+    if actual_std_count != expected_std_count:
         raise RuntimeError(
             f"std source count mismatch: {actual_std_count} != {expected_std_count}"
         )
+    if not std_extracted_dir is None:
+        for rel, expected_sha in std_hashes.items():
+            p = std_dest / str(rel)
+            if not p.is_file() or sha256_file(p) != str(expected_sha):
+                raise RuntimeError(f"extracted std source hash mismatch: {rel}")
     test_sha = sha256_file(logical_root / "test.jsonl")
     if test_sha != EXPECTED_TEST_SHA256:
         raise RuntimeError(f"test.jsonl hash mismatch: {test_sha}")

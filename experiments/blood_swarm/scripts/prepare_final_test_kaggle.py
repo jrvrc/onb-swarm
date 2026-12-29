@@ -334,6 +334,9 @@ def main(argv=None) -> int:
         "test_packages": test_packages,
         "std_source_file_count": len(std_files),
         "std_sources_tar_gz_sha256": sha256_file(std_tar),
+        "std_source_files_sha256": {
+            rel: sha256_file(path) for rel, path in std_files
+        },
         "no_training": True,
     }
     (dataset_dir / "final_test_source_manifest.json").write_text(
