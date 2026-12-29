@@ -1,0 +1,1867 @@
+{
+  "schema": "onb.blood_phase3a.dev_report.v1",
+  "commit": "b82c214b470b332b2a709b8dc0b70eb057dc363d",
+  "source_commit": "b82c214b470b332b2a709b8dc0b70eb057dc363d",
+  "kernel_slug": "jrvrc123/onb-swarm-exp010-phase3a-dev",
+  "blood_repo_commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+  "blood_tarball_sha256": "0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84",
+  "blood_bin_sha256": "1b4f8035447afe307ce1c48239579948ddab8b0014e09f44661e7eafd63192de",
+  "dataset_slug": "jrvrc123/onb-exp010-blood-phase3a-ctx",
+  "run_status": "COMPLETED",
+  "run_wall_clock_s": 3588.151191532,
+  "dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "test_sha256_whole_file_check_only": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "test_jsonl_parsed_loaded_trained_evaluated": false,
+  "modal_spend_usd": 0.0,
+  "n": 40,
+  "gold_sanity_rank1_count": 40,
+  "local_vs_kernel_rescore_mismatches": 0,
+  "context_audit": {
+    "leak_tasks": 0,
+    "prompt_tokens": {
+      "base_p50": 988.5,
+      "base_p90": 1560.1000000000001,
+      "base_max": 1634,
+      "rich_p50": 2358.0,
+      "rich_p90": 2993.2000000000003,
+      "rich_max": 3071,
+      "extra_p50": 1433.0,
+      "extra_p90": 1438.0,
+      "extra_max": 1438
+    },
+    "post_hoc_helper_coverage": {
+      "tasks_with_missing_gold_helpers_before": 28,
+      "tasks_with_any_previously_missing_helper_now_visible": 28,
+      "tasks_with_all_previously_missing_helpers_now_visible": 27,
+      "tasks_still_missing_a_previously_missing_helper": 1,
+      "missing_helper_symbols_before": 60,
+      "missing_helper_symbols_now_visible": 59,
+      "symbol_coverage_fraction": 0.9833,
+      "task_any_coverage_fraction": 1.0,
+      "task_full_coverage_fraction": 0.9643
+    }
+  },
+  "phase2_old_prompt_640": {
+    "arm_a_fork": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 3,
+        "0.25": 31,
+        "0.60": 1,
+        "1.00": 5
+      },
+      "compile_count": 6,
+      "compile_rate": 0.15,
+      "full_pass_count": 5,
+      "full_pass_rate": 0.125,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 5,
+        "full_pass_count": 5
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 1,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 4,
+      "total_generated_tokens": 11032,
+      "mean_generated_tokens": 275.8
+    },
+    "arm_b_full": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 4,
+        "0.25": 24,
+        "0.60": 2,
+        "1.00": 10
+      },
+      "compile_count": 12,
+      "compile_rate": 0.3,
+      "full_pass_count": 10,
+      "full_pass_rate": 0.25,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 10,
+        "full_pass_count": 10
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 2,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 6,
+      "total_generated_tokens": 11722,
+      "mean_generated_tokens": 293.05
+    }
+  },
+  "rich_context_single_pass_1024": {
+    "arm_a_fork": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 10,
+        "0.25": 19,
+        "0.60": 3,
+        "1.00": 8
+      },
+      "compile_count": 11,
+      "compile_rate": 0.275,
+      "full_pass_count": 8,
+      "full_pass_rate": 0.2,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 8,
+        "full_pass_count": 8
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 8,
+      "total_generated_tokens": 16490,
+      "mean_generated_tokens": 412.25
+    },
+    "arm_b_full": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 6,
+        "0.25": 25,
+        "0.60": 2,
+        "1.00": 7
+      },
+      "compile_count": 9,
+      "compile_rate": 0.225,
+      "full_pass_count": 7,
+      "full_pass_rate": 0.175,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 7,
+        "full_pass_count": 7
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 2,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 4,
+      "total_generated_tokens": 12897,
+      "mean_generated_tokens": 322.425
+    }
+  },
+  "rich_context_plus_repair_loop": {
+    "arm_a_fork": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 1,
+        "0.25": 25,
+        "0.60": 4,
+        "1.00": 10
+      },
+      "compile_count": 14,
+      "compile_rate": 0.35,
+      "full_pass_count": 10,
+      "full_pass_rate": 0.25,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 10,
+        "full_pass_count": 10
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 4,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 2,
+      "total_generated_tokens": 11931,
+      "mean_generated_tokens": 298.275
+    },
+    "arm_b_full": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 1,
+        "0.25": 24,
+        "0.60": 3,
+        "1.00": 12
+      },
+      "compile_count": 15,
+      "compile_rate": 0.375,
+      "full_pass_count": 12,
+      "full_pass_rate": 0.3,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 12,
+        "full_pass_count": 12
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 1,
+      "total_generated_tokens": 10787,
+      "mean_generated_tokens": 269.675
+    }
+  },
+  "control_arm_b_old_prompt_1024": {
+    "n": 40,
+    "rank_distribution": {
+      "0.00": 5,
+      "0.25": 23,
+      "0.60": 2,
+      "1.00": 10
+    },
+    "compile_count": 12,
+    "compile_rate": 0.3,
+    "full_pass_count": 10,
+    "full_pass_rate": 0.25,
+    "compile_only": {
+      "n": 29,
+      "compile_count": 10,
+      "full_pass_count": 10
+    },
+    "test_mode": {
+      "n": 11,
+      "compile_count": 2,
+      "full_pass_count": 0
+    },
+    "hit_max_new_tokens_count": 5,
+    "total_generated_tokens": 13831,
+    "mean_generated_tokens": 345.775
+  },
+  "repair_loop_internals": {
+    "arm_a_fork": {
+      "retries_triggered": 32,
+      "retry_calls": 63,
+      "duplicate_patches": 0,
+      "duplicate_patch_pct": 0.0,
+      "fixed_to_compile_from_025": 2,
+      "fixed_to_pass": 2,
+      "improved_any": 11,
+      "rollbacks_fired": 7,
+      "regressions": 0,
+      "zero_regressions_ok": true,
+      "failure_count_after_repair": 30,
+      "rank_transitions": {
+        "0.00->0.00": 1,
+        "0.00->0.25": 8,
+        "0.00->1.00": 1,
+        "0.25->0.25": 17,
+        "0.25->0.60": 1,
+        "0.25->1.00": 1,
+        "0.60->0.60": 3,
+        "1.00->1.00": 8
+      },
+      "per_retry_index": {
+        "retry_1": {
+          "calls": 32,
+          "improved": 6,
+          "candidate_compile_or_better": 3,
+          "candidate_full_pass": 1,
+          "rollback_fired": 1
+        },
+        "retry_2": {
+          "calls": 31,
+          "rollback_fired": 6,
+          "improved": 5,
+          "candidate_compile_or_better": 3,
+          "candidate_full_pass": 1
+        }
+      }
+    },
+    "arm_b_full": {
+      "retries_triggered": 33,
+      "retry_calls": 65,
+      "duplicate_patches": 0,
+      "duplicate_patch_pct": 0.0,
+      "fixed_to_compile_from_025": 6,
+      "fixed_to_pass": 5,
+      "improved_any": 11,
+      "rollbacks_fired": 4,
+      "regressions": 0,
+      "zero_regressions_ok": true,
+      "failure_count_after_repair": 28,
+      "rank_transitions": {
+        "0.00->0.00": 1,
+        "0.00->0.25": 5,
+        "0.25->0.25": 19,
+        "0.25->0.60": 1,
+        "0.25->1.00": 5,
+        "0.60->0.60": 2,
+        "1.00->1.00": 7
+      },
+      "per_retry_index": {
+        "retry_1": {
+          "calls": 33,
+          "improved": 5,
+          "candidate_compile_or_better": 2,
+          "candidate_full_pass": 1,
+          "rollback_fired": 1
+        },
+        "retry_2": {
+          "calls": 32,
+          "rollback_fired": 3,
+          "improved": 6,
+          "candidate_compile_or_better": 6,
+          "candidate_full_pass": 4
+        }
+      }
+    }
+  },
+  "paired_exact_mcnemar": {
+    "rich_single_vs_phase2_old__arm_a_fork": {
+      "full_pass": {
+        "left_count": 8,
+        "right_count": 5,
+        "both": 2,
+        "left_only": 6,
+        "right_only": 3,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 0.5078125
+      },
+      "compile_ge_060": {
+        "left_count": 11,
+        "right_count": 6,
+        "both": 3,
+        "left_only": 8,
+        "right_only": 3,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 0.2265625
+      }
+    },
+    "repair_loop_vs_rich_single__arm_a_fork": {
+      "full_pass": {
+        "left_count": 10,
+        "right_count": 8,
+        "both": 8,
+        "left_only": 2,
+        "right_only": 0,
+        "neither": 30,
+        "exact_two_sided_mcnemar_p": 0.5
+      },
+      "compile_ge_060": {
+        "left_count": 14,
+        "right_count": 11,
+        "both": 11,
+        "left_only": 3,
+        "right_only": 0,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 0.25
+      }
+    },
+    "rich_single_vs_phase2_old__arm_b_full": {
+      "full_pass": {
+        "left_count": 7,
+        "right_count": 10,
+        "both": 5,
+        "left_only": 2,
+        "right_only": 5,
+        "neither": 28,
+        "exact_two_sided_mcnemar_p": 0.453125
+      },
+      "compile_ge_060": {
+        "left_count": 9,
+        "right_count": 12,
+        "both": 6,
+        "left_only": 3,
+        "right_only": 6,
+        "neither": 25,
+        "exact_two_sided_mcnemar_p": 0.5078125
+      }
+    },
+    "repair_loop_vs_rich_single__arm_b_full": {
+      "full_pass": {
+        "left_count": 12,
+        "right_count": 7,
+        "both": 7,
+        "left_only": 5,
+        "right_only": 0,
+        "neither": 28,
+        "exact_two_sided_mcnemar_p": 0.0625
+      },
+      "compile_ge_060": {
+        "left_count": 15,
+        "right_count": 9,
+        "both": 9,
+        "left_only": 6,
+        "right_only": 0,
+        "neither": 25,
+        "exact_two_sided_mcnemar_p": 0.03125
+      }
+    },
+    "arm_b_vs_arm_a__rich_single": {
+      "full_pass": {
+        "left_count": 7,
+        "right_count": 8,
+        "both": 4,
+        "left_only": 3,
+        "right_only": 4,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 9,
+        "right_count": 11,
+        "both": 5,
+        "left_only": 4,
+        "right_only": 6,
+        "neither": 25,
+        "exact_two_sided_mcnemar_p": 0.75390625
+      }
+    },
+    "arm_b_vs_arm_a__rich_repair": {
+      "full_pass": {
+        "left_count": 12,
+        "right_count": 10,
+        "both": 7,
+        "left_only": 5,
+        "right_only": 3,
+        "neither": 25,
+        "exact_two_sided_mcnemar_p": 0.7265625
+      },
+      "compile_ge_060": {
+        "left_count": 15,
+        "right_count": 14,
+        "both": 9,
+        "left_only": 6,
+        "right_only": 5,
+        "neither": 20,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "control_arm_b_old1024_vs_phase2_old640": {
+      "full_pass": {
+        "left_count": 10,
+        "right_count": 10,
+        "both": 9,
+        "left_only": 1,
+        "right_only": 1,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 12,
+        "right_count": 12,
+        "both": 11,
+        "left_only": 1,
+        "right_only": 1,
+        "neither": 27,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "rich_single_vs_control_arm_b": {
+      "full_pass": {
+        "left_count": 7,
+        "right_count": 10,
+        "both": 5,
+        "left_only": 2,
+        "right_only": 5,
+        "neither": 28,
+        "exact_two_sided_mcnemar_p": 0.453125
+      },
+      "compile_ge_060": {
+        "left_count": 9,
+        "right_count": 12,
+        "both": 6,
+        "left_only": 3,
+        "right_only": 6,
+        "neither": 25,
+        "exact_two_sided_mcnemar_p": 0.5078125
+      }
+    }
+  },
+  "remaining_error_buckets": {
+    "arm_a_fork": {
+      "total_failing": 30,
+      "counts": {
+        "A": 3,
+        "B": 17,
+        "C": 4,
+        "D": 2,
+        "E": 4
+      },
+      "percentages": {
+        "A": 10.0,
+        "B": 56.7,
+        "C": 13.3,
+        "D": 6.7,
+        "E": 13.3
+      },
+      "tasks": {
+        "A": [
+          {
+            "task_id": "tools/binsec::src/runner.blood::query_binsec_version::6585",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "trait_impl"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "env_command",
+              "remove_if_exists_checked",
+              "require_exit_zero",
+              "run_capture",
+              "trim_ascii",
+              "write_text_atomic"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "remove_if_exists_checked",
+              "require_exit_zero",
+              "run_capture",
+              "trim_ascii",
+              "write_text_atomic"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_main_body::8024",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "is_ascii_ws",
+              "is_word_byte"
+            ],
+            "covered_after_rich": [
+              "is_ascii_ws",
+              "is_word_byte"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "is_ascii_ws",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "is_ascii_ws",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "B": [
+          {
+            "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "env_command",
+              "format_hex_u64"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "format_hex_u64"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "non_exhaustive_match"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "parse_prefixed_hex_u64",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "parse_prefixed_hex_u64",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "format_hex_u64",
+              "is_lower_hex",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "format_hex_u64",
+              "is_lower_hex",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "env_command",
+              "require_exit_zero",
+              "run_capture",
+              "write_text_atomic"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "require_exit_zero",
+              "run_capture",
+              "write_text_atomic"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::has_elf_section::515",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "is_digit",
+              "split_ws",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "is_digit",
+              "split_ws",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_json::1864",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "expected_str",
+              "json_escape",
+              "leak_kind_str"
+            ],
+            "covered_after_rich": [
+              "expected_str",
+              "json_escape",
+              "leak_kind_str"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_md::4069",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "expected_str",
+              "md_escape"
+            ],
+            "covered_after_rich": [
+              "expected_str",
+              "md_escape"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::check_named_selftest::6675",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::collect_harness_blood_files::9255",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::parse_mem_range::1274",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "U64_MAX",
+              "parse_c_uint"
+            ],
+            "covered_after_rich": [
+              "parse_c_uint"
+            ],
+            "previously_missing_visible_in_rich": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::validate_common_ini::8112",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "strip_comment",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "strip_comment",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "parse_canon_u64"
+            ],
+            "covered_after_rich": [
+              "parse_canon_u64"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_program_status::8873",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": null,
+            "missing_before": [
+              "is_canon_decimal"
+            ],
+            "covered_after_rich": [
+              "is_canon_decimal"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locals::3118",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locate::1398",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "run"
+            ],
+            "covered_after_rich": [
+              "run"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/project.blood::suggest::4064",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "LIMIT",
+              "decide",
+              "locate",
+              "replace"
+            ],
+            "covered_after_rich": [
+              "LIMIT",
+              "decide",
+              "locate",
+              "replace"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "C": [
+          {
+            "task_id": "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::decode_yaml_dq::14367",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": null,
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::empty_verdict::604",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "missing_struct_field"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "is_word_byte"
+            ],
+            "covered_after_rich": [
+              "is_word_byte"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "D": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::emit_tls_init::1642",
+            "mode": "compile",
+            "final_rank": 0.0,
+            "final_status": "syntax_error",
+            "diagnostic_codes": [
+              "unbound_name",
+              "unbound_name",
+              "unbound_name",
+              "unbound_name",
+              "unclosed_delimiter",
+              "unbound_name",
+              "unbound_name",
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": true,
+            "phase2_bucket": null,
+            "missing_before": [
+              "format_hex_u64",
+              "parse_c_uint",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "format_hex_u64",
+              "parse_c_uint",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": true,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "is_ascii_ws"
+            ],
+            "covered_after_rich": [
+              "is_ascii_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "E": [
+          {
+            "task_id": "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "expected_str"
+            ],
+            "covered_after_rich": [
+              "expected_str"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::is_hex_toml_array::6517",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "E",
+            "missing_before": [
+              "is_hex",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "is_hex",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::decide::2140",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "E",
+            "missing_before": [
+              "LIMIT"
+            ],
+            "covered_after_rich": [
+              "LIMIT"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::test_evidence::875",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          }
+        ]
+      }
+    },
+    "arm_b_full": {
+      "total_failing": 28,
+      "counts": {
+        "A": 3,
+        "B": 17,
+        "C": 4,
+        "D": 1,
+        "E": 3
+      },
+      "percentages": {
+        "A": 10.7,
+        "B": 60.7,
+        "C": 14.3,
+        "D": 3.6,
+        "E": 10.7
+      },
+      "tasks": {
+        "A": [
+          {
+            "task_id": "tools/binsec::src/spec.blood::is_reserved_stub_assign::11164",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "is_ascii_hspace",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "is_ascii_hspace",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_main_body::8024",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "view_escapes",
+              "view_escapes"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "is_ascii_ws",
+              "is_word_byte"
+            ],
+            "covered_after_rich": [
+              "is_ascii_ws",
+              "is_word_byte"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::empty_verdict::604",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "moved_read_param"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "B": [
+          {
+            "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "env_command",
+              "format_hex_u64"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "format_hex_u64"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "parse_prefixed_hex_u64",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "parse_prefixed_hex_u64",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "is_lower_hex",
+              "parse_hex_u64",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "is_lower_hex",
+              "parse_hex_u64",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "env_command",
+              "require_exit_zero",
+              "run_capture",
+              "write_text_atomic"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "require_exit_zero",
+              "run_capture",
+              "write_text_atomic"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::query_binsec_version::6585",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "env_command",
+              "remove_if_exists_checked",
+              "require_exit_zero",
+              "run_capture",
+              "trim_ascii",
+              "write_text_atomic"
+            ],
+            "covered_after_rich": [
+              "env_command",
+              "remove_if_exists_checked",
+              "require_exit_zero",
+              "run_capture",
+              "trim_ascii",
+              "write_text_atomic"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_json::1864",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "expected_str",
+              "json_escape",
+              "leak_kind_str"
+            ],
+            "covered_after_rich": [
+              "expected_str",
+              "json_escape",
+              "leak_kind_str"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_md::4069",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "expected_str",
+              "md_escape"
+            ],
+            "covered_after_rich": [
+              "expected_str",
+              "md_escape"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::check_named_selftest::6675",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::validate_common_ini::8112",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "A",
+            "missing_before": [
+              "strip_comment",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "strip_comment",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "is_ascii_ws"
+            ],
+            "covered_after_rich": [
+              "is_ascii_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "is_word_byte"
+            ],
+            "covered_after_rich": [
+              "is_word_byte"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_program_status::8873",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": null,
+            "missing_before": [
+              "is_canon_decimal"
+            ],
+            "covered_after_rich": [
+              "is_canon_decimal"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locate::1398",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "run"
+            ],
+            "covered_after_rich": [
+              "run"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/project.blood::suggest::4064",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [
+              "LIMIT",
+              "decide",
+              "locate",
+              "replace"
+            ],
+            "covered_after_rich": [
+              "LIMIT",
+              "decide",
+              "locate",
+              "replace"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::test_evidence::875",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "B",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "C": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "format_hex_u64",
+              "is_lower_hex",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "format_hex_u64",
+              "is_lower_hex",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "invalid_operator"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "C",
+            "missing_before": [
+              "expected_str"
+            ],
+            "covered_after_rich": [
+              "expected_str"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::normalize_toml_path::3284",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": null,
+            "missing_before": [
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [
+              "parse_canon_u64"
+            ],
+            "covered_after_rich": [
+              "parse_canon_u64"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "D": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::emit_tls_init::1642",
+            "mode": "compile",
+            "final_rank": 0.0,
+            "final_status": "syntax_error",
+            "diagnostic_codes": [
+              "unbound_name",
+              "unbound_name",
+              "unbound_name",
+              "unbound_name",
+              "syntax_error",
+              "unbound_name",
+              "unbound_name",
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": true,
+            "phase2_bucket": null,
+            "missing_before": [
+              "format_hex_u64",
+              "parse_c_uint",
+              "split_ws"
+            ],
+            "covered_after_rich": [
+              "format_hex_u64",
+              "parse_c_uint",
+              "split_ws"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ],
+        "E": [
+          {
+            "task_id": "tools/binsec::src/verdict.blood::is_hex_toml_array::6517",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "E",
+            "missing_before": [
+              "is_hex",
+              "trim_ascii"
+            ],
+            "covered_after_rich": [
+              "is_hex",
+              "trim_ascii"
+            ],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locals::3118",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed",
+              "assertion_failed"
+            ],
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "D",
+            "missing_before": [],
+            "covered_after_rich": [],
+            "previously_missing_visible_in_rich": true
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::decide::2140",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false,
+            "phase2_bucket": "E",
+            "missing_before": [
+              "LIMIT"
+            ],
+            "covered_after_rich": [
+              "LIMIT"
+            ],
+            "previously_missing_visible_in_rich": true
+          }
+        ]
+      }
+    }
+  },
+  "examples": {
+    "helper_signature_fix_win": {
+      "kind": "helper_signature_fix_win",
+      "arm": "arm_b_full",
+      "task_id": "tools/binsec::src/elf_model.blood::has_elf_section::515",
+      "mode": "compile",
+      "phase2_old_rank": 0.25,
+      "rich_single_rank": 1.0,
+      "rich_repair_final_rank": 1.0,
+      "phase2_blame_ids": [
+        "unbound_name:src/elf_model.blood:19:23"
+      ],
+      "missing_before": [
+        "is_digit",
+        "split_ws",
+        "trim_ascii"
+      ],
+      "covered_after_rich": [
+        "is_digit",
+        "split_ws",
+        "trim_ascii"
+      ],
+      "rich_prompt_tokens": 2227,
+      "generated_tokens": 88,
+      "generated_text_head": "\n    let lines: Vec<str> = split_ws(shdrs)\n    for line in lines {\n        if !line.starts_with(\"[\") || !line.ends_with(want) { continue }\n        let s: str = line[1..line.len() - want.len()]\n        if s == \"\" || s.contains(\"[\") || s.contains(\"]\") { return false }\n        return true\n    }\n    false\n<|im_end|>"
+    },
+    "bloodoracle_retry_win": {
+      "kind": "bloodoracle_retry_win",
+      "arm": "arm_b_full",
+      "task_id": "tools/binsec::src/runner.blood::format_table_line::1072",
+      "mode": "compile",
+      "pass1_rank": 0.25,
+      "pass1_status": "check_error",
+      "pass1_blame_ids": [
+        "dot_call:src/runner.blood:69:27"
+      ],
+      "final_rank": 1.0,
+      "final_status": "verified",
+      "best_retry_index": 1,
+      "retry_cycle": [
+        {
+          "retry_index": 1,
+          "rank_before": 0.25,
+          "rank_candidate": 1.0,
+          "status_candidate": "verified",
+          "blame_ids_candidate": [],
+          "improved": true,
+          "regression": false,
+          "rollback_fired": false,
+          "duplicate_patch": false,
+          "generated_tokens": 142,
+          "hit_max_new_tokens": false,
+          "wall_s": 11.846659595000006,
+          "seed": 20261399
+        }
+      ],
+      "final_generated_tokens": 142,
+      "final_generated_text_head": "\n    let s: str = \"\"\n    if res.len() > 0u64 { s.push(res) }\n    s.push(\" | \")\n    s.push(target)\n    s.push(\" | \")\n    s.push(expect)\n    s.push(\" | \")\n    s.push(verdict)\n    s.push(\" | \")\n    s.push(time_s)\n    s.push(\" | \")\n    s.push(insns)\n    s.push(\" | \")\n    s.push(cf)\n    s.push(\" | \")\n    s.push(mem)\n    s.push(\" | \")\n    s.push(div)\n    s.push(\" | \")\n    s.push(se)\n    s.push(\" | \")\n    s.push(note)\n    s\n<|im_end|>"
+    },
+    "stubborn_failure": {
+      "kind": "stubborn_failure",
+      "arm": "arm_b_full",
+      "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+      "mode": "compile",
+      "pass1_rank": 0.25,
+      "final_rank": 0.25,
+      "final_status": "check_error",
+      "final_blame_ids": [
+        "unbound_name:src/build.blood:14:5"
+      ],
+      "diagnostics": [
+        {
+          "stage": "load",
+          "code": "unbound_name",
+          "file": "src/build.blood",
+          "line": 14,
+          "col": 5,
+          "message": "std.path.is_absolute is not bound; did you mean std.path.OsPath.is_absolute? (src/build.blood) at src/build.blood:14:5",
+          "hint": "",
+          "raw": "[load] rejected unbound_name: std.path.is_absolute is not bound; did you mean std.path.OsPath.is_absolute? (src/build.blood) at src/build.blood:14:5\n  --> src/build.blood:14:5\n   |\n14 | if !std.path.is_absolute(dst) || !dst.ends_with(\"/\") {"
+        }
+      ],
+      "failures": [],
+      "retries_attempted": 2,
+      "best_retry_index": 0,
+      "rollbacks_fired": 0,
+      "duplicate_patches": 0,
+      "final_hit_max_new_tokens": false,
+      "phase2_bucket": "B",
+      "missing_before": [],
+      "covered_after_rich": []
+    }
+  },
+  "phase3b_recommendation": {
+    "best_arm": "arm_b_full",
+    "best_final_full_pass_count": 12,
+    "threshold_50pct_passes": 20,
+    "broke_50pct": false,
+    "text": "DO NOT unlock sealed test.jsonl yet: best arm `arm_b_full` reaches 12/40 (30.0%) full pass, 8 passes short of 50%. Recommend a short SFT refresh on the richer prompt-context format (train-time helper-signature context) and/or an on-policy `Repairer` cartridge trained on the remaining failures (buckets: arm_b A=3, B=17, C=4, D=1, E=3); keep zero-training repair loop for cheap residual fixes."
+  },
+  "quota": {
+    "before_used_hours": 16.82,
+    "before_remaining_hours": 13.18,
+    "after_used_hours": 17.82,
+    "after_remaining_hours": 12.18,
+    "kernel_wall_hours": 0.9967086643144445,
+    "modal_spend_usd": 0.0,
+    "delta_used_hours": 1.0
+  }
+}

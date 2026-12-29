@@ -1,0 +1,64 @@
+{
+  "caps": {
+    "max_extra_tokens": 1500,
+    "max_prompt_tokens": 3200
+  },
+  "dev_jsonl_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "helper_selection": {
+    "selected_decls_max": 110,
+    "selected_decls_mean": 78.74,
+    "selected_decls_p50": 91.0,
+    "selected_decls_p90": 110.0,
+    "sibling_files_distinct": 26
+  },
+  "mode_counts": {
+    "compile": 87,
+    "test": 15
+  },
+  "n": 102,
+  "package_count": 7,
+  "package_counts": {
+    "bench/zoekt/blood": 12,
+    "pkg/color": 7,
+    "pkg/core": 5,
+    "pkg/noise": 11,
+    "pkg/ui/handoff": 4,
+    "site/universe": 4,
+    "tools/blood-swift": 59
+  },
+  "prompt_tokens": {
+    "base_max": 1790,
+    "base_mean": 1470.65,
+    "base_p50": 1682.0,
+    "base_p90": 1741.9,
+    "extra_max": 1464,
+    "extra_mean": 1274.86,
+    "extra_p50": 1432.5,
+    "extra_p90": 1443.0,
+    "rich_max": 3169,
+    "rich_mean": 2745.51,
+    "rich_p50": 3117.0,
+    "rich_p90": 3153.9
+  },
+  "schema": "onb.blood_final_test.context_audit.v1",
+  "selector": "phase3a.build_rich_task_row (frozen, unchanged)",
+  "selector_reads_gold_body": false,
+  "std_symbol_index": {
+    "cache_hit": true,
+    "cache_sha256": "02d1f39d7f812b7069aa115832ae1bb223244d74185f227550f77ffd556ca206",
+    "entry_count": 7674,
+    "include_test_files": false,
+    "path": "/home/vm/.cache/exp010_blood/symbol_index/std_v0.0.25.json"
+  },
+  "test_jsonl_sha256": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "test_rich_ctx_rows_contain_gold_fields": false,
+  "test_rich_ctx_sha256": "4f1f2399ff42285097b991c521b32f1f8c372b6a2ef3524b5c53e72dc06b3c63",
+  "zero_leak_proof": {
+    "selector_stub_gold_invariance_all_pass": true,
+    "selector_stub_gold_invariance_pass": 102,
+    "selector_stub_gold_invariance_tasks_checked": 102,
+    "target_body_leak_count": 0,
+    "target_body_leak_tasks": 0,
+    "zero_target_body_leaks": true
+  }
+}

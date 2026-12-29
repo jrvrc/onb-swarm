@@ -1,0 +1,34 @@
+{
+  "cpt": {
+    "includes_eos": true,
+    "items": 1548,
+    "max_seq_len": 2048,
+    "token_len_max": 2048,
+    "token_len_min": 30,
+    "token_len_p50": 1727.0,
+    "token_len_p90": 2012.3,
+    "token_len_p99": 2046.0,
+    "total_tokens_per_epoch": 2398444,
+    "truncated_to_max_seq_len": 3
+  },
+  "schema": "onb.blood_phase2.token_counts.v1",
+  "sft": {
+    "includes_eos": true,
+    "items": 5567,
+    "max_seq_len": 3328,
+    "prompt_tokens": 11416735,
+    "skipped_overlong": 0,
+    "skipped_unverified": 261,
+    "target_tokens": 2224566,
+    "token_len_max": 3101,
+    "token_len_min": 348,
+    "token_len_p50": 2590.0,
+    "token_len_p90": 2981.0,
+    "token_len_p95": 3074.0,
+    "token_len_p99": 3097.0,
+    "total_tokens": 13641301
+  },
+  "sft_probe_seq_len": 3101,
+  "sft_probe_task_id": "apps/bjq::fast/doc.blood::fast_keys_at::22524",
+  "tokenizer": "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+}

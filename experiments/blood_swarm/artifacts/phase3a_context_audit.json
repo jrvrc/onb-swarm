@@ -1,0 +1,994 @@
+{
+  "schema": "onb.blood_phase3a.context_audit.v1",
+  "blood_repo_commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+  "dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "test_sha256_whole_file_check_only": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "test_jsonl_parsed_loaded_trained_evaluated": false,
+  "n": 40,
+  "selector_reads_gold_body": false,
+  "dev_rich_rows_contain_gold_fields": false,
+  "caps": {
+    "max_extra_tokens": 1500,
+    "max_prompt_tokens": 3200
+  },
+  "prompt_tokens": {
+    "base_p50": 988.5,
+    "base_p90": 1560.1000000000001,
+    "base_max": 1634,
+    "rich_p50": 2358.0,
+    "rich_p90": 2993.2000000000003,
+    "rich_max": 3071,
+    "extra_p50": 1433.0,
+    "extra_p90": 1438.0,
+    "extra_max": 1438
+  },
+  "post_hoc_helper_coverage": {
+    "tasks_with_missing_gold_helpers_before": 28,
+    "tasks_with_any_previously_missing_helper_now_visible": 28,
+    "tasks_with_all_previously_missing_helpers_now_visible": 27,
+    "tasks_still_missing_a_previously_missing_helper": 1,
+    "missing_helper_symbols_before": 60,
+    "missing_helper_symbols_now_visible": 59,
+    "symbol_coverage_fraction": 0.9833,
+    "task_any_coverage_fraction": 1.0,
+    "task_full_coverage_fraction": 0.9643
+  },
+  "target_body_leak_audit": {
+    "tasks_with_leak": 0,
+    "leaks": []
+  },
+  "sibling_file_inclusion_task_counts": {
+    "src/text_util.blood": 34,
+    "src/spec.blood": 29,
+    "src/runner.blood": 5,
+    "src/project.blood": 5,
+    "src/main.blood": 5,
+    "src/verdict.blood": 4,
+    "src/locals.blood": 4
+  },
+  "per_task": [
+    {
+      "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+      "package": "tools/binsec",
+      "file": "src/build.blood",
+      "target_name": "copy_tree_clean",
+      "mode": "compile",
+      "base_prompt_tokens": 378,
+      "rich_prompt_tokens": 1811,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 121,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+      "package": "tools/binsec",
+      "file": "src/build.blood",
+      "target_name": "resolve_blood_binary",
+      "mode": "compile",
+      "base_prompt_tokens": 379,
+      "rich_prompt_tokens": 1812,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 121,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "disassemble_leak_pc",
+      "mode": "compile",
+      "base_prompt_tokens": 789,
+      "rich_prompt_tokens": 2227,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "env_command",
+        "format_hex_u64"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "env_command",
+        "format_hex_u64"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::emit_tls_init::1642",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "emit_tls_init",
+      "mode": "compile",
+      "base_prompt_tokens": 787,
+      "rich_prompt_tokens": 2225,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "format_hex_u64",
+        "parse_c_uint",
+        "split_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "format_hex_u64",
+        "parse_c_uint",
+        "split_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "extract_leak_pcs",
+      "mode": "test",
+      "base_prompt_tokens": 1375,
+      "rich_prompt_tokens": 2813,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "parse_prefixed_hex_u64",
+        "split_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "parse_prefixed_hex_u64",
+        "split_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "find_enclosing_symbol",
+      "mode": "compile",
+      "base_prompt_tokens": 788,
+      "rich_prompt_tokens": 2226,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "is_lower_hex",
+        "parse_hex_u64",
+        "split_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_lower_hex",
+        "parse_hex_u64",
+        "split_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "format_objdump_window",
+      "mode": "test",
+      "base_prompt_tokens": 1375,
+      "rich_prompt_tokens": 2813,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "format_hex_u64",
+        "is_lower_hex",
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "format_hex_u64",
+        "is_lower_hex",
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "generate_env_ini",
+      "mode": "compile",
+      "base_prompt_tokens": 787,
+      "rich_prompt_tokens": 2225,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "env_command",
+        "require_exit_zero",
+        "run_capture",
+        "write_text_atomic"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "env_command",
+        "require_exit_zero",
+        "run_capture",
+        "write_text_atomic"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::has_elf_section::515",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "has_elf_section",
+      "mode": "compile",
+      "base_prompt_tokens": 789,
+      "rich_prompt_tokens": 2227,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "is_digit",
+        "split_ws",
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_digit",
+        "split_ws",
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+      "package": "tools/binsec",
+      "file": "src/elf_model.blood",
+      "target_name": "push_memmove_stub",
+      "mode": "compile",
+      "base_prompt_tokens": 788,
+      "rich_prompt_tokens": 2226,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/runner.blood::format_table_line::1072",
+      "package": "tools/binsec",
+      "file": "src/runner.blood",
+      "target_name": "format_table_line",
+      "mode": "compile",
+      "base_prompt_tokens": 1016,
+      "rich_prompt_tokens": 2450,
+      "helper_section_tokens": 1434,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 111,
+      "missing_gold_decls_before": [
+        "pad_left",
+        "pad_right"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "pad_left",
+        "pad_right"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/runner.blood::query_binsec_version::6585",
+      "package": "tools/binsec",
+      "file": "src/runner.blood",
+      "target_name": "query_binsec_version",
+      "mode": "compile",
+      "base_prompt_tokens": 1016,
+      "rich_prompt_tokens": 2450,
+      "helper_section_tokens": 1434,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 111,
+      "missing_gold_decls_before": [
+        "env_command",
+        "remove_if_exists_checked",
+        "require_exit_zero",
+        "run_capture",
+        "trim_ascii",
+        "write_text_atomic"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "env_command",
+        "remove_if_exists_checked",
+        "require_exit_zero",
+        "run_capture",
+        "trim_ascii",
+        "write_text_atomic"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/runner.blood::render_summary_json::1864",
+      "package": "tools/binsec",
+      "file": "src/runner.blood",
+      "target_name": "render_summary_json",
+      "mode": "test",
+      "base_prompt_tokens": 1633,
+      "rich_prompt_tokens": 3067,
+      "helper_section_tokens": 1434,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "expected_str",
+        "json_escape",
+        "leak_kind_str"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "expected_str",
+        "json_escape",
+        "leak_kind_str"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/runner.blood::render_summary_md::4069",
+      "package": "tools/binsec",
+      "file": "src/runner.blood",
+      "target_name": "render_summary_md",
+      "mode": "test",
+      "base_prompt_tokens": 1633,
+      "rich_prompt_tokens": 3067,
+      "helper_section_tokens": 1434,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "expected_str",
+        "md_escape"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "expected_str",
+        "md_escape"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+      "package": "tools/binsec",
+      "file": "src/runner.blood",
+      "target_name": "verify_summary_invariants",
+      "mode": "test",
+      "base_prompt_tokens": 1633,
+      "rich_prompt_tokens": 3067,
+      "helper_section_tokens": 1434,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "expected_str"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "expected_str"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec.blood::check_named_selftest::6675",
+      "package": "tools/binsec",
+      "file": "src/spec.blood",
+      "target_name": "check_named_selftest",
+      "mode": "compile",
+      "base_prompt_tokens": 1490,
+      "rich_prompt_tokens": 2918,
+      "helper_section_tokens": 1428,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/runner.blood"
+      ],
+      "skipped_by_cap_decls": 92,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec.blood::collect_harness_blood_files::9255",
+      "package": "tools/binsec",
+      "file": "src/spec.blood",
+      "target_name": "collect_harness_blood_files",
+      "mode": "compile",
+      "base_prompt_tokens": 1492,
+      "rich_prompt_tokens": 2920,
+      "helper_section_tokens": 1428,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/runner.blood"
+      ],
+      "skipped_by_cap_decls": 92,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec.blood::is_reserved_stub_assign::11164",
+      "package": "tools/binsec",
+      "file": "src/spec.blood",
+      "target_name": "is_reserved_stub_assign",
+      "mode": "compile",
+      "base_prompt_tokens": 1491,
+      "rich_prompt_tokens": 2919,
+      "helper_section_tokens": 1428,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/runner.blood"
+      ],
+      "skipped_by_cap_decls": 92,
+      "missing_gold_decls_before": [
+        "is_ascii_hspace",
+        "split_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_ascii_hspace",
+        "split_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec.blood::parse_mem_range::1274",
+      "package": "tools/binsec",
+      "file": "src/spec.blood",
+      "target_name": "parse_mem_range",
+      "mode": "compile",
+      "base_prompt_tokens": 1489,
+      "rich_prompt_tokens": 2917,
+      "helper_section_tokens": 1428,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/runner.blood"
+      ],
+      "skipped_by_cap_decls": 92,
+      "missing_gold_decls_before": [
+        "U64_MAX",
+        "parse_c_uint"
+      ],
+      "missing_gold_decls_after": [
+        "U64_MAX"
+      ],
+      "covered_gold_decls": [
+        "parse_c_uint"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec.blood::validate_common_ini::8112",
+      "package": "tools/binsec",
+      "file": "src/spec.blood",
+      "target_name": "validate_common_ini",
+      "mode": "compile",
+      "base_prompt_tokens": 1489,
+      "rich_prompt_tokens": 2917,
+      "helper_section_tokens": 1428,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/runner.blood"
+      ],
+      "skipped_by_cap_decls": 92,
+      "missing_gold_decls_before": [
+        "strip_comment",
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "strip_comment",
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::decode_yaml_dq::14367",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "decode_yaml_dq",
+      "mode": "compile",
+      "base_prompt_tokens": 1007,
+      "rich_prompt_tokens": 2445,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::decode_yaml_sq::15756",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "decode_yaml_sq",
+      "mode": "compile",
+      "base_prompt_tokens": 1006,
+      "rich_prompt_tokens": 2444,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::extract_main_body::8024",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "extract_main_body",
+      "mode": "test",
+      "base_prompt_tokens": 1634,
+      "rich_prompt_tokens": 3071,
+      "helper_section_tokens": 1437,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 110,
+      "missing_gold_decls_before": [
+        "is_ascii_ws",
+        "is_word_byte"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_ascii_ws",
+        "is_word_byte"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "extract_yaml_block_kv",
+      "mode": "compile",
+      "base_prompt_tokens": 1007,
+      "rich_prompt_tokens": 2445,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "is_ascii_ws",
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_ascii_ws",
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::opens_block_scalar::13867",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "opens_block_scalar",
+      "mode": "compile",
+      "base_prompt_tokens": 1007,
+      "rich_prompt_tokens": 2445,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "is_ascii_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_ascii_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+      "package": "tools/binsec",
+      "file": "src/spec_scan.blood",
+      "target_name": "sanitize_yaml_line",
+      "mode": "compile",
+      "base_prompt_tokens": 1006,
+      "rich_prompt_tokens": 2444,
+      "helper_section_tokens": 1438,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 112,
+      "missing_gold_decls_before": [
+        "is_ascii_ws"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_ascii_ws"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::empty_verdict::604",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "empty_verdict",
+      "mode": "compile",
+      "base_prompt_tokens": 924,
+      "rich_prompt_tokens": 2357,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::find_eq_outside_quotes::1913",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "find_eq_outside_quotes",
+      "mode": "compile",
+      "base_prompt_tokens": 925,
+      "rich_prompt_tokens": 2358,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::is_hex_toml_array::6517",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "is_hex_toml_array",
+      "mode": "test",
+      "base_prompt_tokens": 1552,
+      "rich_prompt_tokens": 2985,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [
+        "is_hex",
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_hex",
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::normalize_toml_path::3284",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "normalize_toml_path",
+      "mode": "compile",
+      "base_prompt_tokens": 925,
+      "rich_prompt_tokens": 2358,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [
+        "trim_ascii"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "trim_ascii"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "normalize_toml_segment",
+      "mode": "compile",
+      "base_prompt_tokens": 925,
+      "rich_prompt_tokens": 2358,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [
+        "is_word_byte"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_word_byte"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "parse_check_triple",
+      "mode": "compile",
+      "base_prompt_tokens": 925,
+      "rich_prompt_tokens": 2358,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [
+        "parse_canon_u64"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "parse_canon_u64"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::parse_program_status::8873",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "parse_program_status",
+      "mode": "compile",
+      "base_prompt_tokens": 923,
+      "rich_prompt_tokens": 2356,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [
+        "is_canon_decimal"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "is_canon_decimal"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/binsec::src/verdict.blood::strip_toml_comment::1156",
+      "package": "tools/binsec",
+      "file": "src/verdict.blood",
+      "target_name": "strip_toml_comment",
+      "mode": "compile",
+      "base_prompt_tokens": 925,
+      "rich_prompt_tokens": 2358,
+      "helper_section_tokens": 1433,
+      "sibling_files_included": [
+        "src/text_util.blood",
+        "src/spec.blood"
+      ],
+      "skipped_by_cap_decls": 103,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/locals.blood::locals::3118",
+      "package": "tools/blood-suggest",
+      "file": "src/locals.blood",
+      "target_name": "locals",
+      "mode": "test",
+      "base_prompt_tokens": 971,
+      "rich_prompt_tokens": 1651,
+      "helper_section_tokens": 680,
+      "sibling_files_included": [
+        "src/verdict.blood",
+        "src/project.blood",
+        "src/main.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/locals.blood::locate::1398",
+      "package": "tools/blood-suggest",
+      "file": "src/locals.blood",
+      "target_name": "locate",
+      "mode": "test",
+      "base_prompt_tokens": 1389,
+      "rich_prompt_tokens": 2069,
+      "helper_section_tokens": 680,
+      "sibling_files_included": [
+        "src/verdict.blood",
+        "src/project.blood",
+        "src/main.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [
+        "run"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "run"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/main.blood::render::507",
+      "package": "tools/blood-suggest",
+      "file": "src/main.blood",
+      "target_name": "render",
+      "mode": "compile",
+      "base_prompt_tokens": 280,
+      "rich_prompt_tokens": 1035,
+      "helper_section_tokens": 755,
+      "sibling_files_included": [
+        "src/locals.blood",
+        "src/verdict.blood",
+        "src/project.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [
+        "LIMIT",
+        "locals"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "LIMIT",
+        "locals"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/project.blood::suggest::4064",
+      "package": "tools/blood-suggest",
+      "file": "src/project.blood",
+      "target_name": "suggest",
+      "mode": "compile",
+      "base_prompt_tokens": 669,
+      "rich_prompt_tokens": 1173,
+      "helper_section_tokens": 504,
+      "sibling_files_included": [
+        "src/locals.blood",
+        "src/verdict.blood",
+        "src/main.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [
+        "LIMIT",
+        "decide",
+        "locate",
+        "replace"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "LIMIT",
+        "decide",
+        "locate",
+        "replace"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/verdict.blood::decide::2140",
+      "package": "tools/blood-suggest",
+      "file": "src/verdict.blood",
+      "target_name": "decide",
+      "mode": "test",
+      "base_prompt_tokens": 573,
+      "rich_prompt_tokens": 1270,
+      "helper_section_tokens": 697,
+      "sibling_files_included": [
+        "src/locals.blood",
+        "src/project.blood",
+        "src/main.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [
+        "LIMIT"
+      ],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [
+        "LIMIT"
+      ],
+      "target_body_leaks": []
+    },
+    {
+      "task_id": "tools/blood-suggest::src/verdict.blood::test_evidence::875",
+      "package": "tools/blood-suggest",
+      "file": "src/verdict.blood",
+      "target_name": "test_evidence",
+      "mode": "test",
+      "base_prompt_tokens": 655,
+      "rich_prompt_tokens": 1352,
+      "helper_section_tokens": 697,
+      "sibling_files_included": [
+        "src/locals.blood",
+        "src/project.blood",
+        "src/main.blood"
+      ],
+      "skipped_by_cap_decls": 0,
+      "missing_gold_decls_before": [],
+      "missing_gold_decls_after": [],
+      "covered_gold_decls": [],
+      "target_body_leaks": []
+    }
+  ]
+}

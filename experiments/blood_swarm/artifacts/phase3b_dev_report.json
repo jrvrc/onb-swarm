@@ -1,0 +1,3277 @@
+{
+  "schema": "onb.blood_phase3b.dev_report.v1",
+  "commit": "f15f38a5497d8190b5032237362b74d8b3a998f8",
+  "source_commit": "f15f38a5497d8190b5032237362b74d8b3a998f8",
+  "kernel_slug": "jrvrc123/onb-swarm-exp010-phase3b",
+  "blood_repo_commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+  "blood_tarball_sha256": "0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84",
+  "blood_bin_sha256": "1b4f8035447afe307ce1c48239579948ddab8b0014e09f44661e7eafd63192de",
+  "dataset_slug": "jrvrc123/onb-exp010-blood-phase3b-ctx",
+  "run_status": "COMPLETED",
+  "run_wall_clock_s": 17758.263739415,
+  "dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "test_sha256_whole_file_check_only": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "test_jsonl_parsed_loaded_trained_evaluated": false,
+  "modal_spend_usd": 0.0,
+  "n": 40,
+  "gold_sanity_rank1_count": 40,
+  "local_vs_kernel_rescore_mismatches": 0,
+  "data_audit": {
+    "zero_leakage_pass": true,
+    "rich_rows": 1500,
+    "std_tokens_per_epoch": 1120795,
+    "rich_sft_total_tokens": 5105404,
+    "selector_reads_gold_body": false,
+    "selector_invariance_pass": true
+  },
+  "gate0": {
+    "log_path": "/kaggle/working/exp010_phase3b/logs/gate0.log",
+    "result": {
+      "amp_stats": {
+        "final_scale": 128.0,
+        "floor_hits": 0,
+        "init_scale": 128.0,
+        "max_scale_seen": 128.0,
+        "min_scale_floor": 1.0,
+        "min_scale_seen": 128.0,
+        "nan_inf_hits": 0,
+        "nonfinite_grad_hits": 0,
+        "nonfinite_loss_hits": 0,
+        "nonfinite_streak": 0,
+        "steps_skipped": 0
+      },
+      "arm": "arm_a_fork_p3b",
+      "autocast_dtype": "float16",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "checks": {
+        "amp_zero_floor_hits": true,
+        "amp_zero_nan_inf": true,
+        "dtype_float16": true,
+        "idle_drift_zero": true,
+        "loss_all_finite": true,
+        "scope_exact": true,
+        "sft_probe_ok": true,
+        "vram_below_13_5gb": true,
+        "warm_start_verified": true
+      },
+      "commit_sha": "f15f38a5497d8190b5032237362b74d8b3a998f8",
+      "cuda_available": true,
+      "data_dir": "/tmp/exp010_phase3b_dataset_recon",
+      "data_meta": {
+        "items": 824,
+        "max_seq_len": 2048,
+        "rows": 824,
+        "skipped_empty": 0,
+        "tokenizer_eos_id": 151645,
+        "total_tokens_per_epoch": 1120795,
+        "truncated_to_max_seq_len": 0
+      },
+      "device": "cuda:0",
+      "device_name": "Tesla T4",
+      "dtypes": {
+        "adapter_dtypes": [
+          "float32"
+        ],
+        "all_parameter_dtypes": [
+          "float16",
+          "float32"
+        ],
+        "base_dtypes": [
+          "float16"
+        ]
+      },
+      "failure_reasons": [],
+      "first_window_avg_loss": 1.040093633159995,
+      "idle_drift": 0.0,
+      "idle_drift_after": 0.0,
+      "last_window_avg_loss": 1.0902078472077847,
+      "lora": {
+        "lora_alpha": 128,
+        "lora_dropout": 0.05,
+        "lora_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "lora_rank": 64,
+        "lora_target_suffixes": [
+          "self_attn.q_proj",
+          "self_attn.k_proj",
+          "self_attn.v_proj",
+          "self_attn.o_proj",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "mlp.down_proj"
+        ],
+        "target_module_count": 98,
+        "warm_start_from": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_a_fork/stage_b_sft",
+        "warm_start_source_arm": "arm_a_fork"
+      },
+      "loss_all_finite": true,
+      "loss_decreased": false,
+      "min_loss": 0.7898226901888847,
+      "mode": "gate0",
+      "peak_vram_gb": 11.318390846252441,
+      "peak_vram_reserved_gb": 11.638671875,
+      "schema": "onb.blood_phase3b.v1",
+      "scope": {
+        "allowed_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "frozen_prefix_wrapped_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "lora_module_count": 882,
+        "lora_module_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "non_lora_trainable_count": 0,
+        "non_lora_trainable_sample": [],
+        "out_of_scope_module_count": 0,
+        "out_of_scope_modules": [],
+        "out_of_scope_names_sample": [],
+        "out_of_scope_params": 0,
+        "scope_ok": true,
+        "trainable_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "trainable_params": 36929536
+      },
+      "scope_after": {
+        "allowed_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "lora_module_count": 882,
+        "lora_module_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "non_lora_trainable_count": 0,
+        "non_lora_trainable_sample": [],
+        "out_of_scope_module_count": 0,
+        "out_of_scope_modules": [],
+        "out_of_scope_names_sample": [],
+        "out_of_scope_params": 0,
+        "scope_ok": true,
+        "trainable_layers": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "trainable_params": 36929536
+      },
+      "sft_probe": {
+        "grads_finite": true,
+        "loss": 0.19811126589775085,
+        "loss_finite": true,
+        "mask_ok": true,
+        "ok": true,
+        "peak_vram_gb": 11.318390846252441,
+        "peak_vram_reserved_gb": 11.638671875,
+        "prompt_masked_labels": 3180,
+        "prompt_tokens": 3180,
+        "sample_id": "pkg/lua::stdlib.blood::call_bit::43574#0",
+        "seq_len": 4088,
+        "target_labels": 908,
+        "target_tokens": 908,
+        "task_id": "pkg/lua::stdlib.blood::call_bit::43574"
+      },
+      "sft_probe_ok": true,
+      "source_adapter_dir": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_a_fork/stage_b_sft",
+      "source_arm": "arm_a_fork",
+      "stage_result": {
+        "first_loss": 1.3188875913619995,
+        "last_loss": 2.0158839225769043,
+        "losses": [
+          1.01146986708045,
+          0.9975106790661812,
+          0.9010586589574814,
+          1.029728151857853,
+          1.2607008088380098,
+          0.9248415306210518,
+          0.8199103251099586,
+          1.0008274987339973,
+          1.0406415462493896,
+          1.3477043509483337,
+          0.8250035867094994,
+          1.2182452976703644,
+          1.0618406310677528,
+          0.9482990726828575,
+          1.0073595941066742,
+          0.9693841561675072,
+          0.8128890879452229,
+          1.1431084275245667,
+          0.8622875958681107,
+          0.9141034409403801,
+          0.9906876757740974,
+          0.7898226901888847,
+          0.8256657235324383,
+          0.9908613301813602,
+          0.9340684451162815,
+          0.8171014562249184,
+          0.9286614060401917,
+          0.9640936702489853,
+          1.1354791335761547,
+          0.8778637051582336,
+          0.9548636265099049,
+          0.9972065463662148,
+          1.0990449115633965,
+          0.924588680267334,
+          0.8825827240943909,
+          1.4178475961089134,
+          0.8420708738267422,
+          1.029411457479,
+          1.1674802415072918,
+          0.9942290671169758
+        ],
+        "microsteps": 320,
+        "peak_vram_gb": 7.297393798828125,
+        "status": "completed",
+        "steps_completed": 40,
+        "tokens_processed": 440531,
+        "train_wall_s": 459.0391808929999,
+        "wall_clock_stopped": false,
+        "wall_s": 459.0391808929999
+      },
+      "started_at": "2026-12-28T22:31:11Z",
+      "status": "ok",
+      "steps_requested": 40,
+      "tokens_per_sec": 959.6806075311595,
+      "tokens_processed": 440531,
+      "torch_version": "2.11.0+cu130",
+      "train_wall_s": 459.0391808929999,
+      "trainable_params": 36929536,
+      "wall_clock_s": 507.97074911500005,
+      "warm_start": {
+        "adapter_path": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_a_fork/stage_b_sft/adapter_model.safetensors",
+        "adapter_sha256": "3f0fdb48dd6f67af0af56038a9da62af697257e11f45e54dac7a1839354570b0",
+        "loaded_lora_tensor_count": 196,
+        "max_abs_diff": 0.0,
+        "missing_key_count": 0,
+        "missing_keys": [],
+        "source_tensor_count": 196,
+        "verified": true
+      }
+    },
+    "returncode": 0,
+    "timed_out": false
+  },
+  "calibration_b": {
+    "log_path": "/kaggle/working/exp010_phase3b/logs/calibration_b.log",
+    "result": {
+      "amp_stats": {
+        "final_scale": 128.0,
+        "floor_hits": 0,
+        "init_scale": 128.0,
+        "max_scale_seen": 128.0,
+        "min_scale_floor": 1.0,
+        "min_scale_seen": 128.0,
+        "nan_inf_hits": 0,
+        "nonfinite_grad_hits": 0,
+        "nonfinite_loss_hits": 0,
+        "nonfinite_streak": 0,
+        "steps_skipped": 0
+      },
+      "arm": "arm_b_full_p3b",
+      "autocast_dtype": "float16",
+      "base_model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "checks": {
+        "amp_zero_floor_hits": true,
+        "amp_zero_nan_inf": true,
+        "dtype_float16": true,
+        "idle_drift_zero": true,
+        "loss_all_finite": true,
+        "scope_exact": true,
+        "vram_below_13_5gb": true,
+        "warm_start_verified": true
+      },
+      "commit_sha": "f15f38a5497d8190b5032237362b74d8b3a998f8",
+      "cuda_available": true,
+      "data_dir": "/tmp/exp010_phase3b_dataset_recon",
+      "data_meta": {
+        "items": 824,
+        "max_seq_len": 2048,
+        "rows": 824,
+        "skipped_empty": 0,
+        "tokenizer_eos_id": 151645,
+        "total_tokens_per_epoch": 1120795,
+        "truncated_to_max_seq_len": 0
+      },
+      "device": "cuda:0",
+      "device_name": "Tesla T4",
+      "dtypes": {
+        "adapter_dtypes": [
+          "float32"
+        ],
+        "all_parameter_dtypes": [
+          "float16",
+          "float32"
+        ],
+        "base_dtypes": [
+          "float16"
+        ]
+      },
+      "failure_reasons": [],
+      "first_window_avg_loss": 0.9452547319233418,
+      "idle_drift": 0.0,
+      "idle_drift_after": 0.0,
+      "last_window_avg_loss": 0.9317679442465305,
+      "lora": {
+        "lora_alpha": 128,
+        "lora_dropout": 0.05,
+        "lora_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "lora_rank": 64,
+        "lora_target_suffixes": [
+          "self_attn.q_proj",
+          "self_attn.k_proj",
+          "self_attn.v_proj",
+          "self_attn.o_proj",
+          "mlp.gate_proj",
+          "mlp.up_proj",
+          "mlp.down_proj"
+        ],
+        "target_module_count": 196,
+        "warm_start_from": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_b_full/stage_b_sft",
+        "warm_start_source_arm": "arm_b_full"
+      },
+      "loss_all_finite": true,
+      "loss_decreased": true,
+      "min_loss": 0.7628297284245491,
+      "mode": "calibrate",
+      "peak_vram_gb": 7.907291412353516,
+      "peak_vram_reserved_gb": 9.083984375,
+      "schema": "onb.blood_phase3b.v1",
+      "scope": {
+        "allowed_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "frozen_prefix_wrapped_layers": [],
+        "lora_module_count": 1764,
+        "lora_module_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "non_lora_trainable_count": 0,
+        "non_lora_trainable_sample": [],
+        "out_of_scope_module_count": 0,
+        "out_of_scope_modules": [],
+        "out_of_scope_names_sample": [],
+        "out_of_scope_params": 0,
+        "scope_ok": true,
+        "trainable_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "trainable_params": 73859072
+      },
+      "scope_after": {
+        "allowed_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "lora_module_count": 1764,
+        "lora_module_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "non_lora_trainable_count": 0,
+        "non_lora_trainable_sample": [],
+        "out_of_scope_module_count": 0,
+        "out_of_scope_modules": [],
+        "out_of_scope_names_sample": [],
+        "out_of_scope_params": 0,
+        "scope_ok": true,
+        "trainable_layers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "trainable_params": 73859072
+      },
+      "sft_probe": null,
+      "sft_probe_ok": true,
+      "source_adapter_dir": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_b_full/stage_b_sft",
+      "source_arm": "arm_b_full",
+      "stage_result": {
+        "first_loss": 1.2662428617477417,
+        "last_loss": 1.102896809577942,
+        "losses": [
+          0.9452547319233418,
+          0.9437868781387806,
+          0.8489525839686394,
+          0.9653259478509426,
+          1.1703825388103724,
+          0.8407057747244835,
+          0.7628297284245491,
+          0.9317679442465305
+        ],
+        "microsteps": 64,
+        "peak_vram_gb": 7.907291412353516,
+        "status": "completed",
+        "steps_completed": 8,
+        "tokens_processed": 83216,
+        "train_wall_s": 123.38344296399998,
+        "wall_clock_stopped": false,
+        "wall_s": 123.38344296399998
+      },
+      "started_at": "2026-12-28T22:31:11Z",
+      "status": "ok",
+      "steps_requested": 8,
+      "tokens_per_sec": 674.4502990103804,
+      "tokens_processed": 83216,
+      "torch_version": "2.11.0+cu130",
+      "train_wall_s": 123.38344296399998,
+      "trainable_params": 73859072,
+      "wall_clock_s": 166.06931346200003,
+      "warm_start": {
+        "adapter_path": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_b_full/stage_b_sft/adapter_model.safetensors",
+        "adapter_sha256": "99e84ac4d18781a6016ef9e33258f8016c1508a3a9332c5bd57a61ee91d488a4",
+        "loaded_lora_tensor_count": 392,
+        "max_abs_diff": 0.0,
+        "missing_key_count": 0,
+        "missing_keys": [],
+        "source_tensor_count": 392,
+        "verified": true
+      }
+    },
+    "returncode": 0,
+    "timed_out": false
+  },
+  "gate_decision": {
+    "projection_all_rows": {
+      "max_projected_total_hours": 4.7809,
+      "per_arm": {
+        "arm_a_fork_p3b": {
+          "eval_reserve_hours": 1.35,
+          "projected_total_hours": 3.8104,
+          "rich_sft_hours": 1.9703,
+          "std_refresh_hours": 0.3244,
+          "tokens_per_sec": 959.6806075311595
+        },
+        "arm_b_full_p3b": {
+          "eval_reserve_hours": 1.35,
+          "projected_total_hours": 4.7809,
+          "rich_sft_hours": 2.8036,
+          "std_refresh_hours": 0.4616,
+          "tokens_per_sec": 674.4502990103804
+        }
+      }
+    },
+    "projection_selected": {
+      "max_projected_total_hours": 4.7809,
+      "per_arm": {
+        "arm_a_fork_p3b": {
+          "eval_reserve_hours": 1.35,
+          "projected_total_hours": 3.8104,
+          "rich_sft_hours": 1.9703,
+          "std_refresh_hours": 0.3244,
+          "tokens_per_sec": 959.6806075311595
+        },
+        "arm_b_full_p3b": {
+          "eval_reserve_hours": 1.35,
+          "projected_total_hours": 4.7809,
+          "rich_sft_hours": 2.8036,
+          "std_refresh_hours": 0.4616,
+          "tokens_per_sec": 674.4502990103804
+        }
+      }
+    },
+    "thresholds": {
+      "eval_reserve_hours": 1.35,
+      "graceful_deadline_s": 21600,
+      "sft_throughput_factor": 0.75,
+      "trim_target_hours": 4.85,
+      "trim_threshold_hours": 5.0,
+      "wall_clock_target_s": 18000
+    },
+    "token_counts": {
+      "rich_sft_total_tokens_all": 5105404,
+      "std_tokens_per_epoch": 1120795
+    },
+    "tokens_per_sec": {
+      "arm_a_fork_p3b": 959.6806075311595,
+      "arm_b_full_p3b": 674.4502990103804
+    },
+    "trim": {
+      "elapsed_at_projection_hours": 0.1657,
+      "eval_reserve_hours": 1.35,
+      "rich_jsonl_used": "/tmp/exp010_phase3b_dataset_recon/train_tasks_rich_p3b.jsonl",
+      "rich_rows_original": 1500,
+      "rich_tokens_original": 5105404,
+      "sft_throughput_factor": 0.75,
+      "target_hours": 4.85,
+      "trim_threshold_hours": 5.0,
+      "trimmed": false
+    }
+  },
+  "training_health": {
+    "arm_a_fork_p3b": {
+      "status": "completed",
+      "wall_clock_s": 9149.051800315,
+      "wall_clock_stopped": false,
+      "warm_start": {
+        "adapter_path": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_a_fork/stage_b_sft/adapter_model.safetensors",
+        "adapter_sha256": "3f0fdb48dd6f67af0af56038a9da62af697257e11f45e54dac7a1839354570b0",
+        "loaded_lora_tensor_count": 196,
+        "max_abs_diff": 0.0,
+        "missing_key_count": 0,
+        "missing_keys": [],
+        "source_tensor_count": 196,
+        "verified": true
+      },
+      "scope_ok": true,
+      "idle_drift": 0.0,
+      "dtypes": {
+        "adapter_dtypes": [
+          "float32"
+        ],
+        "all_parameter_dtypes": [
+          "float16",
+          "float32"
+        ],
+        "base_dtypes": [
+          "float16"
+        ]
+      },
+      "autocast_dtype": "float16",
+      "trainable_params": 36929536,
+      "amp_stats": {
+        "final_scale": 128.0,
+        "floor_hits": 0,
+        "init_scale": 128.0,
+        "max_scale_seen": 128.0,
+        "min_scale_floor": 1.0,
+        "min_scale_seen": 128.0,
+        "nan_inf_hits": 0,
+        "nonfinite_grad_hits": 0,
+        "nonfinite_loss_hits": 0,
+        "nonfinite_streak": 0,
+        "steps_skipped": 0
+      },
+      "peak_vram_gb": 11.731110572814941,
+      "peak_vram_reserved_gb": 14.353515625,
+      "std_data_meta": {
+        "items": 824,
+        "max_seq_len": 2048,
+        "rows": 824,
+        "skipped_empty": 0,
+        "tokenizer_eos_id": 151645,
+        "total_tokens_per_epoch": 1120795,
+        "truncated_to_max_seq_len": 0
+      },
+      "rich_sft_data_meta": {
+        "compile_plus_test_items": 33,
+        "input_rows": 1500,
+        "items": 1500,
+        "max_seq_len": 4096,
+        "prompt_tokens": 4476542,
+        "skipped_empty": 0,
+        "skipped_other_split": 0,
+        "skipped_overlong": 0,
+        "skipped_unverified": 0,
+        "source_jsonl_sha256": "ecf9b9d2c209cbb5154a40a5c7520f3fce3e9469f58ba1083e20936a831d1b39",
+        "target_tokens": 628862,
+        "total_tokens": 5105404,
+        "unique_tasks": 1478,
+        "verified_only": true
+      },
+      "final_stage": "stage_rich_sft",
+      "final_adapter": {
+        "adapter_model_safetensors": "/kaggle/working/exp010_phase3b/arm_a_fork_p3b/stage_rich_sft/adapter_model.safetensors",
+        "adapter_model_sha256": "6dc5e9323a2fb3a9dadde2ed850fb0eba56e7b3ad1ecf77f0e54435ae7880df1",
+        "stage": "stage_rich_sft",
+        "stage_dir": "/kaggle/working/exp010_phase3b/arm_a_fork_p3b/stage_rich_sft"
+      },
+      "stages": {
+        "stage_rich_sft": {
+          "status": "completed",
+          "steps_completed": 187,
+          "microsteps": 1500,
+          "epochs_completed": 1,
+          "tokens_processed": 5105404,
+          "wall_s": 7927.685721297,
+          "tokens_per_sec": 643.9967702408788,
+          "first_loss": 0.590361475944519,
+          "last_loss": 0.36019980907440186,
+          "window_loss": {
+            "first_window_avg_loss": 0.6421475484967232,
+            "last_window_avg_loss": 0.6093182103708387,
+            "min_loss": 0.3295319862663746
+          },
+          "peak_vram_gb": 11.731110572814941,
+          "adapter_model_sha256": "6dc5e9323a2fb3a9dadde2ed850fb0eba56e7b3ad1ecf77f0e54435ae7880df1",
+          "adapter_bytes": 147744416,
+          "loss_curve_summary": {
+            "exists": true,
+            "first_loss": 0.6836820468306541,
+            "first_scaler_scale": 128.0,
+            "first_window_avg_loss": 0.6421475484967232,
+            "last_loss": 0.6152016799896955,
+            "last_scaler_scale": 128.0,
+            "last_window_avg_loss": 0.6093182103708387,
+            "max_loss": 0.802802599966526,
+            "min_loss": 0.3295319862663746,
+            "points": 187,
+            "steps": 187
+          },
+          "wall_clock_stopped": false,
+          "scope_ok": true,
+          "idle_drift": 0.0
+        },
+        "stage_std_refresh": {
+          "status": "completed",
+          "steps_completed": 103,
+          "microsteps": 824,
+          "epochs_completed": 1,
+          "tokens_processed": 1120795,
+          "wall_s": 1186.552102571,
+          "tokens_per_sec": 944.5813610472572,
+          "first_loss": 1.3188875913619995,
+          "last_loss": 0.8183468580245972,
+          "window_loss": {
+            "first_window_avg_loss": 1.0504707019776105,
+            "last_window_avg_loss": 0.8846523270010949,
+            "min_loss": 0.7067077234387398
+          },
+          "peak_vram_gb": 7.297393798828125,
+          "adapter_model_sha256": "5367e2758b427935af6ab47758b1743b944b82c71834336c193be75fdd931c92",
+          "adapter_bytes": 147744416,
+          "loss_curve_summary": {
+            "exists": true,
+            "first_loss": 1.01146986708045,
+            "first_scaler_scale": 128.0,
+            "first_window_avg_loss": 1.0504707019776105,
+            "last_loss": 0.8556646704673767,
+            "last_scaler_scale": 128.0,
+            "last_window_avg_loss": 0.8846523270010949,
+            "max_loss": 1.4483448415994644,
+            "min_loss": 0.7067077234387398,
+            "points": 103,
+            "steps": 103
+          },
+          "wall_clock_stopped": false,
+          "scope_ok": true,
+          "idle_drift": 0.0
+        }
+      }
+    },
+    "arm_b_full_p3b": {
+      "status": "completed",
+      "wall_clock_s": 13522.773883096,
+      "wall_clock_stopped": false,
+      "warm_start": {
+        "adapter_path": "/tmp/exp010_phase3b_dataset_recon/phase2_adapters/arm_b_full/stage_b_sft/adapter_model.safetensors",
+        "adapter_sha256": "99e84ac4d18781a6016ef9e33258f8016c1508a3a9332c5bd57a61ee91d488a4",
+        "loaded_lora_tensor_count": 392,
+        "max_abs_diff": 0.0,
+        "missing_key_count": 0,
+        "missing_keys": [],
+        "source_tensor_count": 392,
+        "verified": true
+      },
+      "scope_ok": true,
+      "idle_drift": 0.0,
+      "dtypes": {
+        "adapter_dtypes": [
+          "float32"
+        ],
+        "all_parameter_dtypes": [
+          "float16",
+          "float32"
+        ],
+        "base_dtypes": [
+          "float16"
+        ]
+      },
+      "autocast_dtype": "float16",
+      "trainable_params": 73859072,
+      "amp_stats": {
+        "final_scale": 128.0,
+        "floor_hits": 0,
+        "init_scale": 128.0,
+        "max_scale_seen": 128.0,
+        "min_scale_floor": 1.0,
+        "min_scale_seen": 128.0,
+        "nan_inf_hits": 0,
+        "nonfinite_grad_hits": 0,
+        "nonfinite_loss_hits": 0,
+        "nonfinite_streak": 0,
+        "steps_skipped": 0
+      },
+      "peak_vram_gb": 12.445145606994629,
+      "peak_vram_reserved_gb": 14.419921875,
+      "std_data_meta": {
+        "items": 824,
+        "max_seq_len": 2048,
+        "rows": 824,
+        "skipped_empty": 0,
+        "tokenizer_eos_id": 151645,
+        "total_tokens_per_epoch": 1120795,
+        "truncated_to_max_seq_len": 0
+      },
+      "rich_sft_data_meta": {
+        "compile_plus_test_items": 33,
+        "input_rows": 1500,
+        "items": 1500,
+        "max_seq_len": 4096,
+        "prompt_tokens": 4476542,
+        "skipped_empty": 0,
+        "skipped_other_split": 0,
+        "skipped_overlong": 0,
+        "skipped_unverified": 0,
+        "source_jsonl_sha256": "ecf9b9d2c209cbb5154a40a5c7520f3fce3e9469f58ba1083e20936a831d1b39",
+        "target_tokens": 628862,
+        "total_tokens": 5105404,
+        "unique_tasks": 1478,
+        "verified_only": true
+      },
+      "final_stage": "stage_rich_sft",
+      "final_adapter": {
+        "adapter_model_safetensors": "/kaggle/working/exp010_phase3b/arm_b_full_p3b/stage_rich_sft/adapter_model.safetensors",
+        "adapter_model_sha256": "f224295b8267dd1ef133dc8aad7fc2defbe320601eb1516a2c7e6896b3f31b5e",
+        "stage": "stage_rich_sft",
+        "stage_dir": "/kaggle/working/exp010_phase3b/arm_b_full_p3b/stage_rich_sft"
+      },
+      "stages": {
+        "stage_rich_sft": {
+          "status": "completed",
+          "steps_completed": 187,
+          "microsteps": 1500,
+          "epochs_completed": 1,
+          "tokens_processed": 5105404,
+          "wall_s": 11763.076597582,
+          "tokens_per_sec": 434.0194470084008,
+          "first_loss": 0.5509883165359497,
+          "last_loss": 0.3310065269470215,
+          "window_loss": {
+            "first_window_avg_loss": 0.5543222958222032,
+            "last_window_avg_loss": 0.5199908502399921,
+            "min_loss": 0.2787087867036462
+          },
+          "peak_vram_gb": 12.445145606994629,
+          "adapter_model_sha256": "f224295b8267dd1ef133dc8aad7fc2defbe320601eb1516a2c7e6896b3f31b5e",
+          "adapter_bytes": 295488936,
+          "loss_curve_summary": {
+            "exists": true,
+            "first_loss": 0.5892140865325928,
+            "first_scaler_scale": 128.0,
+            "first_window_avg_loss": 0.5543222958222032,
+            "last_loss": 0.5365189611911774,
+            "last_scaler_scale": 128.0,
+            "last_window_avg_loss": 0.5199908502399921,
+            "max_loss": 0.7318816147744656,
+            "min_loss": 0.2787087867036462,
+            "points": 187,
+            "steps": 187
+          },
+          "wall_clock_stopped": false,
+          "scope_ok": true,
+          "idle_drift": 0.0
+        },
+        "stage_std_refresh": {
+          "status": "completed",
+          "steps_completed": 103,
+          "microsteps": 824,
+          "epochs_completed": 1,
+          "tokens_processed": 1120795,
+          "wall_s": 1721.459738614,
+          "tokens_per_sec": 651.0724444257909,
+          "first_loss": 1.2662428617477417,
+          "last_loss": 0.7434238791465759,
+          "window_loss": {
+            "first_window_avg_loss": 0.9902253607288003,
+            "last_window_avg_loss": 0.825844806060195,
+            "min_loss": 0.6618613842874765
+          },
+          "peak_vram_gb": 7.923830032348633,
+          "adapter_model_sha256": "d2171ebcc53ffd440396803b8783352370ec7557ad10368e7a93a4dcdfeec697",
+          "adapter_bytes": 295488936,
+          "loss_curve_summary": {
+            "exists": true,
+            "first_loss": 0.9452547319233418,
+            "first_scaler_scale": 128.0,
+            "first_window_avg_loss": 0.9902253607288003,
+            "last_loss": 0.7739077284932137,
+            "last_scaler_scale": 128.0,
+            "last_window_avg_loss": 0.825844806060195,
+            "max_loss": 1.3675053119659424,
+            "min_loss": 0.6618613842874765,
+            "points": 103,
+            "steps": 103
+          },
+          "wall_clock_stopped": false,
+          "scope_ok": true,
+          "idle_drift": 0.0
+        }
+      }
+    }
+  },
+  "phase2_old_prompt_640": {
+    "arm_a_fork": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 3,
+        "0.25": 31,
+        "0.60": 1,
+        "1.00": 5
+      },
+      "compile_count": 6,
+      "compile_rate": 0.15,
+      "full_pass_count": 5,
+      "full_pass_rate": 0.125,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 5,
+        "full_pass_count": 5
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 1,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 4,
+      "total_generated_tokens": 11032,
+      "mean_generated_tokens": 275.8
+    },
+    "arm_b_full": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 4,
+        "0.25": 24,
+        "0.60": 2,
+        "1.00": 10
+      },
+      "compile_count": 12,
+      "compile_rate": 0.3,
+      "full_pass_count": 10,
+      "full_pass_rate": 0.25,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 10,
+        "full_pass_count": 10
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 2,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 6,
+      "total_generated_tokens": 11722,
+      "mean_generated_tokens": 293.05
+    }
+  },
+  "phase3a_rich_single_1024": {
+    "arm_a_fork_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 10,
+        "0.25": 19,
+        "0.60": 3,
+        "1.00": 8
+      },
+      "compile_count": 11,
+      "compile_rate": 0.275,
+      "full_pass_count": 8,
+      "full_pass_rate": 0.2,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 8,
+        "full_pass_count": 8
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      }
+    },
+    "arm_b_full_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 6,
+        "0.25": 25,
+        "0.60": 2,
+        "1.00": 7
+      },
+      "compile_count": 9,
+      "compile_rate": 0.225,
+      "full_pass_count": 7,
+      "full_pass_rate": 0.175,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 7,
+        "full_pass_count": 7
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 2,
+        "full_pass_count": 0
+      }
+    }
+  },
+  "phase3a_rich_repair_le2": {
+    "arm_a_fork_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 1,
+        "0.25": 25,
+        "0.60": 4,
+        "1.00": 10
+      },
+      "compile_count": 14,
+      "compile_rate": 0.35,
+      "full_pass_count": 10,
+      "full_pass_rate": 0.25,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 10,
+        "full_pass_count": 10
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 4,
+        "full_pass_count": 0
+      }
+    },
+    "arm_b_full_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 1,
+        "0.25": 24,
+        "0.60": 3,
+        "1.00": 12
+      },
+      "compile_count": 15,
+      "compile_rate": 0.375,
+      "full_pass_count": 12,
+      "full_pass_rate": 0.3,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 12,
+        "full_pass_count": 12
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      }
+    }
+  },
+  "phase3b_rich_single_1024": {
+    "arm_a_fork_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 6,
+        "0.25": 24,
+        "0.60": 3,
+        "1.00": 7
+      },
+      "compile_count": 10,
+      "compile_rate": 0.25,
+      "full_pass_count": 7,
+      "full_pass_rate": 0.175,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 7,
+        "full_pass_count": 7
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 6,
+      "total_generated_tokens": 14412,
+      "mean_generated_tokens": 360.3
+    },
+    "arm_b_full_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 6,
+        "0.25": 24,
+        "0.60": 2,
+        "1.00": 8
+      },
+      "compile_count": 10,
+      "compile_rate": 0.25,
+      "full_pass_count": 8,
+      "full_pass_rate": 0.2,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 8,
+        "full_pass_count": 8
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 2,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 5,
+      "total_generated_tokens": 14541,
+      "mean_generated_tokens": 363.525
+    }
+  },
+  "phase3b_rich_repair_le3": {
+    "arm_a_fork_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 0,
+        "0.25": 26,
+        "0.60": 3,
+        "1.00": 11
+      },
+      "compile_count": 14,
+      "compile_rate": 0.35,
+      "full_pass_count": 11,
+      "full_pass_rate": 0.275,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 11,
+        "full_pass_count": 11
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 3,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 3,
+      "total_generated_tokens": 12402,
+      "mean_generated_tokens": 310.05
+    },
+    "arm_b_full_p3b": {
+      "n": 40,
+      "rank_distribution": {
+        "0.00": 0,
+        "0.25": 22,
+        "0.60": 4,
+        "1.00": 14
+      },
+      "compile_count": 18,
+      "compile_rate": 0.45,
+      "full_pass_count": 14,
+      "full_pass_rate": 0.35,
+      "compile_only": {
+        "n": 29,
+        "compile_count": 14,
+        "full_pass_count": 14
+      },
+      "test_mode": {
+        "n": 11,
+        "compile_count": 4,
+        "full_pass_count": 0
+      },
+      "hit_max_new_tokens_count": 1,
+      "total_generated_tokens": 11518,
+      "mean_generated_tokens": 287.95
+    }
+  },
+  "repair_loop_internals": {
+    "arm_a_fork_p3b": {
+      "retries_triggered": 33,
+      "retry_calls": 94,
+      "duplicate_patches": 0,
+      "duplicate_patch_pct": 0.0,
+      "fixed_to_compile_from_025": 2,
+      "fixed_to_pass": 4,
+      "improved_any": 8,
+      "rollbacks_fired": 15,
+      "regressions": 0,
+      "zero_regressions_ok": true,
+      "failure_count_after_repair": 29,
+      "rank_transitions": {
+        "0.00->0.25": 4,
+        "0.00->1.00": 2,
+        "0.25->0.25": 22,
+        "0.25->1.00": 2,
+        "0.60->0.60": 3,
+        "1.00->1.00": 7
+      },
+      "per_retry_index": {
+        "retry_1": {
+          "calls": 33,
+          "rollback_fired": 4,
+          "improved": 7,
+          "candidate_compile_or_better": 4,
+          "candidate_full_pass": 2
+        },
+        "retry_2": {
+          "calls": 31,
+          "rollback_fired": 7,
+          "improved": 1,
+          "candidate_compile_or_better": 2,
+          "candidate_full_pass": 1
+        },
+        "retry_3": {
+          "calls": 30,
+          "improved": 2,
+          "rollback_fired": 4,
+          "candidate_compile_or_better": 2,
+          "candidate_full_pass": 1
+        }
+      }
+    },
+    "arm_b_full_p3b": {
+      "retries_triggered": 32,
+      "retry_calls": 88,
+      "duplicate_patches": 2,
+      "duplicate_patch_pct": 2.27,
+      "fixed_to_compile_from_025": 7,
+      "fixed_to_pass": 6,
+      "improved_any": 13,
+      "rollbacks_fired": 12,
+      "regressions": 0,
+      "zero_regressions_ok": true,
+      "failure_count_after_repair": 26,
+      "rank_transitions": {
+        "0.00->0.25": 5,
+        "0.00->1.00": 1,
+        "0.25->0.25": 17,
+        "0.25->0.60": 2,
+        "0.25->1.00": 5,
+        "0.60->0.60": 2,
+        "1.00->1.00": 8
+      },
+      "per_retry_index": {
+        "retry_1": {
+          "calls": 32,
+          "improved": 9,
+          "candidate_compile_or_better": 5,
+          "rollback_fired": 4,
+          "candidate_full_pass": 3,
+          "duplicate_patch": 1
+        },
+        "retry_2": {
+          "calls": 29,
+          "rollback_fired": 6,
+          "improved": 3,
+          "candidate_compile_or_better": 3,
+          "candidate_full_pass": 2
+        },
+        "retry_3": {
+          "calls": 27,
+          "candidate_compile_or_better": 4,
+          "improved": 2,
+          "candidate_full_pass": 1,
+          "rollback_fired": 2,
+          "duplicate_patch": 1
+        }
+      }
+    }
+  },
+  "paired_exact_mcnemar": {
+    "p3b_rich_single_vs_p3a_rich_single__arm_a_fork_p3b": {
+      "full_pass": {
+        "left_count": 7,
+        "right_count": 8,
+        "both": 4,
+        "left_only": 3,
+        "right_only": 4,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 10,
+        "right_count": 11,
+        "both": 7,
+        "left_only": 3,
+        "right_only": 4,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "p3b_repair_vs_p3b_rich_single__arm_a_fork_p3b": {
+      "full_pass": {
+        "left_count": 11,
+        "right_count": 7,
+        "both": 7,
+        "left_only": 4,
+        "right_only": 0,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 0.125
+      },
+      "compile_ge_060": {
+        "left_count": 14,
+        "right_count": 10,
+        "both": 10,
+        "left_only": 4,
+        "right_only": 0,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 0.125
+      }
+    },
+    "p3b_repair_vs_p3a_repair__arm_a_fork_p3b": {
+      "full_pass": {
+        "left_count": 11,
+        "right_count": 10,
+        "both": 7,
+        "left_only": 4,
+        "right_only": 3,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 14,
+        "right_count": 14,
+        "both": 10,
+        "left_only": 4,
+        "right_only": 4,
+        "neither": 22,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "p3b_rich_single_vs_phase2_old__arm_a_fork_p3b": {
+      "full_pass": {
+        "left_count": 7,
+        "right_count": 5,
+        "both": 3,
+        "left_only": 4,
+        "right_only": 2,
+        "neither": 31,
+        "exact_two_sided_mcnemar_p": 0.6875
+      },
+      "compile_ge_060": {
+        "left_count": 10,
+        "right_count": 6,
+        "both": 4,
+        "left_only": 6,
+        "right_only": 2,
+        "neither": 28,
+        "exact_two_sided_mcnemar_p": 0.2890625
+      }
+    },
+    "p3b_repair_vs_phase2_old__arm_a_fork_p3b": {
+      "full_pass": {
+        "left_count": 11,
+        "right_count": 5,
+        "both": 5,
+        "left_only": 6,
+        "right_only": 0,
+        "neither": 29,
+        "exact_two_sided_mcnemar_p": 0.03125
+      },
+      "compile_ge_060": {
+        "left_count": 14,
+        "right_count": 6,
+        "both": 6,
+        "left_only": 8,
+        "right_only": 0,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 0.0078125
+      }
+    },
+    "p3b_rich_single_vs_p3a_rich_single__arm_b_full_p3b": {
+      "full_pass": {
+        "left_count": 8,
+        "right_count": 7,
+        "both": 5,
+        "left_only": 3,
+        "right_only": 2,
+        "neither": 30,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 10,
+        "right_count": 9,
+        "both": 6,
+        "left_only": 4,
+        "right_only": 3,
+        "neither": 27,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "p3b_repair_vs_p3b_rich_single__arm_b_full_p3b": {
+      "full_pass": {
+        "left_count": 14,
+        "right_count": 8,
+        "both": 8,
+        "left_only": 6,
+        "right_only": 0,
+        "neither": 26,
+        "exact_two_sided_mcnemar_p": 0.03125
+      },
+      "compile_ge_060": {
+        "left_count": 18,
+        "right_count": 10,
+        "both": 10,
+        "left_only": 8,
+        "right_only": 0,
+        "neither": 22,
+        "exact_two_sided_mcnemar_p": 0.0078125
+      }
+    },
+    "p3b_repair_vs_p3a_repair__arm_b_full_p3b": {
+      "full_pass": {
+        "left_count": 14,
+        "right_count": 12,
+        "both": 10,
+        "left_only": 4,
+        "right_only": 2,
+        "neither": 24,
+        "exact_two_sided_mcnemar_p": 0.6875
+      },
+      "compile_ge_060": {
+        "left_count": 18,
+        "right_count": 15,
+        "both": 13,
+        "left_only": 5,
+        "right_only": 2,
+        "neither": 20,
+        "exact_two_sided_mcnemar_p": 0.453125
+      }
+    },
+    "p3b_rich_single_vs_phase2_old__arm_b_full_p3b": {
+      "full_pass": {
+        "left_count": 8,
+        "right_count": 10,
+        "both": 5,
+        "left_only": 3,
+        "right_only": 5,
+        "neither": 27,
+        "exact_two_sided_mcnemar_p": 0.7265625
+      },
+      "compile_ge_060": {
+        "left_count": 10,
+        "right_count": 12,
+        "both": 6,
+        "left_only": 4,
+        "right_only": 6,
+        "neither": 24,
+        "exact_two_sided_mcnemar_p": 0.75390625
+      }
+    },
+    "p3b_repair_vs_phase2_old__arm_b_full_p3b": {
+      "full_pass": {
+        "left_count": 14,
+        "right_count": 10,
+        "both": 8,
+        "left_only": 6,
+        "right_only": 2,
+        "neither": 24,
+        "exact_two_sided_mcnemar_p": 0.2890625
+      },
+      "compile_ge_060": {
+        "left_count": 18,
+        "right_count": 12,
+        "both": 10,
+        "left_only": 8,
+        "right_only": 2,
+        "neither": 20,
+        "exact_two_sided_mcnemar_p": 0.109375
+      }
+    },
+    "arm_b_full_p3b_vs_arm_a_fork_p3b__rich_single": {
+      "full_pass": {
+        "left_count": 8,
+        "right_count": 7,
+        "both": 2,
+        "left_only": 6,
+        "right_only": 5,
+        "neither": 27,
+        "exact_two_sided_mcnemar_p": 1.0
+      },
+      "compile_ge_060": {
+        "left_count": 10,
+        "right_count": 10,
+        "both": 3,
+        "left_only": 7,
+        "right_only": 7,
+        "neither": 23,
+        "exact_two_sided_mcnemar_p": 1.0
+      }
+    },
+    "arm_b_full_p3b_vs_arm_a_fork_p3b__rich_repair": {
+      "full_pass": {
+        "left_count": 14,
+        "right_count": 11,
+        "both": 9,
+        "left_only": 5,
+        "right_only": 2,
+        "neither": 24,
+        "exact_two_sided_mcnemar_p": 0.453125
+      },
+      "compile_ge_060": {
+        "left_count": 18,
+        "right_count": 14,
+        "both": 11,
+        "left_only": 7,
+        "right_only": 3,
+        "neither": 19,
+        "exact_two_sided_mcnemar_p": 0.34375
+      }
+    }
+  },
+  "remaining_error_buckets": {
+    "arm_a_fork_p3b": {
+      "total_failing": 29,
+      "counts": {
+        "A": 4,
+        "B": 14,
+        "C": 5,
+        "D": 3,
+        "E": 3
+      },
+      "percentages": {
+        "A": 13.8,
+        "B": 48.3,
+        "C": 17.2,
+        "D": 10.3,
+        "E": 10.3
+      },
+      "bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/elf_model.blood::has_elf_section::515",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/blood-suggest::src/locals.blood::locals::3118",
+        "tools/blood-suggest::src/project.blood::suggest::4064"
+      ],
+      "failing_with_std_related_diagnostic": 11,
+      "tasks": {
+        "A": [
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_json::1864",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "trait_impl"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "trait_impl",
+                "file": "src/runner.blood",
+                "line": 87,
+                "col": 9,
+                "message": "no impl of `std.Json` for `blood_binsec.Summary` (blood_binsec.render_summary_json) at src/runner.blood:87:9 (expr 2)",
+                "hint": "add `@derive(std.Json)` on `blood_binsec.Summary`, or write `impl std.Json for blood_binsec.Summary { ... }`"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::collect_harness_blood_files::9255",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unhandled_failure",
+                "file": "src/spec.blood",
+                "line": 273,
+                "col": 13,
+                "message": "`std.sys.IoError` is not handled here — add `std.sys.IoError` to this function's `fails { ... }` clause (`fails { std.sys.IoError }` where it has none), or handle it with `try { ... } catch { std.sys.IoError { .. } => ... }` (blood_binsec.collect_harness_blood_files) at src/spec.blood:273:13 (expr 35)",
+                "hint": "propagate it with `expr?` (adding `fails { std.sys.IoError }` to the signature), or handle it here: `try { expr? } catch { std.sys.IoError { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ... }` block no `fails` row is needed: a `?` there fails the test with that error"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unhandled_failure",
+                "file": "src/spec_scan.blood",
+                "line": 411,
+                "col": 26,
+                "message": "`std.text.find` raises `std.NotFound`, which is not handled here — write `try ...`, or handle them with `catch` (blood_binsec.extract_yaml_block_kv) at src/spec_scan.blood:411:26 (expr 25)",
+                "hint": "propagate it with `expr?` (and name it in the signature's `fails { ... }` row), or handle it here: `try { expr? } catch { std.NotFound { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ... }` block no `fails` row is needed: a `?` there fails the test with that error"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::empty_verdict::604",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "moved_read_param"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "moved_read_param",
+                "file": "src/verdict.blood",
+                "line": 48,
+                "col": 9,
+                "message": "cannot move out of read parameter `note`; parameter 1 is a read borrow; its value is moved into an owned result here — write `move` on that parameter, or `.clone()` it (blood_binsec:blood_binsec.empty_verdict) at src/verdict.blood:48:9 (expr 23)",
+                "hint": "change parameter `note` to `move note: T` (and pass `move` at call sites), or pass `note.clone()` here"
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "B": [
+          {
+            "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "dot_call",
+                "file": "src/build.blood",
+                "line": 15,
+                "col": 9,
+                "message": "no method `list_entries` on `std.sys.Fs` (available: `read`, `read_into`, `read_text`, `write`, `list`, `list_lossless`, ...) (blood_binsec.copy_tree_clean) at src/build.blood:15:9 (expr 3)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/build.blood",
+                "line": 43,
+                "col": 27,
+                "message": "parse_nm_line (src/build.blood) at src/build.blood:43:27",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 450,
+                "col": 23,
+                "message": "std.text.concat_bytes (src/elf_model.blood) at src/elf_model.blood:450:23",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 3,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "non_exhaustive_match"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "non_exhaustive_match",
+                "file": "src/elf_model.blood",
+                "line": 359,
+                "col": 23,
+                "message": "this `catch` does not cover every case of `std.Overflow` — handle the remaining cases, or add `_ => ?` to pass them on (blood_binsec.extract_leak_pcs) at src/elf_model.blood:359:23 (expr 25)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 414,
+                "col": 17,
+                "message": "is_symbol (src/elf_model.blood) at src/elf_model.blood:414:17",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::has_elf_section::515",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 19,
+                "col": 18,
+                "message": "elf_hdr_find (src/elf_model.blood) at src/elf_model.blood:19:18",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 170,
+                "col": 18,
+                "message": "std.bytes.to_hex (src/elf_model.blood) at src/elf_model.blood:170:18",
+                "hint": "`std.enc` has hex and Base64: `std.enc.hex_str(b)`, `std.enc.hex_decode_vec(s)?`, `std.enc.base64_str(b, .Standard)` and `std.enc.base64_decode_vec(s, .Standard)?`"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::query_binsec_version::6585",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unknown_field",
+                "file": "src/runner.blood",
+                "line": 189,
+                "col": 12,
+                "message": "no `code` field on this type: use one of the type's fields, and `show` the type to list them (blood_binsec.query_binsec_version) at src/runner.blood:189:12 (expr 16)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_md::4069",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/runner.blood",
+                "line": 153,
+                "col": 63,
+                "message": "`$solver` in a string interpolates `solver`: write `$$` for a literal `$` (src/runner.blood) at src/runner.blood:153:63",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::check_named_selftest::6675",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/spec.blood",
+                "line": 207,
+                "col": 18,
+                "message": "find_target_by_name (src/spec.blood) at src/spec.blood:207:18",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::validate_common_ini::8112",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/spec.blood",
+                "line": 235,
+                "col": 22,
+                "message": "std.path.parse_host_os (src/spec.blood) at src/spec.blood:235:22",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "dot_call",
+                "file": "src/verdict.blood",
+                "line": 250,
+                "col": 50,
+                "message": "the leading-dot call .Ok has no expected type here to name its owner: write the full name, as Type.Ok(..) (blood_binsec.parse_check_triple) at src/verdict.blood:250:50 (expr 44)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locals::3118",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "dot_call",
+                "file": "src/locals.blood",
+                "line": 85,
+                "col": 5,
+                "message": "no method `.is_some` on `str` (blood_suggest.locals) at src/locals.blood:85:5 (expr 4)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/project.blood::suggest::4064",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "dot_call",
+                "file": "src/project.blood",
+                "line": 102,
+                "col": 9,
+                "message": "no method `run_status_bytes` on `std.sys.Process` (available: `run_status`, `self_path`, `pid`, `kill`, `ignore_sigpipe`, `exit`, ...) (blood_suggest.suggest) at src/project.blood:102:9 (expr 14)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "C": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "argument_arity_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "argument_arity_mismatch",
+                "file": "src/elf_model.blood",
+                "line": 400,
+                "col": 18,
+                "message": "expected 4 arguments, got 3: match the signature — a parameter's default (`= value`) counts only if `blood check` accepts it (blood_binsec.format_objdump_window) at src/elf_model.blood:400:18 (expr 1)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "invalid_operator"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "invalid_operator",
+                "file": "src/runner.blood",
+                "line": 158,
+                "col": 16,
+                "message": "found `blood_binsec.Verdict`; `is` tests an enum variant, scalar or `str` literal, or `const` pattern; compare values with `==` (or match in `match`) (blood_binsec.verify_summary_invariants) at src/runner.blood:158:16 (expr 21)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::find_eq_outside_quotes::1913",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "invalid_operator"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "invalid_operator",
+                "file": "src/verdict.blood",
+                "line": 90,
+                "col": 18,
+                "message": "found `u8` (blood_binsec.find_eq_outside_quotes) at src/verdict.blood:90:18 (expr 10)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/verdict.blood",
+                "line": 124,
+                "col": 11,
+                "message": "expected `str`, found `std.Option<str>` (blood_binsec.normalize_toml_segment) at src/verdict.blood:124:11 (expr 113)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locate::1398",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/locals.blood",
+                "line": 76,
+                "col": 34,
+                "message": "expected `u64`, found `u32`: convert it with `.to_u64()` (blood_suggest.locate) at src/locals.blood:76:34 (expr 179)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "D": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::emit_tls_init::1642",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 59,
+                "col": 14,
+                "message": "runtime (src/elf_model.blood) at src/elf_model.blood:59:14",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": true
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 326,
+                "col": 35,
+                "message": "`$tls_min_addr` in a string interpolates `tls_min_addr`: write `$$` for a literal `$` (src/elf_model.blood) at src/elf_model.blood:326:35",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": true
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_main_body::8024",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/spec_scan.blood",
+                "line": 183,
+                "col": 1,
+                "message": "expected `std.Option<str>`, found `()` (blood_binsec.extract_main_body) at src/spec_scan.blood:183:1 (expr 0)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": true
+          }
+        ],
+        "E": [
+          {
+            "task_id": "tools/binsec::src/verdict.blood::is_hex_toml_array::6517",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::decide::2140",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::test_evidence::875",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ]
+      }
+    },
+    "arm_b_full_p3b": {
+      "total_failing": 26,
+      "counts": {
+        "A": 3,
+        "B": 15,
+        "C": 4,
+        "D": 0,
+        "E": 4
+      },
+      "percentages": {
+        "A": 11.5,
+        "B": 57.7,
+        "C": 15.4,
+        "D": 0.0,
+        "E": 15.4
+      },
+      "bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+        "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+        "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/blood-suggest::src/verdict.blood::test_evidence::875"
+      ],
+      "failing_with_std_related_diagnostic": 7,
+      "tasks": {
+        "A": [
+          {
+            "task_id": "tools/binsec::src/verdict.blood::empty_verdict::604",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "moved_read_param"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "moved_read_param",
+                "file": "src/verdict.blood",
+                "line": 47,
+                "col": 9,
+                "message": "cannot move out of read parameter `note`; parameter 1 is a read borrow; its value is moved into an owned result here — write `move` on that parameter, or `.clone()` it (blood_binsec:blood_binsec.empty_verdict) at src/verdict.blood:47:9 (expr 9)",
+                "hint": "change parameter `note` to `move note: T` (and pass `move` at call sites), or pass `note.clone()` here"
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_program_status::8873",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "convention_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "convention_mismatch",
+                "file": "src/verdict.blood",
+                "line": 310,
+                "col": 24,
+                "message": "takes argument 2 by `move`, but this argument is `view`; the callee keeps this argument: write `move` on it, or `.clone()` it (blood_binsec.parse_program_status) at src/verdict.blood:310:24 (expr 81)",
+                "hint": "pass `move <arg>` to transfer ownership, or `<arg>.clone()` to keep using it (if `<arg>` is a read parameter, change it to `move` or `.clone()` it)"
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locate::1398",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unhandled_failure"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unhandled_failure",
+                "file": "src/locals.blood",
+                "line": 53,
+                "col": 13,
+                "message": "`std.Vec.pop` raises `std.NotFound`, which is not handled here — write `try ...`, or handle them with `catch` (blood_suggest.locate) at src/locals.blood:53:13 (expr 16)",
+                "hint": "propagate it with `expr?` (and name it in the signature's `fails { ... }` row), or handle it here: `try { expr? } catch { std.NotFound { .. } => ... }` (or `expr ?? fallback` for a default). Inside a `test \"...\" { ... }` block no `fails` row is needed: a `?` there fails the test with that error"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "B": [
+          {
+            "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/build.blood",
+                "line": 14,
+                "col": 5,
+                "message": "std.path.is_absolute is not bound; did you mean std.path.OsPath.is_absolute? (src/build.blood) at src/build.blood:14:5",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/build.blood",
+                "line": 56,
+                "col": 9,
+                "message": "is_executable (src/build.blood) at src/build.blood:56:9",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 355,
+                "col": 27,
+                "message": "split_lines (src/elf_model.blood) at src/elf_model.blood:355:27",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 331,
+                "col": 11,
+                "message": "bin_label (src/elf_model.blood) at src/elf_model.blood:331:11",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/elf_model.blood",
+                "line": 168,
+                "col": 14,
+                "message": "std.bytes.to_hex (src/elf_model.blood) at src/elf_model.blood:168:14",
+                "hint": "`std.enc` has hex and Base64: `std.enc.hex_str(b)`, `std.enc.hex_decode_vec(s)?`, `std.enc.base64_str(b, .Standard)` and `std.enc.base64_decode_vec(s, .Standard)?`"
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::query_binsec_version::6585",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unknown_field",
+                "file": "src/runner.blood",
+                "line": 190,
+                "col": 87,
+                "message": "no `stderr` field on this type: use one of the type's fields, and `show` the type to list them (blood_binsec.query_binsec_version) at src/runner.blood:190:87 (expr 18)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_json::1864",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/runner.blood",
+                "line": 91,
+                "col": 208,
+                "message": "std.text.fmt_f64_shown (src/runner.blood) at src/runner.blood:91:208",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::render_summary_md::4069",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/runner.blood",
+                "line": 146,
+                "col": 60,
+                "message": "format_u64 (src/runner.blood) at src/runner.blood:146:60",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unsupported_pattern"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unsupported_pattern",
+                "file": "src/runner.blood",
+                "line": 167,
+                "col": 9,
+                "message": "a bare `Pass` is no variant of the matched type; a lowercase name binds, or `_` matches anything (blood_binsec.verify_summary_invariants) at src/runner.blood:167:9 (expr 55)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec.blood::validate_common_ini::8112",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/spec.blood",
+                "line": 235,
+                "col": 32,
+                "message": "stripped_lines (src/spec.blood) at src/spec.blood:235:32",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/spec_scan.blood",
+                "line": 411,
+                "col": 22,
+                "message": "std.text.find_byte is not bound; did you mean std.bytes.find_byte? (src/spec_scan.blood) at src/spec_scan.blood:411:22",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "dot_call"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "dot_call",
+                "file": "src/spec_scan.blood",
+                "line": 268,
+                "col": 22,
+                "message": "no method `.find_first_byte` on `str` (blood_binsec.sanitize_yaml_line) at src/spec_scan.blood:268:22 (expr 24)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 2,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/verdict.blood",
+                "line": 112,
+                "col": 36,
+                "message": "ends_with_kw (src/verdict.blood) at src/verdict.blood:112:36",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unbound_name"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unbound_name",
+                "file": "src/verdict.blood",
+                "line": 242,
+                "col": 32,
+                "message": "strip_comments_in_lines (src/verdict.blood) at src/verdict.blood:242:32",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::test_evidence::875",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "unknown_field"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "unknown_field",
+                "file": "src/verdict.blood",
+                "line": 47,
+                "col": 14,
+                "message": "no variant `Crash` on std.sys.Exit: it has `Code`, `Signal`, `Unknown` (blood_suggest.test_evidence) at src/verdict.blood:47:14 (expr 4)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "C": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/elf_model.blood",
+                "line": 439,
+                "col": 21,
+                "message": "expected `std.sys.IoError`, found `blood_binsec.DriverError` (blood_binsec.disassemble_leak_pc) at src/elf_model.blood:439:21 (expr 21)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": true,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "view_escapes",
+              "view_escapes",
+              "view_escapes"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "view_escapes",
+                "file": "src/elf_model.blood",
+                "line": 392,
+                "col": 13,
+                "message": "borrowed view (borrowed at expr 81) (blood_binsec:blood_binsec.find_enclosing_symbol) at src/elf_model.blood:392:13 (expr 77)",
+                "hint": "the view borrows local `parts` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `parts` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns"
+              },
+              {
+                "code": "view_escapes",
+                "file": "src/elf_model.blood",
+                "line": 392,
+                "col": 20,
+                "message": "borrowed view (borrowed at expr 81) (blood_binsec:blood_binsec.find_enclosing_symbol) at src/elf_model.blood:392:20 (expr 78)",
+                "hint": "the view borrows local `parts` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `parts` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns"
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/spec_scan.blood::extract_main_body::8024",
+            "mode": "test",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/spec_scan.blood",
+                "line": 183,
+                "col": 34,
+                "message": "expected `str`, found `[u8; 13]` (blood_binsec.extract_main_body) at src/spec_scan.blood:183:34 (expr 6)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 3,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/project.blood::suggest::4064",
+            "mode": "compile",
+            "final_rank": 0.25,
+            "final_status": "check_error",
+            "diagnostic_codes": [
+              "type_mismatch"
+            ],
+            "failure_codes": [],
+            "diagnostics_head": [
+              {
+                "code": "type_mismatch",
+                "file": "src/project.blood",
+                "line": 100,
+                "col": 21,
+                "message": "expected `blood_suggest.Project`, found `(str, str)` (blood_suggest.suggest) at src/project.blood:100:21 (expr 7)",
+                "hint": ""
+              }
+            ],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ],
+        "D": [],
+        "E": [
+          {
+            "task_id": "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/binsec::src/verdict.blood::is_hex_toml_array::6517",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "refused"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 1,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/locals.blood::locals::3118",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed",
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          },
+          {
+            "task_id": "tools/blood-suggest::src/verdict.blood::decide::2140",
+            "mode": "test",
+            "final_rank": 0.6,
+            "final_status": "test_failed",
+            "diagnostic_codes": [],
+            "failure_codes": [
+              "assertion_failed"
+            ],
+            "diagnostics_head": [],
+            "std_related_diagnostic": false,
+            "best_retry_index": 0,
+            "final_hit_max_new_tokens": false
+          }
+        ]
+      }
+    }
+  },
+  "bucket_b_comparison": {
+    "arm_a_fork_p3b": {
+      "phase3a_bucket_b_count": 17,
+      "phase3b_bucket_b_count": 14,
+      "delta": -3,
+      "phase3a_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/elf_model.blood::has_elf_section::515",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/spec.blood::collect_harness_blood_files::9255",
+        "tools/binsec::src/spec.blood::parse_mem_range::1274",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locals::3118",
+        "tools/blood-suggest::src/locals.blood::locate::1398",
+        "tools/blood-suggest::src/project.blood::suggest::4064"
+      ],
+      "phase3b_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/elf_model.blood::has_elf_section::515",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/blood-suggest::src/locals.blood::locals::3118",
+        "tools/blood-suggest::src/project.blood::suggest::4064"
+      ],
+      "left_bucket_b_resolved": [
+        "tools/binsec::src/elf_model.blood::format_objdump_window::15525",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/spec.blood::collect_harness_blood_files::9255",
+        "tools/binsec::src/spec.blood::parse_mem_range::1274",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locate::1398"
+      ],
+      "new_in_bucket_b": [
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585"
+      ],
+      "phase3b_std_related_failing_diagnostics": 11
+    },
+    "arm_b_full_p3b": {
+      "phase3a_bucket_b_count": 17,
+      "phase3b_bucket_b_count": 15,
+      "delta": -2,
+      "phase3a_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+        "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locate::1398",
+        "tools/blood-suggest::src/project.blood::suggest::4064",
+        "tools/blood-suggest::src/verdict.blood::test_evidence::875"
+      ],
+      "phase3b_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+        "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+        "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/blood-suggest::src/verdict.blood::test_evidence::875"
+      ],
+      "left_bucket_b_resolved": [
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locate::1398",
+        "tools/blood-suggest::src/project.blood::suggest::4064"
+      ],
+      "new_in_bucket_b": [
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+        "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347"
+      ],
+      "phase3b_std_related_failing_diagnostics": 7
+    }
+  },
+  "examples": {
+    "warm_start_prompt_shift_win": {
+      "kind": "warm_start_prompt_shift_fix_win",
+      "arm": "arm_a_fork_p3b",
+      "task_id": "tools/binsec::src/spec.blood::parse_mem_range::1274",
+      "mode": "compile",
+      "phase3a_rich_single_rank": 0.25,
+      "phase3b_rich_single_rank": 1.0,
+      "phase3b_repair_final_rank": 1.0,
+      "phase2_old_rank": 0.25,
+      "generated_tokens": 148,
+      "generated_text_head": "\n    let bs: [u8] = lhs\n    if bs.len() < 2 || bs[0] != '0' || bs[1] != '-' { return .None }\n    let start: u64 = 0\n    for i in 2..bs.len() {\n        if bs[i] == ',' && i > start + 1 {\n            return .Some(MemRange { start, end_excl: i })\n        }\n        if !std.text.is_ascii_digit(bs[i]) { break }\n        start += 1\n    }\n    if start >= bs.len() { return .None }\n    .Some(MemRange { start, end_excl: bs.len() })\n<|im_end|>"
+    },
+    "bloodoracle_retry_win": {
+      "kind": "bloodoracle_retry_win_p3b",
+      "arm": "arm_b_full_p3b",
+      "task_id": "tools/binsec::src/runner.blood::format_table_line::1072",
+      "mode": "compile",
+      "pass1_rank": 0.0,
+      "pass1_status": "syntax_error",
+      "pass1_blame_ids": [
+        "unbound_name:src/binsec_tests.blood:345:15",
+        "unbound_name:src/main.blood:556:17",
+        "syntax_error:src/runner.blood:178:17",
+        "unbound_name:src/spec_validator_tests.blood:184:19"
+      ],
+      "final_rank": 1.0,
+      "final_status": "verified",
+      "best_retry_index": 2,
+      "retry_cycle": [
+        {
+          "retry_index": 1,
+          "rank_before": 0.0,
+          "rank_candidate": 0.25,
+          "status_candidate": "check_error",
+          "blame_ids_candidate": [
+            "type_mismatch:src/runner.blood:64:37"
+          ],
+          "improved": true,
+          "regression": false,
+          "rollback_fired": false,
+          "duplicate_patch": false,
+          "generated_tokens": 127,
+          "hit_max_new_tokens": false,
+          "wall_s": 10.711558791001153,
+          "seed": 20261399
+        },
+        {
+          "retry_index": 2,
+          "rank_before": 0.25,
+          "rank_candidate": 1.0,
+          "status_candidate": "verified",
+          "blame_ids_candidate": [],
+          "improved": true,
+          "regression": false,
+          "rollback_fired": false,
+          "duplicate_patch": false,
+          "generated_tokens": 236,
+          "hit_max_new_tokens": false,
+          "wall_s": 18.59398237000096,
+          "seed": 20261400
+        }
+      ],
+      "final_generated_tokens": 236,
+      "final_generated_text_head": "\n    let sep = \"|\"\n    let fmt = \"{sep}%-24s{sep}%-16s{sep}%-16s{sep}%-16s{sep}%-16s{sep}%-16s{sep}%-16s{sep}%-16s{sep}\"\n        .replace(\"{sep}\", sep)\n    let row = \"\"\n    if res.len() > 0u64 {\n        row.push(fmt.replace(\"{res}\", res))\n    } else {\n        row.push(fmt.replace(\"{res}\", \"\"))\n    }\n    row.push(\"|\")\n    row.push(target)\n    row.push(sep)\n    row.push(expect)\n    row.push(sep)\n    row.push(verdict)\n    row.push(sep)\n    row.push(time_s)\n    row.push(sep)\n    row.push(insns)\n    "
+    },
+    "stubborn_failure": {
+      "kind": "stubborn_failure_p3b",
+      "arm": "arm_b_full_p3b",
+      "task_id": "tools/binsec::src/build.blood::copy_tree_clean::279",
+      "mode": "compile",
+      "pass1_rank": 0.25,
+      "final_rank": 0.25,
+      "final_status": "check_error",
+      "final_blame_ids": [
+        "unbound_name:src/build.blood:14:5"
+      ],
+      "diagnostics": [
+        {
+          "stage": "load",
+          "code": "unbound_name",
+          "file": "src/build.blood",
+          "line": 14,
+          "col": 5,
+          "message": "std.path.is_absolute is not bound; did you mean std.path.OsPath.is_absolute? (src/build.blood) at src/build.blood:14:5",
+          "hint": "",
+          "raw": "[load] rejected unbound_name: std.path.is_absolute is not bound; did you mean std.path.OsPath.is_absolute? (src/build.blood) at src/build.blood:14:5\n  --> src/build.blood:14:5\n   |\n14 | if !std.path.is_absolute(dst) || !dst.ends_with(\"/\") {"
+        }
+      ],
+      "failures": [],
+      "retries_attempted": 3,
+      "best_retry_index": 0,
+      "rollbacks_fired": 0,
+      "duplicate_patches": 0,
+      "final_hit_max_new_tokens": false
+    }
+  },
+  "final_decision": {
+    "decision": "ONE_LAST_TARGETED_STEP_NO_UNSEAL",
+    "best_arm": "arm_b_full_p3b",
+    "best_final_full_pass_count": 14,
+    "threshold_50pct_passes": 20,
+    "broke_50pct": false,
+    "bucket_b_comparison_best_arm": {
+      "phase3a_bucket_b_count": 17,
+      "phase3b_bucket_b_count": 15,
+      "delta": -2,
+      "phase3a_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+        "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locate::1398",
+        "tools/blood-suggest::src/project.blood::suggest::4064",
+        "tools/blood-suggest::src/verdict.blood::test_evidence::875"
+      ],
+      "phase3b_bucket_b_task_ids": [
+        "tools/binsec::src/build.blood::copy_tree_clean::279",
+        "tools/binsec::src/build.blood::resolve_blood_binary::1321",
+        "tools/binsec::src/elf_model.blood::extract_leak_pcs::14061",
+        "tools/binsec::src/elf_model.blood::generate_env_ini::12666",
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::query_binsec_version::6585",
+        "tools/binsec::src/runner.blood::render_summary_json::1864",
+        "tools/binsec::src/runner.blood::render_summary_md::4069",
+        "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+        "tools/binsec::src/spec.blood::validate_common_ini::8112",
+        "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+        "tools/binsec::src/spec_scan.blood::sanitize_yaml_line::10956",
+        "tools/binsec::src/verdict.blood::normalize_toml_segment::2496",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347",
+        "tools/blood-suggest::src/verdict.blood::test_evidence::875"
+      ],
+      "left_bucket_b_resolved": [
+        "tools/binsec::src/elf_model.blood::disassemble_leak_pc::16556",
+        "tools/binsec::src/elf_model.blood::find_enclosing_symbol::14869",
+        "tools/binsec::src/spec.blood::check_named_selftest::6675",
+        "tools/binsec::src/verdict.blood::parse_program_status::8873",
+        "tools/blood-suggest::src/locals.blood::locate::1398",
+        "tools/blood-suggest::src/project.blood::suggest::4064"
+      ],
+      "new_in_bucket_b": [
+        "tools/binsec::src/elf_model.blood::push_memmove_stub::6097",
+        "tools/binsec::src/runner.blood::verify_summary_invariants::5439",
+        "tools/binsec::src/spec_scan.blood::extract_yaml_block_kv::16375",
+        "tools/binsec::src/verdict.blood::parse_check_triple::7347"
+      ],
+      "phase3b_std_related_failing_diagnostics": 7
+    },
+    "text": "DO NOT unlock sealed test.jsonl yet: best arm `arm_b_full_p3b` is 14/40 (35.0%) full pass, 6 short of 50%; Bucket B 17 -> 15 (remaining buckets A=3, B=15, C=4, D=0, E=4). Recommend one last targeted step (on-policy Repairer / compiler-hint focused repair) before any sealed test evaluation."
+  },
+  "quota": {
+    "before_used_hours": 17.82,
+    "before_remaining_hours": 12.18,
+    "after_used_hours": 22.76,
+    "after_remaining_hours": 7.24,
+    "kernel_wall_hours": 4.932851038726389,
+    "modal_spend_usd": 0.0,
+    "delta_used_hours": 4.940000000000001
+  }
+}

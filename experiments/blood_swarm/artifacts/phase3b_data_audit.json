@@ -1,0 +1,2633 @@
+{
+  "blood_repo": "/home/vm/.cache/exp010_blood/blood",
+  "blood_repo_commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+  "created_at": "2026-12-28T22:26:04Z",
+  "dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "projected_arm_b_full_hours": {
+    "assumption_tok_s_cpt": 681.5,
+    "assumption_tok_s_sft_phase2_style": 571.35,
+    "rich_sft_hours": 2.4821,
+    "std_refresh_hours": 0.4568,
+    "sum_hours": 2.939
+  },
+  "rich_train": {
+    "candidate_stream": 5556,
+    "candidates_tested": 1584,
+    "compile_plus_test_rows_upsampled_3x": 33,
+    "compile_plus_test_unique_tasks": 11,
+    "fallback_parser_calls": 205,
+    "hashes": {
+      "dev.jsonl": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+      "test.jsonl": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+      "train_std_refresh_p3b.jsonl": "e055222f598b093c638dfea8a4e3b4eaa04ecf889358b6e9d40746e34a5fd945",
+      "train_tasks_rich_p3b.jsonl": "ecf9b9d2c209cbb5154a40a5c7520f3fce3e9469f58ba1083e20936a831d1b39",
+      "train_tasks_v2.jsonl": "76ad99da98365f8f10c21c5d537dc900ec84ebd83d528d6904115c3aaa7d35ab"
+    },
+    "max_seq_len": 4096,
+    "non_test_rows": 1467,
+    "package_counts_top20": {
+      "apps/bbench": 17,
+      "apps/bcsv": 18,
+      "apps/bdiff": 17,
+      "apps/bsed": 17,
+      "bench/scheduler-eval/blood": 17,
+      "pkg/abi": 17,
+      "pkg/audio": 17,
+      "pkg/brotli": 20,
+      "pkg/ffv1": 17,
+      "pkg/gpu": 17,
+      "pkg/graph": 17,
+      "pkg/grpc": 17,
+      "pkg/html": 17,
+      "pkg/materials": 17,
+      "pkg/md": 17,
+      "pkg/mermaid": 17,
+      "pkg/syntax": 20,
+      "pkg/yaml": 19,
+      "tools/ctgrind": 19,
+      "tools/tls-bogo": 20
+    },
+    "packages": 135,
+    "prompt_tokens": {
+      "base": {
+        "max": 2399,
+        "min": 166,
+        "p50": 2120.5,
+        "p90": 2378.0,
+        "sum": 2886491
+      },
+      "extra_helper": {
+        "max": 1492,
+        "min": 0,
+        "p50": 972.5,
+        "p90": 1453.1000000000001,
+        "sum": 1546531
+      },
+      "rich": {
+        "max": 3195,
+        "min": 433,
+        "p50": 3162.0,
+        "p90": 3176.0,
+        "sum": 4433042
+      }
+    },
+    "rows": 1500,
+    "selection_tiers": {
+      "0": 33,
+      "1": 1153,
+      "2": 235,
+      "3": 79
+    },
+    "selector_invariance_probe": {
+      "pass": true,
+      "task_id": "apps/bawk2::main.blood::cli_parse_args::2212"
+    },
+    "selector_reads_gold_body": false,
+    "sft_tokens": {
+      "prompt": {
+        "max": 3224,
+        "min": 462,
+        "p50": 3191.0,
+        "p90": 3205.0,
+        "sum": 4476542
+      },
+      "target": {
+        "max": 1399,
+        "min": 81,
+        "p50": 363.0,
+        "p90": 754.2000000000003,
+        "sum": 628862
+      },
+      "total": {
+        "max": 4088,
+        "min": 589,
+        "p50": 3489.0,
+        "p90": 3877.2,
+        "sum": 5105404
+      },
+      "total_sum": 5105404
+    },
+    "signal_totals": {
+      "multi_file_helper_call_tasks": 1292,
+      "uses_std_tasks": 1369
+    },
+    "skipped_overlong": 117,
+    "skipped_unverified": 261,
+    "tokenizer": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "unique_tasks": 1478
+  },
+  "schema": "onb.blood_phase3b.data_audit.v1",
+  "std_refresh": {
+    "blood_repo_commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "dedupe": {
+      "api": {
+        "kept": 222
+      },
+      "usage": {
+        "kept": 981,
+        "near_duplicate_dropped": 3
+      }
+    },
+    "file_stats": {
+      "std/arena.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2270,
+        "bytes": 19074,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5339
+      },
+      "std/asserts.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1112,
+        "bytes": 8000,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2071
+      },
+      "std/bits.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2617,
+        "bytes": 12900,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4299
+      },
+      "std/btree/btree.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1064,
+        "bytes": 40722,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 12534
+      },
+      "std/btree/btree_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 45137,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10
+        },
+        "usage_tokens": 15026
+      },
+      "std/btree/iter.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 531,
+        "bytes": 8370,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2677
+      },
+      "std/btree/set.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 854,
+        "bytes": 6615,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2031
+      },
+      "std/bytes.blood": {
+        "api_chunks": 12,
+        "api_stats": {
+          "api_chunks": 12
+        },
+        "api_tokens": 15033,
+        "bytes": 136523,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 28,
+        "usage_stats": {
+          "chunks": 28
+        },
+        "usage_tokens": 46341
+      },
+      "std/bytes/cursor.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 2912,
+        "bytes": 13107,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3905
+      },
+      "std/bytes/cursor_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 18859,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7341
+      },
+      "std/bytes/ops.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 3129,
+        "bytes": 65086,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 14,
+        "usage_stats": {
+          "chunks": 14
+        },
+        "usage_tokens": 24308
+      },
+      "std/bytes/ops_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 43858,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 9458
+      },
+      "std/bytes/set.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1062,
+        "bytes": 25977,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 8990
+      },
+      "std/bytes/set_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 24480,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 6227
+      },
+      "std/copy.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 63,
+        "bytes": 2816,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 0,
+        "usage_stats": {
+          "tiny_chunk_skipped": 1
+        },
+        "usage_tokens": 0
+      },
+      "std/enc.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1141,
+        "bytes": 7639,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3184
+      },
+      "std/enc/base32.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 870,
+        "bytes": 31217,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 11705
+      },
+      "std/enc/base64.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1072,
+        "bytes": 32090,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10
+        },
+        "usage_tokens": 14233
+      },
+      "std/enc/hex.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 725,
+        "bytes": 21990,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 9369
+      },
+      "std/enc/percent.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 995,
+        "bytes": 51935,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 11,
+        "usage_stats": {
+          "chunks": 11
+        },
+        "usage_tokens": 18062
+      },
+      "std/fs_ops.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1263,
+        "bytes": 13404,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 3487
+      },
+      "std/fs_ops_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 43052,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9
+        },
+        "usage_tokens": 12348
+      },
+      "std/hash.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2450,
+        "bytes": 117407,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 27,
+        "usage_stats": {
+          "chunks": 27,
+          "oversize_item_skipped": 2
+        },
+        "usage_tokens": 42802
+      },
+      "std/hash_fast.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1532,
+        "bytes": 19722,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 6057
+      },
+      "std/heap/binary_heap.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1234,
+        "bytes": 14497,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4423
+      },
+      "std/heap/binary_heap_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 24822,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7998
+      },
+      "std/io.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2617,
+        "bytes": 21342,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5471
+      },
+      "std/io_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 57440,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9
+        },
+        "usage_tokens": 16030
+      },
+      "std/iter.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 468,
+        "bytes": 3388,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 737
+      },
+      "std/json.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1654,
+        "bytes": 58180,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 11,
+        "usage_stats": {
+          "chunks": 11
+        },
+        "usage_tokens": 17065
+      },
+      "std/json/cursor.blood": {
+        "api_chunks": 5,
+        "api_stats": {
+          "api_chunks": 5
+        },
+        "api_tokens": 5814,
+        "bytes": 91097,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 16,
+        "usage_stats": {
+          "chunks": 16
+        },
+        "usage_tokens": 27905
+      },
+      "std/json/cursor_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 151662,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 27,
+        "usage_stats": {
+          "chunks": 27,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 38607
+      },
+      "std/json/derive_fields_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 8529,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2597
+      },
+      "std/json/derive_runtime.blood": {
+        "api_chunks": 0,
+        "api_stats": {
+          "files_no_public_api": 1
+        },
+        "api_tokens": 0,
+        "bytes": 16609,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4751
+      },
+      "std/json/derive_runtime_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 17477,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5476
+      },
+      "std/json/doc.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2558,
+        "bytes": 34486,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7913
+      },
+      "std/json/doc_num.blood": {
+        "api_chunks": 0,
+        "api_stats": {
+          "files_no_public_api": 1
+        },
+        "api_tokens": 0,
+        "bytes": 5167,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1761
+      },
+      "std/json/doc_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 205550,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 32,
+        "usage_stats": {
+          "chunks": 32,
+          "oversize_item_skipped": 10
+        },
+        "usage_tokens": 44709
+      },
+      "std/json/dom.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 664,
+        "bytes": 44781,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9
+        },
+        "usage_tokens": 13630
+      },
+      "std/json/emit.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 2749,
+        "bytes": 58232,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 16186
+      },
+      "std/json/encode.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 295,
+        "bytes": 13393,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3915
+      },
+      "std/json/encode_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 17060,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5515
+      },
+      "std/json/framer.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1156,
+        "bytes": 36459,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 4362
+      },
+      "std/json/framer_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 25335,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7804
+      },
+      "std/json/map_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 57227,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 12,
+        "usage_stats": {
+          "chunks": 12,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 16605
+      },
+      "std/json/parse.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1224,
+        "bytes": 70213,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 15,
+        "usage_stats": {
+          "chunks": 15
+        },
+        "usage_tokens": 23026
+      },
+      "std/json/patch.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 106,
+        "bytes": 2554,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 489
+      },
+      "std/json/patch_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 4366,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1249
+      },
+      "std/json/rename_all_fields_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 22237,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5942
+      },
+      "std/json/schema.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 23,
+        "bytes": 14822,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2899
+      },
+      "std/json/schema_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 28107,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 5535
+      },
+      "std/json/value.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1165,
+        "bytes": 7163,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2088
+      },
+      "std/json/value_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 40284,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7,
+          "oversize_item_skipped": 2
+        },
+        "usage_tokens": 8891
+      },
+      "std/json/writer.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2233,
+        "bytes": 21219,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 6234
+      },
+      "std/json/writer_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 35568,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 9658
+      },
+      "std/map.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2313,
+        "bytes": 28434,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 8030
+      },
+      "std/map/ops.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1364,
+        "bytes": 13388,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4313
+      },
+      "std/map/ordered.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1872,
+        "bytes": 29152,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 9081
+      },
+      "std/map/ordered_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 18400,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 6060
+      },
+      "std/map/secure.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2734,
+        "bytes": 36164,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 11330
+      },
+      "std/map/secure_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 62521,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 16,
+        "usage_stats": {
+          "chunks": 16
+        },
+        "usage_tokens": 23012
+      },
+      "std/map/table.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1915,
+        "bytes": 25400,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7891
+      },
+      "std/map/writes.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 389,
+        "bytes": 22989,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 7091
+      },
+      "std/math.blood": {
+        "api_chunks": 4,
+        "api_stats": {
+          "api_chunks": 4
+        },
+        "api_tokens": 4903,
+        "bytes": 27519,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 9520
+      },
+      "std/mem.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 767,
+        "bytes": 4430,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1012
+      },
+      "std/mem/box.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 456,
+        "bytes": 4546,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1126
+      },
+      "std/mem/box_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 18010,
+        "kind": "usage_test",
+        "module_group": "core",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 6136
+      },
+      "std/mem/buf_view_of.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 180,
+        "bytes": 784,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 237
+      },
+      "std/mem/mmap_table.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 2861,
+        "bytes": 30116,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 9239
+      },
+      "std/mem/mmap_table_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 27238,
+        "kind": "usage_test",
+        "module_group": "core",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 8917
+      },
+      "std/mem/zeroable.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 164,
+        "bytes": 1865,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 599
+      },
+      "std/mime.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 655,
+        "bytes": 19929,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 5070
+      },
+      "std/num.blood": {
+        "api_chunks": 8,
+        "api_stats": {
+          "api_chunks": 8
+        },
+        "api_tokens": 10644,
+        "bytes": 56742,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 11,
+        "usage_stats": {
+          "chunks": 11
+        },
+        "usage_tokens": 18914
+      },
+      "std/option.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 336,
+        "bytes": 3067,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 767
+      },
+      "std/option_ops.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 358,
+        "bytes": 1810,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 478
+      },
+      "std/ord.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 313,
+        "bytes": 2631,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 659
+      },
+      "std/os.blood": {
+        "api_chunks": 4,
+        "api_stats": {
+          "api_chunks": 4
+        },
+        "api_tokens": 4399,
+        "bytes": 32183,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 7302
+      },
+      "std/os/errno.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 146,
+        "bytes": 997,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 238
+      },
+      "std/os/errno_gen.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 940,
+        "bytes": 12709,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 1903
+      },
+      "std/os/errno_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 2380,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 653
+      },
+      "std/os/fd.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 3352,
+        "bytes": 26844,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 6735
+      },
+      "std/os/fd_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 121089,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 20,
+        "usage_stats": {
+          "chunks": 20,
+          "oversize_item_skipped": 5
+        },
+        "usage_tokens": 25981
+      },
+      "std/os/ktls.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1961,
+        "bytes": 19140,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5511
+      },
+      "std/os/ktls_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 14841,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5202
+      },
+      "std/os/net.blood": {
+        "api_chunks": 6,
+        "api_stats": {
+          "api_chunks": 6
+        },
+        "api_tokens": 7111,
+        "bytes": 98165,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 18,
+        "usage_stats": {
+          "chunks": 18
+        },
+        "usage_tokens": 28604
+      },
+      "std/os/net_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 59788,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9,
+          "oversize_item_skipped": 2
+        },
+        "usage_tokens": 12825
+      },
+      "std/os/poll.blood": {
+        "api_chunks": 5,
+        "api_stats": {
+          "api_chunks": 5
+        },
+        "api_tokens": 5578,
+        "bytes": 34967,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 10500
+      },
+      "std/os/poll_entry_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 8659,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2814
+      },
+      "std/os/sys_abi_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 95388,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 7855
+      },
+      "std/os/unix.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1700,
+        "bytes": 34043,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 9606
+      },
+      "std/os/unix_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 27960,
+        "kind": "usage_test",
+        "module_group": "os_sys",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4,
+          "oversize_item_skipped": 2
+        },
+        "usage_tokens": 4815
+      },
+      "std/os/win_fd_table.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1944,
+        "bytes": 44961,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 13495
+      },
+      "std/parse.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 990,
+        "bytes": 31378,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9
+        },
+        "usage_tokens": 14257
+      },
+      "std/parse/float.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 451,
+        "bytes": 36713,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 12264
+      },
+      "std/parse/float_exact.blood": {
+        "api_chunks": 0,
+        "api_stats": {
+          "files_no_public_api": 1
+        },
+        "api_tokens": 0,
+        "bytes": 11926,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 5045
+      },
+      "std/path.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 4123,
+        "bytes": 94231,
+        "kind": "usage_prod",
+        "module_group": "path",
+        "usage_chunks": 19,
+        "usage_stats": {
+          "chunks": 19
+        },
+        "usage_tokens": 31550
+      },
+      "std/path/os_path.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2723,
+        "bytes": 23990,
+        "kind": "usage_prod",
+        "module_group": "path",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7444
+      },
+      "std/path/os_path_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 36537,
+        "kind": "usage_test",
+        "module_group": "path",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 11929
+      },
+      "std/path/posix.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 720,
+        "bytes": 4215,
+        "kind": "usage_prod",
+        "module_group": "path",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1266
+      },
+      "std/rand.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1909,
+        "bytes": 13418,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4110
+      },
+      "std/result.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 744,
+        "bytes": 3733,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1134
+      },
+      "std/simd.blood": {
+        "api_chunks": 17,
+        "api_stats": {
+          "api_chunks": 17
+        },
+        "api_tokens": 22253,
+        "bytes": 99442,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 13,
+        "usage_stats": {
+          "chunks": 13
+        },
+        "usage_tokens": 23299
+      },
+      "std/slice.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 4021,
+        "bytes": 165480,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 35,
+        "usage_stats": {
+          "chunks": 35,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 52414
+      },
+      "std/slot_map.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1206,
+        "bytes": 8808,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2454
+      },
+      "std/soa.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 77,
+        "bytes": 37114,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 7627
+      },
+      "std/sort.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 360,
+        "bytes": 43182,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 11,
+        "usage_stats": {
+          "chunks": 11
+        },
+        "usage_tokens": 16430
+      },
+      "std/sys.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 2636,
+        "bytes": 23964,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 5106
+      },
+      "std/sys/env.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1945,
+        "bytes": 19147,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 4601
+      },
+      "std/sys/env_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 19471,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5293
+      },
+      "std/sys/fs.blood": {
+        "api_chunks": 5,
+        "api_stats": {
+          "api_chunks": 5
+        },
+        "api_tokens": 5822,
+        "bytes": 97587,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 16053
+      },
+      "std/sys/fs/lock.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 655,
+        "bytes": 9756,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2378
+      },
+      "std/sys/fs/lock_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 36838,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 8178
+      },
+      "std/sys/fs/os.blood": {
+        "api_chunks": 4,
+        "api_stats": {
+          "api_chunks": 4
+        },
+        "api_tokens": 5253,
+        "bytes": 63505,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10
+        },
+        "usage_tokens": 16662
+      },
+      "std/sys/fs/os_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 28121,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5,
+          "oversize_item_skipped": 1,
+          "tiny_chunk_skipped": 1
+        },
+        "usage_tokens": 6249
+      },
+      "std/sys/fs/physical_path.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 177,
+        "bytes": 7222,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 1975
+      },
+      "std/sys/fs/stat.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 3339,
+        "bytes": 29187,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 6,
+        "usage_stats": {
+          "chunks": 6
+        },
+        "usage_tokens": 9390
+      },
+      "std/sys/fs/tree.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2574,
+        "bytes": 43861,
+        "kind": "usage_prod",
+        "module_group": "fs_io",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 11867
+      },
+      "std/sys/fs/tree_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 3186,
+        "kind": "usage_test",
+        "module_group": "fs_io",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 863
+      },
+      "std/sys/host.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2203,
+        "bytes": 53574,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 13382
+      },
+      "std/sys/ip.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 991,
+        "bytes": 31345,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9,
+          "oversize_item_skipped": 2
+        },
+        "usage_tokens": 11493
+      },
+      "std/sys/net.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1192,
+        "bytes": 58996,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 7083
+      },
+      "std/sys/poll.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 3367,
+        "bytes": 45036,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 10859
+      },
+      "std/sys/process.blood": {
+        "api_chunks": 5,
+        "api_stats": {
+          "api_chunks": 5
+        },
+        "api_tokens": 5858,
+        "bytes": 67700,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 10,
+        "usage_stats": {
+          "chunks": 10,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 15986
+      },
+      "std/sys/socket_addr.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 467,
+        "bytes": 10294,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 1926
+      },
+      "std/sys/thread.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 938,
+        "bytes": 10879,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1449
+      },
+      "std/sys/unix.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 298,
+        "bytes": 6898,
+        "kind": "usage_prod",
+        "module_group": "os_sys",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 1621
+      },
+      "std/text.blood": {
+        "api_chunks": 4,
+        "api_stats": {
+          "api_chunks": 4
+        },
+        "api_tokens": 4244,
+        "bytes": 63179,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 12,
+        "usage_stats": {
+          "chunks": 12
+        },
+        "usage_tokens": 20720
+      },
+      "std/text/builder.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1895,
+        "bytes": 9892,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2540
+      },
+      "std/text/builder_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 16961,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5525
+      },
+      "std/text/bytes.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 342,
+        "bytes": 2198,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 477
+      },
+      "std/text/bytes_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 11466,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3863
+      },
+      "std/text/case.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 803,
+        "bytes": 28924,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 10594
+      },
+      "std/text/case_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 16551,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 6327
+      },
+      "std/text/f32.blood": {
+        "api_chunks": 0,
+        "api_stats": {
+          "files_no_public_api": 1
+        },
+        "api_tokens": 0,
+        "bytes": 19486,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2,
+          "oversize_item_skipped": 1
+        },
+        "usage_tokens": 2849
+      },
+      "std/text/f64.blood": {
+        "api_chunks": 0,
+        "api_stats": {
+          "files_no_public_api": 1
+        },
+        "api_tokens": 0,
+        "bytes": 85662,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 10734
+      },
+      "std/text/f64_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 14263,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 6812
+      },
+      "std/text/float.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 2451,
+        "bytes": 31160,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8
+        },
+        "usage_tokens": 13113
+      },
+      "std/text/float_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 35378,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 10650
+      },
+      "std/text/fmt.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 908,
+        "bytes": 35941,
+        "kind": "usage_prod",
+        "module_group": "format",
+        "usage_chunks": 9,
+        "usage_stats": {
+          "chunks": 9
+        },
+        "usage_tokens": 14484
+      },
+      "std/text/fmt_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 22367,
+        "kind": "usage_test",
+        "module_group": "format",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 9774
+      },
+      "std/text/ops.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1093,
+        "bytes": 15283,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5371
+      },
+      "std/text/ops_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 10247,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3989
+      },
+      "std/text/split.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1062,
+        "bytes": 26389,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 8906
+      },
+      "std/text/split_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 6209,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2264
+      },
+      "std/text/utf8.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 1163,
+        "bytes": 15147,
+        "kind": "usage_prod",
+        "module_group": "text",
+        "usage_chunks": 4,
+        "usage_stats": {
+          "chunks": 4
+        },
+        "usage_tokens": 5480
+      },
+      "std/text/utf8_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 24202,
+        "kind": "usage_test",
+        "module_group": "text",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 9582
+      },
+      "std/time.blood": {
+        "api_chunks": 3,
+        "api_stats": {
+          "api_chunks": 3
+        },
+        "api_tokens": 3621,
+        "bytes": 44168,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 11,
+        "usage_stats": {
+          "chunks": 11
+        },
+        "usage_tokens": 18259
+      },
+      "std/unicode.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1817,
+        "bytes": 84799,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 13,
+        "usage_stats": {
+          "chunks": 13,
+          "oversize_item_skipped": 4
+        },
+        "usage_tokens": 20444
+      },
+      "std/utf16.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 965,
+        "bytes": 43432,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 8,
+        "usage_stats": {
+          "chunks": 8,
+          "oversize_item_skipped": 3
+        },
+        "usage_tokens": 9406
+      },
+      "std/vec.blood": {
+        "api_chunks": 5,
+        "api_stats": {
+          "api_chunks": 5
+        },
+        "api_tokens": 6482,
+        "bytes": 37813,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 12024
+      },
+      "std/vec/deque.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 986,
+        "bytes": 10619,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 3374
+      },
+      "std/vec/deque_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 30364,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 7,
+        "usage_stats": {
+          "chunks": 7
+        },
+        "usage_tokens": 10233
+      },
+      "std/vec/find.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 190,
+        "bytes": 1114,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 378
+      },
+      "std/vec/ops.blood": {
+        "api_chunks": 1,
+        "api_stats": {
+          "api_chunks": 1
+        },
+        "api_tokens": 269,
+        "bytes": 1371,
+        "kind": "usage_prod",
+        "module_group": "collections",
+        "usage_chunks": 1,
+        "usage_stats": {
+          "chunks": 1
+        },
+        "usage_tokens": 424
+      },
+      "std/vec/ops_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 10208,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 3,
+        "usage_stats": {
+          "chunks": 3
+        },
+        "usage_tokens": 3899
+      },
+      "std/vec/try_push_tests.blood": {
+        "api_chunks": 0,
+        "api_stats": {},
+        "api_tokens": 0,
+        "bytes": 19907,
+        "kind": "usage_test",
+        "module_group": "collections",
+        "usage_chunks": 5,
+        "usage_stats": {
+          "chunks": 5
+        },
+        "usage_tokens": 7326
+      },
+      "std/worklist.blood": {
+        "api_chunks": 2,
+        "api_stats": {
+          "api_chunks": 2
+        },
+        "api_tokens": 1442,
+        "bytes": 10918,
+        "kind": "usage_prod",
+        "module_group": "core",
+        "usage_chunks": 2,
+        "usage_stats": {
+          "chunks": 2
+        },
+        "usage_tokens": 2903
+      }
+    },
+    "final": {
+      "chunk_tokens": 1119971,
+      "chunks_api": 205,
+      "chunks_usage": 619,
+      "kind_counts": {
+        "api_signatures": 205,
+        "usage_prod": 420,
+        "usage_test": 199
+      },
+      "kind_tokens": {
+        "api_signatures": 209973,
+        "usage_prod": 636505,
+        "usage_test": 273493
+      },
+      "rows": 824,
+      "tokens_with_eos": 1120795
+    },
+    "pre_dedup": {
+      "api_chunks": 222,
+      "api_tokens": 231035,
+      "usage_chunks": 984,
+      "usage_tokens": 1461147
+    },
+    "selected_files": 157,
+    "selection": {
+      "api": {
+        "groups": {
+          "collections": {
+            "fill_chunks": 11,
+            "quota": 44100,
+            "selected_chunks": 42,
+            "selected_tokens": 43979
+          },
+          "core": {
+            "fill_chunks": 21,
+            "quota": 23100,
+            "selected_chunks": 26,
+            "selected_tokens": 23056
+          },
+          "format": {
+            "quota": 33600,
+            "selected_chunks": 29,
+            "selected_tokens": 26793
+          },
+          "fs_io": {
+            "quota": 29400,
+            "selected_chunks": 21,
+            "selected_tokens": 23645
+          },
+          "os_sys": {
+            "fill_chunks": 11,
+            "quota": 25200,
+            "selected_chunks": 25,
+            "selected_tokens": 25150
+          },
+          "path": {
+            "quota": 21000,
+            "selected_chunks": 6,
+            "selected_tokens": 7566
+          },
+          "text": {
+            "quota": 33600,
+            "selected_chunks": 13,
+            "selected_tokens": 13053
+          }
+        },
+        "selected_chunks_total": 205,
+        "selected_tokens_total": 209973,
+        "target_tokens": 210000
+      },
+      "api_tokens_target": 210000,
+      "target_total_tokens": 1120000,
+      "usage": {
+        "groups": {
+          "collections": {
+            "fill_chunks": 10,
+            "quota": 191100,
+            "selected_chunks": 125,
+            "selected_tokens": 190860
+          },
+          "core": {
+            "fill_chunks": 6,
+            "quota": 100100,
+            "selected_chunks": 63,
+            "selected_tokens": 92682
+          },
+          "format": {
+            "fill_chunks": 31,
+            "quota": 145600,
+            "selected_chunks": 106,
+            "selected_tokens": 145574
+          },
+          "fs_io": {
+            "quota": 127400,
+            "selected_chunks": 80,
+            "selected_tokens": 120845
+          },
+          "os_sys": {
+            "fill_chunks": 1,
+            "quota": 109200,
+            "selected_chunks": 75,
+            "selected_tokens": 109059
+          },
+          "path": {
+            "quota": 91000,
+            "selected_chunks": 33,
+            "selected_tokens": 52189
+          },
+          "text": {
+            "quota": 145600,
+            "selected_chunks": 89,
+            "selected_tokens": 126211
+          }
+        },
+        "selected_chunks_total": 619,
+        "selected_tokens_total": 909998,
+        "target_tokens": 910000
+      }
+    },
+    "std_dir": "/home/vm/.cache/exp010_blood/blood/std"
+  },
+  "std_train_token_meta": {
+    "max_seq_len": 2048,
+    "rows": 824,
+    "tokens_per_epoch": 1120795,
+    "truncated_to_max_seq_len": 0
+  },
+  "test_jsonl_parsed_loaded_trained_evaluated": false,
+  "test_sha256_whole_file_check_only": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "tokenizer": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "total_new_train_tokens": {
+    "combined": 6226199,
+    "rich_sft_total_tokens": 5105404,
+    "std_refresh_tokens_per_epoch": 1120795
+  },
+  "zero_leak_audit": {
+    "dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+    "devtest_excluded_packages": [
+      "bench/zoekt/blood",
+      "pkg/color",
+      "pkg/core",
+      "pkg/noise",
+      "pkg/ui/handoff",
+      "site/universe",
+      "tools/binsec",
+      "tools/blood-suggest",
+      "tools/blood-swift"
+    ],
+    "rich_train": {
+      "body_hash_overlap": {
+        "count": 0,
+        "shared": []
+      },
+      "devtest_package_prefix_mentions_in_text": 0,
+      "file_overlap": {
+        "count": 0,
+        "shared": []
+      },
+      "gold_body_scan": {
+        "body_substring_examples": [],
+        "body_substring_hit_count": 0,
+        "long_line_examples": [],
+        "long_line_hit_count": 0
+      },
+      "gold_fields_absent_from_prompt_only_views": true,
+      "package_overlap": {
+        "count": 0,
+        "exact": [],
+        "nested_or_prefix": []
+      },
+      "prompt_scan": {
+        "body_substring_examples": [],
+        "body_substring_hit_count": 0,
+        "long_line_examples": [],
+        "long_line_hit_count": 0
+      },
+      "rows": 1500
+    },
+    "schema": "onb.blood_phase3b.data_audit.v1",
+    "std_refresh": {
+      "body_hash_overlap": {
+        "count": 0,
+        "shared": []
+      },
+      "devtest_package_prefix_mentions_in_text": 0,
+      "file_overlap": {
+        "count": 0,
+        "shared": []
+      },
+      "package_overlap": {
+        "count": 0,
+        "exact": [],
+        "nested_or_prefix": []
+      },
+      "rows": 824,
+      "test_jsonl_parsed": false,
+      "text_scan": {
+        "body_substring_examples": [],
+        "body_substring_hit_count": 0,
+        "long_line_examples": [],
+        "long_line_hit_count": 0
+      }
+    },
+    "test_jsonl_parsed_loaded_trained_evaluated": false,
+    "test_sha256_whole_file_check_only": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+    "zero_leakage_pass": true
+  }
+}

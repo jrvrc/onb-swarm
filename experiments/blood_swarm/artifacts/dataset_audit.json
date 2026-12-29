@@ -1,0 +1,365 @@
+{
+  "assets": {
+    "llms_txt": {
+      "exists": true,
+      "lines": 29,
+      "path": "/home/vm/.cache/exp010_blood/blood/site/llms.txt",
+      "qwen_tokens": 469,
+      "sha256": "8baabf02b74e074d0ec1e7e89dae58e8382b99e1a8e7be45dde1b62e039583eb",
+      "size_bytes": 1869
+    },
+    "skill_md": {
+      "exists": true,
+      "lines": 220,
+      "path": "/home/vm/.cache/exp010_blood/blood/skills/blood/SKILL.md",
+      "qwen_tokens": 6012,
+      "sha256": "b22fc482ada9fb54ef9d093956fa849bf4adfc26bf70d534e3569c426fbe61de",
+      "size_bytes": 17921
+    },
+    "tree_sitter_grammar": {
+      "exists": true,
+      "lines": 1260,
+      "path": "/home/vm/.cache/exp010_blood/blood/editors/tree-sitter/grammar.js",
+      "sha256": "1792cdb1db2dc0afef3741f0bc51abc34cf5a8d346ddc6511780e0123a85e8cd",
+      "size_bytes": 34940
+    }
+  },
+  "blood": {
+    "blood_bin": "/home/vm/.cache/exp010_blood/bin/blood",
+    "blood_bin_sha256": "1b4f8035447afe307ce1c48239579948ddab8b0014e09f44661e7eafd63192de",
+    "blood_version": "blood 0.0.25 (store vintage #e480e909)",
+    "commit_date": "2026-12-26 17:43:22 -0800",
+    "commit_sha": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+    "license": "MIT",
+    "license_sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021",
+    "local_repo": "/home/vm/.cache/exp010_blood/blood",
+    "repo_url": "https://github.com/anomalyco/blood",
+    "tag": "v0.0.25",
+    "test_engine": "vm (no Clang required)"
+  },
+  "disjointness": {
+    "file_sha256": {
+      "counts": {
+        "dev": 10,
+        "test": 25,
+        "train": 73
+      },
+      "shared": {
+        "dev_test": 0,
+        "train_dev": 0,
+        "train_test": 0
+      },
+      "zero_overlap": true
+    },
+    "gold_body_sha256": {
+      "counts": {
+        "dev": 40,
+        "test": 102,
+        "train": 267
+      },
+      "shared": {
+        "dev_test": 0,
+        "train_dev": 0,
+        "train_test": 0
+      },
+      "zero_overlap": true
+    },
+    "package": {
+      "counts": {
+        "dev": 2,
+        "test": 7,
+        "train": 32
+      },
+      "shared": {
+        "dev_test": 0,
+        "train_dev": 0,
+        "train_test": 0
+      },
+      "zero_overlap": true
+    },
+    "task_id": {
+      "counts": {
+        "dev": 40,
+        "test": 102,
+        "train": 267
+      },
+      "shared": {
+        "dev_test": 0,
+        "train_dev": 0,
+        "train_test": 0
+      },
+      "zero_overlap": true
+    },
+    "zero_overlap": true
+  },
+  "duplicate_body_dropped": 0,
+  "extraction_drops": {
+    "prompt_too_long": 860,
+    "target_body_too_long_tokens": 124,
+    "target_lines_out_of_range": 3972
+  },
+  "gold_verification": {
+    "all_verified_tasks_rank": 1.0,
+    "candidates_checked": 409,
+    "dropped_reasons": {},
+    "verified": 409
+  },
+  "inventory": {
+    "blood_files": 6248,
+    "by_top_level": {
+      "(root)": {
+        "bytes": 753,
+        "files": 2,
+        "lines": 14
+      },
+      "apps": {
+        "bytes": 17766199,
+        "files": 535,
+        "lines": 378371
+      },
+      "bench": {
+        "bytes": 1148128,
+        "files": 88,
+        "lines": 27452
+      },
+      "compiler": {
+        "bytes": 97522107,
+        "files": 2311,
+        "lines": 1746939
+      },
+      "docs": {
+        "bytes": 24744,
+        "files": 31,
+        "lines": 868
+      },
+      "examples": {
+        "bytes": 88403,
+        "files": 24,
+        "lines": 2051
+      },
+      "pkg": {
+        "bytes": 73576558,
+        "files": 2425,
+        "lines": 1608164
+      },
+      "releases": {
+        "bytes": 20460,
+        "files": 1,
+        "lines": 187
+      },
+      "site": {
+        "bytes": 99030,
+        "files": 22,
+        "lines": 2606
+      },
+      "skills": {
+        "bytes": 52316,
+        "files": 16,
+        "lines": 1637
+      },
+      "std": {
+        "bytes": 25117730,
+        "files": 658,
+        "lines": 533390
+      },
+      "tools": {
+        "bytes": 2635819,
+        "files": 135,
+        "lines": 55934
+      }
+    },
+    "dot_bl_files": 0,
+    "extension": ".blood",
+    "total_bytes": 218052247,
+    "total_lines": 4357613
+  },
+  "packages": {
+    "audit_ok_prefixes": [
+      "apps/bhash",
+      "apps/blood-tools",
+      "apps/bwc",
+      "bench/1brc",
+      "bench/ingress",
+      "bench/jsonbench",
+      "bench/scheduler-eval/blood",
+      "bench/tasks",
+      "bench/zoekt/blood",
+      "examples/c-host",
+      "examples/c-library",
+      "pkg/ansi",
+      "pkg/bsqlite/oracle/acid",
+      "pkg/color",
+      "pkg/core",
+      "pkg/decimal",
+      "pkg/gpu",
+      "pkg/jsonrpc",
+      "pkg/jwt",
+      "pkg/kmeans",
+      "pkg/log",
+      "pkg/lz4",
+      "pkg/merkle",
+      "pkg/metrics",
+      "pkg/motion",
+      "pkg/msgpack",
+      "pkg/noise",
+      "pkg/pool",
+      "pkg/proto",
+      "pkg/rational",
+      "pkg/semver",
+      "pkg/sketch",
+      "pkg/snappy",
+      "pkg/tar",
+      "pkg/time",
+      "pkg/timeline",
+      "pkg/ui/authority",
+      "pkg/ui/doc",
+      "pkg/ui/handoff",
+      "pkg/ui/tokens",
+      "pkg/uint",
+      "pkg/xml",
+      "pkg/xz",
+      "pkg/yaml",
+      "pkg/zip",
+      "site/universe",
+      "tools/binsec",
+      "tools/blood-suggest",
+      "tools/blood-swift",
+      "tools/ctgrind",
+      "tools/verify/windows-abi/dll",
+      "tools/verify/windows-abi/exe"
+    ],
+    "audited_fail_reasons": {
+      "moved_read_param": 1,
+      "unknown": 68,
+      "view_escapes": 1
+    },
+    "audited_ok": 52,
+    "eligible_non_std_compiler_le_8000_lines": 122,
+    "skipped_before_audit": {
+      "package_over_8000_lines": 62,
+      "std_or_compiler": 2
+    },
+    "total_discovered": 186
+  },
+  "prompt_body_leak_failures": 0,
+  "schema": "onb.blood_dataset_audit.v1",
+  "split_hashes_sha256": {
+    "dev": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+    "test": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+    "train": "4bf14f68abc158ff08d1c28bab27e6e653575fd6ca54b206b571abf59bb01958"
+  },
+  "split_packages": {
+    "dev": [
+      "tools/binsec",
+      "tools/blood-suggest"
+    ],
+    "test": [
+      "bench/zoekt/blood",
+      "pkg/color",
+      "pkg/core",
+      "pkg/noise",
+      "pkg/ui/handoff",
+      "site/universe",
+      "tools/blood-swift"
+    ],
+    "train": [
+      "apps/bhash",
+      "apps/bwc",
+      "bench/ingress",
+      "bench/jsonbench",
+      "bench/scheduler-eval/blood",
+      "bench/tasks",
+      "pkg/bsqlite/oracle/acid",
+      "pkg/gpu",
+      "pkg/jsonrpc",
+      "pkg/jwt",
+      "pkg/log",
+      "pkg/lz4",
+      "pkg/merkle",
+      "pkg/metrics",
+      "pkg/msgpack",
+      "pkg/proto",
+      "pkg/rational",
+      "pkg/semver",
+      "pkg/sketch",
+      "pkg/snappy",
+      "pkg/tar",
+      "pkg/time",
+      "pkg/timeline",
+      "pkg/ui/authority",
+      "pkg/ui/doc",
+      "pkg/xml",
+      "pkg/xz",
+      "pkg/yaml",
+      "pkg/zip",
+      "tools/ctgrind",
+      "tools/verify/windows-abi/dll",
+      "tools/verify/windows-abi/exe"
+    ]
+  },
+  "splits": {
+    "dev": {
+      "count": 40,
+      "mode_counts": {
+        "compile": 29,
+        "test": 11
+      },
+      "prompt_tokens": {
+        "max": 1634,
+        "p50": 988.5,
+        "p90": 1560.1000000000001,
+        "p99": 1633.6100000000001,
+        "total": 41845
+      },
+      "target_body_tokens": {
+        "max": 708,
+        "p50": 239.0,
+        "p90": 432.6,
+        "p99": 701.76,
+        "total": 11055
+      }
+    },
+    "test": {
+      "count": 102,
+      "mode_counts": {
+        "compile": 87,
+        "test": 15
+      },
+      "prompt_tokens": {
+        "max": 1790,
+        "p50": 1682.0,
+        "p90": 1741.9,
+        "p99": 1783.9499999999998,
+        "total": 150006
+      },
+      "target_body_tokens": {
+        "max": 877,
+        "p50": 302.5,
+        "p90": 689.1000000000001,
+        "p99": 822.0,
+        "total": 36606
+      }
+    },
+    "train": {
+      "count": 267,
+      "mode_counts": {
+        "compile": 265,
+        "test": 2
+      },
+      "prompt_tokens": {
+        "max": 1799,
+        "p50": 1540.0,
+        "p90": 1751.1999999999998,
+        "p99": 1793.3400000000001,
+        "total": 377313
+      },
+      "target_body_tokens": {
+        "max": 899,
+        "p50": 292.0,
+        "p90": 656.6000000000001,
+        "p99": 860.4199999999996,
+        "total": 93721
+      }
+    }
+  }
+}

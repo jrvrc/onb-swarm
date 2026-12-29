@@ -1,0 +1,65 @@
+{
+  "dev_hash_unchanged": true,
+  "dev_jsonl_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "devtest_packages": [
+    "bench/zoekt/blood",
+    "pkg/color",
+    "pkg/core",
+    "pkg/noise",
+    "pkg/ui/handoff",
+    "site/universe",
+    "tools/binsec",
+    "tools/blood-suggest",
+    "tools/blood-swift"
+  ],
+  "phase1_manifest_dev_sha256": "10c263b18152951846009920705a857fdc0ec04b7341724d0155f49d9506f4d2",
+  "phase1_manifest_test_sha256": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "test_hash_unchanged": true,
+  "test_jsonl_sha256": "f04ae1480efd1c35a784f451e78ecbebaebb68aa5f7a96ce9e1901f006415d61",
+  "train_compiler_devtest_body_substring_hits": {
+    "count": 0,
+    "examples": []
+  },
+  "train_compiler_file_overlap": {
+    "count": 0,
+    "shared": []
+  },
+  "train_compiler_package_overlap": {
+    "count": 0,
+    "exact": [],
+    "nested_or_prefix": []
+  },
+  "train_syntax_devtest_body_substring_hits": {
+    "count": 0,
+    "examples": []
+  },
+  "train_syntax_file_overlap": {
+    "count": 0,
+    "shared": []
+  },
+  "train_syntax_package_overlap": {
+    "count": 0,
+    "exact": [],
+    "nested_or_prefix": []
+  },
+  "train_tasks_body_hash_overlap": {
+    "count": 0,
+    "shared": []
+  },
+  "train_tasks_devtest_body_substring_hits": {
+    "count": 0,
+    "examples": []
+  },
+  "train_tasks_file_overlap": {
+    "count": 0,
+    "shared": []
+  },
+  "train_tasks_package_overlap": {
+    "count": 0,
+    "exact": [],
+    "nested_or_prefix": []
+  },
+  "train_tasks_prompt_body_leak_examples": [],
+  "train_tasks_prompt_body_leak_failures": 0,
+  "zero_leakage_pass": true
+}
