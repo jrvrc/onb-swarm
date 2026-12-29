@@ -159,7 +159,7 @@ def main(argv=None) -> int:
         or zlp.get("selector_stub_gold_invariance_all_pass") is not True
         or int(zlp.get("selector_stub_gold_invariance_pass") or 0) != 102
         or zlp.get("zero_target_body_leaks") is not True
-        or int(zlp.get("target_body_leak_count") or -1) != 0
+        or int(zlp.get("target_body_leak_count", -1)) != 0
         or audit.get("test_jsonl_sha256") != EXPECTED_TEST_SHA
     ):
         raise SystemExit("final test context audit failed gate")
@@ -315,7 +315,7 @@ def main(argv=None) -> int:
         "selector_stub_gold_invariance_pass": int(
             zlp.get("selector_stub_gold_invariance_pass") or 0
         ),
-        "target_body_leak_count": int(zlp.get("target_body_leak_count") or 0),
+        "target_body_leak_count": int(zlp.get("target_body_leak_count", 0)),
         "n_test": len(rich_rows),
         "test_packages": test_packages,
         "no_training": True,

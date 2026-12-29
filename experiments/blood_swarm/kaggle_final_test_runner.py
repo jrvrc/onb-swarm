@@ -156,7 +156,7 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         raise RuntimeError("manifest does not assert zero_leakage_pass=True")
     if manifest.get("selector_stub_gold_invariance_all_pass") is not True:
         raise RuntimeError("manifest does not assert selector stub/gold invariance")
-    if int(manifest.get("target_body_leak_count") or -1) != 0:
+    if int(manifest.get("target_body_leak_count", -1)) != 0:
         raise RuntimeError("manifest target_body_leak_count is not 0")
     if int(manifest.get("n_test") or -1) != EXPECTED_N_TEST:
         raise RuntimeError(f"manifest n_test != {EXPECTED_N_TEST}")
@@ -237,7 +237,7 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         or audit.get("test_rich_ctx_rows_contain_gold_fields") is not False
         or zlp.get("selector_stub_gold_invariance_all_pass") is not True
         or zlp.get("zero_target_body_leaks") is not True
-        or int(zlp.get("target_body_leak_count") or -1) != 0
+        or int(zlp.get("target_body_leak_count", -1)) != 0
         or int(zlp.get("selector_stub_gold_invariance_pass") or 0) != EXPECTED_N_TEST
     ):
         raise RuntimeError("final_test_context_audit.json zero-leak gate failed")
