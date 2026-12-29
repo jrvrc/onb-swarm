@@ -269,3 +269,66 @@ zero-training BloodOracle repair loop.
   untouched; Modal spend **$0.00**; `test.jsonl` never uploaded/loaded/parsed/
   trained/evaluated (SHA256 `f04ae148…` unchanged); `dev.jsonl` unchanged
   `10c263b1…`; EXP-009 and `main` untouched.
+
+## Phase 3b — warm-start rich-context + `std.*` refresh (`dev`, n=40; `test.jsonl` sealed)
+
+- `phase3b.py`, `phase3b_train.py`, `kaggle_phase3b_runner.py`, CPU builder
+  `scripts/build_phase3b_data.py`, staging `scripts/prepare_phase3b_kaggle.py`,
+  local scorer `scripts/score_phase3b_dev.py`, tests `tests/test_blood_phase3b.py`
+  (123 total tests passing). Data audit: `artifacts/phase3b_data_audit.{json,md}`.
+- Warm-start from verified copies of saved Phase 2 Stage-B adapters (originals
+  untouched; source SHA256 `3f0fdb48…` / `99e84ac4…`, loaded-weight max abs
+  diff 0.0), saving to new dirs `arm_a_fork_p3b/` and `arm_b_full_p3b/`:
+  1 epoch `std.*` refresh (824 deduped usage/API chunks, 1,120,795 tok/epoch,
+  lr `2e-5`, causal LM all tokens) then 1 epoch rich-context SFT (1,500 rows,
+  5,105,404 tok, lr `3e-5`, target-only masking, max seq 4,096). Selector is
+  invariant to gold body (`selector(stub) == selector(gold)`); zero-leak gate
+  PASS; `test.jsonl` absent from dataset/outputs and never parsed/loaded.
+- Private dataset `jrvrc123/onb-exp010-blood-phase3b-ctx` (37 flat files) and
+  private kernel `jrvrc123/onb-swarm-exp010-phase3b` (commit `f15f38a`,
+  timeout 25,200s). Gate 0 PASS (`arm_a_fork_p3b` 959.7 tok/s, 11.32 GB peak),
+  calibration B PASS (`arm_b_full_p3b` 674.5 tok/s, 7.91 GB peak), projection
+  4.78h <= 5.0h (all 1,500 rich rows kept). Kernel **`COMPLETE`** in
+  **4.933h** (`17,758.3s`), both training arms `rc=0`, zero AMP NaN/Inf/floor
+  hits, IDLE drift 0.0, exact layer scope. Local pinned BloodOracle re-scoring:
+  gold sanity 40/40 rank 1.00, in-kernel vs local mismatches **0**.
+- Training: `arm_a_fork_p3b` wall 2.54h (std refresh 944.6 tok/s loss
+  1.0505→0.8847, rich SFT 644.0 tok/s loss 0.6421→0.6093, peak 11.73 GB);
+  `arm_b_full_p3b` wall 3.76h (std refresh 651.1 tok/s loss 0.9902→0.8258,
+  rich SFT 434.0 tok/s loss 0.5543→0.5200, peak 12.45 GB). Report:
+  `artifacts/phase3b_dev_report.{json,md}`.
+
+| Setting (`dev`, n=40) | 0.00 | 0.25 | 0.60 | 1.00 | Compile >=0.60 | Full pass |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `arm_a_fork` Phase 2 old 640 | 3 | 31 | 1 | 5 | 15.0% | 12.5% |
+| `arm_a_fork` Phase 3a rich + repair <=2 | 1 | 25 | 4 | 10 | 35.0% | 25.0% |
+| `arm_a_fork_p3b` rich single 1024 | 6 | 24 | 3 | 7 | 25.0% | 17.5% |
+| `arm_a_fork_p3b` rich + repair <=3 | 0 | 26 | 3 | 11 | 35.0% | 27.5% |
+| `arm_b_full` Phase 2 old 640 | 4 | 24 | 2 | 10 | 30.0% | 25.0% |
+| `arm_b_full` Phase 3a rich + repair <=2 | 1 | 24 | 3 | 12 | 37.5% | 30.0% |
+| `arm_b_full_p3b` rich single 1024 | 6 | 24 | 2 | 8 | 25.0% | 20.0% |
+| `arm_b_full_p3b` rich + repair <=3 | 0 | 22 | 4 | 14 | 45.0% | 35.0% |
+
+- Paired exact two-sided McNemar (full pass): `arm_b_full_p3b` repair 14 vs
+  Phase 2 old 10 (p=0.289; compile 18 vs 12 p=0.109), vs Phase 3a repair 12
+  (p=0.688; compile 18 vs 15 p=0.453), vs own rich single 8 (p=0.03125;
+  compile 18 vs 10 p=0.0078). `arm_a_fork_p3b` repair 11 vs Phase 2 old 5
+  (p=0.03125; compile 14 vs 6 p=0.0078), vs Phase 3a repair 10 (p=1.0).
+  `arm_b_full_p3b` vs `arm_a_fork_p3b` repair 14 vs 11 (p=0.453).
+- Repair internals: `arm_a`/`arm_b` triggered 33/32 tasks, 94/88 retry calls,
+  0.0%/2.27% duplicate patches, fixed-to-compile 2/7, fixed-to-full-pass 4/6,
+  15/12 rollbacks, **0 final regressions**. Remaining buckets after repair
+  (`arm_a` / `arm_b`): A 4/3, B 14/15, C 5/4, D 3/0, E 3/4. Bucket B
+  (std.*/API-symbol) dropped **17 → 14** (`arm_a`) and **17 → 15** (`arm_b`)
+  vs Phase 3a; remaining std-related failing diagnostics 11 / 7.
+- Three examples: `parse_mem_range` Phase 3a 0.25 → Phase 3b 1.00 (prompt-shift
+  win); `format_table_line` pass1 0.00 → final 1.00 on retry #2; stubborn
+  `copy_tree_clean` remains 0.25 (`std.path.is_absolute` unbound).
+- Best arm **14/40 = 35.0%** full pass (threshold 20/40 = 50%), compile
+  18/40 = 45.0%; compile+test 0/11. Decision: **`ONE_LAST_TARGETED_STEP_NO_UNSEAL`**
+  — do not unlock sealed `test.jsonl`; recommend one last targeted step
+  (on-policy Repairer / compiler-hint focused repair) before sealed test.
+- Kaggle GPU quota: **17.82h used / 12.18h remaining -> 22.76h used / 7.24h
+  remaining** (delta **4.94h**, kernel wall 4.933h). Modal spend **$0.00**;
+  sealed hashes unchanged (`dev` `10c263b1…`, `test` `f04ae148…`); Phase 2
+  adapters, EXP-009 and `main` untouched.
