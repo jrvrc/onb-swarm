@@ -389,3 +389,82 @@ zero-training BloodOracle repair loop.
   only if runner projection stays ≤3.5h. CPU only (Kaggle GPU used **0**),
   Modal **$0.00**; `test.jsonl` untouched/sealed `f04ae148…`; `dev.jsonl`
   unchanged `10c263b1…`; Phase 2/3b adapters, EXP-009 and `main` untouched.
+
+## Phase 4 — FINAL frozen one-shot sealed `test.jsonl` evaluation (`n=102`, T4×2)
+
+- Frozen pipeline commit `ba68ff1c…`; kernel `jrvrc123/onb-swarm-exp010-final-test`
+  completed **`COMPLETE`** in **3.486h** (`12,550s`): both trained arms ran
+  concurrently (GPU0 `arm_a_fork_p3b`, GPU1 `arm_b_full_p3b`) over all 102
+  sealed test tasks, then conditional Base `rich_single + blood_autofix`
+  (no LLM retries) completed all 102 on GPU0. Graceful 4.5h deadline not hit.
+- **Exact frozen decomposition** per arm: `rich_single` (greedy T=0, 1024
+  tokens) → `+blood_autofix` (0 LLM tokens, strict monotonic rollback) → if
+  rank < 1.00: non-copying repair prompt + `BloodSymbolIndex` top-8 block
+  (256-token cap) + `BloodOracle ≤3` retries (T=0.3, rollback_on_regress) →
+  final `+blood_autofix`. No tuning/retraining after unsealing.
+- **Zero-leak pre-flight:** `selector(stub) == selector(gold)` **102/102 PASS**
+  using frozen Phase 3a selector (unchanged caps 1500/3200); target-body leaks
+  **0**; `test_rich_ctx.jsonl` has no gold fields; prompt tokens (Qwen):
+  base p50/p90/max 1682.0/1741.9/1790, rich 3117.0/3153.9/3169, helper max
+  1464. Std-only SymbolIndex **7,674** entries; task-local package siblings
+  indexed per lookup with target body air-gapped (std + own package only).
+- **Main results (`n=102`; 87 compile-only / 15 compile+test):**
+
+| Arm / point | Ranks 0/0.25/0.60/1.00 | Compile ≥0.60 (Wilson 95% CI) | Full pass 1.00 (Wilson 95% CI) | Compile-only 87 (comp/pass) | Compile+test 15 (comp/pass) | Trunc 1024 | Rust-relic tasks |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: |
+| Base `rich_single` / `+autofix` | 70/23/1/8 | 9/102 (8.8%, 4.7–15.9) | 8/102 (7.8%, 4.0–14.7) | 8/8 | 1/0 | 4 | 45 |
+| `arm_a_fork_p3b` `rich_single` / `+autofix` | 27/64/1/10 | 11/102 (10.8%, 6.1–18.3) | 10/102 (9.8%, 5.4–17.1) | 10/10 | 1/0 | 22 | 1 |
+| `arm_a_fork_p3b` final | 4/76/4/18 | 22/102 (21.6%, 14.7–30.5) | 18/102 (17.6%, 11.5–26.2) | 18/18 | 4/0 | 5 | 1 |
+| `arm_b_full_p3b` `rich_single` / `+autofix` | 20/69/1/12 | 13/102 (12.8%, 7.6–20.6) | 12/102 (11.8%, 6.9–19.4) | 11/11 | 2/1 | 18 | 0 |
+| `arm_b_full_p3b` final | 3/70/4/25 | 29/102 (28.4%, 20.6–37.8) | 25/102 (24.5%, 17.2–33.7) | 23/23 | 6/2 | 5 | 0 |
+
+- **Paired exact two-sided McNemar** (full pass / compile): `arm_a` final vs
+  single 18 vs 10 **p=0.007812** / 22 vs 11 **p=0.000977**; `arm_a`
+  +autofix vs single p=1.0 / p=1.0; `arm_a` final vs +autofix same as final vs
+  single. `arm_b` final vs single 25 vs 12 **p=0.000244** / 29 vs 13
+  **p=0.000031**; `arm_b` +autofix vs single p=1.0 / p=1.0; `arm_b` final vs
+  +autofix same. `arm_b` vs `arm_a`: single 12 vs 10 p=0.8145 / 13 vs 11
+  p=0.8238; +autofix same; final 25 vs 18 **p=0.2295** / 29 vs 22
+  **p=0.2649**. vs Base: `arm_b` single 12 vs 8 p=0.5034 / 13 vs 9 p=0.5235;
+  `arm_b` final vs Base best (+autofix, no retries) 25 vs 8 **p=0.003327** /
+  29 vs 9 **p=0.001193**; `arm_a` single p=0.8145; `arm_a` final 18 vs 8
+  p=0.0525 pass / 22 vs 9 **p=0.014633** compile.
+- **Tool & loop internals:** `blood_autofix` 0 LLM tokens, **0 regressions**;
+  test had **0 accepted fixes** (11 attempted `did_you_mean` edits all strictly
+  rolled back; dev Phase 3c had 1 win). `BloodSymbolIndex`: arm_a 261/266
+  retries looked up (98.1%), 182 injected (68.4%), injected tokens mean
+  199.1 / p90 242 / max 254, hint-target Hit@8 **49/49 (100%)**; arm_b 244/250
+  (97.6%), 190 injected (76.0%), mean 206.0 / p90 242 / max 253, hint-target
+  Hit@8 **31/31 (100%)**. Repair loop: arm_a 92 triggered / 266 calls /
+  42 rollbacks / **0** regressions (final<pass1 or final<autofix) / 32
+  improved; arm_b 90 triggered / 250 calls / 36 rollbacks / **0** regressions
+  / 27 improved; duplicate patches **0.0%** both; final failures 84 / 77.
+- **Remaining buckets (A/B/C/D/E):** Base 3/72/14/4/1 (94 failing); arm_a
+  6/53/16/5/4 (84 failing); arm_b 9/45/14/5/4 (77 failing). Concrete examples:
+  `arm_a` `pkg/color::cube.blood::cube_line` 0.25 → 1.00 on retry #1 with
+  SymbolIndex block injected; compile+test pass
+  `arm_b` `pkg/noise::fractal.blood::Noise.warp4` 0.00 → 1.00 retry #3;
+  stubborn `arm_b` `bench/zoekt/blood::fixtures.blood::queries` 0.25 → 0.60
+  test_failed after 3 retries; strict rollback `arm_a`
+  `pkg/color::cube.blood::parse_f32_tok` `std.text.trim_ascii` →
+  `std.bytes.trim_ascii` rank 0.25/errors 1→1 rolled back.
+- **Local pinned re-verification:** all saved outputs (`1434` bodies: Base
+  306, arm_a 572, arm_b 556) re-scored locally with BloodOracle v0.0.25
+  (`--engine vm`): **0 mismatches** (rank/status/blame/compact diagnostics).
+  `test.jsonl` `f04ae148…` and `dev.jsonl` `10c263b1…` unchanged; Phase 3b
+  adapters unchanged (`6dc5e932…`, `f224295b…`); EXP-009/main untouched;
+  Modal spend **$0.00**.
+- **Quota:** before `22.76h` used / `7.24h` remaining → after `26.28h` used /
+  `3.72h` remaining (delta **3.520h**; kernel wall **3.486h**; ~0.034h from
+  preflight error attempts before successful run). Report:
+  `artifacts/final_test_report.{json,md}`; local scored outputs
+  `/home/vm/.cache/exp010_final_test/local_scored/`.
+- **3-line takeaway:** Base 1.5B 8/102 pass (9/102 compile) → `> L_fork`
+  `arm_a` final 18/102 pass (22/102 compile) → all-28 `arm_b` final 25/102
+  pass (29/102 compile), powered by a 0-LLM deterministic autofix +
+  `SymbolIndex`/BloodOracle repair loop. All-layer `arm_b` beats `arm_a`
+  pointwise (25 vs 18 pass; 29 vs 22 compile) but paired n=102 p=0.230/0.265;
+  retry+SymbolIndex lifts both arms significantly vs single/autofix (p≤0.0078
+  arm_a, p≤0.00024 arm_b). Frozen one-shot sealed-test eval complete with 0
+  local mismatches, 0 final/autofix regressions, zero target-body leaks, Modal
+  `$0.00`; READY to merge `exp/exp010-blood`.

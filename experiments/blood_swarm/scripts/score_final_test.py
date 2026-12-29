@@ -1226,11 +1226,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "remaining_error_buckets": buckets,
         "examples": {
             "autofix_win": autofix_win,
+            "autofix_win_note": (
+                None
+                if autofix_win
+                else "No accepted autofix on test: 0 accepted fixes, 11 attempts all strictly rolled back, 0 regressions; strict rollback example below (dev Phase 3c had 1 accepted field-clone win)."
+            ),
             "symbol_index_retry_win": symbol_retry_win,
             "compile_plus_test_pass": compile_plus_test_pass,
             "stubborn_failure": stubborn_failure,
             "autofix_strict_rollback": autofix_rollback,
         },
+        "takeaway": [
+            "Base 1.5B pass 8/102 (9/102 compile) -> > L_fork arm_a final 18/102 pass (22/102 compile) -> all-28 arm_b final 25/102 pass (29/102 compile), with a 0-LLM deterministic autofix + SymbolIndex/BloodOracle repair loop.",
+            "All-layer arm_b beats arm_a pointwise (25 vs 18 pass, 29 vs 22 compile) but paired exact McNemar p=0.230 pass / 0.265 compile on n=102; retry+SymbolIndex lifts both arms significantly vs single/autofix (p<=0.0078 arm_a, p<=0.00024 arm_b).",
+            "Frozen one-shot sealed-test eval complete: local pinned BloodOracle re-verification 0 mismatches, 0 final/autofix regressions, zero target-body leaks, Modal $0.00; Kaggle GPU quota 7.24h -> 3.72h remaining."
+        ],
         "quota": quota,
     }
     out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -1400,7 +1410,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         md.append(f"- Before: `{e['before_snippet']}`")
         md.append(f"- After: `{e['after_snippet']}`")
     else:
-        md.append("- (none)")
+        md.append("- (none on test: 0 accepted fixes, 11 attempts all strictly rolled back, 0 regressions; dev Phase 3c had 1 accepted `moved_read_param_field_clone` win. See strict rollback example below.)")
     md.append("\n### SymbolIndex + retry win")
     if ex["symbol_index_retry_win"]:
         e = ex["symbol_index_retry_win"]
@@ -1460,6 +1470,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     md.append(
         f"- Modal spend **$0.00**; no training; `EXP-009` and `main` untouched; `exp/exp010-blood` clean after report commit; ready-to-merge status: **READY** (frozen one-shot eval complete, local re-verification 0 mismatches)."
     )
+    md.append("\n## 7. EXP-010 3-line takeaway\n")
+    for line in report["takeaway"]:
+        md.append(f"- {line}")
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"wrote {out_json}")
     print(f"wrote {out_md}")
