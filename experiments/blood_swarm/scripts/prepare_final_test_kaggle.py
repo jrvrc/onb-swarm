@@ -20,6 +20,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 from typing import Dict
@@ -247,14 +248,27 @@ def main(argv=None) -> int:
     from dataset import package_sandbox_files  # type: ignore
     from onb_swarm.blood_symbol_index import _is_test_path  # type: ignore
 
-    # Stage pinned std/ production sources for the std-only symbol index.
+    # Stage pinned std/ production sources bundled as one flat tarball (avoids
+    # hundreds of tiny dataset files); runner extracts to logical blood_repo/std.
     std_root = blood_repo / "std"
+    std_files = []
     for path in sorted(std_root.rglob("*.blood")):
         rel = path.relative_to(std_root).as_posix()
         if _is_test_path(rel):
             continue
-        key = f"blood_repo/std/{rel}"
-        add_file(key, path)
+        std_files.append((rel, path))
+    std_tar = work / "std_sources.tar.gz"
+    with tarfile.open(std_tar, "w:gz") as tf:
+        for rel, path in std_files:
+            ti = tf.gettarinfo(str(path), arcname=rel)
+            ti.uid = 0
+            ti.gid = 0
+            ti.uname = "root"
+            ti.gname = "root"
+            ti.mtime = 0
+            with path.open("rb") as fh:
+                tf.addfile(ti, fh)
+    add_file("blood_repo_std.tar.gz", std_tar)
 
     # Stage only packages referenced by the sealed test tasks (plus any nested
     # package roots handled by package_sandbox_files).
@@ -318,6 +332,8 @@ def main(argv=None) -> int:
         "target_body_leak_count": int(zlp.get("target_body_leak_count", 0)),
         "n_test": len(rich_rows),
         "test_packages": test_packages,
+        "std_source_file_count": len(std_files),
+        "std_sources_tar_gz_sha256": sha256_file(std_tar),
         "no_training": True,
     }
     (dataset_dir / "final_test_source_manifest.json").write_text(

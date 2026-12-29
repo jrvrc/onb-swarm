@@ -203,6 +203,7 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         "phase2_train.py",
         "dataset.py",
         "phase3c_tools.py",
+        "blood_repo_std.tar.gz",
         "onb_swarm/__init__.py",
         "onb_swarm/oracle.py",
         "onb_swarm/blood_oracle.py",
@@ -211,6 +212,30 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
     ):
         if not (logical_root / required).exists():
             raise RuntimeError(f"missing required logical dataset file: {required}")
+    # Extract bundled std/ production sources into logical blood_repo/std.
+    std_dest = logical_root / "blood_repo" / "std"
+    if std_dest.exists():
+        shutil.rmtree(std_dest)
+    std_dest.mkdir(parents=True, exist_ok=True)
+    std_tar = logical_root / "blood_repo_std.tar.gz"
+    with tarfile.open(std_tar, "r:gz") as tf:
+        members = tf.getmembers()
+        for member in members:
+            name = member.name
+            if (
+                member.isfile() is False
+                or name.startswith("/")
+                or ".." in Path(name).parts
+                or Path(name).suffix != ".blood"
+            ):
+                raise RuntimeError(f"unsafe/non-blood std tar member: {name}")
+        tf.extractall(std_dest)
+    expected_std_count = int(manifest.get("std_source_file_count") or 0)
+    actual_std_count = sum(1 for p in std_dest.rglob("*.blood") if p.is_file())
+    if expected_std_count <= 0 or actual_std_count != expected_std_count:
+        raise RuntimeError(
+            f"std source count mismatch: {actual_std_count} != {expected_std_count}"
+        )
     test_sha = sha256_file(logical_root / "test.jsonl")
     if test_sha != EXPECTED_TEST_SHA256:
         raise RuntimeError(f"test.jsonl hash mismatch: {test_sha}")
@@ -263,8 +288,9 @@ def verify_dataset(data_dir: Path, logical_root: Path) -> Dict[str, Any]:
         if str(manifest_sha) != expected_sha:
             raise RuntimeError(f"manifest adapter SHA mismatch for {arm}")
     log(
-        f"dataset verified ({len(verified)} files); test_rich_ctx={len(rich_rows)} rows "
-        f"zero-leak PASS; test.jsonl SHA256={test_sha}; Phase 3b adapters SHA OK"
+        f"dataset verified ({len(verified)} files + {actual_std_count} std sources); "
+        f"test_rich_ctx={len(rich_rows)} rows zero-leak PASS; "
+        f"test.jsonl SHA256={test_sha}; Phase 3b adapters SHA OK"
     )
     return {
         "manifest": manifest,
