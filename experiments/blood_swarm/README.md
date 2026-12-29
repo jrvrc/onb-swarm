@@ -332,3 +332,60 @@ zero-training BloodOracle repair loop.
   remaining** (delta **4.94h**, kernel wall 4.933h). Modal spend **$0.00**;
   sealed hashes unchanged (`dev` `10c263b1…`, `test` `f04ae148…`); Phase 2
   adapters, EXP-009 and `main` untouched.
+
+## Phase 3c — deterministic `blood_autofix` + `BloodSymbolIndex` CPU audit (`dev`, n=40; `test.jsonl` sealed)
+
+- Added reusable `src/onb_swarm/blood_autofix.py` (0-LLM single-span compiler
+  quick-fixes: `did you mean` unbound/method/field replacements, bare `Ok(x)`/
+  `Err(x)` -> `.Ok`/`.Err` when hinted, `moved_read_param` explicit
+  `<param>.clone()` including struct-field shorthand `note: note.clone()`,
+  fixable lint `redundant_self_copy`/`needless_clone` copy removal and
+  `needless_get_cloned` -> `get_view`) and `src/onb_swarm/blood_symbol_index.py`
+  (deterministic std/ + task-own-package signature index, top-8 query lookup,
+  compact `Relevant Blood API signatures:` block with exact token budget and
+  token counting; local cache only under `~/.cache/exp010_blood/`). Integration
+  helpers in `experiments/blood_swarm/phase3c_tools.py` expose
+  `run_prediction_autofix` / `build_symbol_retry_context` /
+  `append_symbol_retry_block` for a final `--autofix --symbol-index` runner.
+- Tests: `tests/test_blood_phase3c_tools.py`; full suite **`141 passed`**.
+  Zero-leak `stub_body == gold_body` invariance PASS; tools receive sanitized
+  non-gold metadata only; target function body air-gapped before package
+  indexing; only `std/` + task package indexed.
+- Step 1 diagnostic inventory across saved Phase 3b dev outputs: 16 codes
+  observed (dominant `unbound_name` 113, `type_mismatch` 12, `dot_call` 10,
+  `syntax_error` 9, `unhandled_failure` 7, `view_escapes` 6, `unknown_field` 5,
+  `invalid_operator` 5, `moved_read_param` 4, `argument_arity_mismatch` 2,
+  `trait_impl` 2, `non_exhaustive_match` 2, `convention_mismatch` 2,
+  `unsupported_pattern` 2, `unclosed_delimiter` 2, `unterminated_string` 1);
+  lint findings were non-error advice/warnings only (`fixable: true` absent in
+  dev output, supported in tool/tests). Spans confirmed 1-based line/col in
+  Unicode scalar characters; lint spans are UTF-8 byte offsets.
+- CPU benchmark `scripts/bench_phase3c_tools.py` on all 4 saved dev sets
+  (pinned BloodOracle sandbox, 0 LLM tokens, strict monotonic accept/revert,
+  **0 regressions**): `arm_a_fork_p3b` rich single 10→11/40 compile, 7→8/40
+  pass; `arm_a_fork_p3b` rich+repair 14→15/40 compile, 11→12/40 pass;
+  `arm_b_full_p3b` rich single 10→11/40 compile, 8→9/40 pass;
+  `arm_b_full_p3b` rich+repair 18→19/40 compile, 14→15/40 pass. Fired rule:
+  `moved_read_param_field_clone` on `verdict.blood::empty_verdict::604`
+  (`note,` -> `note: note.clone(),`, 0.25 → 1.00). Attempted `did_you_mean`
+  edits on `copy_tree_clean` (same rank/error count) and
+  `extract_yaml_block_kv` (errors 1→6) were strictly rolled back. Paired exact
+  McNemar vs before p=1.0 for both compile and pass (one discordant task).
+- `BloodSymbolIndex` recall audit (32 diagnostics: Bucket B 29 tasks +
+  unbound/unknown/arity extras): returned ≥1 real signature 30/32 = 93.8%;
+  API-lookup codes 30/30 = 100%; compiler-hint/exact target Hit@8 **8/8 =
+  100%**; post-hoc dev gold-referenced any-API Hit@8 4/29 = 13.8% (gold
+  missing-from-prompt 3/29 = 10.3%; combined hint-or-gold 10/31 = 32.3%).
+  Exact Qwen retry-block tokens: mean **194.56**, median 210, p90 **241**, max
+  **255** (budget 256; ~3.2% of 6k-token `SKILL.md`). Examples include
+  `copy_tree_clean` `std.path.is_absolute` -> `std.path.OsPath.is_absolute`
+  and `std.sys.Fs.list_entries` -> available `std.sys.Fs.list` top-8.
+- Report: `artifacts/phase3c_tools_audit.{json,md}`; local detailed traces
+  under `/home/vm/.cache/exp010_phase3c_tools/`.
+- Recommendation for final sealed `test.jsonl` (n=102, ~2.5–3.5h T4×2 out of
+  7.24h left): primary `arm_b_full_p3b` with `rich single → +blood_autofix →
+  BloodSymbolIndex-augmented BloodOracle ≤3 retries → final +blood_autofix`,
+  concurrent second trained arm `arm_a_fork_p3b` on GPU1, and Base single-pass
+  only if runner projection stays ≤3.5h. CPU only (Kaggle GPU used **0**),
+  Modal **$0.00**; `test.jsonl` untouched/sealed `f04ae148…`; `dev.jsonl`
+  unchanged `10c263b1…`; Phase 2/3b adapters, EXP-009 and `main` untouched.

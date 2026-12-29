@@ -802,7 +802,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"`{report['dev_sha256']}` unchanged."
     )
     lines.append(
-        f"- Commit source `{report['source_commit']}` · pytest: see report summary · "
+        f"- Commit source `{report['source_commit']}` · pytest: **{report.get('pytest_count')} passed** · "
         f"oracle `{report['blood_bin_sha256']}` (Blood `{report['blood_repo_commit']}`)."
     )
     lines.append("")
