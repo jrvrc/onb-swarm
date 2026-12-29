@@ -17,7 +17,7 @@ and actual Modal spend (including failed or rejected attempts).
 | EXP-SENSOR-VERIFIER | FOLIO verifier dev gate (676 rows: 338 YES / 338 NO, 21 `swapped_args`); train 1,000 balanced rows (500 pairs) | Zero-LoRA CPU `ONB-Canon-v1` sensor Arms 1-5 (no LoRA, no backward) vs saved LoRA Verifier | Best learned hidden-state arm (Arm 2 logistic) AUC **0.5656**, rejection **0.00%**; Arm 4 sensor + deterministic hints AUC **0.7311**, **43.79%** rejection @ **4.14% FAR**, `swapped_args` **9/21** | Saved FOLIO LoRA r8 e2 baseline: AUC **0.9481**, **74.26%** @ **4.73% FAR**; cross-host zero-shot AUC **0.488-0.504** (chance) | 28.5 min total (23.6 min extraction) | $0.00 | verified — **negative** (zero-LoRA) | `d3f9fec` |
 | EXP-008 | CPU-only Python multi-bug repair (12/20 live tasks, 62 unittest cases) | 3-role surgical swarm / `Qwen2.5-Coder-1.5B-Instruct` Q4_K_M (`onb-server` CPU) | **4/12** (33.3%, 40/62 tests) vs single 3/12 (25.0%) / best-of-N 4/12 (33.3%) | Arm 3 vs Arm 1 fixed 2/regressed 1 (`p = 1.0`); Arm 3 vs Arm 2 fixed 2/regressed 2 (`p = 1.0`); safety 2/2 blocked, 0 tokens | 2,114.6 s total (35.2 min); Arm 3 71.4 s/task | $0.00 | verified — negative (no significant gain) | `cb8ccd9` |
 | EXP-009 | Raw Text-to-SQL (`gretelai/synthetic_text_to_sql`, schema-disjoint, 200 test schemas) | Unified `RoleSpec` swarm / `Qwen2.5-Coder-1.5B-Instruct` (unmerged r=8 layers 17..27 LoRAs) | v1 test: Arm 3 **130/200 (65.0%)** = Arm 1 130/200 / Arm 0 129/200 / Arm 2 135/200 (67.5%) | v1 Arm 3 vs Arm 1 `0/0` discordant (`p = 1.0`); v2 **`HOLD AT GATE`** (Arm 3 v2 test_eval not launched) | v2 train+gate 1,565.3 s | $0.00 | **diagnostic / negative result** (experimental; not shipped) | `7c07dfe` (merge; source `bcaadbd`) |
-| EXP-010 | Blood | — | — | — | — | — | **IN PROGRESS (separate branch, unmerged)** | `exp/exp010-blood` |
+| EXP-010 | Blood `v0.0.25` sealed `test` (n=102, 7 pkgs; 87 compile-only / 15 compile+test; 0% pretraining) | Base `Qwen2.5-Coder-1.5B-Instruct`; `arm_a_fork_p3b` (layers 14..27); `arm_b_full_p3b` (layers 0..27); frozen rich single → `+blood_autofix` → `+BloodSymbolIndex+BloodOracle ≤3` retries + final autofix | Sealed test: **`arm_b` final 25/102 (24.5%) pass / 29/102 (28.4%) compile** (2/15 compile+test) > `arm_a` final 18/102 (17.6%) / 22/102 (21.6%) > single 10–12/102 > Base 8/102 (7.8%) / 9/102 (8.8%) | `arm_b` final vs single `p = 0.000244` pass / `p = 0.000031` compile; vs Base `p = 0.003327` / `0.001193`; `arm_a` final vs single `p = 0.007812` / `0.000977`; `arm_b` vs `arm_a` final `p = 0.230` / `0.265` non-significant; single vs Base `p = 0.815` / `0.503` | 3.486 h T4×2 one-shot (12,550 s) | $0.00 | verified — **positive** (0-LLM deterministic repair >2×; arm B vs A non-significant; adapters outside git) | `73e6c7d` (merge; source `63e007b`, frozen eval `ba68ff1c`) |
 | EXP-011 | Semantic-BI enterprise schemas (`dev` 72 / sealed `test` 120; 5 unseen test schemas, 75% non-lexical) | Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`: NL → typed QueryIR → deterministic SQL (Arm B base, Arm C + guard/rollback) | Sealed test: **Arm C 89/120 (74.17%)**, Arm B 87/120 (72.50%), Arm A raw SQL 27/120 (22.50%), Arm R regex 39/120 (32.50%) | C vs A `p = 6.39e-15`; C vs R `p = 8.14e-13`; **C vs B +2/0 (`p = 0.50`)**; dev +7/0 (`p = 0.0156`) did not replicate | 3,320.6 s total (4 arms × 120 CPU) | $0.00 | verified — **positive vs raw SQL/regex (Semantic-BI Zero-LoRA)**; Arm C best, C vs B non-significant | `a82f9a1` (merge; frozen `3adfdf3`) |
 
 ---
@@ -633,9 +633,48 @@ Three live rollbacks fired (`t04_word_rank`, `t07_bank_account`, `t11_list_queue
 
 ---
 
-## EXP-010 — Blood — IN PROGRESS (separate branch, unmerged)
+## EXP-010 — Blood (`v0.0.25`) — POSITIVE (frozen sealed `test`, n=102)
 
-Placeholder only: work continues on branch `exp/exp010-blood` (separate worktree); no results are recorded here until the branch is reviewed and merged.
+**Date:** 2026-12-29
+**Branch/commit:** `exp/exp010-blood` final report `63e007b`; frozen one-shot eval commit `ba68ff1c`; merged into `main` at `73e6c7d`.
+**Model/host:** `Qwen/Qwen2.5-Coder-1.5B-Instruct` with small LoRA arms (`arm_a_fork_p3b` layers 14..27, 36.93M trainable; `arm_b_full_p3b` layers 0..27, 73.86M trainable); final eval on Kaggle T4×2; Kaggle GPU **3.520h** quota delta; **Modal spend `$0.00`**.
+**Honest label:** **positive** on a brand-new compiler benchmark (`blood check`/`test --engine vm`), driven by the cartridge + deterministic oracle repair loop together; arm B vs arm A non-significant at n=102.
+
+### Setup & integrity
+
+- Brand-new December 2026 language **Blood `v0.0.25`** (upstream commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`, 2026-12-26, MIT); pinned binary SHA256 `1b4f8035…92de`; `0%` pretraining exposure in `Qwen2.5-Coder-1.5B-Instruct`.
+- Strictly package-disjoint splits: `train_tasks_v2` **5,828** tasks / **5,567** verified (261 unverified skipped; 14.04M tokens); `train_syntax_cpt` **1,548** chunks / **2,396,899** tokens (**2.40M**); `dev` **40** tasks / **2** packages; sealed `test` **102** tasks / **7** packages (**87** compile-only + **15** compile+test).
+- Zero-leak: `selector(stub) == selector(gold)` **102/102 PASS**; target-body leaks **0**; `test_rich_ctx` contains no gold fields; local pinned BloodOracle re-verification of all saved outputs (`1,434` bodies: Base 306, arm_a 572, arm_b 556) had **0 mismatches**; `test.jsonl` `f04ae148…` and `dev.jsonl` `10c263b1…` unchanged; Phase 3b adapters `6dc5e932…` / `f224295b…` verified unchanged and stored **outside git**.
+
+### Phase 1 CPU baseline (`dev` 20-task slice; Q4_K_M greedy)
+
+- Base: **10%** pass / **15%** compile (**50%** syntax error).
+- Base + 6,012-token `SKILL.md`: dropped to **5%** pass / **10%** compile (**80%** syntax error, **5.4×** slower, `let mut` **4 → 10** tasks).
+
+### Phase 2 / 3a / 3b / 3c progression (`dev`, n=40)
+
+- **Phase 2** (T4×2 SFT+CPT warm-up): wiped out Rust relics — **0/40** tasks with `let mut` / `<'a>` / `Vec::` / `unwrap()` / bare `Ok`/`Err` on both arms.
+- **Phase 3a** (zero-training rich helper context + BloodOracle ≤2, `test` sealed): `arm_a` **10/40 (25.0%)** pass / **14/40 (35.0%)** compile; `arm_b` **12/40 (30.0%)** pass / **15/40 (37.5%)** compile; 0 regressions.
+- **Phase 3b** (warm-start `std.*` refresh + rich helper signatures, BloodOracle ≤3): **0/40** syntax errors on both arms; `arm_a_fork_p3b` **11/40 (27.5%)** pass / **14/40 (35.0%)** compile; `arm_b_full_p3b` **14/40 (35.0%)** pass / **18/40 (45.0%)** compile (`p = 0.03125` pass / `p = 0.0078` compile vs own single pass). Still below the 50% gate → `ONE_LAST_TARGETED_STEP_NO_UNSEAL`.
+- **Phase 3c** (CPU tool audit, `test` sealed): `blood_autofix` (**0** LLM tokens) gave **+1/40** (+1 compile/pass, **0 regressions**) on each saved dev set; `BloodSymbolIndex` hit **100%** compiler-hint Hit@8 (`8/8`, ~**195** token mean, **max 255** of 256 budget).
+
+### Final frozen sealed `test` (n=102, one-shot, T4×2, 3.486h, $0.00 Modal)
+
+| Arm / point | Ranks 0/0.25/0.60/1.00 | Compile ≥0.60 | Full pass 1.00 | Syntax err (rank 0) | Rust-relic tasks | Compile+test 15 (comp/pass) |
+| :--- | :---: | :---: | :---: | ---: | ---: | :---: |
+| Base `rich_single` / `+autofix` | 70/23/1/8 | 9/102 (8.8%) | 8/102 (7.8%) | 70 | 45 | 1/0 |
+| `arm_a_fork_p3b` `rich_single` / `+autofix` | 27/64/1/10 | 11/102 (10.8%) | 10/102 (9.8%) | 27 | 1 | 1/0 |
+| `arm_a_fork_p3b` final (`+autofix+SymbolIndex+≤3 retries`) | 4/76/4/18 | 22/102 (21.6%) | 18/102 (17.6%) | 4 | 1 | 4/0 |
+| `arm_b_full_p3b` `rich_single` / `+autofix` | 20/69/1/12 | 13/102 (12.8%) | 12/102 (11.8%) | 20 | 0 | 2/1 |
+| `arm_b_full_p3b` final (`+autofix+SymbolIndex+≤3 retries`) | 3/70/4/25 | 29/102 (28.4%) | 25/102 (24.5%) | 3 | 0 | **6/2** |
+
+- **Paired exact two-sided McNemar** (full pass / compile): `arm_a` final vs single `18 vs 10` **`p = 0.0078`** / `22 vs 11` **`p = 0.00098`**; vs Base best `18 vs 8` `p = 0.0525` / `22 vs 9` **`p = 0.0146`**. `arm_b` final vs single `25 vs 12` **`p = 0.000244`** / `29 vs 13` **`p = 0.000031`**; vs Base best `25 vs 8` **`p = 0.00333`** / `29 vs 9` **`p = 0.00119`**.
+- **Key nuances (honest):**
+  - Trained **single-pass alone was NOT significant vs Base** (`p = 0.815` `arm_a`, `p = 0.503` `arm_b`) — **cartridge + deterministic oracle loop together** drove the **2.25×–3.1×** jump over Base.
+  - `arm_b_full` vs `arm_a_fork` final: `25` vs `18` pass (**`p = 0.230`**), `29` vs `22` compile (**`p = 0.265`**) — **not significant at n=102**; depth (`0..13`) is confounded with `2×` trainable params.
+  - `blood_autofix` accepted **0** fixes on `test` (`11/11` non-improving edits — 8 `arm_a`, 3 `arm_b` — strictly rolled back, **0 regressions**); `BloodSymbolIndex` delivered **100%** compiler-hint Hit@8 (`49/49` `arm_a`, `31/31` `arm_b`; injected blocks mean **199.1 / 206.0** tokens, max **254 / 253**).
+  - Repair loop: `arm_a` 92 triggered / 266 calls / 42 rollbacks / **0 regressions** / **0.0%** dupes (`0/266`) / 32 improved; `arm_b` 90 / 250 / 36 / **0** / **0.0%** (`0/250`) / 27 improved. Trained adapters remain stored **outside git** (no weights committed).
+- **Artifacts:** `experiments/blood_swarm/artifacts/final_test_report.{json,md}`, earlier phase reports under `experiments/blood_swarm/artifacts/`; code `experiments/blood_swarm/` and reusable deterministic tools `src/onb_swarm/{blood_oracle,blood_autofix,blood_symbol_index}.py`; tests `tests/test_blood_*.py` (full main suite **163 passed, 9 skipped**).
 
 ---
 

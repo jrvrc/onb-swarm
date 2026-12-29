@@ -19,13 +19,13 @@ Headline certified benchmark: a **4-role heterogeneous stigmergic ZebraLogic swa
 | **FOLIO Dory2.0-4B** (EXP-005..007) | Direct `k=4`; Formalizer+Z3 `k=2`/`k=4`; CoT; EXP-007 coda-LoRA Arms 1–4 | **Winner: frozen Direct `k=4` 59.6% (121/203)**; coda-LoRA arms 40.4–41.4% (`p <= 2.2e-4` vs Direct) | Negative — Verifier gate failed |
 | **Python bug-fix** (EXP-008, n=12) | Arm 1 single iterative; Arm 2 best-of-N clones; Arm 3 3-role surgical swarm | **Tie: Arm 3 4/12 (33.3%) = Arm 2 4/12 (33.3%)** > Arm 1 3/12 (25.0%), `p = 1.0` | Negative / inconclusive |
 | **EXP-009 Raw Text-to-SQL** | v1: Arm 0 bare base; Arm 1 single Proposer; Arm 2 best-of-N `k=4`; Arm 3 RoleSpec swarm. v2: gate only (no Arm 3 test) | **Winner: Arm 2 135/200 (67.5%)** > Arm 1 130/200 = Arm 3 130/200 (65.0%) > Arm 0 129/200 (64.5%); Arm 3 tied Arm 1 (`0/0`, `p=1.0`); v2 **`HOLD AT GATE`** | **Diagnostic / negative result** |
-| **EXP-010 Blood** | — (separate branch `exp/exp010-blood`) | Not run / unmerged | **IN PROGRESS (unmerged)** |
+| **EXP-010 Blood** (sealed `test` n=102, 7 pkgs; 87 compile-only / 15 compile+test) | Base `Qwen2.5-Coder-1.5B-Instruct`; `arm_a_fork_p3b` (layers 14..27); `arm_b_full_p3b` (layers 0..27); frozen rich single → `+blood_autofix` → `+BloodSymbolIndex+BloodOracle ≤3` retries + final autofix | **Winner: `arm_b` final — 25/102 (24.5%) pass / 29/102 (28.4%) compile** (2/15 compile+test) > `arm_a` final 18/102 (17.6%) / 22/102 (21.6%) > single 10–12/102 > Base 8/102 (7.8%) / 9/102 (8.8%); `arm_b` final vs single `p = 0.000244` pass / `p = 0.000031` compile; vs Base `p = 0.00333` / `p = 0.00119`; `arm_b` vs `arm_a` final `p = 0.230` / `0.265` non-significant; single vs Base `p = 0.815` / `0.503` | **Verified — positive** (0-LLM deterministic repair >2×; arm B vs A non-significant at n=102) |
 | **EXP-011 Semantic-BI** (sealed test n=120) | Arm R regex; Arm A raw SQL; Arm B QueryIR + typed GBNF; Arm C B + guard/rollback (Zero-LoRA CPU `Qwen2.5-Coder-1.5B-Instruct Q4_K_M`) | **Winner: Arm C — 89/120 (74.17%)** > Arm B 87/120 (72.50%) >> Arm R 39/120 (32.50%) > Arm A 27/120 (22.50%); C vs A `p = 6.39e-15`, C vs R `p = 8.14e-13`; C vs B `+2/0`, `p = 0.50` non-significant | **Verified — positive vs raw SQL/regex; Arm C best, C vs B non-significant** |
 
-### When `onb-swarm` Wins — three laws
+### When `onb-swarm` Wins — empirical laws
 
-1. **Capability Floor (`≥ ~50%`):** below ~50% single-pass accuracy, compound errors overwhelm verifiers (Python bug-fix 1.5B: 25–33%; raw Text-to-SQL failures are dominated by silent wrong results).
-2. **Deterministic / Non-Silent Oracle:** exact checkers (`Z3`, typed SQL compiler + zero-FP lints, `pytest`, compilers) make zero-FP repair safe; silent errors (FOLIO `Uncertain`, raw-SQL `exec_ok` wrong results) starve repair loops (EXP-009: 82.5% of unseen-schema failures were silent `exec_ok`; EXP-011: typed QueryIR compiler rejects invalid IR and its grouping lint has `0/192` gold and `0/141` model-output false positives).
+1. **Deterministic / Non-Silent Oracle:** exact checkers (`Z3`, `SemanticCompiler` + zero-FP lints, `blood check`/`test --engine vm`, `pytest`) enable `0`-regression repair; silent errors (FOLIO `Uncertain`, raw SQL `exec_ok` wrong results) starve repair loops (EXP-009: 82.5% unseen-schema failures silent; EXP-011: `0/192` gold and `0/141` model-output lint FPs; EXP-010: `0` regressions, `0.0%` duplicate patches).
+2. **Capability Floor Nuance:** multi-bug / noisy / learned-verifier loops stall below **`~50%`** single-pass (Python bug-fix 1.5B 25–33%), whereas **single-error, 100%-deterministic compiler loops with non-copying retries** (`EXP-010 Blood`: `10–12%` single-pass → `17.6–24.5%` final, `0.0%` dupes, `0` regressions) still yield highly significant `>2×` lifts even from `10–12%` single-pass.
 3. **Learned-Verifier Break-Even Law:** without a deterministic oracle, net Swarm gain requires `TPR / FPR > (p_regress · N_1) / (p_fix · N_0)`; EXP-009 v2 measured ~`5.0×` required, leaving only ~`+0.4%` net headroom.
 
 ---
@@ -85,6 +85,16 @@ The code lives directly in the repo — **no separate bundle or adapter download
 
 ---
 
+## Blood compiler-swarm tools & deterministic oracle (EXP-010)
+
+Reusable deterministic tools live in the repo (trained adapters are stored **outside git**, no weights committed):
+
+- **Core modules:** [`src/onb_swarm/blood_oracle.py`](src/onb_swarm/blood_oracle.py) (pinned `blood v0.0.25` isolated `check`/`test --engine vm` oracle with `0/0.25/0.60/1.00` ranks), [`src/onb_swarm/blood_autofix.py`](src/onb_swarm/blood_autofix.py) (0-LLM strict-monotonic quick-fixes + rollback), [`src/onb_swarm/blood_symbol_index.py`](src/onb_swarm/blood_symbol_index.py) (compact top-8 `std/` + task-own-package signature index, 256-token cap, target body air-gapped).
+- **Final sealed test report:** [`experiments/blood_swarm/artifacts/final_test_report.md`](experiments/blood_swarm/artifacts/final_test_report.md) (`json` alongside); experiment log & phase reports in [`experiments/blood_swarm/README.md`](experiments/blood_swarm/README.md).
+- **Results (frozen one-shot sealed `test`, n=102, 7 packages, 3.486h T4×2, Modal `$0.00`):** Base `8/102 (7.8%)` pass / `9/102` compile → `arm_a` final `18/102 (17.6%)` / `22/102` compile → `arm_b` final **`25/102 (24.5%)` pass / `29/102` compile** (`2/15` compile+test), `p = 0.000244` pass / `0.000031` compile vs single and `p = 0.00333` / `0.00119` vs Base. Single-pass alone was non-significant vs Base (`p = 0.815` / `0.503`); `arm_b` vs `arm_a` final was non-significant (`p = 0.230` / `0.265`), with depth confounded by `2×` trainable params. `blood_autofix` accepted `0` test fixes (`11/11` rolled back, `0` regressions); `BloodSymbolIndex` Hit@8 was `100%` (`49/49` / `31/31`).
+
+---
+
 ## Package layout
 
 ```text
@@ -102,6 +112,9 @@ src/onb_swarm/
   fol_loop.py       4-role FOLIO verification loop over onb.blackboard.v1
   dory2_fork.py     coda-only Dory2.0-4B adapter isolation
   semantic_sql.py   typed Semantic-BI QueryIR -> deterministic SQL compiler + guard oracle
+  blood_oracle.py   pinned Blood v0.0.25 deterministic check/test oracle (EXP-010)
+  blood_autofix.py  0-LLM strict-monotonic Blood compiler quick-fixes + rollback
+  blood_symbol_index.py compact std/ + own-package Blood signature index
   sql_oracle.py     read-only SQL sanity/rank oracle (EXP-009)
   pipeline.py       unified RoleSpec auto-train/auto-switch swarm pipeline (EXP-009)
 scripts/analyze_mcnemar.py
@@ -116,6 +129,8 @@ experiments/semantic_sql/ EXP-011 Semantic-BI benchmark, CPU runner & sealed tes
                           (Zero-LoRA; code/data in repo, no adapter bundle)
 experiments/text2sql_swarm/ EXP-009 raw Text-to-SQL audit/code (experimental /
                             negative result; adapters not committed)
+experiments/blood_swarm/ EXP-010 Blood v0.0.25 corpus, phases 1–3 & frozen sealed
+                         test report (adapters/data outside git)
 tests/              standalone CPU pytest suite
 ```
 
